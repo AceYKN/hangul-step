@@ -29,7 +29,7 @@ const known=()=>state.records.length
 const target=()=>Math.min(known(),course.length-1)
 const dates=r=>r.round===3?'三轮复习已通过':new Date(r.due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 复习'
 const stages=[
- ['起步','认字与拼读',course.length+' 课试读 · 从读写到判断句'],
+ ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答'],
  ['入门','发音与听写','补齐其余字母、收音与常用音变'],
  ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
  ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
@@ -37,7 +37,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,course.length,'说出完整的句子']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,course.length,'从猜测到问答']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -60,13 +60,13 @@ function home(){
   <aside><div class="line"><h2>随课词卡</h2>${link('lab','试试拼读 '+icon('next'),'text')}</div>
   <article class="card word"><div class="line"><small>第 ${num(i+1)} 课</small>${audio(l.word)}</div>
   <div class="big">${ko(l.word)}</div><strong>${l.meaning}</strong>${japanese?'<div lang="ja">'+l.ja+'</div>':''}${toggle()}
-  <div class="split">${[...l.word].map(s=>'<div>'+ko(s)+'<small>'+ko(parts(s).split('').join(' + '))+'</small></div>').join('')}</div></article>
+  <div class="split">${writingUnits(l.word).map(s=>'<div>'+ko(s)+'<small>'+ko(parts(s).split('').join(' + '))+'</small></div>').join('')}</div></article>
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
  return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
  <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?'规划中':(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
- <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿，再和日语比较。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
+ <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>朗读由设备的韩语合成语音提供。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
 }
@@ -84,11 +84,14 @@ function renderLesson(i,step){
   const l=course[i],n=l.steps.length
   current={i,step}
   if(step>n){quiz(i,step-n-1,'learn',step);return}
-  const compare=step===n,[word,title,body]=compare?[l.word,'和日语对照',l.compare]:l.steps[step]
+  const compare=step===n,[word,title,body,gloss]=compare?[l.word,'和日语对照',l.compare]:l.steps[step]
+  const meaning=word===l.word?l.meaning:gloss
+  const caption=meaning||'练习音 · 不用记词义'
   display(frame(i,step,`<article class="card pad">
-  <p class="eyebrow">${compare?(japanese?'日韩对照':'中文回顾'):step===0?'整词示范 · '+l.meaning:'拆开来看'}</p>
+  <p class="eyebrow">${compare?(japanese?'日韩对照':'中文回顾'):step===0?(word===l.word?'先听示范':'先听这一步'):'拆开来看'}</p>
   <div class="board"><div class="big">${ko(word)}</div>
-  ${compare?(japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+l.meaning+'</strong>'):step===0?'<strong>'+l.meaning+'</strong>':'<div class="pieces">'+[...word].filter(x=>/[가-힣]/.test(x)).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>'}
+  ${compare&&japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+caption+'</strong>'}
+  ${!compare&&step?'<div class="pieces">'+writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>':''}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
   <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():''}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
@@ -101,7 +104,7 @@ function quiz(i,q,mode,step=0){
   const item=question(i,q),opts=item.choices?.slice()
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
-   `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。字母可以重复选，不用输入标点。</p>
+   `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。字母可以重复选，只检查韩文字母，不用输入标点或空格。</p>
    <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
    <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
   const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':'错题重练'}</p>
@@ -161,7 +164,7 @@ function labPage(){
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
- <p class="tip">${lab[0]==='ㅇ'?'开头的圆圈不发音。':lab[0]==='ㄴ'?'舌尖抵住上牙龈起音。':'先轻闭双唇起音。'}${'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+ <p class="tip">${lab[0]==='ㅇ'?'开头的圆圈不发音。':lab[0]==='ㄴ'?'舌尖抵住上牙龈起音。':'先轻闭双唇起音。'}${'ㅘㅝ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
 let speechToken=0
 function stopSound(){

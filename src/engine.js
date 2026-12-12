@@ -5,7 +5,10 @@ function parts(s) {
   const n=s.charCodeAt(0)-0xac00
   return n<0||n>=11172 ? s : (initials[Math.floor(n/588)]+vowels[Math.floor(n/28)%21]+finals[n%28]).trim()
 }
-const spell=word=>[...word].map(parts).join('')
+// The screen keyboard checks letters, not spaces or punctuation. Keep the
+// complete written sentence for display and for speech.
+const writingUnits=word=>[...word].filter(ch=>!/[.,? ]/.test(ch))
+const spell=word=>writingUnits(word).map(parts).join('')
 const letters=i=>course.slice(0,i+1).map(l=>l.add).join('')
 function joinBlock(a,b,c=' '){
   const f=initials.indexOf(a),m=vowels.indexOf(b),e=finals.indexOf(c)
@@ -46,5 +49,7 @@ function question(i,q){
     return {prompt,answer,why,choices:[[answer,why],[b,bWhy],[c,cWhy]]}
   }
   const [prompt,answer,hint]=q===2?l.write:l.revisit[q-3]
-  return {prompt,answer,hint,why:[...answer].map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
+  const units=writingUnits(answer)
+  const sentence=units.length===answer.length?'':'完整写法：'+answer+'　'
+  return {prompt,answer,hint,why:sentence+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
 }

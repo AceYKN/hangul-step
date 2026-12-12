@@ -7,7 +7,30 @@ assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
-assert.equal(course.length,15)
+assert.equal(course.length,20)
+assert.equal(course.slice(14).map(l=>l.word).join(' '),
+ '마음이에요 왕 왕이에요 아니요 뭐예요? 우유예요?')
+assert.equal(course.slice(15).map(l=>l.add).join(''),'ㅘㅝ')
+assert.ok(course[0].steps[3][2].includes('退格'))
+assert.ok(!course[0].steps.some(step=>step[2].includes('이아')))
+assert.ok(!course[13].steps.some(([word])=>word==='무니에요'))
+assert.equal(spell('뫙'),'ㅁㅘㅇ')
+assert.equal(spell('뭐예요?'),'ㅁㅝㅇㅖㅇㅛ')
+assert.notEqual(spell('아니요'),spell('아니에요'))
+assert.notEqual(spell('아니에요'),spell('아니예요'))
+assert.notEqual(spell('멍이에요'),spell('머이에요'))
+assert.equal(spell('아니요, 요요예요.'),'ㅇㅏㄴㅣㅇㅛㅇㅛㅇㅛㅇㅖㅇㅛ')
+assert.notEqual(spell('아니요, 요예요.'),spell('아니요, 요요예요.'))
+for(const [j,answer] of ['뫙','멍이에요','아니요, 나무예요.','뭐예요? 나무예요.','아니요, 요요예요.'].entries()){
+ const lesson=course[j+15],item=question(j+15,2)
+ assert.equal(item.answer,answer)
+ assert.ok(!JSON.stringify([lesson.steps,lesson.checks,lesson.compare,item.prompt]).includes(answer))
+ assert.equal(new Set(lesson.revisit.map(x=>spell(x[1]))).size,3)
+ if(answer.includes(' ')){
+  assert.ok(item.why.includes('完整写法：'+answer))
+  assert.ok(!/[.,?] →/.test(item.why))
+ }
+}
 assert.equal(course.slice(0,14).map(l=>l.word).join(' '),
  '아이 오이 나 나무 어머니 으 우유 요요 문 마음 응 예 우유예요 문이에요')
 const bridge=course[14],transfer=question(14,2)
@@ -48,7 +71,8 @@ for(const [i,l] of course.entries()){
    assert.equal(new Set(item.choices.map(pair=>pair[0])).size,3)
    assert.ok(item.choices.every(([a,b])=>a&&b))
   }else{
-   assert.ok(/^[가-힣]+$/.test(item.answer))
+   assert.ok(/^[가-힣]+([?,] [가-힣]+)?[?.]?$/.test(item.answer))
+   assert.ok(spell(item.answer).length<=24)
    assert.ok([...spell(item.answer)].every(c=>allowed.includes(c)))
   }
  }
@@ -83,11 +107,18 @@ const click=(act,extra={})=>{const button={dataset:{act,...extra},classList:{add
  document.fire({target:{closest(){return button}}})}
 assert.equal(current,null)
 location.hash='#learn/14';route();assert.equal(current,null)
-assert.ok(main.innerHTML.includes('15 课'))
-assert.ok(pathPage().includes('15 课试读'))
+location.hash='#learn/19';route();assert.equal(current,null)
+assert.ok(main.innerHTML.includes('20 课'))
+assert.ok(pathPage().includes('20 课试读'))
+assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
+ course.map(l=>l.word).join(' '))
 for(let i=0;i<course.length;i++){
  location.hash='#learn/'+i;route()
  assert.equal(current.i,i)
+ const l=course[i],[word,,,gloss]=l.steps[0]
+ const caption=word===l.word?l.meaning:gloss||'练习音 · 不用记词义'
+ assert.ok(main.innerHTML.includes('<strong>'+caption+'</strong>'))
+ if(word!==l.word)assert.ok(!main.innerHTML.includes('<strong>'+l.meaning+'</strong>'))
  if(i===14){
   assert.ok(home().includes('href="#learn/14"'))
   assert.equal(known(),14)
@@ -113,8 +144,17 @@ for(let i=0;i<course.length;i++){
   for(const k of spell('모미에요'))click('undo')
  }
  for(const k of spell(course[i].write[1]))click('key',{key:k})
- click('submit');assert.ok(solved);click('advance')
+ click('submit');assert.ok(solved)
+ if(i>=17)assert.ok($('#feedback').innerHTML.includes('data-word="'+l.write[1]+'"'))
+ click('advance')
  assert.equal(known(),i+1)
+}
+assert.ok(main.innerHTML.includes('查看复习'))
+assert.ok(!main.innerHTML.includes('href="#learn/20"'))
+assert.ok(home().includes('20 课'))
+for(const vowel of ['ㅘ','ㅝ']){
+ location.hash='#lab';route();lab=['ㅇ',vowel,' ']
+ assert.ok(labPage().includes('同时占下方和右边'))
 }
 location.hash='#mistake/14/2';route()
 for(const k of spell('몸이에요'))click('key',{key:k})
@@ -124,4 +164,4 @@ assert.equal(state.mistakes.length,course.length-1)
 for(const page of ['home','review','lab','path']){location.hash='#'+page;route();assert.ok(main.innerHTML.length>200)}
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
-console.log('OK · 15 lessons · 90 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 20 lessons · 120 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
