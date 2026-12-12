@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,course.length,'图卡里的新字母']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,course.length,'看图找店，开口问物']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -83,7 +83,14 @@ function frame(i,step,body){
 }
 // 图卡只在讲解里出现。替代文字描述画面，不写待拼的韩文答案。
 const catFace='<path fill="#ffca80" d="M26 30 25 6l21 12q9-2 19 0L86 6l-1 24q16 36-29 36T26 30Z"/><path d="M38 38q4-5 8 0m20 0q4-5 8 0M52 43h8l-4 3zM31 47l-13-2m14 7-12 3m60-8 13-2m-14 7 12 3" fill="#244d44"/>'
+const floorPlan='<path fill="#fffefa" d="M8 13 39 5l31 9 33-8v53l-33 8-31-9-31 8Z"/><path d="M39 6v51m31-42v50M9 33l30-8 31 9 32-7M21 45l10-3m52 6 9-2" stroke="#82aa99"/>'
 const cards={
+ '여기':['商场平面图上标出当前位置的红点',floorPlan+'<circle cx="55" cy="36" r="10" fill="#fa805d"/><circle cx="55" cy="36" r="3" fill="#fffefa" stroke="none"/>'],
+ '어디':['平面图上画着一个问号',floorPlan+'<path stroke-width="5" d="M47 28q1-8 9-8c11 0 11 12 4 15-4 2-5 4-5 7m0 8v1"/>'],
+ '구두':['一双棕色皮鞋','<path fill="#935a41" d="M25 15q13 5 23-6 8 12 31 15 21 3 21 16H24Z"/><path fill="#c98756" d="M10 32q13 6 24-6 8 12 31 16 21 3 21 16H11Z"/><path fill="#513c35" d="M11 57h75v6H38l-7-3v4H11Z"/><path stroke="#fff5ce" d="m52 19 5-4m2 8 5-5M37 35l5-5m2 9 5-5m2 8 5-5"/>'],
+ '모자':['带帽檐的圆顶帽子','<ellipse cx="56" cy="49" rx="49" ry="14" fill="#ffc76b"/><path fill="#ffdb8a" d="M24 48q1-40 32-40t32 40q-32 10-64 0Z"/><path fill="#dd7257" d="M25 37q30 9 62 0l1 10q-33 11-64 0Z"/>'],
+ '바지':['一条蓝色长裤','<path fill="#95c4de" d="M36 6h40l8 56-20 4-8-35-8 35-20-4Z"/><path d="M36 14h40M56 14v12m-22 1q11-3 11-13m33 13q-11-3-11-13M30 56l19 4m14 0 19-4"/><circle cx="56" cy="10" r="1"/>'],
+ '우산':['撑开的雨伞和弯钩伞柄','<path d="M56 4v52q0 10-8 10t-8-8" stroke-width="4"/><path fill="#f99c78" d="M10 41Q15 9 56 9t46 32q-12-10-24 0-22-11-44 0-12-10-24 0Z"/><path d="M34 41Q37 16 56 9q19 7 22 32"/><path stroke="#749fd0" d="m18 10-4 8m81-8-4 8m-6 34-4 8M26 51l-4 8"/>'],
  '야옹':['小猫张口叫了一声',catFace+'<ellipse cx="56" cy="53" rx="5" ry="7" fill="#ed9583"/><path d="M93 26l9-4m-7 11h11M18 26l-8-4m6 11H6"/>'],
  '고양이':['一只橘色小猫',catFace+'<path d="M56 46q-2 9-10 4m10-4q2 9 10 4"/>'],
  '양':['一只卷毛绵羊','<path fill="#fffdf7" d="M18 42q-12-17 4-23 4-14 17-8 13-14 25 0 15-6 20 9 21 6 9 25-2 15-18 12-9 13-22 4-12 9-22-2-14 3-13-17Z"/><path fill="#665544" d="M31 37q-6-15 14-6 10-7 21 0 20-9 15 6l-10 4q0 20-15 20T41 41Z"/><path stroke="#fffdf7" d="M50 39v2m12-2v2m-9 8 3 2 3-2"/>'],
@@ -91,6 +98,7 @@ const cards={
  '바구니':['一只带弧形提手的篮子','<path stroke-width="6" d="M27 37C27-4 85-4 85 37"/><path fill="#ffc77c" d="M15 32h82L86 64H26Z"/><path d="M24 44h64M28 54h56M41 36l3 25m12-25v25m15-25-3 25"/><rect fill="#ffe8b9" x="12" y="28" width="88" height="8" rx="4"/>'],
  '바나나':['一根弯弯的黄香蕉','<path fill="#ffe078" d="M15 42Q71 61 81 10l9-2C99 47 54 83 14 50Z"/><path d="M24 48q43 15 61-28m-6-9 12-4M11 45l6 6"/>']
 }
+cards['이거']=['箭头指着手边的篮子',cards['바구니'][1]+'<path d="M99 4 82 21m0-10v10h10" stroke="#c95034" stroke-width="5"/>']
 function picture(word){
  const card=cards[word]
  if(!card)return ''
@@ -196,7 +204,9 @@ function review(){
 }
 const onsetTips={
  'ㅇ':'开头的圆圈不发音。','ㄴ':'舌尖抵住上牙龈起音。','ㅁ':'轻合双唇，先哼鼻音再放开。',
- 'ㄱ':'舌头后部短暂挡气，放开就接元音。','ㅂ':'双唇短暂挡气，不哼鼻音，放开就接元音。'
+ 'ㄱ':'舌头后部短暂挡气，放开就接元音。','ㅂ':'双唇短暂挡气，不哼鼻音，放开就接元音。',
+ 'ㄷ':'舌尖在上牙龈处短暂挡气，再放开。','ㅈ':'舌头前部先挡气，再让气从窄缝擦过。',
+ 'ㅅ':'留一条窄缝让气擦过，不用先挡气。'
 }
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
