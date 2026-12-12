@@ -5,8 +5,8 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field'.split(' ')
-const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field'}
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front'.split(' ')
+const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
 const keys=text=>text.normalize('NFC').replace(/[.,?\s]/g,'')
@@ -57,14 +57,16 @@ function validate(book,notes){
    }
    // Model only a pause after the three stops or its other taught spellings. A space is not
    // a pause: even a familiar request may require a new pronunciation.
-   if(['k-end','p-end','rice-cake','t-end','d-name','s-as-t','comb','debt','light','field'].includes(g.id)){
+   if(['k-end','p-end','rice-cake','t-end','d-name','s-as-t','comb','debt','light','field','kh-name','front'].includes(g.id)){
     // The pronunciation cue must not become a second headword or a spelling key.
     if(s.includes('옫'))valid(g.id==='s-as-t'&&!s.replaceAll('[옫]','').includes('옫'),'unmarked sound cue in '+s)
     if(s.includes('빋'))valid(['comb','debt','light'].includes(g.id)&&!s.replaceAll('[빋]','').includes('빋'),'unmarked sound cue in '+s)
     if(s.includes('받'))valid(g.id==='field'&&!s.replaceAll('[받]','').includes('받'),'unmarked sound cue in '+s)
+    if(s.includes('윽'))valid(g.id==='kh-name'&&!s.replaceAll('[키윽]','').includes('윽'),'unmarked sound cue in '+s)
+    if(s.includes('압'))valid(g.id==='front'&&!s.replaceAll('[압]','').includes('압'),'unmarked sound cue in '+s)
     for(const part of s.match(/[가-힣][가-힣\s]*/gu)||[]){
      for(const c of [...part.trim()].slice(0,-1)){
-      valid(!['ㄱ','ㅂ','ㄷ','ㅅ','ㅈ','ㅊ','ㅌ'].includes(parts(c)[2]),'stop not at pause in '+part)
+      valid(!['ㄱ','ㅂ','ㄷ','ㅅ','ㅈ','ㅊ','ㅌ','ㅋ','ㅍ'].includes(parts(c)[2]),'stop not at pause in '+part)
      }
     }
    }
@@ -76,7 +78,7 @@ function validate(book,notes){
      ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon'],
      ['이야기','yae-story'],['얘기','yae-story'],['돼지','wae-pig'],['의자','ui-chair'],
      ['토끼','kk-rabbit'],['딸기','tt-berry'],['빵','pp-bread'],['쌀','ss-rice'],
-     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser'],['국','k-end'],['밥','p-end'],['떡','rice-cake'],['곧','t-end'],['디귿','d-name'],['옷','s-as-t'],['빗','comb'],['빚','debt'],['빛','light'],['밭','field']]){
+     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser'],['국','k-end'],['밥','p-end'],['떡','rice-cake'],['곧','t-end'],['디귿','d-name'],['옷','s-as-t'],['빗','comb'],['빚','debt'],['빛','light'],['밭','field'],['키읔','kh-name'],['앞','front']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){
@@ -185,4 +187,15 @@ for(const sample of ['받','[받] 写 받']){
 }
 for(const sample of ['엌','앞','밖','있','히읗'])assert.throws(()=>validate(course,withHint(sample,59)),/untaught final/)
 assert.throws(()=>validate(course,withHint(guides[59].variants[1][1],59)),/repeated or exposed answer/)
+// Two new terminal spellings at the previously taught stops.
+// Letter-name exceptions and connected readings of the direction noun are not yet taught.
+assert.throws(()=>validate(course,withHint('앞',60)),/untaught final/)
+for(const [i,wrong,connected] of [[60,'키윽',['키읔이','키읔을','키읔도','키읔 아래']],[61,'압',['앞에','앞이','앞도','앞만','앞 문']]]){
+ for(const cue of [wrong,'['+wrong+'] 写 '+wrong])assert.throws(()=>validate(course,withHint(cue,i)),/unmarked sound cue/)
+ for(const form of connected)assert.throws(()=>validate(course,withHint(form,i)),/stop not at pause/)
+ for(const form of ['밖','있','히읗'])assert.throws(()=>validate(course,withHint(form,i)),/untaught final/)
+ for(const [,answer] of guides[i].variants)assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
+}
+// A later example could otherwise reveal the single-block repair for lesson 23.
+assert.throws(()=>validate(course,withHint('부엌',60)),/repeated or exposed answer 부/)
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

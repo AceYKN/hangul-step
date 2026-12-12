@@ -90,6 +90,8 @@ const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fi
 const pigArt='<path d="M88 29q7-12 14-6 5 5-1 8-6 2-5-4 2-9 12-10"/><path fill="#f9a69c" d="M26 20Q42 8 69 13Q99 17 92 44L87 62H77L75 53H54L51 63H41L38 52Q28 49 26 36Z"/><path fill="#ffbeb4" d="M14 26 15 6Q26 8 33 16Q40 15 45 17Q51 8 61 8L60 29Q68 58 33 57Q8 57 14 26Z"/><ellipse fill="#ff918c" cx="32" cy="43" rx="15" ry="9"/><path stroke-width="4" d="M21 31h.2M45 31h.2M26 42v2M38 42v2"/><path d="M42 56h10M76 56h12"/>'
 const chairArt='<path fill="#ca8a5c" d="M41 36 38 5H30L34 63H40V43H74V63H80L84 5H76L73 36Z"/><path fill="#ffca84" d="M30 7Q56-1 84 7L83 21Q56 17 31 21Z"/><path fill="#f5ba73" d="M27 44H35L32 68H25ZM77 44H85L88 68H80Z"/><path fill="#88c6e8" d="M34 31H79L89 41Q93 48 86 48H26Q18 48 24 41Z"/><path d="M24 42Q56 39 89 42"/>'
 const cards={
+ '키읔':['字母卡上是个向下折的拐角，中间还有一横','<rect x="32" y="12" width="53" height="53" rx="6" fill="#89b4a7"/><rect x="26" y="6" width="53" height="53" rx="6" fill="#fffdf4"/><path d="M40 20H65V46M40 33H65" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>'],
+ '앞':['小猪排在白兔后面，箭头指向它们面朝的前方，右边是柜台','<path stroke="#b87833" stroke-width="4" d="M14 14H90M82 6l8 8-8 8"/><path d="M6 62H106" stroke="#689579"/><g transform="translate(52 32) scale(-.45 .45)" stroke-width="4.8">'+pigArt+'</g><path fill="#fffdf8" d="M58 49Q55 38 61 37Q53 20 59 21Q64 21 67 35Q66 18 72 19Q77 20 73 36Q85 38 83 49Q82 59 72 58L77 62H58Q51 58 58 49Z"/><path d="M77 44v1m5 4h1m-18 9h5" stroke-width="3.2"/><path fill="#f1c684" d="M91 40h16v22H91Z"/><rect x="88" y="35" width="21" height="6" rx="1" fill="#e19a62"/>'],
  '밭':['一块翻好土的菜地，田垄上长着一排排绿菜苗','<circle cx="91" cy="15" r="9" fill="#ffdc83" stroke="#bc7931"/><path d="M6 32 23 22 40 30 60 17 86 32" fill="#9dceac"/><path d="M6 32H106M20 32 4 65H108L92 32Z" fill="#edc493"/><path stroke="#b2794f" d="m42 33-9 31m37-31 9 31"/><g fill="#89c67f"><path d="M29 38q-9 0-9-8 7 0 9 8 2-9 9-9 0 9-9 9zm27 0q-9 0-9-8 7 0 9 8 2-9 9-9 0 9-9 9zm27 0q-9 0-9-8 7 0 9 8 2-9 9-9 0 9-9 9Z"/><path d="M22 56Q11 56 11 45q10 0 11 11 2-12 12-12 0 12-12 12Zm34 0q-11 0-11-11 10 0 11 11 2-12 12-12 0 12-12 12zm34 0q-11 0-11-11 10 0 11 11 2-12 12-12 0 12-12 12Z"/></g><path d="M22 56v4m34-4v4m34-4v4M29 38v2m27-2v2m27-2v2"/>'],
  '빗':['一把带长柄的橙色梳子，底下排着细密的梳齿','<g transform="rotate(-13 56 36)"><path stroke="#244d44" stroke-width="6" d="M14 32v14m6-14v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v14"/><path stroke="#f3aa68" stroke-width="2" d="M14 32v14m6-14v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v14"/><path fill="#ffc684" d="M10 34Q7 21 20 21H60Q72 21 78 24L98 23Q108 23 106 31Q105 38 96 36L78 33H10Z"/><circle cx="98" cy="29" r="2.6" fill="#fff3d5"/></g>'],
  '빚':['记着待还款项的账本，旁边是硬币和一支回转箭头','<rect x="16" y="9" width="52" height="56" rx="5" fill="#85b6b0"/><rect x="13" y="6" width="52" height="55" rx="5" fill="#fff8e7"/><path d="M22 6v55M9 16h8M9 28h8M9 40h8M9 52h8M31 17h24M31 26h18M31 35h22M31 44h13"/><circle cx="69" cy="47" r="15" fill="#f7ae4f"/><circle cx="84" cy="50" r="15" fill="#ffdd83"/><circle cx="84" cy="50" r="9" stroke="#bc8439"/><path stroke="#b45139" stroke-width="4" d="M99 29Q98 13 74 17m7-8-8 8 9 7"/>'],
@@ -258,19 +260,19 @@ const onsetTips={
  'ㅋ':'舌头后部挡气，放开时送气。','ㅍ':'双唇合拢，放开时送气。',
  'ㅌ':'舌尖挡气，放开时送气。','ㅎ':'像“红茶”的开头一样，从喉部呼气接元音。'
 }
-function stopTip(letter,ending){
- return '底下写 '+ko(letter)+'，单独念这一格时按 ['+ko('ㄷ')+'] 收住。舌尖挡住就停，'+ending+'。'
+function stopTip(letter,ending,sound='ㄷ',action='舌尖挡住'){
+ return '底下写 '+ko(letter)+'，单独念这一格时按 ['+ko(sound)+'] 收住。'+action+'就停，'+ending+'。'
 }
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
  // A new onset need not be taught as a final on the same day.
  const completed=new Set(course.slice(0,known()).map(l=>l.lessonId))
- const codas=[['ㄴ','n-end'],['ㅁ','m-end'],['ㅇ','ng-end'],['ㄹ','l-end'],['ㄱ','k-end'],['ㅂ','p-end'],['ㄷ','t-end'],['ㅅ','s-as-t'],['ㅈ','debt'],['ㅊ','light'],['ㅌ','field']]
+ const codas=[['ㄴ','n-end'],['ㅁ','m-end'],['ㅇ','ng-end'],['ㄹ','l-end'],['ㄱ','k-end'],['ㅂ','p-end'],['ㄷ','t-end'],['ㅅ','s-as-t'],['ㅈ','debt'],['ㅊ','light'],['ㅌ','field'],['ㅋ','kh-name'],['ㅍ','front']]
  const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...codas.filter(([,id])=>completed.has(id)).map(([letter])=>letter)]]
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
- <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':stopTip('ㅅ','不再摩擦'),'ㅈ':stopTip('ㅈ','不放开摩擦'),'ㅊ':stopTip('ㅊ','不再送气'),'ㅌ':stopTip('ㅌ','不再送气，也不补元音')})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+ <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':stopTip('ㅅ','不再摩擦'),'ㅈ':stopTip('ㅈ','不放开摩擦'),'ㅊ':stopTip('ㅊ','不再送气'),'ㅌ':stopTip('ㅌ','不再送气，也不补元音'),'ㅋ':stopTip('ㅋ','不再送气，也不补元音','ㄱ','舌头后部挡住'),'ㅍ':stopTip('ㅍ','不再送气，也不补元音','ㅂ','双唇合上')})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
 let speechToken=0
 function stopSound(){
