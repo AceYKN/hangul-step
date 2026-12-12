@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 43 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌。每课两道判断、一道自主拼写和三道分期复习，共 258 道常规任务；另有 86 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 47 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌，走进兔子开的食品店。每课两道判断、一道自主拼写和三道分期复习，共 282 道常规任务；另有 94 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -31,7 +31,7 @@ python3 -m http.server 8000
 ## 第 16–20 课与复习数据来源
 
 - [标准发音法第 5、13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)：复合元音与连读。词例 [왕](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66307)、[아니요](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17189)，并核对国语院的 [아니에요](https://m.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330130) 与 [뭐예요](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=6414&mn_id=) 说明。
-- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。43 课之后的内容仍按规格建设。
+- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。47 课之后的内容仍按规格建设。
 
 ## 第 21–23 课图卡
 
@@ -68,4 +68,11 @@ python3 -m http.server 8000
 - 看两张书签，找出[이야기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=60321)和[얘기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74194)里的“故事”，再认[돼지（猪）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62269)和[의자（椅子）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71121)。词典的长音记号只标读音。对照[从舌前滑出的 ㅒ 和圆唇起步的 ㅙ](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=320580)，辨认字形，不靠合成音判断两个元音是否读得一样。
 - 把“小猪的椅子”写在纸上。用手遮住物品名，只留下主人和[表示所属的助词](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=86290)。助词 의 可以读 [의] 或 [에]，椅子开头的 의 仍读 [의]。对照[《标准发音法》第 5 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)和[国立国语院答疑](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=314648)，另用 희 观察有发音的辅音作开头时，ㅢ 读成 [ㅣ]。暂不考其他词中非首音节的 의。
 - 换个主人，再换一件东西。照[《韩文正字法》第 41 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0001)检查助词是否紧跟主人。第 43 课有专门的分写判断题，屏幕拼字仍只核对字母。四张插图自制。
-- 至此 21 个元音字母都出现过，另有 14 个基本辅音作开头、4 种收音。还要学紧音、其他收音、更多音变和交际任务。这里只验证了文字任务和页面交互，不代表真人听辨、口语或考试能力已达标。
+- 学到第 43 课时，21 个元音字母都出现过，另有 14 个基本辅音作开头、4 种收音。还要学紧音、其他收音、更多音变和交际任务。这里只验证了文字任务和页面交互，不代表真人听辨、口语或考试能力已达标。
+
+## 第 44–47 课：兔子的食品店
+
+- 看柜台后面的[兔子 토끼](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%ED%86%A0%EB%81%BC&nation=eng)，指着[草莓 딸기](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EB%94%B8%EA%B8%B0&nation=eng)点单，再分清两袋东西：[面包 빵](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=23402)和大米 쌀。大米的用法参考《韩国语基础词典》[米缸词条的用例](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66101)。四张插图自制。
+- 先固定元音，换开头：기、키、끼 用舌头后部，다、타、따 用舌尖，바、파、빠 用双唇。最后比较 사 和 싸。参看国立国语院对[松音和紧音](https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=317681)和[为什么 ㅅ、ㅆ 没有对应送气音](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=335426&searchCondition=&searchKeyword=)的说明。练习音只练动作，不要求背词义。
+- 画两个纸袋，背面分别写面包和大米的标签。一人指袋子猜，另一人翻面核对、纠正，再交换角色。回答时两种商品都接 이에요，为什么只有说到大米时，第二拍才会听到舌尖的轻碰？试着用第 30 课的“水”解释。连读提示据[《标准发音法》第 13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)推导，拼写要保留标签上的收音。
+- 到第 47 课，已引入 21 个元音字母，19 个辅音中有 18 个用过作开头，另有 ㄴ、ㅁ、ㅇ、ㄹ 四种收音。仍需学习 ㅉ、其余收音和音变。点键和设备合成音不能验证真人听辨、口语或 TOPIK 能力。
