@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 14 课，从 아이 的两个音节到 문이에요 的写法和连读。每课两道判断、一道自主拼写、三道分期复习。错题可单独重练。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 15 课，从 아이 的两个音节到有收音名词的判断句。每课两道判断、一道自主拼写、三道分期复习。错题可单独重练。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -21,3 +21,9 @@ python3 -m http.server 8000
 在浏览器打开 http://localhost:8000/ 。发布时一并提交生成的 index.html，GitHub Pages 使用 main 分支根目录。不要手改生成文件。
 
 自动检查覆盖全部现代韩文预组音节的拆拼往返、各课字母前置、题目与选项结构、逐课推进、错题及复习时间。发音、例句自然度与读者体验仍需人工复核。欢迎在 Issues 里注明具体课号、遇到的困难和设备。
+
+## 第 15 课的核对范围
+
+- [韩国基础词典：예](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=73966&nation=jpn&nationCode=7&viewTypes=on) 是单独回应的用法；[国立国语院对 이에요 和 예요 的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=332922)解释了无收音名词后的缩写，不把完整形式一概判错。
+- 词义与单词读音：[마음](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=20911)、[우엉](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=69506)、[몸](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74138)。句子由教材编写，方括号是按[标准发音法第 13 项及解说](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)推导的读音提示，另见[收音 ㅇ 不移到下一音节](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=328836&searchCondition=&searchKeyword=)。不是词典整句录音或对设备合成音的认证。
+- 练习分别检查用法判断、对读音规则的文字判断与拼写。只教新词 몸，不在示范或选项中先给出整句。未测真实听辨和口语；系统目前记录逐课完成、错题与复习，不单独记分“首次无提示迁移”。

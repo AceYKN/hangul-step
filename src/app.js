@@ -29,7 +29,7 @@ const known=()=>state.records.length
 const target=()=>Math.min(known(),course.length-1)
 const dates=r=>r.round===3?'三轮复习已通过':new Date(r.due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 复习'
 const stages=[
- ['起步','认字与拼读','14 课试读 · 从读写到判断句'],
+ ['起步','认字与拼读',course.length+' 课试读 · 从读写到判断句'],
  ['入门','发音与听写','补齐其余字母、收音与常用音变'],
  ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
  ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
@@ -37,7 +37,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,14,'说出完整的句子']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,course.length,'说出完整的句子']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -49,7 +49,7 @@ function home(){
   <h1>${done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
   <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
   ${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}</div>${$('#art').innerHTML}</section>
-  <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 4 个单元 · 14 课</small></div>
+  <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${groups.map(([start,end,name],g)=>`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
   ${course.slice(start,end).map((lesson,j)=>{
     const n=start+j,locked=n>known(),passed=n<known()
@@ -86,14 +86,14 @@ function renderLesson(i,step){
   if(step>n){quiz(i,step-n-1,'learn',step);return}
   const compare=step===n,[word,title,body]=compare?[l.word,'和日语对照',l.compare]:l.steps[step]
   display(frame(i,step,`<article class="card pad">
-  <p class="eyebrow">${compare?'日韩对照':step===0?'整词示范 · '+l.meaning:'拆开来看'}</p>
+  <p class="eyebrow">${compare?(japanese?'日韩对照':'中文回顾'):step===0?'整词示范 · '+l.meaning:'拆开来看'}</p>
   <div class="board"><div class="big">${ko(word)}</div>
   ${compare?(japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+l.meaning+'</strong>'):step===0?'<strong>'+l.meaning+'</strong>':'<div class="pieces">'+[...word].filter(x=>/[가-힣]/.test(x)).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>'}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
   <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():''}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
-  ${button('next',(compare?'开始练习':step===n-1?'看看日语对照':'下一步')+icon('arrow'),'primary')}</div>`))
+  ${button('next',(compare?'开始练习':step===n-1?(japanese?'看看日语对照':'回忆一下'):'下一步')+icon('arrow'),'primary')}</div>`))
 }
 function quiz(i,q,mode,step=0){
   current={i,q,mode,step}
@@ -101,7 +101,7 @@ function quiz(i,q,mode,step=0){
   const item=question(i,q),opts=item.choices?.slice()
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
-   `<p>按每格的发音顺序选字母。开头无声也要写圆圈。可以重复选，不用输入标点。</p>
+   `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。字母可以重复选，不用输入标点。</p>
    <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
    <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
   const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':'错题重练'}</p>

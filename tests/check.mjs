@@ -6,7 +6,28 @@ const scripts=['course','engine','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
-assert.equal(course.length,14)
+// Stored routes, mistakes and review records use the original zero-based order.
+assert.equal(course.length,15)
+assert.equal(course.slice(0,14).map(l=>l.word).join(' '),
+ '아이 오이 나 나무 어머니 으 우유 요요 문 마음 응 예 우유예요 문이에요')
+const bridge=course[14],transfer=question(14,2)
+assert.equal(bridge.add,'')
+assert.equal(transfer.answer,'몸이에요')
+assert.notEqual(spell(transfer.answer),spell('모미에요'))
+assert.ok(!JSON.stringify([course.slice(0,14),bridge.title,bridge.goal,bridge.meaning,
+ bridge.word,bridge.ja,bridge.steps,bridge.compare,bridge.checks,transfer.prompt]).includes(transfer.answer))
+const notes=bridge.steps.map(step=>step[2]).join(' ')
+for(const sample of ['예, 우유예요.', '마음이에요','[마으미에요]', '우엉이에요','[우엉이에요]', '몸'])
+ assert.ok(notes.includes(sample),sample)
+assert.ok(bridge.steps.every(([word])=>/^[가-힣]+$/.test(word)&&word!=='마으미에요'))
+assert.equal(new Set(bridge.revisit.map(x=>x[1])).size,3)
+const old={records:Array.from({length:14},()=>({round:1,due:4*DAY})),mistakes:['13:2'],step:0}
+const advanced=restore(JSON.stringify(old))
+assert.deepEqual(advanced,old)
+finish(advanced,14,DAY)
+assert.deepEqual(advanced.records.slice(0,14),old.records)
+assert.deepEqual(due(advanced,2*DAY),[14])
+assert.deepEqual(advanced.mistakes,old.mistakes)
 for(let n=0;n<11172;n++){
  const c=String.fromCharCode(n+0xac00)
  assert.equal(joinBlock(...parts(c)),c)
@@ -38,7 +59,7 @@ for(const [i,l] of course.entries()){
 assert.equal(restore('{').step,0)
 assert.equal(restore('{"records":[null]}').records.length,0)
 assert.deepEqual(due(s,DAY-1),[])
-assert.equal(due(s,DAY).length,14)
+assert.equal(due(s,DAY).length,course.length)
 recordReview(s,0,true,DAY)
 assert.equal(s.records[0].due,DAY*4)
 recordReview(s,0,true,DAY*3)
@@ -61,23 +82,46 @@ runInNewContext(scripts+`
 const click=(act,extra={})=>{const button={dataset:{act,...extra},classList:{add(){}}}
  document.fire({target:{closest(){return button}}})}
 assert.equal(current,null)
+location.hash='#learn/14';route();assert.equal(current,null)
+assert.ok(main.innerHTML.includes('15 课'))
+assert.ok(pathPage().includes('15 课试读'))
 for(let i=0;i<course.length;i++){
  location.hash='#learn/'+i;route()
  assert.equal(current.i,i)
- for(let n=0;n<course[i].steps.length+1;n++)click('next')
+ if(i===14){
+  assert.ok(home().includes('href="#learn/14"'))
+  assert.equal(known(),14)
+  for(let n=0;n<course[i].steps.length;n++)click('next')
+  assert.ok(main.innerHTML.includes('lang="ja"'))
+  click('ja')
+  assert.ok(main.innerHTML.includes('中文回顾'))
+  assert.ok(!main.innerHTML.includes('lang="ja"'))
+  assert.equal(known(),14)
+  click('next')
+ }else for(let n=0;n<course[i].steps.length+1;n++)click('next')
  assert.equal(current.q,0)
  click('choose',{index:1})
  assert.ok(!solved);assert.ok(state.mistakes.includes(i+':0'))
  route();assert.equal(current.q,0)
  for(let q=0;q<2;q++){click('choose',{index:0});assert.ok(solved);click('advance')}
  click('submit');assert.ok(!solved)
+ if(i===14){
+  assert.ok(!main.innerHTML.includes('몸이에요'))
+  for(const k of spell('모미에요'))click('key',{key:k})
+  click('submit')
+  assert.ok(!solved);assert.equal(known(),14);assert.ok(state.mistakes.includes('14:2'))
+  for(const k of spell('모미에요'))click('undo')
+ }
  for(const k of spell(course[i].write[1]))click('key',{key:k})
  click('submit');assert.ok(solved);click('advance')
  assert.equal(known(),i+1)
 }
+location.hash='#mistake/14/2';route()
+for(const k of spell('몸이에요'))click('key',{key:k})
+click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/0/0';route();click('choose',{index:0})
-assert.equal(state.mistakes.length,13)
+assert.equal(state.mistakes.length,course.length-1)
 for(const page of ['home','review','lab','path']){location.hash='#'+page;route();assert.ok(main.innerHTML.length>200)}
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
-console.log('OK · 14 lessons · 84 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 15 lessons · 90 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
