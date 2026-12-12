@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,course.length,'看图找店，开口问物']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,course.length,'先问清，再点单']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -84,7 +84,15 @@ function frame(i,step,body){
 // 图卡只在讲解里出现。替代文字描述画面，不写待拼的韩文答案。
 const catFace='<path fill="#ffca80" d="M26 30 25 6l21 12q9-2 19 0L86 6l-1 24q16 36-29 36T26 30Z"/><path d="M38 38q4-5 8 0m20 0q4-5 8 0M52 43h8l-4 3zM31 47l-13-2m14 7-12 3m60-8 13-2m-14 7 12 3" fill="#244d44"/>'
 const floorPlan='<path fill="#fffefa" d="M8 13 39 5l31 9 33-8v53l-33 8-31-9-31 8Z"/><path d="M39 6v51m31-42v50M9 33l30-8 31 9 32-7M21 45l10-3m52 6 9-2" stroke="#82aa99"/>'
+const teaCup='<path fill="#fff5d9" d="M20 27h62v12q0 20-21 21H41Q20 59 20 39Z"/><path d="M82 31q23-5 16 12-5 9-18 6M11 61q42 11 82 0"/><ellipse fill="#d39b46" cx="51" cy="27" rx="31" ry="5"/><path stroke="#879b8a" d="M38 17Q30 12 39 5M55 17Q46 11 55 5"/><path d="M64 27h8v12"/><path fill="#ef9e79" d="M67 40h10v10H67Z"/>'
+const grain='<path d="M54 67V19M47 36 35 8m10 44L30 26M61 36 73 8M63 52l15-26M54 13V4"/><g fill="#f5c662"><path d="M54 26q-12-8 0-19 12 11 0 19ZM54 39q-16 0-15-19 15 5 15 19ZM54 39q16 0 15-19-15 5-15 19ZM54 55q-16 0-15-18 15 5 15 18ZM54 55q16 0 15-18-15 5-15 18Z"/></g>'
+const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fill="'+liquid+'" d="M33 '+level+'q10-4 23 0t23 0L75 62H37Z"/><path d="M42 21l3 29" stroke="#fff" stroke-width="4"/>'
 const cards={
+ '차':['茶杯冒着热气，杯沿挂着茶包标签',teaCup],
+ '보리':['一穗金色大麦',grain],
+ '보리차':['一杯琥珀色的大麦茶，旁边画着麦穗','<g transform="translate(-12 0)">'+glass('#ebb564',26)+'</g><g transform="translate(48 13) scale(.75) rotate(15 54 64)">'+grain+'</g>'],
+ '물':['一杯清水，旁边有一滴水',glass('#99d9ee',31)+'<path fill="#99d9ee" d="M96 15Q82 32 96 33 110 32 96 15Z"/>'],
+ '주세요':['一只手正把茶杯递过来','<g transform="translate(32 0) scale(.68)">'+teaCup+'</g><path fill="#ffd8af" d="M18 42q10-11 22-10l21 10-20 3h51q6 2 1 7l-37 12H19Z"/><path fill="#8fcdbb" d="M7 37h17v30H7Z"/>'],
  '여기':['商场平面图上标出当前位置的红点',floorPlan+'<circle cx="55" cy="36" r="10" fill="#fa805d"/><circle cx="55" cy="36" r="3" fill="#fffefa" stroke="none"/>'],
  '어디':['平面图上画着一个问号',floorPlan+'<path stroke-width="5" d="M47 28q1-8 9-8c11 0 11 12 4 15-4 2-5 4-5 7m0 8v1"/>'],
  '구두':['一双棕色皮鞋','<path fill="#935a41" d="M25 15q13 5 23-6 8 12 31 15 21 3 21 16H24Z"/><path fill="#c98756" d="M10 32q13 6 24-6 8 12 31 16 21 3 21 16H11Z"/><path fill="#513c35" d="M11 57h75v6H38l-7-3v4H11Z"/><path stroke="#fff5ce" d="m52 19 5-4m2 8 5-5M37 35l5-5m2 9 5-5m2 8 5-5"/>'],
@@ -206,15 +214,19 @@ const onsetTips={
  'ㅇ':'开头的圆圈不发音。','ㄴ':'舌尖抵住上牙龈起音。','ㅁ':'轻合双唇，先哼鼻音再放开。',
  'ㄱ':'舌头后部短暂挡气，放开就接元音。','ㅂ':'双唇短暂挡气，不哼鼻音，放开就接元音。',
  'ㄷ':'舌尖在上牙龈处短暂挡气，再放开。','ㅈ':'舌头前部先挡气，再让气从窄缝擦过。',
- 'ㅅ':'留一条窄缝让气擦过，不用先挡气。'
+ 'ㅅ':'留一条窄缝让气擦过，不用先挡气。','ㅊ':'先挡气，放开时明显送气。',
+ 'ㄹ':'像“大麦”第二格那样练，舌尖轻碰上牙龈就离开。'
 }
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
- const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...['ㄴ','ㅁ','ㅇ'].slice(0,Math.max(0,known()-8))]]
+ // A new onset need not be taught as a final on the same day.
+ const completed=new Set(course.slice(0,known()).map(l=>l.lessonId))
+ const codas=[['ㄴ','n-end'],['ㅁ','m-end'],['ㅇ','ng-end'],['ㄹ','l-end']]
+ const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...codas.filter(([,id])=>completed.has(id)).map(([letter])=>letter)]]
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
- <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+ <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
 let speechToken=0
 function stopSound(){

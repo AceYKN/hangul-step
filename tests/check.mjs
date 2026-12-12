@@ -9,14 +9,30 @@ assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
-assert.equal(course.length,27)
+assert.equal(course.length,31)
 assert.equal(course.slice(14,20).map(l=>l.word).join(' '),
  '마음이에요 왕 왕이에요 아니요 뭐예요? 우유예요?')
 assert.equal(course.slice(15,20).map(l=>l.add).join(''),'ㅘㅝ')
 assert.equal(course.slice(20,23).map(l=>l.word).join(' '),'야옹 고기 바구니')
 assert.equal(course.slice(20,23).map(l=>l.add).join(''),'ㅑㄱㅂ')
-assert.equal(course.slice(23).map(l=>l.word).join(' '),'여기 구두 모자 우산')
-assert.equal(course.slice(23).map(l=>l.add).join(''),'ㅕㄷㅈㅅ')
+assert.equal(course.slice(23,27).map(l=>l.word).join(' '),'여기 구두 모자 우산')
+assert.equal(course.slice(23,27).map(l=>l.add).join(''),'ㅕㄷㅈㅅ')
+assert.equal(course.slice(27).map(l=>l.word).join(' '),'차 보리차 물 주세요')
+assert.equal(course.slice(27).map(l=>l.add).join('|'),'ㅊ|ㄹ||')
+assert.ok(!letters(26).includes('ㅊ')&&!letters(27).includes('ㄹ'))
+assert.equal(spell('차'),'ㅊㅏ')
+assert.equal(spell('보리차'),'ㅂㅗㄹㅣㅊㅏ')
+assert.equal(spell('물'),'ㅁㅜㄹ')
+assert.equal(spell('물이에요.'),'ㅁㅜㄹㅇㅣㅇㅔㅇㅛ')
+assert.notEqual(spell('물이에요.'),spell('무리에요.'))
+assert.ok(course[29].steps.some(([word,,body])=>word==='물이에요.'&&body.includes('[무리에요]')))
+assert.ok(course[29].steps.every(([word])=>!word.includes('무리')))
+assert.equal(spell('주세요.'),'ㅈㅜㅅㅔㅇㅛ')
+for(const [k,expected] of ['뭐예요? 물이에요. 차 주세요.','우유 주세요.','이거 주세요.','아니요, 보리차 주세요.',
+ '뭐예요? 차예요. 물 주세요.','우유예요? 아니요, 차 주세요.'].entries())assert.equal(question(30,k+2).answer,expected)
+assert.equal(spell('뭐예요? 물이에요. 차 주세요.'),'ㅁㅝㅇㅖㅇㅛㅁㅜㄹㅇㅣㅇㅔㅇㅛㅊㅏㅈㅜㅅㅔㅇㅛ')
+assert.ok(course[30].steps.some(([word])=>word==='물 주세요.'))
+assert.ok(course[30].steps.some(([word])=>word==='보리차 주세요.'))
 assert.equal(spell('여기'),'ㅇㅕㄱㅣ')
 assert.equal(spell('이거'),'ㅇㅣㄱㅓ')
 assert.equal(spell('어디'),'ㅇㅓㄷㅣ')
@@ -31,14 +47,15 @@ assert.equal(spell('양'),'ㅇㅑㅇ')
 assert.equal(spell('고양이'),'ㄱㅗㅇㅑㅇㅇㅣ')
 assert.equal(spell('바구니'),'ㅂㅏㄱㅜㄴㅣ')
 for(const [j,answer] of ['양이에요.','고양이예요.','뭐예요? 바구니예요.',
- '이거 바구니예요.','어디예요? 여기예요.','아니요, 모자예요.','이거 뭐예요? 우산이에요.'].entries()){
+ '이거 바구니예요.','어디예요? 여기예요.','아니요, 모자예요.','이거 뭐예요? 우산이에요.',
+ '아니요, 차예요.','이거 보리차예요.','이거 물이에요?','뭐예요? 물이에요. 차 주세요.'].entries()){
  const i=20+j,l=course[i],item=question(i,2)
  const {revisit,write,...before}=l
  assert.equal(item.answer,answer)
  assert.equal(new Set([write,...revisit].map(x=>spell(x[1]))).size,4)
  const shown=[course.slice(0,i),guides.slice(0,i),before,item.prompt,item.hint]
  assert.ok(!spell(JSON.stringify(shown)).includes(spell(answer)),answer+' shown before production')
- const drill=['야','고','기','마','바','구','어','여','두','모','자','사','산']
+ const drill=['야','고','기','마','바','구','어','여','두','모','자','사','산','보','리','무','주','세','요']
  for(const [word,,body,gloss] of l.steps){
   if(drill.includes(word))assert.ok(!gloss&&body.includes('练习音'))
   else assert.ok(word===l.word||gloss,'No meaning for '+word)
@@ -78,12 +95,12 @@ for(const sample of ['예, 우유예요.', '마음이에요','[마으미에요]'
 assert.ok(bridge.steps.every(([word])=>/^[가-힣]+$/.test(word)&&word!=='마으미에요'))
 assert.equal(new Set(bridge.revisit.map(x=>x[1])).size,3)
 const oldDue=new Date(2026,0,5).getTime()
-// Migrate every v1 resume position from before the 24–27 extension. Neither
+// Migrate every v1 resume position from before the 28–31 extension. Neither
 // reaching the old course end nor having several errors should clear progress.
-for(let n=0;n<=23;n++){
+for(let n=0;n<=27;n++){
  const records=Array.from({length:n},(_,j)=>({round:j%4,due:j%4===3?0:oldDue}))
  const mistakes=records.flatMap((_,i)=>[0,1,2,3,4,5].map(q=>i+':'+q))
- const last=n===23?0:course[n].steps.length+3
+ const last=n===27?0:course[n].steps.length+3
  for(let step=0;step<=last;step++){
   const saved=restore(JSON.stringify({records,mistakes,step}))
   assert.deepEqual(saved.records.map(({round,due})=>({round,due})),records)
@@ -119,7 +136,8 @@ for(const [i,l] of course.entries()){
    assert.equal(new Set(item.choices.map(pair=>pair[0])).size,3)
    assert.ok(item.choices.every(([a,b])=>a&&b))
   }else{
-   assert.ok(/^(?:이거 )?[가-힣]+([?,] [가-힣]+)?[?.]?$/.test(item.answer))
+   // Lesson 31 has a separate full-text oracle above for all six answers.
+   if(l.lessonId!=='counter-request')assert.ok(/^(?:이거 )?[가-힣]+([?,] [가-힣]+)?[?.]?$/.test(item.answer))
    if(item.answer.startsWith('이거')&&item.answer!=='이거')assert.ok(item.answer.startsWith('이거 '))
    assert.ok(spell(item.answer).length<=24)
    assert.ok([...spell(item.answer)].every(c=>allowed.includes(c)))
@@ -206,13 +224,21 @@ location.hash='#learn/14';route();assert.equal(current,null)
 location.hash='#learn/19';route();assert.equal(current,null)
 location.hash='#learn/22';route();assert.equal(current,null)
 location.hash='#learn/26';route();assert.equal(current,null)
-assert.ok(main.innerHTML.includes('27 课'))
-assert.ok(pathPage().includes('27 课试读'))
+location.hash='#learn/30';route();assert.equal(current,null)
+assert.ok(main.innerHTML.includes('31 课'))
+assert.ok(pathPage().includes('31 课试读'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
 for(let i=0;i<course.length;i++){
  location.hash='#learn/'+i;route()
  assert.equal(current.i,i)
+ lab=['ㅇ','ㅏ',' ']
+ const playground=labPage()
+ for(const [letter,unlock] of [['ㄴ',9],['ㅁ',10],['ㅇ',11],['ㄹ',30]]){
+  assert.equal(playground.includes('data-slot="2" data-key="'+letter+'"'),i>=unlock)
+ }
+ assert.equal(playground.includes('data-slot="0" data-key="ㄹ"'),i>=29)
+ assert.equal(playground.includes('data-slot="0" data-key="ㅊ"'),i>=28)
  const l=course[i],[word,,,gloss]=l.steps[0]
  const caption=word===l.word?l.meaning:gloss||'练习音 · 不用记词义'
  assert.ok(main.innerHTML.includes('<strong>'+caption+'</strong>'))
@@ -252,10 +278,11 @@ for(let i=0;i<course.length;i++){
  assert.equal(known(),i+1)
 }
 assert.ok(main.innerHTML.includes('查看复习'))
-assert.ok(!main.innerHTML.includes('href="#learn/27"'))
-assert.ok(home().includes('27 课'))
+assert.ok(!main.innerHTML.includes('href="#learn/31"'))
+assert.ok(home().includes('31 课'))
 for(const [word,alt] of [['야옹','小猫'],['양','羊'],['고기','肉'],['고양이','猫'],['바구니','篮子'],['바나나','香蕉'],
- ['여기','红点'],['이거','篮子'],['구두','皮鞋'],['어디','问号'],['모자','帽子'],['바지','裤'],['우산','雨伞']]){
+ ['여기','红点'],['이거','篮子'],['구두','皮鞋'],['어디','问号'],['모자','帽子'],['바지','裤'],['우산','雨伞'],
+ ['차','茶杯'],['보리','大麦'],['보리차','麦穗'],['물','清水'],['주세요','递过来']]){
  const pictureText=cards[word][0]
  assert.ok(pictureText.includes(alt)&&!/[가-힣]/.test(pictureText))
  assert.ok(picture(word).includes('aria-label="'+pictureText+'"'))
@@ -266,13 +293,17 @@ assert.ok(onsetTips['ㅂ'].includes('不哼鼻音'))
 assert.ok(onsetTips['ㄷ'].includes('舌尖'))
 assert.ok(onsetTips['ㅈ'].includes('先挡气'))
 assert.ok(onsetTips['ㅅ'].includes('不用先挡气'))
-for(const letter of ['ㄱ','ㅂ','ㄷ','ㅈ','ㅅ']){
+assert.ok(onsetTips['ㅊ'].includes('送气'))
+assert.ok(onsetTips['ㄹ'].includes('轻碰'))
+for(const letter of ['ㄱ','ㅂ','ㄷ','ㅈ','ㅅ','ㅊ']){
  lab=[letter,'ㅑ',' ']
  const html=labPage()
  assert.ok(html.includes(onsetTips[letter]))
  assert.ok(html.includes('data-slot="0" data-key="'+letter+'"'))
  assert.ok(!html.includes('data-slot="2" data-key="'+letter+'"'))
 }
+lab=['ㅁ','ㅜ','ㄹ']
+assert.ok(labPage().includes('舌头两侧'))
 for(const vowel of ['ㅘ','ㅝ']){
  location.hash='#lab';route();lab=['ㅇ',vowel,' ']
  assert.ok(labPage().includes('同时占下方和右边'))
@@ -333,4 +364,4 @@ assert.equal(state.records[0].due,0)
 assert.equal(known(),course.length)
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
-console.log('OK · 27 lessons · 162 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 31 lessons · 186 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

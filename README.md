@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 27 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测。每课两道判断、一道自主拼写和三道分期复习，共 162 道常规任务；另有 54 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 31 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，最后在饮品柜台分角色问答、点单。每课两道判断、一道自主拼写和三道分期复习，共 186 道常规任务；另有 62 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -31,7 +31,7 @@ python3 -m http.server 8000
 ## 第 16–20 课与复习数据来源
 
 - [标准发音法第 5、13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)：复合元音与连读。词例 [왕](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66307)、[아니요](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17189)，并核对国语院的 [아니에요](https://m.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330130) 与 [뭐예요](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=6414&mn_id=) 说明。
-- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。27 课之后的内容仍按规格建设。
+- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。31 课之后的内容仍按规格建设。
 
 ## 第 21–23 课图卡
 
@@ -44,3 +44,9 @@ python3 -m http.server 8000
 - 新字母依次为 ㅕ、ㄷ、ㅈ、ㅅ。三个新辅音只教开头，不提前作为收音。物品前的口语指示词和后面的话分写，答案展示规范空格和标点，键盘只检查字母。最后的对话按名词的写法拼，不能把读音提示当作答案。
 - 用法：[여기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17863)、[이거](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71128)、[어디](https://krdict.korean.go.kr/m/eng/searchResultView?ParaWordNo=60319&currentPage=1&exaType=&font_size=12&mainSearchWord=%EC%96%B4%EB%94%94&nation=eng&nationCode=6&proverbType=&searchType=W&sort=W&viewType=A&wordMatchFlag=N)、[国立国语院对问地点的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=327300&searchCondition=&searchKeyword=)和[问句拼写说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=326555)。另参照词典例句中的 [이거 뭐예요?](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84661) 和 [구두 搭配](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17192)。
 - 物品与读音：[모자](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=69297&nation=jpn)、[바지](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66249)、[우산](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71103)。按[标准发音法第 13 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)给出 ㄴ 后接 이 的连读提示。词典的长音符号只用于说明，不进入朗读文本或拼写答案。[Woo 与 Wiltshire 的实证研究](https://pubmed.ncbi.nlm.nih.gov/43071350/)比较了不同年龄和地区说话人的元音长短，不能据此判定某一个人的发音。设备合成音不作听辨或口语合格证据。
+
+## 第 28–31 课：饮品柜台
+
+- 从 [차（茶）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=61117) 的开头 ㅊ 体会[送气](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=27331)。在 [보리차（大麦茶）](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=58398) 的中间练舌尖轻碰，下一课才在 [물（水）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17596) 里把 ㄹ 当收音。两种动作参照[国立国语院的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=90&pageIndex=1&qna_seq=328357)，与 이 的衔接按[标准发音法第 13 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)推导。拼读台在学完第 29、30 课后依次开放 ㄹ 的开头、收音位置。
+- 第 31 课从[给的动作](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=82136)与[请求的用法](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=86558)拆解 주세요。先限定在柜台要东西，不把它当通用的“请”，不要求学生自行推导其他动词变化。口语中简短的物品请求也可见于上面 물 词条的例句。
+- 拿一只空杯，指定杯里是某种饮品，再选另一种想点的。两个人分别当顾客和店员，也可一人换角色演练。先问名称，店员按杯中实际内容答，顾客再点自己要的。练习中的示范和作答更换了饮品组合；按题意核对字母，展示标准分词及标点，不把拼写成绩当成已听懂或发音合格。图卡自制，未导入词典音频。
