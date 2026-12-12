@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 50 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌，走进兔子开的食品店，帮它把写乱的标签放回原位。每课两道判断、一道自主拼写和三道分期复习，共 300 道常规任务；另有 100 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 53 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌，走进兔子开的食品店，帮它把写乱的标签放回原位。从一碗汤和一碗米饭，练会在不同位置把声音收住。每课两道判断、一道自主拼写和三道分期复习，共 318 道常规任务；另有 106 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -31,7 +31,7 @@ python3 -m http.server 8000
 ## 第 16–20 课与复习数据来源
 
 - [标准发音法第 5、13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)：复合元音与连读。词例 [왕](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66307)、[아니요](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17189)，并核对国语院的 [아니에요](https://m.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330130) 与 [뭐예요](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=6414&mn_id=) 说明。
-- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。50 课之后的内容仍按规格建设。
+- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。53 课之后的内容仍按规格建设。
 
 ## 第 21–23 课图卡
 
@@ -82,4 +82,11 @@ python3 -m http.server 8000
 - 先把“裤子”末格和“茶”放在一起。第 26 课有松音开头 ㅈ，第 28 课有送气的 ㅊ。把右边都换成 ㅣ，再加紧音开头 ㅉ，就能只比较开头，不同时更换元音。三个开头都先挡再擦，和大米开头的 ㅆ 不同。参看国立国语院的[辅音分类说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=320021)和[松音、送气音、紧音的举例](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=313500)。
 - 用[韩式炖菜 찌개](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=26901)、[奶酪 치즈](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EC%B9%98%EC%A6%88&nation=eng)和[橡皮擦 지우개](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=71488)做三张标签。炖菜的末格按[国立国语院的正字答疑](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=8215&mn_id=21&pageIndex=1)写 개。能看出短横在哪里，比强求从合成音中区分 ㅐ 和 ㅔ 更有用。插图均为自制。
 - 遮住三张纸上的第一格，打乱后试着补写。哪一张还剩两格？哪一张只剩一格，元音写在下方？翻到背面，把每个词的名称和起音动作讲给同伴听，再按不同条件重新排一次。第 50 课的独立变式会换条件和顺序，原来的排列不能直接照搬。
-- 现在课内用过全部 19 个开头和 21 个元音字母。收音只练过 ㄴ、ㅁ、ㅇ、ㄹ，其他收音及相关音变还要逐步学习。认识字母、用屏幕键盘拼出词，不代表已通过真人听辨、口语或 TOPIK 考核。
+- 到第 50 课，课内用过全部 19 个开头和 21 个元音字母。收音只练过 ㄴ、ㅁ、ㅇ、ㄹ，其他收音及相关音变还要逐步学习。认识字母、用屏幕键盘拼出词，不代表已通过真人听辨、口语或 TOPIK 考核。
+
+## 第 51–53 课：饭桌上的收音
+
+- 先练同一个位置的两种收尾。**舌头后部**：给 구 添上鼻音，读练习音 궁，再把底下换成 ㄱ，读出[汤 국](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=36778)。**双唇**：从 바 到练习音 밤，最后把 ㅁ 换成 ㅂ，读出[米饭 밥](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=62683&nation=eng&nationCode=6)。练习音只借拼法和动作，不要求记其他词义。
+- 换到[米糕 떡](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=20199)，先盖住上半格。它的收音和哪一张牌相同？再按题目要求只换一处。每课的第一次拼写和纠错后的第一道新题都要自己拼一格没示范过的练习音，不靠认出图片过关。
+- 新学的 ㄱ、ㅂ 收音只练单独读到停顿，不接句尾或请求。发音参看[国立国语院《标准发音法》第 8 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[韩语收尾动作研究，第 65 页](https://linguistics.northwestern.edu/documents/dissertations/2016-04-28_Kyounghee_Lee_PhD_Dissertation_Revised_2.pdf#page=65)。七类收音指读音，不是七种写法。现在练过六类，舌尖挡住就停的那一类和其他写法、后接音变会分开练习。
+- 点击发音只请求设备合成示范；未做真人录音听辨、口语或考试验收。三张图卡为自制。
