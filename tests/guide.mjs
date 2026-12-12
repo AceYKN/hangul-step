@@ -5,8 +5,8 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t'.split(' ')
-const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t'}
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light'.split(' ')
+const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
 const keys=text=>text.normalize('NFC').replace(/[.,?\s]/g,'')
@@ -55,14 +55,15 @@ function validate(book,notes){
     for(const letter of block)valid(allowed.has(letter)&&taught.has(letter),'untaught letter '+letter+' in '+c)
     if(block.length===3)valid(known.has(finales[block[2]]),'untaught final in '+c)
    }
-   // Model only a pause after the three stops or a spelled final ㅅ. A space is not
+   // Model only a pause after the three stops or its other taught spellings. A space is not
    // a pause: even a familiar request may require a new pronunciation.
-   if(['k-end','p-end','rice-cake','t-end','d-name','s-as-t'].includes(g.id)){
+   if(['k-end','p-end','rice-cake','t-end','d-name','s-as-t','comb','debt','light'].includes(g.id)){
     // The pronunciation cue must not become a second headword or a spelling key.
     if(s.includes('옫'))valid(g.id==='s-as-t'&&!s.replaceAll('[옫]','').includes('옫'),'unmarked sound cue in '+s)
+    if(s.includes('빋'))valid(['comb','debt','light'].includes(g.id)&&!s.replaceAll('[빋]','').includes('빋'),'unmarked sound cue in '+s)
     for(const part of s.match(/[가-힣][가-힣\s]*/gu)||[]){
      for(const c of [...part.trim()].slice(0,-1)){
-      valid(!['ㄱ','ㅂ','ㄷ','ㅅ'].includes(parts(c)[2]),'stop not at pause in '+part)
+      valid(!['ㄱ','ㅂ','ㄷ','ㅅ','ㅈ','ㅊ'].includes(parts(c)[2]),'stop not at pause in '+part)
      }
     }
    }
@@ -74,7 +75,7 @@ function validate(book,notes){
      ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon'],
      ['이야기','yae-story'],['얘기','yae-story'],['돼지','wae-pig'],['의자','ui-chair'],
      ['토끼','kk-rabbit'],['딸기','tt-berry'],['빵','pp-bread'],['쌀','ss-rice'],
-     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser'],['국','k-end'],['밥','p-end'],['떡','rice-cake'],['곧','t-end'],['디귿','d-name'],['옷','s-as-t']]){
+     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser'],['국','k-end'],['밥','p-end'],['떡','rice-cake'],['곧','t-end'],['디귿','d-name'],['옷','s-as-t'],['빗','comb'],['빚','debt'],['빛','light']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){
@@ -147,7 +148,7 @@ for(const sample of ['국이에요','밥 주세요','국밥','떡만']){
  assert.throws(()=>validate(course,withHint(sample,52)),/stop not at pause/)
 }
 assert.throws(()=>validate(course,withHint(guides[52].variants[0][1],52)),/repeated or exposed answer/)
-// Written ㅅ is taught only in the final lesson. Do not silently introduce
+// Written ㅅ is taught first in lesson 56. Do not silently introduce
 // other spellings with that sound or the special liaison in letter names.
 assert.throws(()=>validate(course,withHint('디귿',53)),/untaught form 디귿/)
 assert.throws(()=>validate(course,withHint('옷',54)),/untaught final in 옷/)
@@ -161,4 +162,17 @@ for(const [index,sample] of [[53,'곧 가요'],[54,'디귿이'],[55,'옷이에�
  assert.throws(()=>validate(course,withHint(sample,index)),/stop not at pause/)
 }
 assert.throws(()=>validate(course,withHint(guides[55].variants[0][1],55)),/repeated or exposed answer/)
+// The sound cue is not a possible label. Homophones do not authorize
+// each other's spelling before the next lesson or imply that linking is known.
+for(const [index,word] of [[55,'빗'],[56,'빚'],[57,'빛']]){
+ assert.throws(()=>validate(course,withHint(word,index)),/untaught form|untaught final/)
+}
+for(const [index,word] of [[56,'빗이'],[57,'빚 주세요'],[58,'빛도']]){
+ assert.throws(()=>validate(course,withHint(word,index)),/stop not at pause/)
+ assert.throws(()=>validate(course,withHint('读作 [빋]，写 빋',index)),/unmarked sound cue/)
+ assert.throws(()=>validate(course,withHint(guides[index].variants[1][1],index)),/repeated or exposed answer/)
+}
+for(const form of ['밭','밖','앞','있','히읗','키읔']){
+ assert.throws(()=>validate(course,withHint(form,58)),/untaught final/)
+}
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

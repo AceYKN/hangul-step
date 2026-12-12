@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,course.length,'七种收尾，怎么写？']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,course.length,'三张卡，同一个读音']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -90,6 +90,9 @@ const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fi
 const pigArt='<path d="M88 29q7-12 14-6 5 5-1 8-6 2-5-4 2-9 12-10"/><path fill="#f9a69c" d="M26 20Q42 8 69 13Q99 17 92 44L87 62H77L75 53H54L51 63H41L38 52Q28 49 26 36Z"/><path fill="#ffbeb4" d="M14 26 15 6Q26 8 33 16Q40 15 45 17Q51 8 61 8L60 29Q68 58 33 57Q8 57 14 26Z"/><ellipse fill="#ff918c" cx="32" cy="43" rx="15" ry="9"/><path stroke-width="4" d="M21 31h.2M45 31h.2M26 42v2M38 42v2"/><path d="M42 56h10M76 56h12"/>'
 const chairArt='<path fill="#ca8a5c" d="M41 36 38 5H30L34 63H40V43H74V63H80L84 5H76L73 36Z"/><path fill="#ffca84" d="M30 7Q56-1 84 7L83 21Q56 17 31 21Z"/><path fill="#f5ba73" d="M27 44H35L32 68H25ZM77 44H85L88 68H80Z"/><path fill="#88c6e8" d="M34 31H79L89 41Q93 48 86 48H26Q18 48 24 41Z"/><path d="M24 42Q56 39 89 42"/>'
 const cards={
+ '빗':['一把带长柄的橙色梳子，底下排着细密的梳齿','<g transform="rotate(-13 56 36)"><path stroke="#244d44" stroke-width="6" d="M14 32v14m6-14v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v14"/><path stroke="#f3aa68" stroke-width="2" d="M14 32v14m6-14v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v14"/><path fill="#ffc684" d="M10 34Q7 21 20 21H60Q72 21 78 24L98 23Q108 23 106 31Q105 38 96 36L78 33H10Z"/><circle cx="98" cy="29" r="2.6" fill="#fff3d5"/></g>'],
+ '빚':['记着待还款项的账本，旁边是硬币和一支回转箭头','<rect x="16" y="9" width="52" height="56" rx="5" fill="#85b6b0"/><rect x="13" y="6" width="52" height="55" rx="5" fill="#fff8e7"/><path d="M22 6v55M9 16h8M9 28h8M9 40h8M9 52h8M31 17h24M31 26h18M31 35h22M31 44h13"/><circle cx="69" cy="47" r="15" fill="#f7ae4f"/><circle cx="84" cy="50" r="15" fill="#ffdd83"/><circle cx="84" cy="50" r="9" stroke="#bc8439"/><path stroke="#b45139" stroke-width="4" d="M99 29Q98 13 74 17m7-8-8 8 9 7"/>'],
+ '빛':['一束金色的光从窗帘的缝隙照到地上','<rect x="26" y="8" width="60" height="42" rx="2" fill="#c4e3f2"/><circle cx="55" cy="26" r="10" fill="#ffda7e" stroke="#c38a37"/><path d="M55 10v3m-15 5 3 2m12 20v3m14-25-3 2m3 13-3-2m-26 2 3-2" stroke="#bd7931"/><path d="M50 38 10 64H84L62 38Z" fill="#ffe6a0" stroke="none"/><path d="M20 8h27l-6 44H20ZM66 8h26v44H72Z" fill="#aa91d1"/><path d="M32 11 30 49M80 11 82 49M16 7H96M4 65h104"/><path d="M57 46 48 58m14-10 1 9m-14-8-11 8" stroke="#bd7931"/>'],
  '곧':['时钟旁的路上，白兔离小屋只差几步','<path stroke="#62917e" d="M6 63H106"/><path fill="#fff9dc" d="M75 35h27v27H75Z"/><path fill="#ffb492" d="M68 36 88 18l21 18Z"/><path d="M84 62V45h10v17" fill="#cea87a"/><circle cx="22" cy="22" r="16" fill="#fff"/><path d="M22 11v11l8 4M11 22h1m20 0h1"/><path stroke="#719d93" d="M24 47h7M18 54h10"/><path fill="#fffdf8" d="M40 39Q29 21 37 21Q42 20 49 36Q51 35 54 36Q51 17 58 19Q62 20 63 39Q72 43 67 54Q60 62 47 61Q32 60 34 49Q33 44 40 39Z"/><path d="M48 46v1m13-1v1m-7 4h2" stroke-width="3.3"/>'],
  '디귿':['纸卡上写着一个朝右开口的韩文字母','<rect x="32" y="12" width="53" height="53" rx="6" fill="#89b4a7"/><rect x="26" y="6" width="53" height="53" rx="6" fill="#fffdf4"/><path d="M64 20H41V45H64" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>'],
  '옷':['衣架上挂着一件黄色短袖上衣','<path d="M49 10Q49 2 57 3Q66 5 60 12L56 16V20L18 34H94L56 20" stroke="#507670"/><path d="M43 19Q56 33 69 19L84 23L101 42L86 53L78 44V67H34V44L26 53L11 42L28 23Z" fill="#ffdb8d"/><path d="M40 21Q56 42 72 21M36 61H76M15 38L30 49M82 49L97 38" stroke="#bd802a"/><path fill="#fff8da" d="M58 37h13v10l-6 4-7-4Z"/>'],
@@ -254,16 +257,19 @@ const onsetTips={
  'ㅋ':'舌头后部挡气，放开时送气。','ㅍ':'双唇合拢，放开时送气。',
  'ㅌ':'舌尖挡气，放开时送气。','ㅎ':'像“红茶”的开头一样，从喉部呼气接元音。'
 }
+function stopTip(letter,ending){
+ return '底下写 '+ko(letter)+'，单独念这一格时按 ['+ko('ㄷ')+'] 收住。舌尖挡住就停，'+ending+'。'
+}
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
  // A new onset need not be taught as a final on the same day.
  const completed=new Set(course.slice(0,known()).map(l=>l.lessonId))
- const codas=[['ㄴ','n-end'],['ㅁ','m-end'],['ㅇ','ng-end'],['ㄹ','l-end'],['ㄱ','k-end'],['ㅂ','p-end'],['ㄷ','t-end'],['ㅅ','s-as-t']]
+ const codas=[['ㄴ','n-end'],['ㅁ','m-end'],['ㅇ','ng-end'],['ㄹ','l-end'],['ㄱ','k-end'],['ㅂ','p-end'],['ㄷ','t-end'],['ㅅ','s-as-t'],['ㅈ','debt'],['ㅊ','light']]
  const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...codas.filter(([,id])=>completed.has(id)).map(([letter])=>letter)]]
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
- <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':'底下写 '+ko('ㅅ')+'，单独念这一格时按 ['+ko('ㄷ')+'] 收住。舌尖挡住就停，不再摩擦。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+ <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':stopTip('ㅅ','不再摩擦'),'ㅈ':stopTip('ㅈ','不放开摩擦'),'ㅊ':stopTip('ㅊ','不再送气')})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
 let speechToken=0
 function stopSound(){
