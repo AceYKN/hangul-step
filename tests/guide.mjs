@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
@@ -56,7 +56,8 @@ function validate(book,notes){
     if(block.length===3)valid(known.has(finales[block[2]]),'untaught final in '+c)
    }
    for(const word of words(s)){
-    for(const [form,id] of [['예요','copula-open'],['이에요','copula-closed'],['아니요','negative'],['아니에요','negative'],['뭐','what'],['주세요','counter-request'],['보리','r-between'],['차','ch-start']]){
+    for(const [form,id] of [['예요','copula-open'],['이에요','copula-closed'],['아니요','negative'],['아니에요','negative'],['뭐','what'],['주세요','counter-request'],['보리','r-between'],['차','ch-start'],
+     ['코코아','k-aspirated'],['커피','p-aspirated'],['토스트','t-aspirated'],['홍차','h-start']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){

@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,course.length,'先问清，再点单']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,course.length,'读菜单，认对餐点']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -88,6 +88,10 @@ const teaCup='<path fill="#fff5d9" d="M20 27h62v12q0 20-21 21H41Q20 59 20 39Z"/>
 const grain='<path d="M54 67V19M47 36 35 8m10 44L30 26M61 36 73 8M63 52l15-26M54 13V4"/><g fill="#f5c662"><path d="M54 26q-12-8 0-19 12 11 0 19ZM54 39q-16 0-15-19 15 5 15 19ZM54 39q16 0 15-19-15 5-15 19ZM54 55q-16 0-15-18 15 5 15 18ZM54 55q16 0 15-18-15 5-15 18Z"/></g>'
 const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fill="'+liquid+'" d="M33 '+level+'q10-4 23 0t23 0L75 62H37Z"/><path d="M42 21l3 29" stroke="#fff" stroke-width="4"/>'
 const cards={
+ '코코아':['一杯棕色可可，上面漂着白色棉花糖','<path d="M76 31q24-6 20 10-2 12-21 12" stroke-width="5"/><path fill="#f49778" d="M22 24H80V50Q80 64 66 64H36Q22 64 22 50Z"/><ellipse fill="#875033" cx="51" cy="24" rx="29" ry="9"/><g fill="#fff7ed"><rect x="30" y="13" width="15" height="13" rx="4" transform="rotate(12 37 20)"/><rect x="45" y="8" width="15" height="13" rx="4" transform="rotate(-12 53 15)"/><rect x="57" y="15" width="14" height="13" rx="4" transform="rotate(15 64 21)"/></g><path d="M33 39v11q0 4 5 4" stroke="#ffeada" stroke-width="4"/>'],
+ '커피':['俯看一杯深色咖啡，旁边有两颗咖啡豆','<ellipse fill="#f6e3bd" cx="43" cy="35" rx="33" ry="31"/><path stroke-width="6" d="M63 35h13"/><circle cx="43" cy="35" r="23" fill="#fffdfa"/><circle cx="43" cy="35" r="17" fill="#653824"/><path d="M31 36a12 12 0 0 1 13-13" stroke="#d99558"/><g fill="#a96e43"><ellipse cx="91" cy="23" rx="7" ry="11" transform="rotate(21 91 23)"/><ellipse cx="94" cy="50" rx="7" ry="11" transform="rotate(-36 94 50)"/></g><path d="M95 13q-8 3-5 9t-3 11M88 42q8 0 6 7t6 10"/>'],
+ '토스트':['两片烤吐司，上面放着一小块黄油','<path fill="#cf8744" d="M17 34C6 12 25 1 48 5Q77 7 72 27L76 56 21 63Z"/><path fill="#dda460" d="M36 35C24 10 58 6 76 12Q106 17 94 42L90 66 33 59Z"/><path fill="#ffda8e" d="M42 33Q38 13 70 18T88 40L85 59 39 54Z"/><path stroke="#b97831" d="M50 30l27 4M49 39l28 4M48 48l28 4"/><path fill="#fff9ae" d="M60 28l15 5-6 14-15-5Z"/>'],
+ '홍차':['透明杯里的红茶，杯边放着两片茶叶','<path d="M69 25q28-4 15 15l-10 3M10 56q33 18 75 0Z" fill="#fff4d3"/><path d="M13 20h60q-1 35-22 36H35Q16 55 13 20Z" fill="#f6eee2"/><path d="M14 29q14-5 28 0t30 0Q68 54 51 56H35Q20 55 14 29Z" fill="#b9582d"/><path d="M25 32q0 11 7 14" stroke="#ffecbe" stroke-width="4"/><path d="M92 60Q68 56 82 36 98 43 92 60Q92 41 108 45 110 62 92 60Z" fill="#8fbd7c"/><path d="M92 60l-6-12M92 60l10-9M32 14q-5-5 0-10M49 14q-5-5 0-10"/>'],
  '차':['茶杯冒着热气，杯沿挂着茶包标签',teaCup],
  '보리':['一穗金色大麦',grain],
  '보리차':['一杯琥珀色的大麦茶，旁边画着麦穗','<g transform="translate(-12 0)">'+glass('#ebb564',26)+'</g><g transform="translate(48 13) scale(.75) rotate(15 54 64)">'+grain+'</g>'],
@@ -146,6 +150,11 @@ function quiz(i,q,mode,step=0){
    ${button('recap','重看讲解','back',mode==='extra'?'hidden':'')}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>`
   display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
 }
+// Keep each spelling equation together when a long answer wraps on a phone.
+function markFeedback(text){
+ return text.split(/([ㄱ-ㅣ](?: \+ [ㄱ-ㅣ]){1,2} → [가-힣])/g)
+   .map((part,i)=>i%2?'<span class="assembly" lang="ko">'+part+'</span>':mark(part)).join('')
+}
 function grade(b){
   const {i,q,mode}=current,item=question(i,q),id=i+':'+q
   if(!item.choices&&!typed){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
@@ -189,7 +198,7 @@ function grade(b){
   save();header(mode==='learn'?'home':'review')
   const box=$('#feedback')
   box.className=right?'good':'bad'
-  box.innerHTML='<strong>'+(right?'答对了':'再试一次')+'</strong><p>'+mark(feedback)+'</p>'+(!choice&&right?audio(item.answer):'')
+  box.innerHTML='<strong>'+(right?'答对了':'再试一次')+'</strong><p>'+markFeedback(feedback)+'</p>'+(!choice&&right?audio(item.answer):'')
 }
 function completed(i){
  finish(state,i,Date.now());save();header('home')
@@ -215,7 +224,9 @@ const onsetTips={
  'ㄱ':'舌头后部短暂挡气，放开就接元音。','ㅂ':'双唇短暂挡气，不哼鼻音，放开就接元音。',
  'ㄷ':'舌尖在上牙龈处短暂挡气，再放开。','ㅈ':'舌头前部先挡气，再让气从窄缝擦过。',
  'ㅅ':'留一条窄缝让气擦过，不用先挡气。','ㅊ':'先挡气，放开时明显送气。',
- 'ㄹ':'像“大麦”第二格那样练，舌尖轻碰上牙龈就离开。'
+ 'ㄹ':'像“大麦”第二格那样练，舌尖轻碰上牙龈就离开。',
+ 'ㅋ':'舌头后部挡气，放开时送气。','ㅍ':'双唇合拢，放开时送气。',
+ 'ㅌ':'舌尖挡气，放开时送气。','ㅎ':'像“红茶”的开头一样，从喉部呼气接元音。'
 }
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
