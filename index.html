@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<title>初见韩语 · Hangul Step</title>
+<style>:root{--ink:#182f32;--green:#206854;--line:#e3e6de;--sub:#61706c;--paper:#faf9f5;--mint:#e4f3e8;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:disabled{cursor:default}[hidden]{display:none!important}:focus-visible{outline:3px solid #c07922;outline-offset:3px}
+.wrap{width:min(1112px,91%);margin:auto}header{background:#fffefa;border-bottom:1px solid var(--line)}.bar,.line,.brand,nav,nav a,.primary,.row,.row strong,.shortcut,.actions,.back,.listen,.text,.slow,.keys,.stage,.split,footer,#progress,summary,.answer{display:flex;align-items:center}
+.bar,.line,footer,.actions,.answer{justify-content:space-between}.bar{height:80px;gap:24px}.brand{font-size:22px;font-weight:800;gap:11px;white-space:nowrap}.brand svg{width:40px}nav{gap:32px;height:100%}nav a{position:relative;color:var(--sub);gap:7px;height:100%;font-weight:550}nav a.active,nav a:hover,.text{color:var(--green)}nav a.active:after{content:"";height:3px;border-radius:3px;background:var(--green);width:100%;position:absolute;bottom:0}
+.icon{width:20px;height:20px;display:inline-block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}#progress{gap:10px;font-weight:600;font-size:14px}#progress i{width:23px;aspect-ratio:1;background:conic-gradient(var(--green) var(--p),#e1e8df 0);border-radius:50%;display:grid;place-items:center}#progress i:after{content:"";width:15px;height:15px;background:white;border-radius:50%}
+main{min-height:80vh;padding:34px 0 56px;outline:none!important}.hero{position:relative;isolation:isolate;border-radius:26px;background:#dcf1e9;overflow:hidden;padding:43px 5%;display:flex;align-items:center;min-height:299px}.hero>div{max-width:60%}.scenery{position:absolute;width:50%;right:0;bottom:0;z-index:-1}.eyebrow{letter-spacing:1.4px;font-size:14px;font-weight:700;color:var(--green)}.eyebrow b{display:inline-block;width:9px;height:9px;background:#34876a;border-radius:50%;margin-right:6px}
+h1{font-size:clamp(28px,3.1vw,42px);line-height:1.35;letter-spacing:-.6px;margin:12px 0}h2{font-size:22px;line-height:1.5}h3{font-size:17px;line-height:1.5}.hero p{color:#435f59;font-size:16px}.primary{display:inline-flex;border-radius:13px;gap:17px;padding:13px 23px;background:var(--green);color:white;font-weight:650;justify-content:center;transition:.2s}.primary:hover{background:#124c3e;transform:translateY(-2px)}.hero .primary{margin-top:26px}.dashboard{display:grid;grid-template-columns:1fr 32%;gap:32px;margin-top:34px}.line{gap:8px}.dashboard .line{margin-bottom:16px}small,footer{color:var(--sub);font-size:14px}.text{display:inline-flex;gap:3px;font-weight:600;font-size:15px}.text .icon{width:16px}.unit,.card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;margin-bottom:16px;box-shadow:0 3px 7px #23392c03}
+summary{list-style:none;padding:20px 24px;gap:15px;font-weight:700;font-size:18px;cursor:pointer}summary::-webkit-details-marker{display:none}summary small,.sample,.shortcut>.icon:last-child,.stage small,.row div+.icon,.row small+span{margin-left:auto}summary small{font-weight:450}summary .icon{width:16px}details[open] summary .icon{transform:rotate(90deg)}.chip{background:var(--mint);border-radius:7px;color:var(--green);font-size:13px;padding:4px 10px;white-space:nowrap}
+.row{gap:18px;padding:17px 24px;border-top:1px solid var(--line)}.row:first-child{border:0}.row small{font-size:12px;display:block;letter-spacing:.5px}.tile{background:#e5f3ec;color:#23755e;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;font-size:26px;font-weight:650;flex:none}.t1{background:#fff2d5;color:#99591f}.t2{background:#eee9fb;color:#6d5092}.t3{background:#ffeae3;color:#a54735}.sample{width:100px;text-align:center;font-size:18px}.row>.icon{width:18px;margin-right:12px;color:#81938d}.row strong{gap:2px;font-size:14px;color:var(--green)}.now{background:#f4fbf6;box-shadow:inset 4px 0 var(--green)}.locked .tile{background:#f3f4f0;color:#6a7976}.locked{color:#52645f}a.row:hover,.shortcut:hover{background:#eff8f2}.passed>.icon{color:var(--green)}
+.word{padding:20px 24px 25px;text-align:center;background:linear-gradient(#fff5de,#fffaf0)}.word .line{margin:0}.sound,.slow{border-radius:50%;color:var(--green);background:white;width:42px;height:42px;display:inline-grid;place-items:center;box-shadow:0 1px 5px #15443212}.big{font-size:clamp(48px,5vw,72px);font-weight:700;line-height:1.35;letter-spacing:1px;color:#173f39}.word .big{margin:2px auto 8px;font-size:48px}.word strong{font-size:18px}.word [lang=ja]{font-size:15px;margin-top:3px;color:var(--sub)}.split{justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}.split>div{border-radius:12px;padding:8px;background:#ffffffcf;min-width:70px;flex:1;font-size:21px}.split small{display:block}.shortcut{gap:16px;padding:20px}.shortcut>.icon:first-child{width:28px;height:28px;color:var(--green)}footer{border-top:1px solid var(--line);padding:24px 0 36px;gap:14px;flex-wrap:wrap}
+.narrow{max-width:750px;margin:6px auto}.narrow>p,.narrow h2+p,.choices p,.stage p{color:#526460}.narrow>h2{margin:28px 0 12px}.narrow>p+.card{margin-top:24px}.stage{gap:22px;padding:22px;border-bottom:1px solid var(--line)}.stage strong{flex:none;min-width:50px;color:var(--green)}.stage small{flex:none}.stage:last-child{border:0}.pad{padding:clamp(21px,4vw,40px)}.pad p:not(.eyebrow){margin-top:14px}.pad .text{margin-top:20px}.meter{display:flex;gap:6px;margin:22px auto}.meter i{height:6px;flex:1;border-radius:4px;background:#e3e8df}.meter .filled{background:#33816c}.board{text-align:center;background:#e6f5ec;border-radius:16px;padding:24px 10px;margin:15px 0 24px}.board .big{margin-bottom:10px}.listen,.slow{display:flex;justify-content:center;gap:9px}.listen{margin-top:17px}.slow{width:auto;border-radius:30px;padding:0 14px;font-size:14px}.pieces{font-size:22px;color:var(--green);overflow-wrap:anywhere}.prose{line-height:2;font-size:18px}.prose [lang=ko],.tip [lang=ko]{font-weight:650;color:var(--green)}.tip,.good,.bad{background:#f5f5ef;border-radius:12px;padding:14px 18px;overflow-wrap:anywhere}.actions{margin-top:20px}.back{gap:6px;min-height:44px;color:var(--green);font-weight:600}.eyebrow+h2{margin-top:18px}.choices{display:grid;gap:12px;margin-top:20px}.choice,.keys button{border:1.5px solid #d7dfd9;border-radius:12px;font-weight:600;padding:14px 19px;font-size:18px;text-align:left}.choice:hover:enabled,.keys button:hover,.sound:hover,.slow:hover{background:#eef7f2}.choice.right,.good,.keys [aria-pressed=true]{background:#def3e7;color:#12563f;border-color:#579980}.choice.wrong,.bad{background:#fff1e4;color:#913b18;border-color:#e0a280}.keys{gap:9px;flex-wrap:wrap;margin:12px 0 20px}.keys button{min-width:48px;padding:8px 12px;text-align:center;font-size:21px}.good,.bad{margin-top:18px}.good .sound{margin-top:12px}.answer{border:1px dashed #99afa2;border-radius:12px;padding:10px 14px;gap:10px}.answer .back{flex:none}#input{font-size:25px;word-break:break-all}#input:empty:before{content:"在下方选字母";font-size:16px;color:var(--sub)}.empty{padding:25px}.answer+.keys{margin:4px 0}.row>div+small{margin-left:auto}#notice:not(:empty){background:#fff1d5;color:#62390b;position:sticky;top:0;padding:10px 5%;text-align:center;z-index:5}
+@media(max-width:950px){.dashboard{gap:18px}.sample{width:auto}.hero{padding:32px 4%;min-height:250px}.hero>div{max-width:54%}nav{gap:16px}.row{gap:12px;padding:16px}.word{padding:14px}.scenery{width:49%}.shortcut{padding:14px;gap:9px}.bar{gap:12px}.hero p{max-width:30ch}}
+@media(max-width:760px){.bar{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}.brand{font-size:19px}.brand svg{width:34px}nav{order:3;width:100%;height:52px;justify-content:space-between;gap:4px}nav a{font-size:14px;gap:4px}nav .icon{width:17px}.wrap{width:92%}main{padding:19px 0 36px}.dashboard{display:block;margin-top:23px}aside{margin-top:25px}.hero{min-height:240px;padding:24px}.hero>div{max-width:70%}.scenery{width:46%;right:-5%}.hero p{max-width:22ch;font-size:14px}.hero .primary{margin-top:19px}.line h2{font-size:20px}summary{padding:17px 14px;font-size:16px;gap:10px}.chip{font-size:12px}.stage{display:grid;gap:4px 8px;grid-template-columns:54px 1fr}.stage small{grid-column:2;margin:0}.stage p{font-size:14px}footer,small,.text{font-size:13px}.prose{font-size:17px}.keys{gap:7px}.keys button{min-width:44px}.primary{padding:12px 16px;gap:7px}.sample{font-size:15px}.tile{width:44px;height:44px}.row h3{font-size:16px}.row>.icon{margin:0}.row{gap:10px}.row strong{font-size:13px}.unit .row>div{margin-right:auto}.unit .sample{margin-left:0}.actions{flex-wrap:wrap}.board{padding:18px 8px}.word .big{font-size:44px}}
+@media(max-width:540px){.hero{align-items:start;padding:24px 20px 112px;border-radius:20px}.hero>div{max-width:100%}.hero h1{font-size:clamp(22px,6.4vw,29px);margin:10px 0 6px}.hero p{max-width:100%}.hero .primary{margin-top:20px;font-size:14px}.scenery{width:68%;right:-3%}.eyebrow{font-size:12px}.row{padding:15px 12px}.sample{display:none}.unit .row h3{font-size:15px}.stage{padding:16px}.board .big{font-size:44px}.meter{margin:15px 0}.actions .primary{font-size:14px}.line small{font-size:12px}.keys button{padding:7px 10px}.line{flex-wrap:wrap}}
+@media(max-width:365px){nav .icon{display:none}.hero{padding-bottom:100px}.scenery{width:62%}.primary{padding:11px 12px}.row{gap:8px}summary{gap:7px;font-size:15px}.prose{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="#home" class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" height="42" width="42" rx="14" fill="#236857"/><path d="M9 13q6-1 12 3v19q-5-4-12-3zm26 0q-7-1-12 3v19q5-4 12-3z" fill="#fffce7"/><circle cx="22" cy="10" r="4" fill="#ffb854"/></svg>初见韩语</a>
+<nav></nav><div id="progress"></div></div></header>
+<div id="notice" role="status"></div>
+<main class="wrap" tabindex="-1"></main>
+<footer class="wrap"><span>初见韩语 &nbsp; / &nbsp; Hangul Step</span><a href="#path">课程规划与学习说明 ↗</a></footer>
+<template id="art"><svg viewBox="0 0 540 300" aria-hidden="true" class="scenery" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="cloud" fill="#fffdf4"><circle cx="36" cy="0" r="17"/><circle cx="56" cy="-8" r="23"/><circle cx="78" cy="2" r="15"/><rect x="0" y="4" width="116" height="13" rx="7"/></g>
+ <g id="pine"><path d="M1 5V93" fill="none" stroke="#335753" stroke-width="5"/><path d="M0 0Q-3 1-29 46L-17 44L-39 76L-2 71L38 78L15 42L26 45Z" fill="#499787"/><path d="M0 20V72L38 78L15 42L26 45Z" fill="#307565"/></g>
+ <g id="flower" fill="#fffbeb"><circle cx="0" cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle r="3" fill="#ffbb45"/></g>
+</defs>
+<circle cx="374" cy="94" r="61" fill="#ffba58"/>
+<use href="#cloud" transform="translate(408 67) scale(.82)"/><use href="#cloud" transform="translate(60 91) scale(.63)"/>
+<path fill="#acddcd" d="M16 264Q127 125 181 148Q259 182 308 150Q390 101 465 146Q522 176 550 152V309H16Z"/>
+<path fill="#80c3af" d="M68 305Q233 138 313 181Q405 212 456 156T552 117V311Z"/>
+<g transform="translate(390 123) scale(.82)">
+<path fill="#fae8ba" d="M18 84H146V159H18Z"/><path fill="#b26042" d="M17 83h11v75H17zm117 0h11v75h-11zm-85 0h10v77H49zm54 0h10v77h-10z"/>
+<path d="M64 104h34v54H64z" fill="#69928b"/><path stroke="#ffe9b8" stroke-width="3" d="M81 105v53M65 115h31M65 126h31M65 137h31"/>
+<path d="M13 77h136v16H13z" fill="#a9583e"/><path fill="#2a4659" d="M-14 58Q26 69 41 27L117 27Q137 65 176 58L159 81Q84 94 2 81Z"/>
+<path d="M34 24Q83 34 125 24M-10 61Q80 80 171 61" stroke="#21384a" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M44 37L22 64M58 38L44 69M75 38L71 70M88 38L93 70M103 38L117 66M118 36L138 64" stroke="#557181" stroke-width="4"/>
+</g>
+<use href="#pine" transform="translate(379 171) scale(.84)"/><use href="#pine" transform="translate(524 186) scale(.75)"/>
+<path fill="#50a38a" d="M0 300Q85 214 159 231Q292 267 375 245T550 226V310Z"/>
+<path fill="#318370" d="M179 310Q351 287 433 258T570 256V310Z"/>
+<ellipse cx="242" cy="274" rx="125" ry="13" fill="#327e70"/>
+<!-- A white, round magpie reading a small book. -->
+<g stroke="#223853" stroke-linecap="round" stroke-linejoin="round">
+<path d="M185 240Q73 212 66 236Q67 258 174 264" fill="#344972" stroke-width="5"/>
+<path d="M182 239L97 217Q78 217 81 227L171 255" fill="#506ec2" stroke-width="5"/>
+<path d="M210 253v14l-14 6m89-20v14l13 6" stroke-width="9" fill="none"/>
+<path d="M170 146Q171 111 197 90Q229 66 269 80Q321 89 322 151Q361 253 271 261Q141 273 157 193Z" fill="#fcfbef" stroke-width="5"/>
+<path d="M166 168Q157 123 188 95Q202 83 215 80Q207 65 216 63Q224 60 235 77Q243 53 252 62Q258 68 251 77Q319 79 323 152Q307 107 270 126Q244 100 222 134Q215 148 217 163Q194 151 166 168Z" fill="#253957" stroke-width="4"/>
+<path d="M256 154l14-7 14 7-14 10Z" fill="#ffa935" stroke-width="3"/>
+<path d="M242 143v4m56-4v4" stroke-width="8"/>
+<path d="M228 161l10 1m61-1 10-1" stroke="#ff9a7e" stroke-width="7"/>
+<path d="M210 175Q250 164 278 188Q306 163 350 170L340 237Q309 233 277 251Q251 232 220 238Z" fill="#fff5d9" stroke-width="4"/>
+<path d="M203 183Q241 177 276 197Q311 178 357 179L346 243Q307 243 277 258Q242 242 216 245Z" fill="#f68353" stroke-width="4"/>
+<path d="M276 197l1 60" stroke-width="4"/>
+<path d="M170 178Q184 156 211 191Q249 221 218 227Q171 225 170 178ZM347 196Q366 181 368 207Q359 230 340 224Q325 213 347 196Z" fill="#314b73" stroke-width="4"/>
+</g>
+<g fill="#fff9e7" font-family="sans-serif" font-weight="bold" font-size="29"><text x="294" y="227" transform="rotate(-7 294 227)">아</text></g>
+<g stroke="#2f5260" stroke-width="4" fill="none" stroke-linecap="round"><path d="M306 83l8-13m7 28 16-9M383 38q8-7 14 2 5-11 12-10"/></g>
+<g fill="#f6a237"><path d="M141 118l5 13 12 4-12 5-5 12-5-12-12-5 12-4Z"/><path d="M282 32l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
+<use href="#flower" x="118" y="268"/><use href="#flower" x="401" y="272"/><use href="#flower" x="458" y="287"/>
+<path d="M81 287l-5-8m15 5 4-11m334-3-2-10m10 7 6-10m60 23-6-13m15 10 8-12" stroke="#b4da94" stroke-linecap="round" stroke-width="5"/>
+</svg>
+</template>
+<script>// Each lesson introduces only the letters in add. The same three review prompts
+// are scheduled separately from the initial two checks and production exercise.
+const course = []
+function lesson(title,word,meaning,ja,add,goal,steps,compare,checks,write,revisit){
+  course.push({title,word,meaning,ja,add,goal,steps,compare,checks,write,revisit})
+}
+lesson('第一格韩文','아이','孩子','子ども','ㅇㅏㅣ',
+'把一个词拆成两格，读出每一格，再把它拼回去。',[
+['아이','先数方块','从左往右看，左边是 아，右边是 이。把嘴张开说一声“啊”，再把嘴角向两边稍拉，发一个“衣”的音。这样分开能念出的两个小单位叫作音节。韩文里，一个方块写一个音节。'],
+['아','一格里面有什么？','看左边的小圆圈 ㅇ 和右边朝右伸出短横的 ㅏ。它们各是一个字母。ㅏ 表示张口就能发出的声音，这类音叫元音。试着放松地张嘴发声，舌头平放，不要加汉语声调。'],
+['이','圆圈要不要念？','每格开头都要有一个位置。没有别的开头音时，就让 ㅇ 占住这里，它在开头不发音。把右边换成直直的 ㅣ，舌面前部抬高，嘴角稍展，就读 이。'],
+['아이','连起来读','用手盖住第二格，读 아。再盖住第一格，读 이。最后把两格连读，不加停顿，아이 就是孩子。试试倒过来读 이아，这里只练拼读。']
+],'日语「あい」也能帮你找到从「あ」到「い」的口型变化。但「あい」可以表示爱，韩语 아이 在这里指孩子。记住声音相近，意思要另学。',[
+['아이 有几个音节？','两格','每个方块念一次。아 和 이 各是一格。','四格','你数的是四个字母。两个字母合在一个方块里。','一格','一个词可以包含多格。找找第二个圆圈。'],
+['哪一个字母在 아 开头只占位置？','ㅇ','圆圈在这格的开头，发声的是右边的元音。','ㅏ','它在右边，决定了张嘴发的音。','ㅣ','这根直线在 이 里，看看 아 多了哪一笔。']
+],['先拼嘴角展开的那一格，再拼张嘴的那一格。只练拼读。','이아','每一格先放圆圈，再选元音。直线在前，有短横的在后。'],[['写出“孩子”。','아이'],['拼出单独的张口音。','아'],['拼出只有一根竖线作元音的音节。','이']])
+lesson('元音搬到下方','오이','黄瓜','きゅうり','ㅗㅜ',
+'认出上下排列的字母，靠短竖的方向分清两个音。',[
+['오이','找熟悉的一格','右边的 이 和“孩子”的第二格完全相同。看左边 오，圆圈从左侧移到了上面，还是在开头占位。'],
+['오','短竖向上','ㅗ 的主笔是长横，放在开头字母下面。把双唇拢圆，嘴略张，发出一个稳定的圆唇音。不要在末尾滑到另一个音。'],
+['우','短竖向下','把短竖朝下就成了 ㅜ。嘴唇比刚才收得更小、往前送，舌头后部抬高。观察 오、우，圆圈没有变。'],
+['오이','换个词试读','先读 오，再把嘴角展开读 이。오이 是黄瓜。用同样的办法读 아이，注意第一个口型发生了什么变化。']
+],'日语「お」可以帮助定位 오。读 우 时比日语「う」更明显地收圆双唇。日语里「おい」的假名顺序不能告诉你韩文字母该放在哪边。',[
+['哪一格的元音短竖向下？','우','ㅜ 的短竖朝下，嘴唇收小。','오','ㅗ 的短竖朝上。','이','ㅣ 没有短竖，主笔竖着放。'],
+['为什么 오 的圆圈在上方？','元音主笔横放','ㅗ 和 ㅜ 写在开头字母下方。','多读一个音','两部分合成一个方块，只有一个音节。','圆圈换了声音','它仍在开头，不发音。']
+],['凭记忆写出“黄瓜”。','오이','第一格短竖向上，第二格是一根竖线。'],[['拼出双唇收得更小、短竖向下的音。','우'],['先拼短竖向下的音，再拼向上的音。只练拼读。','우오'],['写出“黄瓜”。','오이']])
+lesson('让开头发出声音','나','我（非敬称）','私','ㄴ',
+'保持元音不动，把起首的圆圈换成会发音的字母。',[
+['아','先找开头','아 左边是 ㅇ，右边是 ㅏ。开头也能放一个会出声的字母。'],
+['나','舌尖先碰一下','把圆圈换成像直角的 ㄴ。舌尖先抵住上门牙后面的牙龈，让气流从鼻子走，再松开张嘴读 ㅏ。这样的开头音叫辅音。两步连成一个音节。'],
+['누','换元音试试','把 ㄴ 放到 ㅜ 上面，先抵舌尖再收圆双唇，得到 누。换成 ㅗ 就是 노，换成 ㅣ 就是 니。都只读一格。'],
+['나','使用场合','나 表示“我”，多在和亲近的人随意交谈时使用。初次面对长辈，先不要用它自称。']
+],'な、に、の的开头能帮你找到舌尖动作。读 누 时仍要按韩语的方式圆唇。日语「私」可以用于礼貌场合，나 的使用范围更窄。',[
+['把 아 的开头换成 ㄴ，会得到什么？','나','保留 ㅏ，只替换左侧。','아','圆圈没有换掉。','니','开头对了，右边少了一笔。'],
+['读 누 的第一步是什么？','舌尖抵住牙龈','ㄴ 在 ㅜ 上方，先做舌尖动作。','直接发元音','这样读出的是 우。','双唇完全闭紧','ㄴ 靠舌尖形成阻挡，嘴唇不用闭死。']
+],['拼一格练习音。开头用舌尖，元音的短竖朝上。','노','上面是直角，下面的长横向上伸出短竖。'],[['写出熟人间自称的“我”。','나'],['用舌尖起音，接一根竖线的元音。','니'],['拼出舌尖起音、双唇收小的练习音。','누']])
+lesson('从舌尖到双唇','나무','树','木（き）','ㅁ',
+'读出“树”，分清两种开头的鼻音。',[
+['나','从已会的音开始','先读上一课的 나。舌尖挡住气流，让空气从鼻子经过，这样发出的音叫鼻音。'],
+['무','换成嘴唇挡气','ㅁ 像个小方框。双唇轻轻合上，用鼻子哼一下，再分开双唇，圆唇读 ㅜ。合成 무。用手指轻碰双唇，感受先闭再开。'],
+['나무','把两格接起来','第一格舌尖先抵住，第二格双唇先闭合。顺着读 나무，就是树。再把 무 的元音换成 ㅏ 得到 마，换成 ㅣ 得到 미。']
+],'用日语「ま」找闭唇的感觉，用「な」找舌尖的位置。日语「む」能提示开头，但 무 后半段仍需圆唇。',[
+['读 무 时最先接触的是哪里？','上下嘴唇','方框 ㅁ 提醒你合上双唇。','舌尖和牙龈','这是 ㄴ 的动作。','直接圆唇发声','省掉了 ㅁ，就成了 우。'],
+['哪一个是“树”？','나무','先舌尖，再双唇。','나누','第二格用了直角，应该用方框。','무나','两个音节的顺序颠倒了。']
+],['写两个练习音。先闭唇再张口，接着闭唇再展嘴角发 ㅣ。','마미','两格都用方框开头，元音先 ㅏ 再 ㅣ。'],[['写出“树”。','나무'],['只写“树”的第二格。','무'],['用双唇起音，后接短竖向上的元音。','모']])
+lesson('短横朝哪边','어머니','母亲','お母さん','ㅓ',
+'区分朝左和朝右的短横，再听两个容易混的音。',[
+['어','从 아 变过来','ㅏ 的短横朝右，ㅓ 的短横朝左。写成 어 时，左边的圆圈仍然不出声。'],
+['어','放松嘴唇','先做 오 的圆唇动作，再放松双唇，下巴稍微往下，舌头稍靠后，听示范模仿 어。比较 아、어、오，不要把后两个都读成圆唇音。'],
+['어머니','一格格读','어 先放松嘴唇。머 把开头换成闭唇的 ㅁ，元音仍是 ㅓ。最后是熟悉的 니。连起来称呼母亲。']
+],'日语的「お」容易让人把 어 和 오 都读圆。交替读两个音，确认只有 오 明显拢圆双唇。这里的 어머니 可理解为「お母さん」，称呼习惯要看场合。',[
+['哪一格的短横朝左？','머','方框右侧的 ㅓ 向左伸。','마','ㅏ 向右伸。','모','它的短竖向上。'],
+['读 어 和 오，哪个更需要圆唇？','오','ㅗ 要拢圆。','어','读 ㅓ 时放松嘴唇。','完全一样','即便日语里常用同一假名近似表示，韩语也要区分。']
+],['写出“母亲”。','어머니','前两格都用短横向左的元音，最后一格是 ㄴ 配 ㅣ。'],[['拼出开头无声、短横朝左的音节。','어'],['写出“母亲”的第二格。','머'],['拼出舌尖起音、短横向左的一格。','너']])
+lesson('不圆唇的横线','으','练习音','「う」と比較','ㅡ',
+'知道一条横线也能表示元音，读出它和 우 的区别。',[
+['우','观察镜子里的嘴唇','先读 우。注意 ㅜ 有一根向下的短竖，你的双唇也往前收圆。'],
+['으','去掉短竖','只剩一条横线 ㅡ。它也是元音。让舌头后部保持较高，双唇放松、略向两侧展开，发出 으。试着不动下巴，交替读 우、으。'],
+['므','让字母换搭档','先合上双唇，再放松分开读 ㅡ，合成 므。换成舌尖起音，就是 느。这两格只练动作，不要求背词义。']
+],'日语「う」的唇形通常比韩语 우 更接近放松状态，可以拿来观察。韩语还要把 으 与 우 稳定分开，不能统一写成一个假名来记。',[
+['哪一个元音只有一条横线？','ㅡ','写在开头字母下方。','ㅜ','多了一根向下的短竖。','ㅣ','这是一条竖线。'],
+['누 换成 느，哪里变了？','双唇不再收圆','开头仍是 ㄴ，元音换成了 ㅡ。','开头改成双唇','两格的上方都是直角。','多了一个音节','两者各占一格。']
+],['拼一格练习音。双唇闭合起音，接不带短竖的横线。','므','先选方框，再选一条横线。'],[['写出不圆唇、横线作元音的单独音节。','으'],['舌尖起音，接一条横线。','느'],['把 므 换成圆唇、短竖向下的音节。','무']])
+lesson('从一个音滑向另一个','우유','牛奶','牛乳（ぎゅうにゅう）','ㅠ',
+'看懂两根短竖，连贯地读出“牛奶”。',[
+['우','找到熟音','牛奶的第一格是 우，圆圈下面有一根向下的短竖。'],
+['유','多一根短竖','ㅠ 有两根向下的短竖。从接近 이 的舌位快速滑到 우 的圆唇口型，中途不停顿。这种快速的过渡叫滑音。유 仍然只占一格。'],
+['우유','平稳接上滑动','第一格直接圆唇，第二格先快速滑动再圆唇。读 우유。若把第二格读成 이우，就把一个音节拆成了两个。']
+],'日语「ゆ」能提示滑动的起点。先读「う・ゆ」，再把两个音的末尾都读得更圆。韩语 우유 没有日语「牛乳」里的长音标记。',[
+['哪一格需要滑动？','유','ㅠ 有两根短竖。','우','ㅜ 只有一根。','으','ㅡ 是一条平横。'],
+['牛奶有几个韩语音节？','两个','우 和 유 各一格。','三个','不要把 유 拆成 이 和 우。','一个','两个圆圈分别引出一个音节。']
+],['写出“牛奶”。','우유','先一根向下的短竖，再两根向下的短竖。'],[['只拼“牛奶”的第二格。','유'],['写出“牛奶”。','우유'],['先滑动后不滑动，两个元音的短竖都向下。只练拼读。','유우']])
+lesson('两根短竖向上','요요','悠悠球','ヨーヨー','ㅛ',
+'把滑动规律迁移到朝上的短竖，读出重复音节。',[
+['오','先读不滑动的音','ㅗ 有一根朝上的短竖。读 오，嘴唇拢圆。'],
+['요','加入滑动','ㅛ 有两根向上的短竖。从接近 이 的舌位迅速滑到 오。与 유 比较，注意结尾是 오 的口型。'],
+['요요','重复一遍','读两次 요 就是玩具悠悠球。两格都要做滑动。再单独读一次 요，以后说礼貌句子时还会遇到这一格。']
+],'日语「よ」能帮你找滑音。「ヨーヨー」的两条长音符号不用抄到韩文里，韩文按两格写。',[
+['由 오 加上滑动得到哪格？','요','短竖仍向上，由一根变两根。','유','它滑向 우。','우','它没有滑动，短竖也反了。'],
+['哪个词表示悠悠球？','요요','两格相同，都向上。','우유','这个词是牛奶。','오이','这是黄瓜。']
+],['只练拼读。先滑向圆唇的 오，再滑向收得更小的 우。','요유','都是两根短竖，先向上，再向下。'],[['写出“悠悠球”。','요요'],['写出一格由 이 的舌位滑向 오 的音。','요'],['把 유 的两根短竖转向上。','요']])
+lesson('方块最下面的声音','문','门','ドア','',
+'分清下方的元音与收尾的辅音，学会用舌尖结束。',[
+['안','方块还能多一层','先看上面，ㅇ 和 ㅏ 已经拼成 아。下面又放了 ㄴ。跟在元音后面、用来收尾的辅音叫收音。先读 아，再用舌尖抵住上牙龈，停在那里，不补元音。'],
+['나','同一个直角','나 先碰舌尖再放开。안 先张口再碰舌尖。位置决定先后。它们都是一个音节。'],
+['문','从上往下看','顶上是 ㅁ，中间是 ㅜ，底下是 ㄴ。先读 무，舌尖再封住出口。문 是门。무 虽然也有上下两层，但最后是元音，没有收音。']
+],'日语「ん」单独占一拍。韩语 안 的 ㄴ 收在同一格里，舌尖位置要清楚。不要为了模仿假名节拍，在后面额外读一个 느。',[
+['哪一格有收音？','문','元音下方还有 ㄴ。','무','下面的 ㅜ 是元音。','나','ㄴ 在开头。'],
+['安静地读完 안，舌尖停在哪？','上牙龈','先读 아，再以 ㄴ 收住。','离开牙龈再读一声','这样会多出一个元音。','双唇闭紧','ㄴ 的阻挡在舌尖。']
+],['写出“门”。按照发音顺序选字母。','문','先闭唇，接短竖向下的元音，最后舌尖收住。'],[['给 아 加舌尖收音。','안'],['给 무 加舌尖收音。','문'],['练习拼读。给 오 加舌尖收音。','온']])
+lesson('闭上嘴唇收尾','마음','心意','気持ち','',
+'让方框在词头和词尾分别工作。',[
+['마','先合再开','ㅁ 在开头，先合唇再放开，接 ㅏ。读 마。'],
+['음','先开再合','先读 으，随后双唇轻轻闭住，气流从鼻子走。最下面的 ㅁ 就是收音。不要再张嘴补一个音。'],
+['마음','从开头走到末尾','先读 마，再读 음。第一个方框负责起音，最后一个方框负责收尾。마음 可以表示内心、心意。']
+],'日语「気持ち」能提示这里的意思。只拿「ん」来记收音会丢掉区别。读完 ㄴ 舌尖抵住，读完 ㅁ 双唇闭住。',[
+['음 最后的动作是什么？','轻闭双唇','底部的方框是 ㅁ。','舌尖抵上牙龈','这个动作会收成 ㄴ。','嘴唇继续张开','这样少了最后的收音。'],
+['마음 里负责收尾的方框在哪？','第二格下方','它跟在 ㅡ 后面。','第一格左边','这个方框是开头。','第二格上方','上方是占位的圆圈。']
+],['拼出表示“心意”的词。','마음','先拼 마，再给 으 加方框收音。'],[['写出“心意”的最后一格。','음'],['给 아 加闭唇收音。','암'],['只练拼读。把 문 的收音换成闭唇的音。','뭄']])
+lesson('两个圆圈两种作用','응','嗯（随意回应）','うん','',
+'分清圆圈的位置，用舌头后部收住声音。',[
+['으','先听开头','上面的 ㅇ 仍然只占位置，读横线 ㅡ 的音。'],
+['응','再看下面','让舌头后部抬起，贴住口腔顶部靠后的柔软部分，让气流从鼻子走。双唇不要闭紧，舌尖也不必抵牙龈。底部的 ㅇ 在这里有鼻音，类似普通话“昂”末尾的收音。'],
+['응','换人说话','朋友确认你是否听到时，可以用 응 表示“嗯”。与长辈或陌生人说话时先别这样回应。试着给 아 加同样的收音，读 앙。']
+],'日语「うん」的随意程度可供参考，但「ん」的发音会受周围的音影响。读 응 时要主动用舌头后部收尾。',[
+['응 有几个会出声的圆圈？','一个','只有收音位置的圆圈发音。','两个','开头的圆圈仍只占位。','零个','底部的圆圈要用舌后收住。'],
+['谁适合听到随意的 응？','亲近的朋友','这是随意回应。','初次见面的老师','这种场合要换礼貌的回应。','正式面试的考官','正式场合不用这种随意说法。']
+],['拼出朋友之间回应的“嗯”。','응','元音是一条横线，前后各有一个圆圈。'],[['给 아 加舌后鼻音。','앙'],['写出随意回应的“嗯”。','응'],['给 오 加舌后鼻音。只练拼读。','옹']])
+lesson('多一条竖线','예','是的（礼貌回应）','はい','ㅔㅖ',
+'分辨两个相近的元音，换成礼貌的回应。',[
+['에','看清右侧','在 ㅓ 右侧多添一根竖线，得到 ㅔ。它整体是一个元音。先做 이 的口型，放低一点舌头，嘴略张，放松双唇，听 에。'],
+['예','短横变两根','ㅖ 有两根向左的短横。从接近 이 的舌位迅速滑向 에，一格读完。试着交替读 에、예。'],
+['예','回应老师','老师点名时可以用 예 回应。它比和朋友说的 응 更礼貌。遇到别人提问，表示肯定时也能用。']
+],'可以用日语「え」大致定位 에。예 要加上短促的滑动，不能直接读成「え」，也不能拖成两个完整的假名。语义上参考「はい」。',[
+['哪一格需要滑动？','예','ㅖ 有两根向左的短横。','에','ㅔ 只有一根短横。','어','ㅓ 还少了右边的竖线。'],
+['老师点到你时，用哪个回应更合适？','예','礼貌地表示听到了。','응','这是随意的回应。','나','这个词表示“我”，并非礼貌应答。']
+],['只练拼读。先写不滑动的 에，再写滑向它的那一格。','에예','两格都由圆圈开头，先一根短横再两根。'],[['写出礼貌回应的“是的”。','예'],['把 예 的滑动去掉。','에'],['先写礼貌回应，再写不滑动的 에。只练拼读。','예에']])
+lesson('说出“是牛奶”','우유예요','是牛奶','牛乳です','',
+'从一个东西的名称出发，说一句礼貌的话。',[
+['우유','先说物品的名字','想象有人指着桌上的白色饮料。우유 是牛奶。给人或物起名字的词叫名词，나무、아이、오이 也都是名词。'],
+['예요','再加上“是”','看 우유 的最后一格 유，元音下面没有收音。这类名词后面常接 예요 来礼貌地说明“是……”。先读 예，再读 요。两格连在一起，作为句尾使用。'],
+['우유예요','放在一起','把 우유 和 예요 紧挨着写。双方都看着同一杯饮料，可以省掉“这”。同样，나무 加 예요 就是 나무예요，意思是“是树”。'],
+['우유예요?','换成问句','想确认时，末尾语调上扬，写上问号，意思是“是牛奶吗？” 对方可以先答 예，再说 우유예요。完整回答是 예, 우유예요.']
+],'「牛乳です」和 우유예요 都把判断放在名词后。日语可以用「ですか」提问，这个韩语例子只要换语调。예요 的选法还取决于前面名词的结尾。',[
+['为什么 우유 能直接接 예요？','유 没有收音','看名词最后一格，元音后没有辅音。','因为它是饮料','树也能用相同形式。','因为开头是圆圈','要看最后一格的结尾。'],
+['指着一棵树，怎样礼貌说明“是树”？','나무예요','무 没有收音，加上 예요。','나무','只说了名称，缺少礼貌判断句尾。','예요나무','表示判断的部分放在名词后面。']
+],['对方指着黄瓜。写出“是黄瓜”，不用标点。','오이예요','先写黄瓜。最后一格没有收音，接礼貌判断句尾。'],[['写出“是树”，不加标点。','나무예요'],['写出“是孩子”，不加标点。','아이예요'],['写出“是牛奶”，不加标点。','우유예요']])
+lesson('从“门”到“是门”','문이에요','是门','ドアです','',
+'根据词尾选句尾，理解为什么听到的分格和写下的不同。',[
+['문','先看名词尾巴','指着门，先读 문。把它拆成 ㅁ、ㅜ、ㄴ。最下面还有 ㄴ，所以不能照搬上节课的简短形式。'],
+['이에요','换长一些的句尾','名词有收音时，本课用 이에요。分开念 이、에、요，再连起来，一共三格。写的时候紧跟名词。'],
+['문이에요','写法保留原词','문 和 이에요 写在一起，仍能认出“门”。注意第二格 이 的开头只是个不发音的圆圈。'],
+['무니에요','读的时候接过去','先读 무，让 ㄴ 借用下一格开头的位置，接着 ㅣ 读成 니，再接 에요。这叫连读。这里用 무니에요 提醒读音，实际写“是门”仍写 문이에요。先只练这个 ㄴ 接 이 的情形。']
+],'「木です」和「ドアです」都用「です」。韩语这里先看末格，나무예요 和 문이에요 的句尾不同。不能拿听见的分格替换原词的写法。',[
+['哪种是“是门”的正确拼写？','문이에요','保留 문 的收音，接 이에요。','무니에요','这是本站提示读音的写法，原词 문 要保留。','문예요','문 有收音，不能直接用短形式。'],
+['读 문이에요 时，第二个音节听起来像什么？','니','ㄴ 接上了后面的 ㅣ。','이','漏掉了从前面接过来的 ㄴ。','느','元音是 ㅣ，不是一条横线。']
+],['把“是门”写出来，不加标点，保留名词本来的样子。','문이에요','先把门写完整，接三格礼貌判断句尾。'],[['只写“是门”中跟在名词后的三格。','이에요'],['换成没有收音的“树”，写出“是树”。','나무예요'],['写出“是门”的规范拼写。','문이에요']])
+
+const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
+const vowels='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'
+const finals=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
+function parts(s) {
+  const n=s.charCodeAt(0)-0xac00
+  return n<0||n>=11172 ? s : (initials[Math.floor(n/588)]+vowels[Math.floor(n/28)%21]+finals[n%28]).trim()
+}
+const spell=word=>[...word].map(parts).join('')
+const letters=i=>course.slice(0,i+1).map(l=>l.add).join('')
+function joinBlock(a,b,c=' '){
+  const f=initials.indexOf(a),m=vowels.indexOf(b),e=finals.indexOf(c)
+  if(Math.min(f,m,e)<0) throw Error('字母位置不正确')
+  return String.fromCharCode(0xac00+f*588+m*28+e)
+}
+const DAY=86400000
+const gaps=[1,3,7]
+const emptyState=()=>({records:[],mistakes:[],step:0})
+function restore(raw){
+  try{
+    const s=JSON.parse(raw)
+    if(!Array.isArray(s.records)||s.records.length>course.length||
+      s.records.some(x=>!Number.isInteger(x.round)||x.round<0||x.round>3||!Number.isFinite(x.due))||
+      !Array.isArray(s.mistakes)||s.mistakes.some(k=>!/^\d+:[0-5]$/.test(k)||Number(k.split(':')[0])>Math.min(s.records.length,course.length-1))||
+      !Number.isInteger(s.step)||s.step<0||s.step>(course[s.records.length]?.steps.length||0)+3)return emptyState()
+    return s
+  }catch{return emptyState()}
+}
+function finish(s,i,now){
+  if(i!==s.records.length||!course[i])return
+  s.records.push({round:0,due:now+DAY})
+  s.step=0
+}
+function due(s,now){
+  return s.records.map((r,i)=>r.round<3&&r.due<=now?i:-1).filter(i=>i>=0)
+}
+function recordReview(s,i,correct,now){
+  if(!due(s,now).includes(i))return
+  const r=s.records[i]
+  r.round=correct?r.round+1:0
+  r.due=r.round===3?0:now+DAY*gaps[r.round]
+}
+function question(i,q){
+  const l=course[i]
+  if(q<2){
+    const [prompt,answer,why,b,bWhy,c,cWhy]=l.checks[q]
+    return {prompt,answer,why,choices:[[answer,why],[b,bWhy],[c,cWhy]]}
+  }
+  const [prompt,answer,hint]=q===2?l.write:l.revisit[q-3]
+  return {prompt,answer,hint,why:[...answer].map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
+}
+
+const $=s=>document.querySelector(s),main=$('main'),key='hangul-step.v1'
+let persistent=true,state=emptyState()
+try{state=restore(localStorage.getItem(key))}catch{persistent=false}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}
+  if(!persistent)$('#notice').textContent='当前浏览器无法保存进度，关闭页面后记录可能丢失。'
+}
+const glyphs={
+ arrow:'M5 12h14m-6-6 6 6-6 6',left:'M19 12H5m6-6-6 6 6 6',next:'m9 6 6 6-6 6',
+ lock:'M6 10h12v10H6zm2 0V7a4 4 0 0 1 8 0v3m-4 4v2',
+ check:'m4 13 5 5L20 6',sound:'M3 9h4l5-4v14l-5-4H3zm13-1q4 4 0 8m3-11q7 7 0 14',
+ book:'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zm9 1v14',
+ lab:'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6',
+ review:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
+ star:'M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2Z',
+ route:'M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 5h7a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h7'
+}
+const icon=name=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[name]+'"/></svg>'
+const ko=x=>'<span lang="ko">'+x+'</span>'
+const mark=t=>t.replace(/[가-힣ㄱ-ㅣ]+/g,ko)
+const num=n=>String(n).padStart(2,'0')
+const link=(url,label,cls='')=>'<a class="'+cls+'" href="#'+url+'">'+label+'</a>'
+const button=(act,label,cls='',opt='')=>'<button class="'+cls+'" data-act="'+act+'" '+opt+'>'+label+'</button>'
+const audio=(s,slow=false)=>button('play',icon('sound')+(slow?'慢速':''),slow?'slow':'sound','data-word="'+s+'" aria-label="'+(slow?'慢速':'朗读')+s+'"')
+let japanese=true
+try{japanese=localStorage.getItem('hangul-step.ja')!=='off'}catch{}
+const toggle=()=>button('ja',japanese?'收起日语对照':'展开日语对照','text','aria-expanded="'+japanese+'"')
+const known=()=>state.records.length
+const target=()=>Math.min(known(),course.length-1)
+const dates=r=>r.round===3?'三轮复习已通过':new Date(r.due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 复习'
+const stages=[
+ ['起步','认字与拼读','14 课试读 · 从读写到判断句'],
+ ['入门','发音与听写','补齐其余字母、收音与常用音变'],
+ ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
+ ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
+ ['3 级','复述与转述','听访谈，转述观点，补写短文'],
+ ['4 级','读图与说明','比较趋势，把事实与推断分开'],
+ ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
+ ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,14,'说出完整的句子']]
+function header(page){
+  const count=due(state,Date.now()).length+state.mistakes.length
+  $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
+  $('#progress').innerHTML='<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
+}
+function home(){
+  const i=target(),l=course[i],done=known()===course.length
+  return `<section class="hero"><div><div class="eyebrow"><b></b> 零基础试读 &nbsp; / &nbsp; 日韩对照</div>
+  <h1>${done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
+  <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
+  ${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}</div>${$('#art').innerHTML}</section>
+  <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 4 个单元 · 14 课</small></div>
+  ${groups.map(([start,end,name],g)=>`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
+  ${course.slice(start,end).map((lesson,j)=>{
+    const n=start+j,locked=n>known(),passed=n<known()
+    const content=`<span class="tile t${g}">${ko(lesson.word[0])}</span><div><small>第 ${num(n+1)} 课</small><h3>${lesson.title}</h3></div><span class="sample">${ko(lesson.word)}</span>${locked?icon('lock'):passed?icon('check'):'<strong>学习'+icon('next')+'</strong>'}`
+    return locked?'<div class="row locked" aria-label="完成前课后开放">'+content+'</div>':link('learn/'+n,content,'row '+(passed?'passed':'now'))
+  }).join('')}</details>`).join('')}
+  <small>逐课开放，完成本课练习后即可学习下一课。</small></section>
+  <aside><div class="line"><h2>随课词卡</h2>${link('lab','试试拼读 '+icon('next'),'text')}</div>
+  <article class="card word"><div class="line"><small>第 ${num(i+1)} 课</small>${audio(l.word)}</div>
+  <div class="big">${ko(l.word)}</div><strong>${l.meaning}</strong>${japanese?'<div lang="ja">'+l.ja+'</div>':''}${toggle()}
+  <div class="split">${[...l.word].map(s=>'<div>'+ko(s)+'<small>'+ko(parts(s).split('').join(' + '))+'</small></div>').join('')}</div></article>
+  ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题</small></div>'+icon('next'),'card shortcut')}</aside></div>`
+}
+function pathPage(){
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
+ <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?'规划中':(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
+ <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿，再和日语比较。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
+ <p>朗读由设备的韩语合成语音提供。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
+ <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
+}
+let current,typed='',solved=false,missed=false,lab
+function enter(i,step){
+  if(i===known()){state.step=step;save()}
+  renderLesson(i,step)
+}
+function frame(i,step,body){
+  const l=course[i],len=l.steps.length+4
+  return `<section class="narrow"><div class="line">${link('home',icon('left')+' 课表','text')}<small>第 ${num(i+1)} 课　${l.title}</small><small>${step+1} / ${len}</small></div>
+  <div class="meter">${Array.from({length:len},(_,n)=>'<i class="'+(n<=step?'filled':'')+'"></i>').join('')}</div>${body}</section>`
+}
+function renderLesson(i,step){
+  const l=course[i],n=l.steps.length
+  current={i,step}
+  if(step>n){quiz(i,step-n-1,'learn',step);return}
+  const compare=step===n,[word,title,body]=compare?[l.word,'和日语对照',l.compare]:l.steps[step]
+  display(frame(i,step,`<article class="card pad">
+  <p class="eyebrow">${compare?'日韩对照':step===0?'整词示范 · '+l.meaning:'拆开来看'}</p>
+  <div class="board"><div class="big">${ko(word)}</div>
+  ${compare?(japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+l.meaning+'</strong>'):step===0?'<strong>'+l.meaning+'</strong>':'<div class="pieces">'+[...word].filter(x=>/[가-힣]/.test(x)).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>'}
+  <div class="listen">${audio(word)}${audio(word,true)}</div></div>
+  <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():''}
+  ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
+  </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
+  ${button('next',(compare?'开始练习':step===n-1?'看看日语对照':'下一步')+icon('arrow'),'primary')}</div>`))
+}
+function quiz(i,q,mode,step=0){
+  current={i,q,mode,step}
+  typed='';solved=false;missed=false
+  const item=question(i,q),opts=item.choices?.slice()
+  if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+  const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
+   `<p>按每格的发音顺序选字母。开头无声也要写圆圈。可以重复选，不用输入标点。</p>
+   <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
+   <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
+  const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':'错题重练'}</p>
+   <h2>${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
+   <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
+   ${button('recap','重看讲解','back')}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>`
+  display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
+}
+function grade(b){
+  const {i,q,mode}=current,item=question(i,q),id=i+':'+q
+  if(!item.choices&&!typed){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
+  const choice=item.choices?.[+b.dataset.index]
+  const right=choice?choice[0]===item.answer:typed===spell(item.answer)
+  let feedback=choice?.[1]||item.hint||'回想本课的字母位置和发音顺序，或点下方重看讲解。'
+  if(!right){
+    if(!choice){
+      const wanted=spell(item.answer)
+      let k=0
+      while(k<typed.length&&typed[k]===wanted[k])k++
+      feedback=(typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。')+feedback
+    }else b.classList.add('wrong')
+    missed=true
+    if(!state.mistakes.includes(id))state.mistakes.push(id)
+    if(mode==='due')recordReview(state,i,false,Date.now())
+  }else{
+    solved=true
+    if(mode==='due'&&!missed)recordReview(state,i,true,Date.now())
+    if(mode==='mistake'&&!missed)state.mistakes=state.mistakes.filter(v=>v!==id)
+    if(choice)b.classList.add('right')
+    document.querySelectorAll('.choices button').forEach(x=>x.disabled=true)
+    $('[data-act="advance"]').hidden=false
+    $('[data-act="recap"]').hidden=true
+    feedback=item.why+(missed?' 这题已留在错题本，稍后再独立完成一次。':'')
+  }
+  save();header(mode==='learn'?'home':'review')
+  const box=$('#feedback')
+  box.className=right?'good':'bad'
+  box.innerHTML='<strong>'+(right?'答对了':'再试一次')+'</strong><p>'+mark(feedback)+'</p>'+(!choice&&right?audio(item.answer):'')
+}
+function completed(i){
+ finish(state,i,Date.now());save();header('home')
+ display(`<section class="narrow card pad"><p class="eyebrow">第 ${num(i+1)} 课 · 已完成</p><h1>${ko(course[i].word)} · ${course[i].meaning}</h1>
+ <p>合上讲解，试着用自己的话解释每个字母在哪里、为什么这样读。</p><p class="tip">${dates(state.records[i])}　·　复习进度 ${state.records[i].round} / 3</p>
+ <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
+}
+function review(){
+ const ready=due(state,Date.now())
+ const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
+ return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错会回到第一轮，次日再试。错题需在这里一次答对才会移出。</p>
+ <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
+ <h2>错题本 · ${state.mistakes.length}</h2><div class="card">${state.mistakes.map(k=>{const [i,q]=k.split(':').map(Number);return row('mistake/'+i+'/'+q,i,mark(question(i,q).prompt))}).join('')||'<p class="empty">做错的题会收在这里，方便再练一次。</p>'}</div>
+ ${known()?'<h2>复习记录</h2><div class="card">'+state.records.map((r,i)=>'<div class="row"><strong>第 '+num(i+1)+' 课</strong><small>'+dates(r)+'</small><span>'+r.round+' / 3</span></div>').join('')+'</div>':''}</section>`
+}
+function labPage(){
+ const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
+ const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...['ㄴ','ㅁ','ㅇ'].slice(0,Math.max(0,known()-8))]]
+ return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
+ <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
+ ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
+ <p class="tip">${lab[0]==='ㅇ'?'开头的圆圈不发音。':lab[0]==='ㄴ'?'舌尖抵住上牙龈起音。':'先轻闭双唇起音。'}${'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+}
+let speechToken=0
+function stopSound(){
+ speechToken++
+ if('speechSynthesis' in window)window.speechSynthesis.cancel()
+ $('#notice').textContent=persistent?'':'当前浏览器无法保存进度。'
+}
+function speak(word,slow){
+ stopSound()
+ const token=speechToken
+ const fail=()=>{if(token===speechToken)$('#notice').textContent='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'}
+ try{
+   const syn=window.speechSynthesis
+   const voices=syn.getVoices(),koVoice=voices.find(v=>/^ko($|[-_])/i.test(v.lang))
+   if(voices.length&&!koVoice)return fail()
+   const u=new SpeechSynthesisUtterance(word)
+   u.lang='ko-KR';if(koVoice)u.voice=koVoice
+   u.rate=slow?.65:.9
+   u.onerror=fail
+   let started=false
+   u.onstart=()=>{started=true}
+   syn.speak(u)
+   setTimeout(()=>{if(!started)fail()},4000)
+ }catch{fail()}
+}
+function display(html,move=true){
+ stopSound()
+ main.innerHTML=html
+ if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function route(){
+ const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
+ current=null
+ const okay=Number.isInteger(i)&&i>=0&&i<=target()
+ header(p==='lab'||p==='path'?p:['review','mistake','due'].includes(p)?'review':'home')
+ if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
+ if(p==='lab'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
+ if(p==='path')return display(pathPage())
+ if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
+ if(p==='due'&&okay&&due(state,Date.now()).includes(i))return quiz(i,state.records[i].round+3,'due')
+ if(['review','mistake','due'].includes(p))return display(review())
+ display(home())
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]')
+ if(!b||b.disabled)return
+ const {act,word,slot,key:k}=b.dataset
+ if(act==='ja'){
+   japanese=!japanese
+   try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
+   if(current)renderLesson(current.i,current.step)
+   else display(home(),false)
+   return
+ }
+ if(act==='play')return speak(word,b.classList.contains('slow'))
+ if(act==='part'){lab[+slot]=k;display(labPage(),false);main.querySelector('[data-slot="'+slot+'"][aria-pressed="true"]').focus({preventScroll:true});return}
+ if(!current)return
+ const {i,q,step,mode}=current
+ if(act==='prev')return enter(i,step-1)
+ if(act==='next')return enter(i,step+1)
+ if(act==='recap'){
+   if(mode==='learn')return enter(i,0)
+   location.hash='learn/'+i;return
+ }
+ if(act==='advance'&&solved){
+   if(mode!=='learn'){location.hash='review';return}
+   return q===2?completed(i):enter(i,step+1)
+ }
+ if(solved)return
+ if(act==='choose'||act==='submit')return grade(b)
+ if(act==='key'||act==='undo'){
+   typed=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,24)
+   $('#input').textContent=typed.split('').join(' ')
+ }
+})
+window.addEventListener('hashchange',route)
+save();route()
+</script>
+</body></html>

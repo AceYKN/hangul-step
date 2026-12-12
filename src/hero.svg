@@ -1,0 +1,42 @@
+<svg viewBox="0 0 540 300" aria-hidden="true" class="scenery" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="cloud" fill="#fffdf4"><circle cx="36" cy="0" r="17"/><circle cx="56" cy="-8" r="23"/><circle cx="78" cy="2" r="15"/><rect x="0" y="4" width="116" height="13" rx="7"/></g>
+ <g id="pine"><path d="M1 5V93" fill="none" stroke="#335753" stroke-width="5"/><path d="M0 0Q-3 1-29 46L-17 44L-39 76L-2 71L38 78L15 42L26 45Z" fill="#499787"/><path d="M0 20V72L38 78L15 42L26 45Z" fill="#307565"/></g>
+ <g id="flower" fill="#fffbeb"><circle cx="0" cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle r="3" fill="#ffbb45"/></g>
+</defs>
+<circle cx="374" cy="94" r="61" fill="#ffba58"/>
+<use href="#cloud" transform="translate(408 67) scale(.82)"/><use href="#cloud" transform="translate(60 91) scale(.63)"/>
+<path fill="#acddcd" d="M16 264Q127 125 181 148Q259 182 308 150Q390 101 465 146Q522 176 550 152V309H16Z"/>
+<path fill="#80c3af" d="M68 305Q233 138 313 181Q405 212 456 156T552 117V311Z"/>
+<g transform="translate(390 123) scale(.82)">
+<path fill="#fae8ba" d="M18 84H146V159H18Z"/><path fill="#b26042" d="M17 83h11v75H17zm117 0h11v75h-11zm-85 0h10v77H49zm54 0h10v77h-10z"/>
+<path d="M64 104h34v54H64z" fill="#69928b"/><path stroke="#ffe9b8" stroke-width="3" d="M81 105v53M65 115h31M65 126h31M65 137h31"/>
+<path d="M13 77h136v16H13z" fill="#a9583e"/><path fill="#2a4659" d="M-14 58Q26 69 41 27L117 27Q137 65 176 58L159 81Q84 94 2 81Z"/>
+<path d="M34 24Q83 34 125 24M-10 61Q80 80 171 61" stroke="#21384a" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M44 37L22 64M58 38L44 69M75 38L71 70M88 38L93 70M103 38L117 66M118 36L138 64" stroke="#557181" stroke-width="4"/>
+</g>
+<use href="#pine" transform="translate(379 171) scale(.84)"/><use href="#pine" transform="translate(524 186) scale(.75)"/>
+<path fill="#50a38a" d="M0 300Q85 214 159 231Q292 267 375 245T550 226V310Z"/>
+<path fill="#318370" d="M179 310Q351 287 433 258T570 256V310Z"/>
+<ellipse cx="242" cy="274" rx="125" ry="13" fill="#327e70"/>
+<!-- A white, round magpie reading a small book. -->
+<g stroke="#223853" stroke-linecap="round" stroke-linejoin="round">
+<path d="M185 240Q73 212 66 236Q67 258 174 264" fill="#344972" stroke-width="5"/>
+<path d="M182 239L97 217Q78 217 81 227L171 255" fill="#506ec2" stroke-width="5"/>
+<path d="M210 253v14l-14 6m89-20v14l13 6" stroke-width="9" fill="none"/>
+<path d="M170 146Q171 111 197 90Q229 66 269 80Q321 89 322 151Q361 253 271 261Q141 273 157 193Z" fill="#fcfbef" stroke-width="5"/>
+<path d="M166 168Q157 123 188 95Q202 83 215 80Q207 65 216 63Q224 60 235 77Q243 53 252 62Q258 68 251 77Q319 79 323 152Q307 107 270 126Q244 100 222 134Q215 148 217 163Q194 151 166 168Z" fill="#253957" stroke-width="4"/>
+<path d="M256 154l14-7 14 7-14 10Z" fill="#ffa935" stroke-width="3"/>
+<path d="M242 143v4m56-4v4" stroke-width="8"/>
+<path d="M228 161l10 1m61-1 10-1" stroke="#ff9a7e" stroke-width="7"/>
+<path d="M210 175Q250 164 278 188Q306 163 350 170L340 237Q309 233 277 251Q251 232 220 238Z" fill="#fff5d9" stroke-width="4"/>
+<path d="M203 183Q241 177 276 197Q311 178 357 179L346 243Q307 243 277 258Q242 242 216 245Z" fill="#f68353" stroke-width="4"/>
+<path d="M276 197l1 60" stroke-width="4"/>
+<path d="M170 178Q184 156 211 191Q249 221 218 227Q171 225 170 178ZM347 196Q366 181 368 207Q359 230 340 224Q325 213 347 196Z" fill="#314b73" stroke-width="4"/>
+</g>
+<g fill="#fff9e7" font-family="sans-serif" font-weight="bold" font-size="29"><text x="294" y="227" transform="rotate(-7 294 227)">아</text></g>
+<g stroke="#2f5260" stroke-width="4" fill="none" stroke-linecap="round"><path d="M306 83l8-13m7 28 16-9M383 38q8-7 14 2 5-11 12-10"/></g>
+<g fill="#f6a237"><path d="M141 118l5 13 12 4-12 5-5 12-5-12-12-5 12-4Z"/><path d="M282 32l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
+<use href="#flower" x="118" y="268"/><use href="#flower" x="401" y="272"/><use href="#flower" x="458" y="287"/>
+<path d="M81 287l-5-8m15 5 4-11m334-3-2-10m10 7 6-10m60 23-6-13m15 10 8-12" stroke="#b4da94" stroke-linecap="round" stroke-width="5"/>
+</svg>

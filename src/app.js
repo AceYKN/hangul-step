@@ -1,0 +1,241 @@
+const $=s=>document.querySelector(s),main=$('main'),key='hangul-step.v1'
+let persistent=true,state=emptyState()
+try{state=restore(localStorage.getItem(key))}catch{persistent=false}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}
+  if(!persistent)$('#notice').textContent='当前浏览器无法保存进度，关闭页面后记录可能丢失。'
+}
+const glyphs={
+ arrow:'M5 12h14m-6-6 6 6-6 6',left:'M19 12H5m6-6-6 6 6 6',next:'m9 6 6 6-6 6',
+ lock:'M6 10h12v10H6zm2 0V7a4 4 0 0 1 8 0v3m-4 4v2',
+ check:'m4 13 5 5L20 6',sound:'M3 9h4l5-4v14l-5-4H3zm13-1q4 4 0 8m3-11q7 7 0 14',
+ book:'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zm9 1v14',
+ lab:'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6',
+ review:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
+ star:'M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2Z',
+ route:'M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 5h7a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h7'
+}
+const icon=name=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[name]+'"/></svg>'
+const ko=x=>'<span lang="ko">'+x+'</span>'
+const mark=t=>t.replace(/[가-힣ㄱ-ㅣ]+/g,ko)
+const num=n=>String(n).padStart(2,'0')
+const link=(url,label,cls='')=>'<a class="'+cls+'" href="#'+url+'">'+label+'</a>'
+const button=(act,label,cls='',opt='')=>'<button class="'+cls+'" data-act="'+act+'" '+opt+'>'+label+'</button>'
+const audio=(s,slow=false)=>button('play',icon('sound')+(slow?'慢速':''),slow?'slow':'sound','data-word="'+s+'" aria-label="'+(slow?'慢速':'朗读')+s+'"')
+let japanese=true
+try{japanese=localStorage.getItem('hangul-step.ja')!=='off'}catch{}
+const toggle=()=>button('ja',japanese?'收起日语对照':'展开日语对照','text','aria-expanded="'+japanese+'"')
+const known=()=>state.records.length
+const target=()=>Math.min(known(),course.length-1)
+const dates=r=>r.round===3?'三轮复习已通过':new Date(r.due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 复习'
+const stages=[
+ ['起步','认字与拼读','14 课试读 · 从读写到判断句'],
+ ['入门','发音与听写','补齐其余字母、收音与常用音变'],
+ ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
+ ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
+ ['3 级','复述与转述','听访谈，转述观点，补写短文'],
+ ['4 级','读图与说明','比较趋势，把事实与推断分开'],
+ ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
+ ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,14,'说出完整的句子']]
+function header(page){
+  const count=due(state,Date.now()).length+state.mistakes.length
+  $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
+  $('#progress').innerHTML='<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
+}
+function home(){
+  const i=target(),l=course[i],done=known()===course.length
+  return `<section class="hero"><div><div class="eyebrow"><b></b> 零基础试读 &nbsp; / &nbsp; 日韩对照</div>
+  <h1>${done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
+  <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
+  ${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}</div>${$('#art').innerHTML}</section>
+  <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 4 个单元 · 14 课</small></div>
+  ${groups.map(([start,end,name],g)=>`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
+  ${course.slice(start,end).map((lesson,j)=>{
+    const n=start+j,locked=n>known(),passed=n<known()
+    const content=`<span class="tile t${g}">${ko(lesson.word[0])}</span><div><small>第 ${num(n+1)} 课</small><h3>${lesson.title}</h3></div><span class="sample">${ko(lesson.word)}</span>${locked?icon('lock'):passed?icon('check'):'<strong>学习'+icon('next')+'</strong>'}`
+    return locked?'<div class="row locked" aria-label="完成前课后开放">'+content+'</div>':link('learn/'+n,content,'row '+(passed?'passed':'now'))
+  }).join('')}</details>`).join('')}
+  <small>逐课开放，完成本课练习后即可学习下一课。</small></section>
+  <aside><div class="line"><h2>随课词卡</h2>${link('lab','试试拼读 '+icon('next'),'text')}</div>
+  <article class="card word"><div class="line"><small>第 ${num(i+1)} 课</small>${audio(l.word)}</div>
+  <div class="big">${ko(l.word)}</div><strong>${l.meaning}</strong>${japanese?'<div lang="ja">'+l.ja+'</div>':''}${toggle()}
+  <div class="split">${[...l.word].map(s=>'<div>'+ko(s)+'<small>'+ko(parts(s).split('').join(' + '))+'</small></div>').join('')}</div></article>
+  ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题</small></div>'+icon('next'),'card shortcut')}</aside></div>`
+}
+function pathPage(){
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
+ <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?'规划中':(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
+ <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿，再和日语比较。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
+ <p>朗读由设备的韩语合成语音提供。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
+ <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
+}
+let current,typed='',solved=false,missed=false,lab
+function enter(i,step){
+  if(i===known()){state.step=step;save()}
+  renderLesson(i,step)
+}
+function frame(i,step,body){
+  const l=course[i],len=l.steps.length+4
+  return `<section class="narrow"><div class="line">${link('home',icon('left')+' 课表','text')}<small>第 ${num(i+1)} 课　${l.title}</small><small>${step+1} / ${len}</small></div>
+  <div class="meter">${Array.from({length:len},(_,n)=>'<i class="'+(n<=step?'filled':'')+'"></i>').join('')}</div>${body}</section>`
+}
+function renderLesson(i,step){
+  const l=course[i],n=l.steps.length
+  current={i,step}
+  if(step>n){quiz(i,step-n-1,'learn',step);return}
+  const compare=step===n,[word,title,body]=compare?[l.word,'和日语对照',l.compare]:l.steps[step]
+  display(frame(i,step,`<article class="card pad">
+  <p class="eyebrow">${compare?'日韩对照':step===0?'整词示范 · '+l.meaning:'拆开来看'}</p>
+  <div class="board"><div class="big">${ko(word)}</div>
+  ${compare?(japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+l.meaning+'</strong>'):step===0?'<strong>'+l.meaning+'</strong>':'<div class="pieces">'+[...word].filter(x=>/[가-힣]/.test(x)).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>'}
+  <div class="listen">${audio(word)}${audio(word,true)}</div></div>
+  <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():''}
+  ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
+  </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
+  ${button('next',(compare?'开始练习':step===n-1?'看看日语对照':'下一步')+icon('arrow'),'primary')}</div>`))
+}
+function quiz(i,q,mode,step=0){
+  current={i,q,mode,step}
+  typed='';solved=false;missed=false
+  const item=question(i,q),opts=item.choices?.slice()
+  if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+  const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
+   `<p>按每格的发音顺序选字母。开头无声也要写圆圈。可以重复选，不用输入标点。</p>
+   <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
+   <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
+  const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':'错题重练'}</p>
+   <h2>${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
+   <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
+   ${button('recap','重看讲解','back')}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>`
+  display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
+}
+function grade(b){
+  const {i,q,mode}=current,item=question(i,q),id=i+':'+q
+  if(!item.choices&&!typed){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
+  const choice=item.choices?.[+b.dataset.index]
+  const right=choice?choice[0]===item.answer:typed===spell(item.answer)
+  let feedback=choice?.[1]||item.hint||'回想本课的字母位置和发音顺序，或点下方重看讲解。'
+  if(!right){
+    if(!choice){
+      const wanted=spell(item.answer)
+      let k=0
+      while(k<typed.length&&typed[k]===wanted[k])k++
+      feedback=(typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。')+feedback
+    }else b.classList.add('wrong')
+    missed=true
+    if(!state.mistakes.includes(id))state.mistakes.push(id)
+    if(mode==='due')recordReview(state,i,false,Date.now())
+  }else{
+    solved=true
+    if(mode==='due'&&!missed)recordReview(state,i,true,Date.now())
+    if(mode==='mistake'&&!missed)state.mistakes=state.mistakes.filter(v=>v!==id)
+    if(choice)b.classList.add('right')
+    document.querySelectorAll('.choices button').forEach(x=>x.disabled=true)
+    $('[data-act="advance"]').hidden=false
+    $('[data-act="recap"]').hidden=true
+    feedback=item.why+(missed?' 这题已留在错题本，稍后再独立完成一次。':'')
+  }
+  save();header(mode==='learn'?'home':'review')
+  const box=$('#feedback')
+  box.className=right?'good':'bad'
+  box.innerHTML='<strong>'+(right?'答对了':'再试一次')+'</strong><p>'+mark(feedback)+'</p>'+(!choice&&right?audio(item.answer):'')
+}
+function completed(i){
+ finish(state,i,Date.now());save();header('home')
+ display(`<section class="narrow card pad"><p class="eyebrow">第 ${num(i+1)} 课 · 已完成</p><h1>${ko(course[i].word)} · ${course[i].meaning}</h1>
+ <p>合上讲解，试着用自己的话解释每个字母在哪里、为什么这样读。</p><p class="tip">${dates(state.records[i])}　·　复习进度 ${state.records[i].round} / 3</p>
+ <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
+}
+function review(){
+ const ready=due(state,Date.now())
+ const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
+ return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错会回到第一轮，次日再试。错题需在这里一次答对才会移出。</p>
+ <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
+ <h2>错题本 · ${state.mistakes.length}</h2><div class="card">${state.mistakes.map(k=>{const [i,q]=k.split(':').map(Number);return row('mistake/'+i+'/'+q,i,mark(question(i,q).prompt))}).join('')||'<p class="empty">做错的题会收在这里，方便再练一次。</p>'}</div>
+ ${known()?'<h2>复习记录</h2><div class="card">'+state.records.map((r,i)=>'<div class="row"><strong>第 '+num(i+1)+' 课</strong><small>'+dates(r)+'</small><span>'+r.round+' / 3</span></div>').join('')+'</div>':''}</section>`
+}
+function labPage(){
+ const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
+ const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...['ㄴ','ㅁ','ㅇ'].slice(0,Math.max(0,known()-8))]]
+ return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
+ <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
+ ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
+ <p class="tip">${lab[0]==='ㅇ'?'开头的圆圈不发音。':lab[0]==='ㄴ'?'舌尖抵住上牙龈起音。':'先轻闭双唇起音。'}${'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+}
+let speechToken=0
+function stopSound(){
+ speechToken++
+ if('speechSynthesis' in window)window.speechSynthesis.cancel()
+ $('#notice').textContent=persistent?'':'当前浏览器无法保存进度。'
+}
+function speak(word,slow){
+ stopSound()
+ const token=speechToken
+ const fail=()=>{if(token===speechToken)$('#notice').textContent='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'}
+ try{
+   const syn=window.speechSynthesis
+   const voices=syn.getVoices(),koVoice=voices.find(v=>/^ko($|[-_])/i.test(v.lang))
+   if(voices.length&&!koVoice)return fail()
+   const u=new SpeechSynthesisUtterance(word)
+   u.lang='ko-KR';if(koVoice)u.voice=koVoice
+   u.rate=slow?.65:.9
+   u.onerror=fail
+   let started=false
+   u.onstart=()=>{started=true}
+   syn.speak(u)
+   setTimeout(()=>{if(!started)fail()},4000)
+ }catch{fail()}
+}
+function display(html,move=true){
+ stopSound()
+ main.innerHTML=html
+ if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function route(){
+ const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
+ current=null
+ const okay=Number.isInteger(i)&&i>=0&&i<=target()
+ header(p==='lab'||p==='path'?p:['review','mistake','due'].includes(p)?'review':'home')
+ if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
+ if(p==='lab'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
+ if(p==='path')return display(pathPage())
+ if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
+ if(p==='due'&&okay&&due(state,Date.now()).includes(i))return quiz(i,state.records[i].round+3,'due')
+ if(['review','mistake','due'].includes(p))return display(review())
+ display(home())
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]')
+ if(!b||b.disabled)return
+ const {act,word,slot,key:k}=b.dataset
+ if(act==='ja'){
+   japanese=!japanese
+   try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
+   if(current)renderLesson(current.i,current.step)
+   else display(home(),false)
+   return
+ }
+ if(act==='play')return speak(word,b.classList.contains('slow'))
+ if(act==='part'){lab[+slot]=k;display(labPage(),false);main.querySelector('[data-slot="'+slot+'"][aria-pressed="true"]').focus({preventScroll:true});return}
+ if(!current)return
+ const {i,q,step,mode}=current
+ if(act==='prev')return enter(i,step-1)
+ if(act==='next')return enter(i,step+1)
+ if(act==='recap'){
+   if(mode==='learn')return enter(i,0)
+   location.hash='learn/'+i;return
+ }
+ if(act==='advance'&&solved){
+   if(mode!=='learn'){location.hash='review';return}
+   return q===2?completed(i):enter(i,step+1)
+ }
+ if(solved)return
+ if(act==='choose'||act==='submit')return grade(b)
+ if(act==='key'||act==='undo'){
+   typed=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,24)
+   $('#input').textContent=typed.split('').join(' ')
+ }
+})
+window.addEventListener('hashchange',route)
+save();route()
