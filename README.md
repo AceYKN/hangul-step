@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 53 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌，走进兔子开的食品店，帮它把写乱的标签放回原位。从一碗汤和一碗米饭，练会在不同位置把声音收住。每课两道判断、一道自主拼写和三道分期复习，共 318 道常规任务；另有 106 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 56 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌，走进兔子开的食品店，帮它把写乱的标签放回原位。先借汤和米饭练收音，再用时间卡、字母名和衣架上的牌子分清收尾的动作与写法。每课两道判断、一道自主拼写和三道分期复习，共 336 道常规任务；另有 112 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -31,7 +31,7 @@ python3 -m http.server 8000
 ## 第 16–20 课与复习数据来源
 
 - [标准发音法第 5、13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)：复合元音与连读。词例 [왕](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66307)、[아니요](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17189)，并核对国语院的 [아니에요](https://m.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330130) 与 [뭐예요](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=6414&mn_id=) 说明。
-- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。53 课之后的内容仍按规格建设。
+- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。56 课之后的内容仍按规格建设。
 
 ## 第 21–23 课图卡
 
@@ -88,5 +88,12 @@ python3 -m http.server 8000
 
 - 先练同一个位置的两种收尾。**舌头后部**：给 구 添上鼻音，读练习音 궁，再把底下换成 ㄱ，读出[汤 국](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=36778)。**双唇**：从 바 到练习音 밤，最后把 ㅁ 换成 ㅂ，读出[米饭 밥](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=62683&nation=eng&nationCode=6)。练习音只借拼法和动作，不要求记其他词义。
 - 换到[米糕 떡](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=20199)，先盖住上半格。它的收音和哪一张牌相同？再按题目要求只换一处。每课的第一次拼写和纠错后的第一道新题都要自己拼一格没示范过的练习音，不靠认出图片过关。
-- 新学的 ㄱ、ㅂ 收音只练单独读到停顿，不接句尾或请求。发音参看[国立国语院《标准发音法》第 8 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[韩语收尾动作研究，第 65 页](https://linguistics.northwestern.edu/documents/dissertations/2016-04-28_Kyounghee_Lee_PhD_Dissertation_Revised_2.pdf#page=65)。七类收音指读音，不是七种写法。现在练过六类，舌尖挡住就停的那一类和其他写法、后接音变会分开练习。
+- 新学的 ㄱ、ㅂ 收音只练单独读到停顿，不接句尾或请求。发音参看[国立国语院《标准发音法》第 8 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[韩语收尾动作研究，第 65 页](https://linguistics.northwestern.edu/documents/dissertations/2016-04-28_Kyounghee_Lee_PhD_Dissertation_Revised_2.pdf#page=65)。七类收音指读音，不是七种写法。到第 53 课练过六类，先不接后面的音。
 - 点击发音只请求设备合成示范；未做真人录音听辨、口语或考试验收。三张图卡为自制。
+
+## 第 54–56 课：同一个收尾，底下写什么？
+
+- [곧](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=26802&nation=eng) 只取时间义“不久”。固定 고，把练习音 곤、골 和这个词分开念。三个收音都用舌尖，但要分别看鼻音、舌侧的气流和挡住就停的动作。参看[国语院对舌尖收尾的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=90&pageIndex=1&qna_seq=329190)。
+- [디귿](https://krdict.korean.go.kr/eng/dicSearch/wordLinkViewPopup?ParaWordNo=69076&nation=eng&nationCode=6) 是字母名。先看第一个 ㄷ 和最后一个 ㄷ 的位置，再把第二格的上半部保留，比较七种收尾。字母名在元音开头的助词前有[第 16 条规定的特殊读法](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=321718&searchCondition=&searchKeyword=)，这里单独念完就停，不接助词。
+- [衣服 옷](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=30159) 单独念作 [옫]。只引入这一种新的收音写法 ㅅ。请把底下的字母指给同伴看，再分别用手势示意：哪一个是雨伞一词中让气擦过的开头，哪一个是这次要停住的收音？换元音后，再试着按原标签的写法拼一个练习音。参看[国语院对第 8、9 条的说明及举例](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=318280)。
+- 目前学过七类词末收音、八种对应写法。拼读台按学完的课逐一开放，另有一个“无”键。其他写法和后接条件分开教。三张词卡自制；键盘检查文字，不用设备合成音替代真人听辨、口语或 TOPIK 评估。
