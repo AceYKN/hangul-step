@@ -507,7 +507,13 @@ assert.ok(!due(s,day(30)).includes(0))
 // input with a minimal document adapter. Layout is checked on the deployed page.
 const controls={},events={},store={}
 const node=()=>({innerHTML:'',textContent:'',focus(){},classList:{add(){},contains(){return false}}})
-const document={querySelector:s=>controls[s]??=node(),querySelectorAll:()=>[],addEventListener:(e,f)=>events[e]=f}
+// Model the transient spelling message as a removable child of the feedback box.
+const position=()=>{
+ const box=controls['#feedback']
+ const part=box?.innerHTML.match(/<span data-position>[^<]+<\/span>/)?.[0]
+ return part?{remove(){box.innerHTML=box.innerHTML.replace(part,'')}}:null
+}
+const document={querySelector:s=>s==='#feedback [data-position]'?position():controls[s]??=node(),querySelectorAll:()=>[],addEventListener:(e,f)=>events[e]=f}
 const location={hash:'#learn/13'}
 document.fire=e=>events.click(e)
 const test={document,location,window:{addEventListener(){},scrollTo(){}},localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},assert}
@@ -706,8 +712,28 @@ assert.ok(!solved&&state.mistakes.includes('58:3'))
 assert.ok($('#feedback').innerHTML.includes('第 6 个字母'))
 assert.ok($('#feedback').innerHTML.includes('两笔'))
 assert.equal(light.due,0)
-click('undo');click('key',{key:'ㅅ'});click('submit')
+const failedLight=JSON.stringify(state)
+click('undo')
+assert.ok(!$('#feedback').innerHTML.includes('第 6 个字母'))
+assert.ok($('#feedback').innerHTML.includes('两笔'))
+click('submit')
+assert.ok($('#feedback').innerHTML.includes('还少了字母'))
+click('key',{key:'ㅅ'})
+assert.ok(!$('#feedback').innerHTML.includes('还少了字母'))
+click('key',{key:'ㅏ'});click('submit')
+assert.ok($('#feedback').innerHTML.includes('末尾多了字母'))
+click('undo')
+assert.ok(!$('#feedback').innerHTML.includes('末尾多了字母'))
+assert.equal(typed,spell('빛, 빗'))
+assert.ok($('#feedback').innerHTML.includes('两笔'))
+assert.equal(JSON.stringify(state),failedLight)
+assert.ok(!solved&&missed&&light.repair===3)
+click('submit')
 assert.ok(solved&&current.extra===6)
+const locked=$('#feedback').innerHTML
+click('undo');click('key',{key:'ㄱ'})
+assert.equal(typed,spell('빛, 빗'))
+assert.equal($('#feedback').innerHTML,locked)
 assert.equal(light.due,0)
 go('extra/58/6')
 for(const k of spell('빛, 빋'))click('key',{key:k})

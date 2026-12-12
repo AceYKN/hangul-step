@@ -190,12 +190,14 @@ function grade(b){
   const choice=item.choices?.[+b.dataset.index]
   const right=choice?choice[0]===item.answer:typed===spell(item.answer)
   let feedback=choice?.[1]||item.hint||'回想本课的字母位置和发音顺序，或点下方重看讲解。'
+  let position=''
   if(!right){
     if(!choice){
       const wanted=spell(item.answer)
       let k=0
       while(k<typed.length&&typed[k]===wanted[k])k++
-      feedback=(typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。')+feedback
+      const note=typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。'
+      position='<span data-position>'+note+'</span>'
     }else b.classList.add('wrong')
     missed=true
     if(!state.mistakes.includes(id))state.mistakes.push(id)
@@ -227,7 +229,7 @@ function grade(b){
   save();header(mode==='learn'?'home':'review')
   const box=$('#feedback')
   box.className=right?'good':'bad'
-  box.innerHTML='<strong>'+(right?'答对了':'再试一次')+'</strong><p>'+markFeedback(feedback)+'</p>'+(!choice&&right?audio(item.answer):'')
+  box.innerHTML='<strong>'+(right?'答对了':'再试一次')+'</strong><p>'+position+markFeedback(feedback)+'</p>'+(!choice&&right?audio(item.answer):'')
 }
 function completed(i){
  finish(state,i,Date.now());save();header('home')
@@ -345,7 +347,11 @@ document.addEventListener('click',e=>{
  if(solved)return
  if(act==='choose'||act==='submit')return grade(b)
  if(act==='key'||act==='undo'){
-   typed=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,24)
+   const next=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,24)
+   if(next===typed)return
+   typed=next
+   // Only the positional note belongs to the previous spelling, not the lesson hint.
+   $('#feedback [data-position]')?.remove()
    $('#input').textContent=typed.split('').join(' ')
  }
 })
