@@ -14,3 +14,4 @@ summary{list-style:none;padding:20px 24px;gap:15px;font-weight:700;font-size:18p
 @media(max-width:540px){.hero{align-items:start;padding:24px 20px 112px;border-radius:20px}.hero>div{max-width:100%}.hero h1{font-size:clamp(22px,6.4vw,29px);margin:10px 0 6px}.hero p{max-width:100%}.hero .primary{margin-top:20px;font-size:14px}.scenery{width:68%;right:-3%}.eyebrow{font-size:12px}.row{padding:15px 12px}.sample{display:none}.unit .row h3{font-size:15px}.stage{padding:16px}.board .big{font-size:44px}.meter{margin:15px 0}.actions .primary{font-size:14px}.line small{font-size:12px}.keys button{padding:7px 10px}.line{flex-wrap:wrap}}
 @media(max-width:365px){nav .icon{display:none}.hero{padding-bottom:100px}.scenery{width:62%}.primary{padding:11px 12px}.row{gap:8px}summary{gap:7px;font-size:15px}.prose{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.pieces span{display:inline-block;max-width:100%}

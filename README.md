@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 20 课，从 아이 的两个音节到能够问「뭐예요?」、用简短的礼貌句回答。每课两道判断、一道自主拼写和三道分期复习，共 120 道常规任务；另有 40 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 23 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再在图卡上拼出猫、羊、篮子等名称。每课两道判断、一道自主拼写和三道分期复习，共 138 道常规任务；另有 46 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -31,4 +31,10 @@ python3 -m http.server 8000
 ## 第 16–20 课与复习数据来源
 
 - [标准发音法第 5、13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)：复合元音与连读。词例 [왕](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66307)、[아니요](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17189)，并核对国语院的 [아니에요](https://m.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330130) 与 [뭐예요](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=6414&mn_id=) 说明。
-- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。20 课之后的内容仍按规格建设。
+- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。23 课之后的内容仍按规格建设。
+
+## 第 21–23 课图卡
+
+- 第 21 课先用旧词复盘前 20 课，再区分叫声和动物名。第 22、23 课只学新字母作开头时的拼法，不提前开放新收音。图卡和练习为本课自制，单格练习音不要求记词义。
+- [标准发音法第 2、5 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[国立国语院的发音部位说明](https://kli.korean.go.kr/term/trgtWord/indexTrgtWord.do?trgtWordNo=2215915)用于核对元音、辅音分类与舌唇动作。口型文字和设备朗读只供练习。
+- 《韩国语基础词典》词义：[야옹](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=14289)、[양](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=14318)、[고기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31685)、[고양이](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=18779)、[바나나](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31451)。篮子的用法可对照 [장바구니 释义里的 바구니](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73700)，只参考语境，不套用复合词的读音。

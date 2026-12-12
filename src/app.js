@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,course.length,'从猜测到问答']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,course.length,'图卡里的新字母']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -81,6 +81,22 @@ function frame(i,step,body){
   return `<section class="narrow"><div class="line">${link('home',icon('left')+' 课表','text')}<small>第 ${num(i+1)} 课　${l.title}</small><small>${step+1} / ${len}</small></div>
   <div class="meter">${Array.from({length:len},(_,n)=>'<i class="'+(n<=step?'filled':'')+'"></i>').join('')}</div>${body}</section>`
 }
+// 图卡只在讲解里出现。替代文字描述画面，不写待拼的韩文答案。
+const catFace='<path fill="#ffca80" d="M26 30 25 6l21 12q9-2 19 0L86 6l-1 24q16 36-29 36T26 30Z"/><path d="M38 38q4-5 8 0m20 0q4-5 8 0M52 43h8l-4 3zM31 47l-13-2m14 7-12 3m60-8 13-2m-14 7 12 3" fill="#244d44"/>'
+const cards={
+ '야옹':['小猫张口叫了一声',catFace+'<ellipse cx="56" cy="53" rx="5" ry="7" fill="#ed9583"/><path d="M93 26l9-4m-7 11h11M18 26l-8-4m6 11H6"/>'],
+ '고양이':['一只橘色小猫',catFace+'<path d="M56 46q-2 9-10 4m10-4q2 9 10 4"/>'],
+ '양':['一只卷毛绵羊','<path fill="#fffdf7" d="M18 42q-12-17 4-23 4-14 17-8 13-14 25 0 15-6 20 9 21 6 9 25-2 15-18 12-9 13-22 4-12 9-22-2-14 3-13-17Z"/><path fill="#665544" d="M31 37q-6-15 14-6 10-7 21 0 20-9 15 6l-10 4q0 20-15 20T41 41Z"/><path stroke="#fffdf7" d="M50 39v2m12-2v2m-9 8 3 2 3-2"/>'],
+ '고기':['盘里的一块肉','<ellipse fill="#fffdf7" cx="56" cy="42" rx="49" ry="22"/><path fill="#f39e83" d="M19 36C19 2 66 7 80 25S85 57 70 53 19 62 19 36Z"/><ellipse cx="44" cy="29" rx="12" ry="9" fill="#ffe9c6"/><path d="m65 30 9 9m-6-2-5 6"/>'],
+ '바구니':['一只带弧形提手的篮子','<path stroke-width="6" d="M27 37C27-4 85-4 85 37"/><path fill="#ffc77c" d="M15 32h82L86 64H26Z"/><path d="M24 44h64M28 54h56M41 36l3 25m12-25v25m15-25-3 25"/><rect fill="#ffe8b9" x="12" y="28" width="88" height="8" rx="4"/>'],
+ '바나나':['一根弯弯的黄香蕉','<path fill="#ffe078" d="M15 42Q71 61 81 10l9-2C99 47 54 83 14 50Z"/><path d="M24 48q43 15 61-28m-6-9 12-4M11 45l6 6"/>']
+}
+function picture(word){
+ const card=cards[word]
+ if(!card)return ''
+ const [alt,art]=card
+ return '<svg role="img" aria-label="'+alt+'" viewBox="0 0 112 72" width="112" height="72" fill="none" stroke="#244d44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>'+alt+'</title>'+art+'</svg>'
+}
 function renderLesson(i,step){
   const l=course[i],n=l.steps.length
   current={i,step}
@@ -90,7 +106,7 @@ function renderLesson(i,step){
   const caption=meaning||'练习音 · 不用记词义'
   display(frame(i,step,`<article class="card pad">
   <p class="eyebrow">${compare?(japanese?'日韩对照':'中文回顾'):step===0?(word===l.word?'先听示范':'先听这一步'):'拆开来看'}</p>
-  <div class="board"><div class="big">${ko(word)}</div>
+  <div class="board">${compare?'':picture(word)}<div class="big">${ko(word)}</div>
   ${compare&&japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+caption+'</strong>'}
   ${!compare&&step?'<div class="pieces">'+writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>':''}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
@@ -178,13 +194,17 @@ function review(){
  <h2>错题本 · ${state.mistakes.length}</h2><div class="card">${state.mistakes.map(k=>{const [i,q]=k.split(':').map(Number);return row('mistake/'+i+'/'+q,i,mark(question(i,q).prompt))}).join('')||'<p class="empty">做错的题会收在这里，方便再练一次。</p>'}</div>
  ${known()?'<h2>复习记录</h2><div class="card">'+state.records.map((r,i)=>'<div class="row"><strong>第 '+num(i+1)+' 课</strong><small>'+dates(r)+'</small><span>'+r.round+' / 3</span></div>').join('')+'</div>':''}</section>`
 }
+const onsetTips={
+ 'ㅇ':'开头的圆圈不发音。','ㄴ':'舌尖抵住上牙龈起音。','ㅁ':'轻合双唇，先哼鼻音再放开。',
+ 'ㄱ':'舌头后部短暂挡气，放开就接元音。','ㅂ':'双唇短暂挡气，不哼鼻音，放开就接元音。'
+}
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)],s=joinBlock(...lab)
  const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...['ㄴ','ㅁ','ㅇ'].slice(0,Math.max(0,known()-8))]]
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
- <p class="tip">${lab[0]==='ㅇ'?'开头的圆圈不发音。':lab[0]==='ㄴ'?'舌尖抵住上牙龈起音。':'先轻闭双唇起音。'}${'ㅘㅝ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+ <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
 let speechToken=0
 function stopSound(){
