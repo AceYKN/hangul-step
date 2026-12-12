@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
@@ -62,7 +62,8 @@ function validate(book,notes){
      ['코코아','k-aspirated'],['커피','p-aspirated'],['토스트','t-aspirated'],['홍차','h-start'],
      ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon'],
      ['이야기','yae-story'],['얘기','yae-story'],['돼지','wae-pig'],['의자','ui-chair'],
-     ['토끼','kk-rabbit'],['딸기','tt-berry'],['빵','pp-bread'],['쌀','ss-rice']]){
+     ['토끼','kk-rabbit'],['딸기','tt-berry'],['빵','pp-bread'],['쌀','ss-rice'],
+     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){
@@ -121,4 +122,10 @@ assert.throws(()=>validate(course,withHint(guides[42].variants[0][1],42)),/repea
 assert.throws(()=>validate(course,withHint('밖',46)),/untaught final in 밖/)
 assert.throws(()=>validate(course,withHint('쌀',45)),/untaught letter ㅆ/)
 assert.throws(()=>validate(course,withHint(guides[46].variants[1][1],46)),/repeated or exposed answer/)
+// Knowing every onset and vowel does not imply knowing these words or finals.
+assert.throws(()=>validate(course,withHint('찌개',46)),/untaught letter ㅉ/)
+assert.throws(()=>validate(course,withHint('치즈',47)),/untaught form 치즈/)
+assert.throws(()=>validate(course,withHint('지우개',48)),/untaught form 지우개/)
+assert.throws(()=>validate(course,withHint('직',49)),/untaught final in 직/)
+assert.throws(()=>validate(course,withHint(guides[49].variants[0][1],49)),/repeated or exposed answer/)
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

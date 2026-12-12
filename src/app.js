@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,course.length,'兔子的食品店']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,course.length,'帮店主分标签']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -90,6 +90,9 @@ const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fi
 const pigArt='<path d="M88 29q7-12 14-6 5 5-1 8-6 2-5-4 2-9 12-10"/><path fill="#f9a69c" d="M26 20Q42 8 69 13Q99 17 92 44L87 62H77L75 53H54L51 63H41L38 52Q28 49 26 36Z"/><path fill="#ffbeb4" d="M14 26 15 6Q26 8 33 16Q40 15 45 17Q51 8 61 8L60 29Q68 58 33 57Q8 57 14 26Z"/><ellipse fill="#ff918c" cx="32" cy="43" rx="15" ry="9"/><path stroke-width="4" d="M21 31h.2M45 31h.2M26 42v2M38 42v2"/><path d="M42 56h10M76 56h12"/>'
 const chairArt='<path fill="#ca8a5c" d="M41 36 38 5H30L34 63H40V43H74V63H80L84 5H76L73 36Z"/><path fill="#ffca84" d="M30 7Q56-1 84 7L83 21Q56 17 31 21Z"/><path fill="#f5ba73" d="M27 44H35L32 68H25ZM77 44H85L88 68H80Z"/><path fill="#88c6e8" d="M34 31H79L89 41Q93 48 86 48H26Q18 48 24 41Z"/><path d="M24 42Q56 39 89 42"/>'
 const cards={
+ '찌개':['双耳小锅里有豆腐和蔬菜，上面冒着热气','<path d="M37 16c-7-6 5-6 0-12M55 14c-7-5 4-6 0-11M73 16c-7-6 5-6 0-12" stroke="#639187"/><path fill="#bc7350" d="M17 32H6q-4 10 12 12M93 32h13q4 10-13 12"/><path fill="#985b49" d="M16 33q2 23 16 31 24 7 48 0 13-9 16-31Z"/><path d="M26 47q30 13 60 0" stroke="#f1bc74"/><ellipse cx="56" cy="33" rx="41" ry="14" fill="#f6b879"/><ellipse cx="56" cy="34" rx="35" ry="10" fill="#e46c43"/><path fill="#fff4ce" d="m32 32 6-9 16 4-6 10Zm29 6 5-10 14 4-5 9Z"/><path stroke="#537f4a" stroke-width="4" d="m54 38 3-4m2-7 5-5m-31 15 6 2"/>'],
+ '치즈':['一块三角形的黄奶酪，侧面有圆孔','<path fill="#f1ae46" d="M13 31 80 7Q101 16 100 34L99 53 80 66 13 54Z"/><path fill="#ffdf72" d="M13 31 80 7Q101 16 100 34L79 42Z"/><path d="M79 42V66"/><g fill="#efad42" stroke="#ac6b28" stroke-width="2"><ellipse cx="72" cy="23" rx="7" ry="4"/><ellipse cx="43" cy="28" rx="4" ry="2.5"/></g><g fill="#d38438" stroke="#ac6b28" stroke-width="2"><circle cx="27" cy="45" r="4"/><circle cx="50" cy="50" r="6"/><circle cx="67" cy="51" r="3"/><ellipse cx="90" cy="49" rx="4" ry="6"/></g>'],
+ '지우개':['一块套着蓝色纸套的白橡皮擦，旁边有铅笔','<path fill="#e5e8ec" d="M12 39 56 8Q59 6 63 7L91 15 92 27 46 59 14 51Z"/><path fill="#fffcf2" d="M12 39 56 8Q59 6 63 7L91 15 45 46Z"/><path d="M45 46 46 59"/><path fill="#73b6dc" d="M29 26 49 13 82 21 83 34 62 49 61 34Z"/><path d="M61 34 82 21M44 22l15 4" stroke="#244d44"/><path fill="#ffd072" d="M60 67 68 56 99 37 105 45 74 65Z"/><path fill="#fff8df" d="M60 67 68 56 74 65Z"/><path d="m60 67 5-3M93 41l6 8"/>'],
  '토끼':['一只白兔，竖着两只长耳朵，鼻子两边有胡须','<path fill="#fffdf8" d="M38 30C12-4 42-9 49 26Q56 24 63 26C71-9 101-4 74 30Q91 36 87 51Q82 67 56 67Q30 67 25 51Q21 36 38 30Z"/><path stroke="#f7afaa" stroke-width="5" d="M41 24 35 11M71 24 77 11"/><path stroke-width="4" d="M42 42v2M70 42v2"/><path fill="#f4a39c" d="M52 46H60L56 50Z"/><path d="M56 50Q52 56 48 52M56 50Q60 56 64 52M34 49l-17-3M33 54l-15 4M78 49l17-3M79 54l15 4"/>'],
  '딸기':['一颗红草莓，绿色叶片下是带小点的果肉','<path fill="#ec675f" d="M26 35Q22 14 44 16L56 18 68 16Q90 14 86 35C81 51 64 67 56 67S31 51 26 35Z"/><path fill="#8ec678" d="M36 8Q47 5 54 15L53 4H59L58 15Q65 5 76 8L68 17Q77 17 80 25Q65 26 61 22L56 30 51 22Q43 27 32 25Q36 18 44 17Z"/><path stroke="#ffdf9b" stroke-width="3.5" d="M36 33v1M48 32v1M64 32v1M76 33v1M42 42v1M56 40v1M70 42v1M50 51v1M62 51v1M56 59v1"/>'],
  '빵':['金黄色的圆面包，顶部有三道切口','<path fill="#e6a14d" d="M10 43Q11 9 56 9Q101 9 102 43Q104 63 56 63Q8 63 10 43Z"/><path fill="#ffcb7a" d="M10 42Q13 9 56 9Q99 9 102 42Q87 54 56 54Q25 54 10 42Z"/><path fill="#fff2bd" d="M44 10Q27 20 29 36Q39 20 51 9ZM63 9Q46 19 48 35Q58 18 70 10ZM81 14Q67 21 68 37Q77 23 88 19Z"/><path stroke="#b27736" stroke-width="3" d="M24 40h1M38 37h1M64 45h1M83 32h1M88 40h1M51 43h1"/>'],
@@ -234,6 +237,7 @@ function review(){
  ${known()?'<h2>复习记录</h2><div class="card">'+state.records.map((r,i)=>'<div class="row"><strong>第 '+num(i+1)+' 课</strong><small>'+dates(r)+'</small><span>'+r.round+' / 3</span></div>').join('')+'</div>':''}</section>`
 }
 const onsetTips={
+ 'ㅉ':'舌头前部先挡气，起音稍紧，放开时让气擦过窄缝，不特意送气。',
  'ㄲ':'舌头后部挡气，起音稍紧，放开一次就接元音。','ㄸ':'舌尖在上牙龈处挡气，起音稍紧，放开就接元音。',
  'ㅃ':'合上双唇，起音稍紧，放开一次就接元音。','ㅆ':'舌尖留缝让气擦过，起音稍紧，不堵住气。',
  'ㅇ':'开头的圆圈不发音。','ㄴ':'舌尖抵住上牙龈起音。','ㅁ':'轻合双唇，先哼鼻音再放开。',
