@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,course.length,'写成双份，怎么收尾？']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,course.length,'一张特别的字母名片']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -90,6 +90,7 @@ const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fi
 const pigArt='<path d="M88 29q7-12 14-6 5 5-1 8-6 2-5-4 2-9 12-10"/><path fill="#f9a69c" d="M26 20Q42 8 69 13Q99 17 92 44L87 62H77L75 53H54L51 63H41L38 52Q28 49 26 36Z"/><path fill="#ffbeb4" d="M14 26 15 6Q26 8 33 16Q40 15 45 17Q51 8 61 8L60 29Q68 58 33 57Q8 57 14 26Z"/><ellipse fill="#ff918c" cx="32" cy="43" rx="15" ry="9"/><path stroke-width="4" d="M21 31h.2M45 31h.2M26 42v2M38 42v2"/><path d="M42 56h10M76 56h12"/>'
 const chairArt='<path fill="#ca8a5c" d="M41 36 38 5H30L34 63H40V43H74V63H80L84 5H76L73 36Z"/><path fill="#ffca84" d="M30 7Q56-1 84 7L83 21Q56 17 31 21Z"/><path fill="#f5ba73" d="M27 44H35L32 68H25ZM77 44H85L88 68H80Z"/><path fill="#88c6e8" d="M34 31H79L89 41Q93 48 86 48H26Q18 48 24 41Z"/><path d="M24 42Q56 39 89 42"/>'
 const cards={
+ '히읗':['字母名片上画着一个圆圈，上面有一横和更短的一笔','<rect x="32" y="12" width="53" height="53" rx="6" fill="#89b4a7"/><rect x="26" y="6" width="53" height="53" rx="6" fill="#fffdf4"/><path d="M47 15H58M38 23H67" stroke-width="4.5" stroke-linecap="square"/><circle cx="52.5" cy="39" r="10.5" stroke-width="4.5"/>'],
  '빘':['拼写练习卡的下方涂成浅黄色，两顶小帐篷并排放在同一格','<rect x="28" y="7" width="61" height="61" rx="5" fill="#99beb3"/><rect x="23" y="3" width="61" height="61" rx="5" fill="#fffdf5"/><path d="M23 37h61v22q0 5-5 5H28q-5 0-5-5Z" fill="#ffe5a1" stroke="#ad6f26"/><path d="M35 13v16h16V13M35 20h16M67 11v20" stroke-linecap="square" stroke-width="3.2"/><path d="M42 43q0 10-10 15M42 48q3 6 9 10M66 43q0 10-10 15M66 48q3 6 9 10" stroke="#914d22" stroke-width="3.5"/>'],
  '밖':['蓝圈里有一个黄球，小猪站在圈外，鼻子朝着黄球','<circle cx="28" cy="36" r="24" fill="#e5f5ff" stroke="#438ac2" stroke-width="4"/><circle cx="29" cy="37" r="11" fill="#ffcc4b" stroke="#b78723"/><path d="M23 36q1-5 6-5" stroke="#fffbe4" stroke-width="3"/><g transform="translate(54 17) scale(.5)" stroke-width="4.8">'+pigArt+'</g>'],
  '키읔':['字母卡上是个向下折的拐角，中间还有一横','<rect x="32" y="12" width="53" height="53" rx="6" fill="#89b4a7"/><rect x="26" y="6" width="53" height="53" rx="6" fill="#fffdf4"/><path d="M40 20H65V46M40 33H65" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>'],

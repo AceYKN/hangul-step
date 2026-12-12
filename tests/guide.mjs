@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
@@ -53,27 +53,33 @@ function validate(book,notes){
    for(const c of s.match(/[가-힣ㄱ-ㅣ]/gu)||[]){
     const block=parts(c)
     for(const letter of block)valid(allowed.has(letter)&&taught.has(letter),'untaught letter '+letter+' in '+c)
-    if(block.length===3)valid(known.has(finales[block[2]]),'untaught final in '+c)
+    if(block.length===3){
+      // The one letter name does not open a general-purpose ㅎ final.
+      const nameOnly=g.id==='h-name'&&c==='읗'
+      valid(nameOnly||known.has(finales[block[2]]),'untaught final in '+c)
+     }
    }
    // Model only a pause after the three stops or its other taught spellings. A space is not
    // a pause: even a familiar request may require a new pronunciation.
-   if(['k-end','p-end','rice-cake','t-end','d-name','s-as-t','comb','debt','light','field','kh-name','front','outside','ss-drill'].includes(g.id)){
+   if(['k-end','p-end','rice-cake','t-end','d-name','s-as-t','comb','debt','light','field','kh-name','front','outside','ss-drill','h-name'].includes(g.id)){
     // The pronunciation cue must not become a second headword or a spelling key.
     if(s.includes('옫'))valid(g.id==='s-as-t'&&!s.replaceAll('[옫]','').includes('옫'),'unmarked sound cue in '+s)
     if(s.includes('빋'))valid(['comb','debt','light','ss-drill'].includes(g.id)&&!s.replaceAll('[빋]','').includes('빋'),'unmarked sound cue in '+s)
     if(s.includes('받'))valid(g.id==='field'&&!s.replaceAll('[받]','').includes('받'),'unmarked sound cue in '+s)
     if(s.includes('윽'))valid(g.id==='kh-name'&&!s.replaceAll('[키윽]','').includes('윽'),'unmarked sound cue in '+s)
+    if(s.includes('읃'))valid(g.id==='h-name'&&!s.replaceAll('[히읃]','').includes('읃'),'unmarked sound cue in '+s)
     if(s.includes('박'))valid(g.id==='outside'&&!s.replaceAll('[박]','').includes('박'),'unmarked sound cue in '+s)
     if(s.includes('압'))valid(g.id==='front'&&!s.replaceAll('[압]','').includes('압'),'unmarked sound cue in '+s)
     for(const part of s.match(/[가-힣][가-힣\s]*/gu)||[]){
      for(const c of [...part.trim()].slice(0,-1)){
-      valid(!['ㄱ','ㅂ','ㄷ','ㅅ','ㅈ','ㅊ','ㅌ','ㅋ','ㅍ','ㄲ','ㅆ'].includes(parts(c)[2]),'stop not at pause in '+part)
+      valid(!['ㄱ','ㅂ','ㄷ','ㅅ','ㅈ','ㅊ','ㅌ','ㅋ','ㅍ','ㄲ','ㅆ','ㅎ'].includes(parts(c)[2]),'stop not at pause in '+part)
      }
     }
    }
    // A carrier 의 in 의자 and possessive 의 are not interchangeable.
    if(/(?:돼지|고양이|토끼)의/u.test(s))valid(known.has('ui-owner'),'untaught owner marker')
    for(const word of words(s)){
+    if(word.includes('읗'))valid(word==='히읗'&&g.id==='h-name','isolated letter name only: '+word)
     for(const [form,id] of [['예요','copula-open'],['이에요','copula-closed'],['아니요','negative'],['아니에요','negative'],['뭐','what'],['주세요','counter-request'],['보리','r-between'],['차','ch-start'],
      ['코코아','k-aspirated'],['커피','p-aspirated'],['토스트','t-aspirated'],['홍차','h-start'],
      ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon'],
@@ -209,4 +215,11 @@ for(const [i,cue,connected] of [[62,'박',['밖에','밖이','밖도','밖 하�
  for(const sample of ['히읗','값'])assert.throws(()=>validate(course,withHint(sample,i)),/untaught final|untaught letter/)
  for(const [,answer] of guides[i].variants)assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
 }
+// No arbitrary ㅎ-final spelling or linked reading is licensed by this one name.
+assert.throws(()=>validate(course,withHint('히읗',63)),/untaught final/)
+for(const sample of ['놓','좋','하얗'])assert.throws(()=>validate(course,withHint(sample,64)),/untaught final/)
+for(const sample of ['읗','다읗','나히읗'])assert.throws(()=>validate(course,withHint(sample,64)),/isolated letter name only/)
+for(const sample of ['히읗이','히읗만','히읗 아래','히읗 주세요'])assert.throws(()=>validate(course,withHint(sample,64)),/stop not at pause/)
+for(const sample of ['히읃','[읃]','[히읃] 写 히읃'])assert.throws(()=>validate(course,withHint(sample,64)),/unmarked sound cue/)
+for(const [,answer] of guides[64].variants)assert.throws(()=>validate(course,withHint(answer,64)),/repeated or exposed answer/)
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')
