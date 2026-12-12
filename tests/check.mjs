@@ -1,8 +1,10 @@
+import './guide.mjs'
+import './review.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
-const scripts=['course','engine','app'].map(x=>read('src/'+x+'.js')).join('\n')
+const scripts=['course','guide','engine','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
@@ -44,17 +46,32 @@ for(const sample of ['예, 우유예요.', '마음이에요','[마으미에요]'
  assert.ok(notes.includes(sample),sample)
 assert.ok(bridge.steps.every(([word])=>/^[가-힣]+$/.test(word)&&word!=='마으미에요'))
 assert.equal(new Set(bridge.revisit.map(x=>x[1])).size,3)
-const old={records:Array.from({length:14},()=>({round:1,due:4*DAY})),mistakes:['13:2'],step:0}
+const oldDue=new Date(2026,0,5).getTime()
+// Migrate every v1 resume position from before the 16–20 extension. Neither
+// reaching the old course end nor having several errors should clear progress.
+for(let n=0;n<=15;n++){
+ const records=Array.from({length:n},(_,j)=>({round:j%4,due:j%4===3?0:oldDue}))
+ const mistakes=records.flatMap((_,i)=>[0,1,2,3,4,5].map(q=>i+':'+q))
+ const last=n===15?0:course[n].steps.length+3
+ for(let step=0;step<=last;step++){
+  const saved=restore(JSON.stringify({records,mistakes,step}))
+  assert.deepEqual(saved.records.map(({round,due})=>({round,due})),records)
+  assert.deepEqual(saved.mistakes,mistakes)
+  assert.equal(saved.step,step)
+ }
+}
+const old={records:Array.from({length:14},()=>({round:1,due:oldDue})),mistakes:['13:2'],step:0}
 const advanced=restore(JSON.stringify(old))
-assert.deepEqual(advanced,old)
-finish(advanced,14,DAY)
-assert.deepEqual(advanced.records.slice(0,14),old.records)
-assert.deepEqual(due(advanced,2*DAY),[14])
+assert.deepEqual(advanced.records.map(({round,due})=>({round,due})),old.records)
+finish(advanced,14,new Date(2026,0,2).getTime())
+assert.deepEqual(advanced.records.slice(0,14).map(({round,due})=>({round,due})),old.records)
+assert.deepEqual(due(advanced,new Date(2026,0,3).getTime()),[14])
 assert.deepEqual(advanced.mistakes,old.mistakes)
 for(let n=0;n<11172;n++){
  const c=String.fromCharCode(n+0xac00)
  assert.equal(joinBlock(...parts(c)),c)
 }
+const day=n=>new Date(2026,0,1+n).getTime()
 let s=emptyState()
 for(const [i,l] of course.entries()){
  const allowed=letters(i)
@@ -77,22 +94,69 @@ for(const [i,l] of course.entries()){
   }
  }
  finish(s,i+1,0);assert.equal(s.records.length,i)
- finish(s,i,0);assert.equal(s.records.length,i+1)
+ finish(s,i,day(0));assert.equal(s.records.length,i+1)
  assert.equal(restore(JSON.stringify(s)).records.length,i+1)
+}
+// Reach each extra from each failed round, including the courses with
+// multi-sentence answers. A corrected attempt never counts as independent.
+for(const i of course.keys()){
+ for(const round of [0,1,2]){
+  let retry=restore(JSON.stringify(s))
+  retry.records[i].round=round
+  recordReview(retry,i,false,day(1))
+  correctReview(retry,i,3+round)
+  for(const [j,[prompt,answer]] of guides[i].variants.entries()){
+   const q=nextExtra(retry,i)
+   assert.equal(q,6+j)
+   assert.equal(question(i,q).prompt,prompt)
+   assert.equal(question(i,q).hint,guides[i].hints[j])
+   assert.equal(question(i,q).answer,answer)
+   assert.ok([...spell(answer)].every(k=>letters(i).includes(k)))
+   if(j===guides[i].variants.length-1){
+    recordExtra(retry,i,q,true,day(3))
+    assert.equal(retry.records[i].due,day(4))
+    assert.equal(retry.records[i].round,0)
+   }else{
+    recordExtra(retry,i,q,false,day(2))
+    retry=restore(JSON.stringify(retry))
+    assert.ok(retry.mistakes.includes(i+':'+q))
+    assert.ok(!due(retry,day(100)).includes(i))
+    correctReview(retry,i,q)
+    recordExtra(retry,i,q,true,day(2))
+    assert.equal(retry.records[i].due,0)
+   }
+  }
+ }
 }
 assert.equal(restore('{').step,0)
 assert.equal(restore('{"records":[null]}').records.length,0)
-assert.deepEqual(due(s,DAY-1),[])
-assert.equal(due(s,DAY).length,course.length)
-recordReview(s,0,true,DAY)
-assert.equal(s.records[0].due,DAY*4)
-recordReview(s,0,true,DAY*3)
+assert.deepEqual(due(s,day(1)-1),[])
+assert.equal(due(s,day(1)).length,course.length)
+recordReview(s,0,true,day(1))
+assert.equal(s.records[0].due,day(4))
+recordReview(s,0,true,day(3))
 assert.equal(s.records[0].round,1)
-recordReview(s,0,false,DAY*4)
-assert.deepEqual(s.records[0],{round:0,due:DAY*5})
-for(const day of [5,8,15])recordReview(s,0,true,DAY*day)
+recordReview(s,0,false,day(4))
+assert.equal(s.records[0].round,0)
+assert.equal(s.records[0].repair,4)
+assert.equal(s.records[0].due,0)
+s=restore(JSON.stringify(s))
+recordReview(s,0,true,day(5))
+assert.ok(!due(s,day(30)).includes(0))
+assert.equal(nextExtra(s,0),-1)
+correctReview(s,0,3)
+assert.equal(nextExtra(s,0),-1)
+correctReview(s,0,4)
+const first=nextExtra(s,0)
+assert.equal(first,6)
+recordExtra(s,0,first+1,true,day(6))
+assert.equal(s.records[0].due,0)
+recordExtra(s,0,first,true,day(6))
+assert.equal(s.records[0].due,day(7))
+assert.equal(s.records[0].round,0)
+for(const d of [7,10,17])recordReview(s,0,true,day(d))
 assert.equal(s.records[0].round,3)
-assert.ok(!due(s,DAY*30).includes(0))
+assert.ok(!due(s,day(30)).includes(0))
 `,env)
 // Exercise the full lesson sequence, a failed attempt, refresh and keyboard
 // input with a minimal document adapter. Layout is checked on the deployed page.
@@ -162,6 +226,54 @@ click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/0/0';route();click('choose',{index:0})
 assert.equal(state.mistakes.length,course.length-1)
 for(const page of ['home','review','lab','path']){location.hash='#'+page;route();assert.ok(main.innerHTML.length>200)}
+// A failed review isn't a new schedule. Leave, reload, correct, fail a
+// new task, correct it and pass a different one on the first try.
+const go=hash=>{location.hash='#'+hash;route()}
+const answerCurrent=()=>{
+ for(const k of spell(question(current.i,current.q).answer))click('key',{key:k})
+ click('submit')
+}
+const failCurrent=()=>{click('key',{key:'ㅇ'});click('submit');assert.ok(!solved)}
+const reload=()=>{state=restore(localStorage.getItem(key));route()}
+const r0=state.records[0]
+r0.round=1
+schedule(r0,new Date(2000,0,1).getTime())
+go('due/0');assert.equal(current.q,4)
+failCurrent()
+assert.equal(r0.due,0)
+reload();assert.equal(current,null)
+assert.ok(main.innerHTML.includes('待纠正'))
+go('extra/0/6');assert.equal(current,null)
+go('mistake/0/4');answerCurrent()
+assert.equal(current.extra,6)
+assert.equal(state.records[0].due,0)
+assert.equal(state.records[0].repair,null)
+go('review');reload()
+assert.ok(main.innerHTML.includes('href="#extra/0/6"'))
+go('extra/0/6');click('submit')
+assert.equal(nextExtra(state,0),6)
+failCurrent();click('undo');answerCurrent()
+assert.equal(current.extra,7)
+assert.equal(state.records[0].due,0)
+assert.ok(state.mistakes.includes('0:6'))
+go('extra/0/6');assert.equal(current,null)
+go('extra/0/7');reload();answerCurrent()
+assert.equal(state.records[0].round,0)
+assert.equal(state.records[0].dueDate,localDay(Date.now(),1))
+go('extra/0/7');assert.equal(current,null)
+go('mistake/0/6');answerCurrent()
+assert.equal(state.records[0].round,0)
+assert.equal(state.records[0].dueDate,localDay(Date.now(),1))
+assert.ok(!state.mistakes.includes('0:6'))
+// Exhausting the pool must not grant automatic credit or revoke other lessons.
+const exhausted=state.records[0]
+exhausted.attempted=extras(0).map(([,answer])=>spell(answer))
+schedule(exhausted,new Date(2000,0,1).getTime())
+go('due/0');failCurrent();click('undo');answerCurrent()
+go('review');reload()
+assert.ok(main.innerHTML.includes('暂无新题'))
+assert.equal(state.records[0].due,0)
+assert.equal(known(),course.length)
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
 console.log('OK · 20 lessons · 120 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

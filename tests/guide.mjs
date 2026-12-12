@@ -1,0 +1,84 @@
+// Run from the project root: node tests/guide.mjs. No browser or network needed.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+
+const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
+const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue'.split(' ')
+const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end'}
+const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m'}
+const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
+const keys=text=>text.normalize('NFC').replace(/[.,?\s]/g,'')
+function strings(value){
+ if(typeof value==='string')return [value]
+ if(value&&typeof value==='object')return Object.values(value).flatMap(strings)
+ return []
+}
+
+function validate(book,notes){
+ assert.equal(notes.length,book.length,'One guide for every lesson')
+ const previous=new Map(),responses=new Set(),prompts=new Set(),exposed=new Set()
+ // A remedial task can first appear after a later lesson. Check all visible examples,
+ // including distractors and the review queue; punctuation is not a typed skill.
+ for(const [i,g] of notes.entries()){
+  const visible=[book[i],g.check,g.explain,g.listen,g.glossary,g.hints,g.variants.map(v=>v[0])]
+  for(const text of strings(visible))for(const word of words(keys(text)))exposed.add(word)
+ }
+ for(const [i,g] of notes.entries()){
+  const l=book[i],where='Lesson '+(i+1)+' ('+g.id+')'
+  const valid=(ok,rule)=>assert.ok(ok,where+': '+rule)
+  valid(ids[i]===g.id&&l.lessonId===g.id&&l.word===g.word&&!previous.has(g.id),'stable id or headword')
+  valid(Number.isInteger(l.edition)&&l.edition>0,'edition')
+  valid(g.requires.length===new Set(g.requires).size,'duplicate prerequisite')
+  // Strictly earlier is a topological order, so even a two-node cycle cannot pass.
+  const known=new Set([g.id])
+  for(const n of g.requires){
+   valid(Number.isInteger(n)&&n>=1&&n<=i,'missing, circular or future prerequisite')
+   for(const id of previous.get(notes[n-1].id))known.add(id)
+  }
+  valid(g.requires.map(n=>notes[n-1].id).join('|')===l.prerequisites.join('|'),'prerequisite ids')
+  previous.set(g.id,known)
+  valid(g.back.length===l.checks.length+1,'anchor count')
+  for(const step of g.back)valid(Number.isInteger(step)&&step>0&&l.steps[step-1]?.[2]?.trim(),'missing teaching step')
+  valid(g.check?.trim()&&g.explain?.trim()&&g.listen?.trim(),'self-check or demonstration')
+  valid(g.glossary.length&&g.glossary.every(([word,meaning])=>words(word).length&&/[\u4e00-\u9fff]/u.test(meaning)),'glossary')
+  valid(g.variants.length>=2&&g.hints.length===g.variants.length,'variant count')
+  const taught=new Set([...known].map(id=>book[ids.indexOf(id)].add).join(''))
+  const allowed=new Set(letters(i))
+  // Includes options, answer keys, all feedback, hints, Japanese comparisons and glosses.
+  for(const text of strings([l,g])){
+   const s=text.normalize('NFC')
+   valid(!/[\u1100-\u11ff]/u.test(s),'standalone decomposed jamo')
+   for(const c of s.match(/[가-힣ㄱ-ㅣ]/gu)||[]){
+    const block=parts(c)
+    for(const letter of block)valid(allowed.has(letter)&&taught.has(letter),'untaught letter '+letter+' in '+c)
+    if(block.length===3)valid(known.has(finales[block[2]]),'untaught final in '+c)
+   }
+   for(const word of words(s)){
+    for(const [form,id] of [['예요','copula-open'],['이에요','copula-closed'],['아니요','negative'],['아니에요','negative'],['뭐','what']]){
+     if(word.includes(form))valid(known.has(id),'untaught form '+form)
+    }
+    for(let j=1;j<word.length;j++){
+     const last=parts(word[j-1])[2]
+     if(!last||parts(word[j])[0]!=='ㅇ')continue
+     // The sole deliberate wrong suffix in the closed-form choice is not a reading model.
+     if(word==='문예요'&&g.id==='copula-closed'&&l.checks[0].slice(3).includes(text))continue
+     valid(word[j]==='이'&&known.has(beforeI[last]),'untaught transition in '+word)
+    }
+   }
+  }
+  for(const [j,[prompt,answer]] of g.variants.entries()){
+   const body=keys(answer)
+   valid([...body].map(parts).join('').length<=24,'exceeds on-screen keyboard capacity')
+   valid(prompt?.trim()&&g.hints[j]?.trim()&&/^[가-힣]+$/u.test(body),'variant format')
+   valid(!prompts.has(keys(prompt)),'duplicate prompt')
+   valid(![...responses].some(w=>w.includes(body)||body.includes(w))&&![...exposed].some(w=>w.includes(body)),'repeated or exposed answer '+body)
+   prompts.add(keys(prompt))
+   responses.add(body)
+  }
+ }
+ return responses.size
+}
+const total=validate(course,guides)
+console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

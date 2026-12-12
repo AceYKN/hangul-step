@@ -280,6 +280,161 @@ lesson('先听清，再回答','우유예요?','是牛奶吗？','牛乳です�
 ['两人看着门。对方问 문이에요? 先用一格确认，再接完整句。哪种写法正确？','예, 문이에요.','先肯定，再保留原词 문，接上三格句尾。','예, 무니에요.','你听到的是 [무니에요]，写时要还原名词。回看第 14 课的写法。','아니요, 문이에요.','对方猜对了。回到第二轮，看猜对时第一格怎样回答。']
 ],['对方猜这张图上是黄瓜，其实是悠悠球。先用三格否定，再说出正确答案，用两格短句尾。','아니요, 요요예요.','把回应和名称分开数：回应结束时有一个 요，玩具名称本身还有两个 요，最后再接短句尾。'],[['对方猜是悠悠球，猜对了。先用一格肯定，再用短句尾说出完整答案。','예, 요요예요.','先用一个音节确认。玩具名称里有两个相同的音节。'],['对方猜是黄瓜，猜对了。先用一格礼貌地确认，再用短句尾说出完整答案。','예, 오이예요.','先一格回答，再写两格的黄瓜，最后加两格短句尾。'],['对方猜是门，其实是牛奶。先用三格否定，再用短句尾回答实际名称。','아니요, 우유예요.','先用礼貌的三格回应，再写没有收音的饮料名和句尾。']])
 
+// 跟课本采用同一顺序。requires 和 back 从 1 起算；程序里的 course[i] 从 0 起算。
+// back 依次指两道判断、一道拼写该回看的步骤。listen 仅供示范，不是听力成绩。
+// 词卡是讲解；变式不把未说明的词当先决条件。hints 仅在交卷后用于纠错。
+const guides=[]
+function guide(id,word,requires,back,check,explain,listen,glossary,...tasks){
+ const variants=tasks.map(([prompt,answer])=>[prompt,answer])
+ const hints=tasks.map(([, ,hint])=>hint)
+ guides.push({id,word,requires,back,check,explain,listen,glossary,variants,hints})
+}
+guide('block','아이',[],[1,3,4],
+ '看见两个圆圈和两条不同的线，为什么只读两格？',
+ '字母是零件。左边的 ㅇ 和 ㅏ 拼成 아，右边另一个 ㅇ 和 ㅣ 拼成 이。念出来的每一格叫音节。两格合起来，才是表示“孩子”的一个词。',
+ '아이', [['아이','孩子。左边一格先读，右边一格后读。']],
+ ['只练拼读。把“孩子”的第一格连续写两次。','아아','每一格都要有开头。先看第一格的竖线有没有短横，再把整格重复。'],
+ ['只练拼读。把“孩子”的第二格连续写两次。','이이','每换一格就要重新写开头。这次两格的元音都没有短横。'])
+
+guide('horizontal','오이',[1],[3,2,4],
+ '看见圆圈下的一条长横，怎么知道双唇该收多小？',
+ '再看短竖。它向上时读 오，向下时读 우。后一种嘴唇收得更小。两格的圆圈都在开头，不发音。',
+ '오우', [['오이','黄瓜。第一格上下排列，第二格左右排列。']],
+ ['拼两格练习音。先写“黄瓜”的第一格，再写“孩子”的第一格。','오아','开头的圆圈要写两次。一格的元音横着放，另一格竖着放。'],
+ ['把“黄瓜”的两格倒过来写。这里只练拼读。','이오','交换两格的位置，别改变格子里面的笔画。'])
+
+guide('n-start','나',[1,2],[2,3,3],
+ '把 아 变成 나 和把 나 变成 누，分别改了哪里？',
+ '第一处换的是开头。念 나 要先让舌尖碰上牙龈，再张口。第二处换的是元音。念 누 仍然要先碰舌尖，但松开时要收圆双唇。',
+ '아나', [['나','我。这里用于和亲近的人随意交谈。']],
+ ['两格练习音。先写熟人间的“我”，再把这一格的元音换成一根竖线。','나니','第一格和第二格都用直角开头，只有后面的元音不同。'],
+ ['两格练习音都用舌尖起音。元音各有一根短竖，先向上，再向下。','노누','直角在上，长横在下。检查两根短竖是不是朝着相反的方向。'])
+
+guide('m-start','나무',[2,3],[2,3,3],
+ '读“树”时，如果两格都先碰舌尖，哪一格会错？',
+ '第二格。第一格的直角让舌尖抵住牙龈，第二格的方框让双唇先接触。轻碰自己的嘴唇，读第二格前应该能感觉到它们合上。',
+ '나마', [['나무','树。第一格舌尖起音，第二格双唇起音。']],
+ ['只练拼读。保留“树”两格各自的元音，把两个开头互换。','마누','只交换直角和方框。原来竖着写的元音仍竖着，横着写的仍横着。'],
+ ['两格练习音都从双唇闭合开始。第一格用“孩子”的第二个元音，第二格用“黄瓜”的第一个元音。','미모','每一格都以方框开头。第二格的长横上只有一根短竖。'])
+
+guide('eo','어머니',[1,2,4],[1,2,3],
+ '把 어 读成了 오，可以先检查嘴巴的哪个部位？',
+ '摸一下嘴角。先把嘴唇向前拢圆读 오，再放松双唇、稍微张嘴读 어。字形也不同：前者的短竖向上，后者的短横向左。',
+ '어오', [['어머니','母亲。前两格的元音相同，开头不同。']],
+ ['只练拼读。跳过“母亲”的中间一格，将剩下的两格按原顺序写出来。','어니','第一格的短横朝左，最后一格的元音没有短横。'],
+ ['只练拼读。先写“母亲”的第二格，再把它的短横改向右，写成下一格。','머마','两格都用方框开头。后面的元音只有短横的方向变了。'])
+
+guide('eu','으',[2,4],[2,3,3],
+ '写 우 时少一根短竖，读的时候要做什么改变？',
+ 'ㅜ 和 ㅡ 是两个元音。读 우 时双唇收圆，换到 으 时双唇放松、略向两边展开。舌头后部仍抬高。',
+ '으우', [['으','单独练习不圆唇的元音，不要求记词义。']],
+ ['两格练习音都用没有短竖的横线作元音。先舌尖起音，后双唇起音。','느므','两个上半格不同。下半格都只有一条横线。'],
+ ['先写“树”的第二格，再写去掉这格元音短竖后的结果。这里只练拼读。','무므','方框不变。第一格还要保留长横下面的短竖。'])
+
+guide('yu','우유',[1,2,6],[2,3,3],
+ '怎么发现自己把“牛奶”多念了一格？',
+ '单读 유 时从接近 이 的舌位滑向 우，只敲一下桌子。连读 우유 时敲两下。若敲了三下，就把第二格拆开了。',
+ '우유', [['우유','牛奶。第二格多了一根向下的短竖。']],
+ ['只练拼读。把“牛奶”的第二格连续写两次。','유유','每一格都是滑音，数一数各自有几根短竖。'],
+ ['写“牛奶”的第二格，再写“孩子”的第一格。这里只练拼读。','유아','第一格的滑动写在同一格里，不要为它另起一格。'])
+
+guide('yo','요요',[2,7],[2,3,2],
+ '朝上和朝下的两根短竖有什么共同点？',
+ '都要快速滑动。滑向 오 写 요，滑向 우 写 유。发到末尾时停住，比较哪一次双唇收得更小。',
+ '요유', [['요요','悠悠球。两格都要滑动。']],
+ ['写“牛奶”的第二格，再写“悠悠球”的第一格。这里只练拼读。','유요','两格都有两根短竖。先收得更圆，再放松一点。'],
+ ['两格练习音的开头都不出声，短竖都向上。第一格不滑动，第二格滑动。','오요','不是把短竖的方向颠倒，而是改变它的数量。'])
+
+guide('n-end','문',[2,3,4,6],[3,1,3],
+ '看见字母上下排列，就一定有收音吗？',
+ '先找元音。무 最下面是元音 ㅜ，这一格到此结束。문 在元音下又多了辅音 ㄴ。读完元音后用舌尖收住，别再补一格。',
+ '무문', [['문','门。顶上是开头，中间是元音，底下是收音。']],
+ ['只练拼读。给熟人间说的“我”加一个舌尖收音。','난','开头和结尾都需要舌尖动作。别把结尾的直角另写成一格。'],
+ ['只练拼读。把“门”的开头换成无声的圆圈，其余字母原样保留。','운','换的是最上面的字母。中间的元音和底部的直角都不能少。'])
+
+guide('m-end','마음',[4,6,9],[2,3,3],
+ '不看字，能用什么动作分辨舌尖和双唇两种收尾？',
+ '先单独读 안，注意舌尖停在哪里。停一下，再单独读 암。第二次改成双唇轻闭。开头和元音相同，区别在最后的动作。',
+ '음', [['마음','内心、心意。开头和收尾都用到了嘴唇。']],
+ ['只练拼读。给“孩子”的第二格添一个闭唇收音。','임','完整保留原来的一格，再在下面添表示双唇闭合的字母。'],
+ ['只练拼读。取“心意”的最后一格，把元音换成带一根向上短竖的长横。','옴','保留开头的圆圈和最后的方框，只改中间的长横。'])
+
+guide('ng-end','응',[1,7,9,10],[2,3,2],
+ '同一格里有两个圆圈，为什么只听得见一个？',
+ '元音前的圆圈只填开头，元音后的圆圈才收尾。先单读 음，再单读 응。第二次嘴唇不闭合，舌头后部抵住口腔顶部靠后的位置，气流从鼻子走。',
+ '응', [['응','嗯。随意回应亲近的朋友。']],
+ ['只练拼读。给“牛奶”的第一格加一个舌后鼻音收尾。','웅','保留原来的开头。最后再加一个有声音的圆圈。'],
+ ['只练拼读。给熟人间说的“我”加一个舌后鼻音。','낭','舌尖动作在开头，舌后动作在结尾。别把这两个字母写反。'])
+
+guide('polite-yes','예',[5,7,11],[2,3,2],
+ '只要一个音会滑动，它就是礼貌回应吗？',
+ '滑动是发音动作。예 这一整个词才表示礼貌的“是的”，可以单独回答。유 也有滑动，却不能拿它回应老师。和朋友随口说“嗯”时，可以用 응。',
+ '예', [['예','是的。这里是一个可以单独使用的礼貌回应。'],['에','练习不滑动的元音，这里不要求词义。']],
+ ['分两次应答。先礼貌地回应老师，再随口回应亲近的朋友。按顺序写两个独立的词，不是一句话。','예. 응.','第一个词需要滑动。第二个词最后要用舌后收住。'],
+ ['拼两格练习音。先写把 ㅓ 右边再添一根竖线后的音，开头不发声；再写“孩子”的第二格。','에이','第一格只有一根短横，第二格的元音是一根竖线。'])
+
+guide('copula-open','우유예요',[4,5,7,8,9,12],[2,3,3],
+ '在 예, 우유예요. 里，哪个 예 可以单独说？',
+ '逗号前的 예 可以独立回答“是的”。后面的 예요 紧跟在牛奶后，表示“是牛奶”。遮住逗号前面的词，后半句仍能说明是什么。',
+ '우유예요', [['예요','本课接在没有收音的名词后，表示“是……”。'],['우유예요','是牛奶。'],['미나','这里是人名“美娜”。先读 미，再读 나。']],
+ ['名牌上写着 미나，是名字“美娜”，先拼 미 再拼 나。有人问照片里是谁。请用本课的礼貌说法回答“是美娜”。','미나예요.','先写名字的两格。判断该接什么时，只看名字最后一格，不看第一格的方框。'],
+ ['两张词卡，一张写“孩子”，一张写“母亲”。你抽到第二张。用本课的礼貌说法写“是母亲”。','어머니예요.','这里在辨认卡片上的词。先把三个音节的名称写完，再观察最后一格有没有收音。'])
+
+guide('copula-closed','문이에요',[9,13],[3,4,3],
+ '明明听到 니，怎么知道该把直角写在哪一格？',
+ '先找名词。门写作 문，写完这个词再加 이에요。连读时 ㄴ 听起来到了后面，拼写时它仍留在 문 的下面。',
+ '문이에요', [['이에요','本课接在有收音的名词后，表示“是……”。'],['눈','眼睛。给 누 加舌尖收音 ㄴ。'],['은','银这种金属。给 으 加舌尖收音 ㄴ。']],
+ ['눈 是眼睛，写法是给 누 添一个舌尖收音。假设你指着一张眼睛的图片，请礼貌地写“是眼睛”。','눈이에요.','先写完整的一格名词。即使连读时听到舌尖音接到后面，也别在写时挪走它。'],
+ ['银这种金属写作 은，给 으 加一个舌尖收音就能拼出。店员介绍这枚戒指的材质，请礼貌地写“是银”。','은이에요.','戒指的材质只用一个音节表示。看看这个音节的底部，再决定用多长的句尾。'])
+
+guide('link-m','마음이에요',[10,11,12,13,14],[3,7,8],
+ '为什么说“是心意”和“是牛蒡”时，句尾的写法相同，读时收音的去向却不同？',
+ '先看有没有收音。两个词都有，所以都接 이에요。再看是哪一种收音。读 마음이에요 时闭唇的 ㅁ 接到后面的 ㅣ，读 우엉이에요 时舌后鼻音 ㅇ 仍在 엉 的末尾。',
+ '마음이에요', [['우엉','牛蒡，一种可食用的长根。'],['몸','身体。上面的方框起音，下面的方框收尾。'],['모음','元音。先拼 모，再拼“心意”的第二格。'],['이응','字母 ㅇ 的名称。把 이 和 응 连着读。']],
+ ['老师问 ㅏ 属于哪类字母。元音叫 모음，先拼 모，再拼“心意”的第二格。请礼貌地写“是元音”。','모음이에요.','先看名称末尾的方框。发音时它可以接到下一格，写的时候要留在哪里？'],
+ ['有人问圆圈字母叫什么。它的名称是 이응，由 이 和 응 两格组成。用礼貌的肯定句回答，写出名称和判断句尾。','이응이에요.','名称里最后一个圆圈是收音。即使读时它留在前一格，写时仍要接有收音的句尾。'])
+
+guide('wa','왕',[1,2,7,11],[3,4,4],
+ '右边和下方都有笔画，这一格就有收音了吗？',
+ '先把 ㅘ 整个圈起来。它同时占着下方和右边，仍然只是一个元音。看 와，圈外只剩开头的圆圈。看 왕，整个元音下面又多出一个圆圈，那才是收音。',
+ '왕', [['왕','国王。把 와 念完后，舌后抬起收住。'],['와','本课用来练一个元音占两边的写法。']],
+ ['只练拼读。把“国王”的收音改成舌尖收尾，其他部分不变。','완','换掉最下面的圆圈。上面的开头和中间占两边的元音都要留下。'],
+ ['只练拼读。把“国王”的收音改为双唇轻闭，其他部分不变。','왐','最后才闭唇。方框该写在整格最下面，不能用来代替开头。'])
+
+guide('hold-ng','왕이에요',[14,15,16],[3,1,4],
+ '选句尾和判断连读，问的是同一个问题吗？',
+ '先看有没有收音，决定怎么写。门、身体和国王都有收音，都接 이에요。再看是哪一个收音，决定怎么念。读这三句时，只有“国王”的舌后鼻音留在原来那格。',
+ '왕이에요', [['왕이에요','是国王。底部的圆圈有声音，开头的圆圈没有。'],['멍','淤青，皮肤磕碰后留下的青印。']],
+ ['对方问扑克牌上画的是不是国王，猜对了。用一格礼貌确认，再写“是国王”。','예, 왕이에요.','先写能独立应答的一格。再写人物的名称，别丢掉“国王”这格底部有声音的圆圈。'],
+ ['你们在认读词卡。对方猜这张写的是“身体”，猜对了。用一格礼貌确认，再写“是身体”。','예, 몸이에요.','读出来像是多了一个用双唇起音的音节。先还原名词的底部，再加句尾。'])
+
+guide('negative','아니요',[3,8,12,13,14,17],[2,3,4],
+ '对方猜错了。只想回答“不”，和想说“不是”，写出来差在哪里？',
+ '只回答“不”写三格 아니요。说“不是”写四格 아니에요，在 니 和 요 之间多了一个 에。要改正对方的猜测，可以先用三个音节回答“不”，再说出正确名称和判断句尾。',
+ '아니요', [['아니요','不。可以独立回答别人的猜测。'],['아니에요','不是。这里的第三格写 에。']],
+ ['看着一张人物图卡，对方猜是成年国王，其实是孩子。请先用三格回答“不”，再说“是孩子”。','아니요, 아이예요.','先数否定回应的格数。接下来的名称有两个音节，最后一格没有收音。'],
+ ['同伴把膝盖上的青印看成了一块颜料。先用三格答“不”，再说明“是淤青”。','아니요, 멍이에요.','辨认正确名称时，想想“淤青”最后的圆圈有没有声音。它会影响后面句尾的长度。'])
+
+guide('what','뭐예요?',[5,13,16,18],[2,4,3],
+ '从圆唇开始，怎样得到问名称时的第一格？',
+ '先拢圆双唇，马上放松滑向 어，就得到 워。换成双唇先合再开的 ㅁ，写成 뭐。它问的是“什么”，回答时应告诉对方实际的名称。',
+ '뭐예요?', [['뭐','什么。第一格的元音 ㅝ 只按一个键。'],['뭐예요?','是什么？对方还不知道名称。']],
+ ['两人翻开一张人物卡。写出两句对话，先礼貌地问“是什么？”，再答“是国王。”','뭐예요? 왕이에요.','问句第一格从圆唇滑向放松，回答第一格从圆唇滑向张口。比较两格底下有没有收音。'],
+ ['两个人看着菜篮。先礼貌地问“是什么？”，再回答“是黄瓜。”请写出两句话。','뭐예요? 오이예요.','先组好询问名称的三格。答句直接从蔬菜的名称开始，不用加“是的”。'])
+
+guide('dialogue','우유예요?',[13,14,15,17,18,19],[1,2,3],
+ '有人指着同一幅画问了两种问题。什么时候不能只答“是的”？',
+ '若听见 뭐，对方在问名称，需要告诉他那是什么。若听到一个具体的名称，对方是在猜。先判断猜得对不对，再按实际名称的末格选句尾。',
+ '우유예요?', [['우유예요?','是牛奶吗？对方已经有了猜测。'],['뭐예요?','是什么？需要告诉对方一个名称。']],
+ ['同伴看着窗外的一棵树问：“是树吗？”先选“是的”或“不”礼貌地回应，再用完整的判断句说出名称。','예, 나무예요.','分别核对两个名称。它们一致时，开头只用一格确认。不要省掉后面说明物品的句子。'],
+ ['你翻开一张写着“身体”的词卡。同伴问：“是心意吗？”先选“是的”或“不”礼貌地回应，再用完整的判断句说出卡片上的词。','아니요, 몸이에요.','先分清图卡上写的词和同伴猜的词。实际的名称只占一格，顶部和底部都要有方框。'])
+
+course.forEach((lesson,i)=>{
+ const g=guides[i]
+ if(!g||g.word!==lesson.word)throw Error('第 '+(i+1)+' 课与自学指引顺序不符')
+ Object.assign(lesson,{lessonId:g.id,edition:1,prerequisites:g.requires.map(n=>guides[n-1].id)})
+})
+
 const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
 const vowels='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'
 const finals=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
@@ -297,32 +452,114 @@ function joinBlock(a,b,c=' '){
   if(Math.min(f,m,e)<0) throw Error('字母位置不正确')
   return String.fromCharCode(0xac00+f*588+m*28+e)
 }
-const DAY=86400000
+// A due date is a local calendar label, not a 24-hour countdown. UTC is
+// used only to add whole dates to the local year/month/day without DST drift.
 const gaps=[1,3,7]
 const emptyState=()=>({records:[],mistakes:[],step:0})
+function localDay(now,add=0){
+  const d=new Date(now),day=new Date(0)
+  day.setUTCFullYear(d.getFullYear(),d.getMonth(),d.getDate()+add)
+  return day.toISOString().slice(0,10)
+}
+function schedule(r,now){
+  if(r.round===gaps.length){r.due=0;delete r.dueDate;return}
+  r.dueDate=localDay(now,gaps[r.round])
+  // Keep the numeric field for v1 readers. Recreate it in each device's zone.
+  r.due=Date.parse(r.dueDate+'T00:00:00')
+}
+function restoreRecord(r,i){
+  if(!r||!Number.isInteger(r.round)||r.round<0||r.round>gaps.length||
+    !Number.isInteger(r.due)||!Number.isFinite(new Date(r.due).getTime()))return false
+  if(r.attempted!==undefined&&(!Array.isArray(r.attempted)||
+     !r.attempted.every(key=>typeof key==='string'&&/^[ㄱ-ㅣ]+$/.test(key))))return false
+  if(r.repair!==undefined){
+    if(r.round!==0||r.due!==0||r.dueDate!==undefined)return false
+    if(r.repair!==null&&(!Number.isInteger(r.repair)||r.repair<course[i].checks.length+1||
+       r.repair>=firstExtra(i)+extras(i).length))return false
+    return true
+  }
+  if(r.round===gaps.length)return r.due===0
+  if(r.dueDate===undefined){
+    // Legacy v1 stored the last pass + N * 24h; infer its local day once.
+    schedule(r,r.due-gaps[r.round]*86400000)
+  }
+  if(typeof r.dueDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.dueDate)||
+     new Date(r.dueDate+'T00:00:00Z').toISOString().slice(0,10)!==r.dueDate)return false
+  r.due=Date.parse(r.dueDate+'T00:00:00')
+  return Number.isFinite(r.due)
+}
 function restore(raw){
   try{
     const s=JSON.parse(raw)
     if(!Array.isArray(s.records)||s.records.length>course.length||
-      s.records.some(x=>!Number.isInteger(x.round)||x.round<0||x.round>3||!Number.isFinite(x.due))||
-      !Array.isArray(s.mistakes)||s.mistakes.some(k=>!/^\d+:[0-5]$/.test(k)||Number(k.split(':')[0])>Math.min(s.records.length,course.length-1))||
-      !Number.isInteger(s.step)||s.step<0||s.step>(course[s.records.length]?.steps.length||0)+3)return emptyState()
+       !s.records.every(restoreRecord))return emptyState()
+    // A retired question or step shouldn't invalidate other lessons.
+    const active=course[s.records.length]
+    if(!active||!Number.isInteger(s.step)||s.step<0||
+       s.step>active.steps.length+active.checks.length+1)s.step=0
+    s.mistakes=[...new Set((Array.isArray(s.mistakes)?s.mistakes:[]).filter(k=>{
+      if(typeof k!=='string'||!/^(0|[1-9]\d*):(0|[1-9]\d*)$/.test(k))return false
+      const [i,q]=k.split(':').map(Number),l=course[i]
+      if(!l||i>s.records.length||q>=firstExtra(i)+extras(i).length)return false
+      return q<firstExtra(i)||s.records[i]?.attempted?.includes(spell(question(i,q).answer))
+    }))]
+    s.records.forEach((r,i)=>{
+      if(!Number.isInteger(r.repair))return
+      const id=i+':'+r.repair
+      if(!s.mistakes.includes(id))s.mistakes.push(id)
+    })
     return s
   }catch{return emptyState()}
 }
 function finish(s,i,now){
   if(i!==s.records.length||!course[i])return
-  s.records.push({round:0,due:now+DAY})
+  const r={round:0}
+  schedule(r,now)
+  s.records.push(r)
   s.step=0
 }
 function due(s,now){
-  return s.records.map((r,i)=>r.round<3&&r.due<=now?i:-1).filter(i=>i>=0)
+  const today=localDay(now)
+  return s.records.map((r,i)=>r.repair===undefined&&r.round<gaps.length&&r.dueDate<=today?i:-1).filter(i=>i>=0)
+}
+// Old question numbers stay put. New writing tasks follow the scheduled set.
+const firstExtra=i=>course[i].checks.length+1+course[i].revisit.length
+const extras=i=>guides[i].variants
+// repair: missing = scheduled, question number = correct it, null = try a new task.
+function beginRepair(r,q){
+  r.round=0
+  r.due=0
+  delete r.dueDate
+  r.repair=q
 }
 function recordReview(s,i,correct,now){
   if(!due(s,now).includes(i))return
   const r=s.records[i]
-  r.round=correct?r.round+1:0
-  r.due=r.round===3?0:now+DAY*gaps[r.round]
+  if(!correct)return beginRepair(r,course[i].checks.length+1+r.round)
+  r.round++
+  schedule(r,now)
+}
+function correctReview(s,i,q){
+  const r=s.records[i]
+  if(r&&Number.isInteger(q)&&r.repair===q)r.repair=null
+}
+function nextExtra(s,i){
+  const r=s.records[i]
+  if(r?.repair!==null)return -1
+  // Deduplicate by what the learner must actually type, not punctuation or label.
+  const l=course[i],seen=new Set(r.attempted||[])
+  for(const [,answer] of [l.write,...l.revisit])seen.add(spell(answer))
+  const n=extras(i).findIndex(([,answer])=>!seen.has(spell(answer)))
+  return n<0?-1:firstExtra(i)+n
+}
+function recordExtra(s,i,q,correct,now){
+  if(q<0||q!==nextExtra(s,i))return
+  const r=s.records[i]
+  r.attempted??=[]
+  r.attempted.push(spell(question(i,q).answer))
+  if(!correct)return beginRepair(r,q)
+  delete r.repair
+  schedule(r,now)
 }
 function question(i,q){
   const l=course[i]
@@ -330,7 +567,10 @@ function question(i,q){
     const [prompt,answer,why,b,bWhy,c,cWhy]=l.checks[q]
     return {prompt,answer,why,choices:[[answer,why],[b,bWhy],[c,cWhy]]}
   }
-  const [prompt,answer,hint]=q===2?l.write:l.revisit[q-3]
+  const extra=q-firstExtra(i)
+  const [prompt,answer,hint]=extra>=0
+    ?[...extras(i)[extra],guides[i].hints[extra]]
+    :q===2?l.write:l.revisit[q-3]
   const units=writingUnits(answer)
   const sentence=units.length===answer.length?'':'完整写法：'+answer+'　'
   return {prompt,answer,hint,why:sentence+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
@@ -365,7 +605,8 @@ try{japanese=localStorage.getItem('hangul-step.ja')!=='off'}catch{}
 const toggle=()=>button('ja',japanese?'收起日语对照':'展开日语对照','text','aria-expanded="'+japanese+'"')
 const known=()=>state.records.length
 const target=()=>Math.min(known(),course.length-1)
-const dates=r=>r.round===3?'三轮复习已通过':new Date(r.due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 复习'
+const dates=r=>r.repair===null?'待独立练习':Number.isInteger(r.repair)?'待纠正':r.round===3?'三轮复习已通过':new Date(r.dueDate+'T00:00:00').toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' 复习'
+const extraCount=()=>state.records.filter((_,i)=>nextExtra(state,i)>=0).length
 const stages=[
  ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答'],
  ['入门','发音与听写','补齐其余字母、收音与常用音变'],
@@ -377,7 +618,7 @@ const stages=[
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
 const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,course.length,'从猜测到问答']]
 function header(page){
-  const count=due(state,Date.now()).length+state.mistakes.length
+  const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
   $('#progress').innerHTML='<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
 }
@@ -399,7 +640,7 @@ function home(){
   <article class="card word"><div class="line"><small>第 ${num(i+1)} 课</small>${audio(l.word)}</div>
   <div class="big">${ko(l.word)}</div><strong>${l.meaning}</strong>${japanese?'<div lang="ja">'+l.ja+'</div>':''}${toggle()}
   <div class="split">${writingUnits(l.word).map(s=>'<div>'+ko(s)+'<small>'+ko(parts(s).split('').join(' + '))+'</small></div>').join('')}</div></article>
-  ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题</small></div>'+icon('next'),'card shortcut')}</aside></div>`
+  ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
  return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
@@ -445,10 +686,10 @@ function quiz(i,q,mode,step=0){
    `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。字母可以重复选，只检查韩文字母，不用输入标点或空格。</p>
    <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
    <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
-  const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':'错题重练'}</p>
+  const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':mode==='extra'?'独立练习 · 新题':'错题重练'}</p>
    <h2>${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
    <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
-   ${button('recap','重看讲解','back')}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>`
+   ${button('recap','重看讲解','back',mode==='extra'?'hidden':'')}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>`
   display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
 }
 function grade(b){
@@ -467,15 +708,29 @@ function grade(b){
     missed=true
     if(!state.mistakes.includes(id))state.mistakes.push(id)
     if(mode==='due')recordReview(state,i,false,Date.now())
+    if(mode==='extra'){
+      recordExtra(state,i,q,false,Date.now())
+      $('[data-act="recap"]').hidden=false
+    }
   }else{
     solved=true
     if(mode==='due'&&!missed)recordReview(state,i,true,Date.now())
+    if(mode==='extra'&&!missed)recordExtra(state,i,q,true,Date.now())
     if(mode==='mistake'&&!missed)state.mistakes=state.mistakes.filter(v=>v!==id)
     if(choice)b.classList.add('right')
     document.querySelectorAll('.choices button').forEach(x=>x.disabled=true)
     $('[data-act="advance"]').hidden=false
     $('[data-act="recap"]').hidden=true
     feedback=item.why+(missed?' 这题已留在错题本，稍后再独立完成一次。':'')
+    if(state.records[i]?.repair===q){
+      correctReview(state,i,q)
+      const next=nextExtra(state,i)
+      if(next>=0){
+        current.extra=next
+        $('[data-act="advance"]').textContent='独立做一道新题'
+        feedback+=' 原题改对了。独立答对一道新题后，明天再从第一轮开始。'
+      }else feedback+=' 原题改对了，暂时没有新题。你可以继续上课，这次不计独立通过。'
+    }else if(mode==='extra'&&!missed)feedback+=' 独立练习通过，明天开始第一轮复习。'
   }
   save();header(mode==='learn'?'home':'review')
   const box=$('#feedback')
@@ -490,9 +745,14 @@ function completed(i){
 }
 function review(){
  const ready=due(state,Date.now())
+ const retry=state.records.flatMap((r,i)=>r.repair===null?[i]:[])
  const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
- return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错会回到第一轮，次日再试。错题需在这里一次答对才会移出。</p>
+ return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错后先改对原题，再独立答对一道新题，次日从第一轮开始。错题需在这里一次答对才会移出。</p>
  <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
+ ${retry.length?'<h2>改对之后 · 独立练习</h2><div class="card">'+retry.map(i=>{
+   const q=nextExtra(state,i)
+   return q<0?row('learn/'+i,i,'暂无新题 · 可回看本课，不计通过'):row('extra/'+i+'/'+q,i,'不看提示，试一道新题')
+ }).join('')+'</div>':''}
  <h2>错题本 · ${state.mistakes.length}</h2><div class="card">${state.mistakes.map(k=>{const [i,q]=k.split(':').map(Number);return row('mistake/'+i+'/'+q,i,mark(question(i,q).prompt))}).join('')||'<p class="empty">做错的题会收在这里，方便再练一次。</p>'}</div>
  ${known()?'<h2>复习记录</h2><div class="card">'+state.records.map((r,i)=>'<div class="row"><strong>第 '+num(i+1)+' 课</strong><small>'+dates(r)+'</small><span>'+r.round+' / 3</span></div>').join('')+'</div>':''}</section>`
 }
@@ -537,13 +797,14 @@ function route(){
  const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
  current=null
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='lab'||p==='path'?p:['review','mistake','due'].includes(p)?'review':'home')
+ header(p==='lab'||p==='path'?p:['review','mistake','due','extra'].includes(p)?'review':'home')
  if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
  if(p==='lab'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
+ if(p==='extra'&&okay&&q>=0&&q===nextExtra(state,i))return quiz(i,q,'extra')
  if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
  if(p==='due'&&okay&&due(state,Date.now()).includes(i))return quiz(i,state.records[i].round+3,'due')
- if(['review','mistake','due'].includes(p))return display(review())
+ if(['review','mistake','due','extra'].includes(p))return display(review())
  display(home())
 }
 document.addEventListener('click',e=>{
@@ -568,7 +829,7 @@ document.addEventListener('click',e=>{
    location.hash='learn/'+i;return
  }
  if(act==='advance'&&solved){
-   if(mode!=='learn'){location.hash='review';return}
+   if(mode!=='learn'){location.hash=current.extra===undefined?'review':'extra/'+i+'/'+current.extra;return}
    return q===2?completed(i):enter(i,step+1)
  }
  if(solved)return
