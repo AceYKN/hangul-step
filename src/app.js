@@ -38,7 +38,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,course.length,'野餐前读标签']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,course.length,'读懂图画书的标题']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -87,7 +87,13 @@ const floorPlan='<path fill="#fffefa" d="M8 13 39 5l31 9 33-8v53l-33 8-31-9-31 8
 const teaCup='<path fill="#fff5d9" d="M20 27h62v12q0 20-21 21H41Q20 59 20 39Z"/><path d="M82 31q23-5 16 12-5 9-18 6M11 61q42 11 82 0"/><ellipse fill="#d39b46" cx="51" cy="27" rx="31" ry="5"/><path stroke="#879b8a" d="M38 17Q30 12 39 5M55 17Q46 11 55 5"/><path d="M64 27h8v12"/><path fill="#ef9e79" d="M67 40h10v10H67Z"/>'
 const grain='<path d="M54 67V19M47 36 35 8m10 44L30 26M61 36 73 8M63 52l15-26M54 13V4"/><g fill="#f5c662"><path d="M54 26q-12-8 0-19 12 11 0 19ZM54 39q-16 0-15-19 15 5 15 19ZM54 39q16 0 15-19-15 5-15 19ZM54 55q-16 0-15-18 15 5 15 18ZM54 55q16 0 15-18-15 5-15 18Z"/></g>'
 const glass=(liquid,level)=>'<path fill="#fff" d="M31 10h50L75 62H37Z"/><path fill="'+liquid+'" d="M33 '+level+'q10-4 23 0t23 0L75 62H37Z"/><path d="M42 21l3 29" stroke="#fff" stroke-width="4"/>'
+const pigArt='<path d="M88 29q7-12 14-6 5 5-1 8-6 2-5-4 2-9 12-10"/><path fill="#f9a69c" d="M26 20Q42 8 69 13Q99 17 92 44L87 62H77L75 53H54L51 63H41L38 52Q28 49 26 36Z"/><path fill="#ffbeb4" d="M14 26 15 6Q26 8 33 16Q40 15 45 17Q51 8 61 8L60 29Q68 58 33 57Q8 57 14 26Z"/><ellipse fill="#ff918c" cx="32" cy="43" rx="15" ry="9"/><path stroke-width="4" d="M21 31h.2M45 31h.2M26 42v2M38 42v2"/><path d="M42 56h10M76 56h12"/>'
+const chairArt='<path fill="#ca8a5c" d="M41 36 38 5H30L34 63H40V43H74V63H80L84 5H76L73 36Z"/><path fill="#ffca84" d="M30 7Q56-1 84 7L83 21Q56 17 31 21Z"/><path fill="#f5ba73" d="M27 44H35L32 68H25ZM77 44H85L88 68H80Z"/><path fill="#88c6e8" d="M34 31H79L89 41Q93 48 86 48H26Q18 48 24 41Z"/><path d="M24 42Q56 39 89 42"/>'
 const cards={
+ '얘기':['摊开的图画书，左页画着一棵树，右页有太阳和山坡','<path fill="#d68c52" d="M5 15Q32 8 56 18Q77 8 107 15V64Q80 59 56 67Q28 59 5 64Z"/><path fill="#fff9e7" d="M9 7Q31 2 56 12Q79 2 103 7V57Q80 52 56 62Q31 52 9 57Z"/><path d="M56 12V62M31 28V47M24 47H38"/><path fill="#96c586" d="M28 14Q17 20 20 28Q13 40 31 36Q48 40 43 28Q42 13 28 14Z"/><circle fill="#ffcf65" cx="75" cy="22" r="7"/><path fill="#addbb1" d="M63 45 73 36 80 40 91 30 97 35 97 49Q79 46 63 51Z"/>'],
+ '돼지':['一只粉红色的小猪，长着圆鼻子和卷尾巴',pigArt],
+ '의자':['有木靠背、四条腿和蓝色坐垫的椅子',chairArt],
+ '돼지의 의자':['小猪站在自己的椅子旁，椅背系着一张名牌','<g transform="translate(40 8) scale(.76)">'+chairArt+'</g><g transform="translate(-4 23) scale(.59)">'+pigArt+'</g><path d="M93 13q8 0 7 12"/><path fill="#fff4d4" d="M92 24 100 21 106 26 104 41 90 39Z"/><circle fill="#ee886b" cx="99" cy="31" r="2.8"/>'],
  '배':['黄皮圆梨，旁边露出一瓣白色的梨肉','<path fill="#f4cc64" d="M39 18C8 9 3 48 23 61Q33 68 41 64C70 73 85 12 48 16L43 19Z"/><path d="M41 21Q39 14 44 5" stroke-width="4"/><path fill="#84bb81" d="M42 14Q52-1 66 7Q58 20 42 14Z"/><path stroke="#b4813f" stroke-width="3.4" d="M28 30h.1M20 42h.1M35 48h.1M47 32h.1M50 53h.1M31 58h.1"/><path fill="#ffe494" d="M52 55Q66 31 99 27Q101 79 52 55Z"/><path fill="#fffdf3" d="M52 55Q67 30 99 27Q88 65 52 55Z"/><path fill="#924822" d="M76 43q8-9 7 0-3 5-7 0Z"/>'],
  '키위':['一只带棕色绒皮的猕猴桃和一半露出绿果肉、黑籽的切面','<ellipse transform="rotate(-31 38 35)" fill="#b57b4d" cx="38" cy="35" rx="24" ry="31"/><path stroke="#80522c" d="M21 19l5 3M33 12l3 4M19 33l4 1M30 26l2 2M28 44l3 1M37 53l1 3M40 35l3 2M45 21l1 2"/><circle fill="#ac7444" cx="71" cy="39" r="29"/><circle fill="#b0d859" cx="71" cy="39" r="25"/><ellipse cx="71" cy="39" rx="9" ry="12" fill="#fff8c5" stroke="none"/><g stroke-width="3"><path d="M71 21v3M81 24l-2 3M86 30l-3 2M89 39h-3M86 48l-3-2M81 54l-2-3M71 57v-3M61 54l2-3M56 48l3-2M53 39h3M56 30l3 2M61 24l2 3"/></g>'],
  '웨이퍼':['两条浅棕色威化饼，侧面能看到薄脆饼和奶油夹层','<g fill="#f2bf78"><path d="M7 26 57 6 79 15 79 34 29 55 7 45Z"/><path d="M7 26 29 35 79 15M29 35V55"/><path fill="#fff9dc" d="M7 32 29 41 79 21V28L29 48 7 39Z"/><path d="M33 39 82 18 105 29V50L56 69 33 60Z"/><path fill="#fff9dc" d="M33 46 56 56 105 36V43L56 62 33 53Z"/><path fill="#ffda92" d="M33 39 82 18 105 29 56 49Z"/><path d="M56 49V69"/><path stroke="#b4773c" stroke-width="1.6" d="M18 25l12 5M28 21l12 5M38 17l12 5M48 13l12 5M22 27l36-15M45 38l12 6M55 34l12 6M65 30l12 6M75 26l12 6M48 41l36-16M54 43l36-15"/></g>'],
@@ -241,7 +247,7 @@ function labPage(){
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div><div class="listen">${audio(s)}${audio(s,true)}</div></div>
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
- <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
+ <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后用舌尖收住。','ㅁ':'最后闭唇。','ㅇ':'最后用舌头后部收住。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。'})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
 let speechToken=0
 function stopSound(){

@@ -4,7 +4,7 @@
 
 [进入教材](https://aceykn.github.io/hangul-step/) · [课程规格与长期路线](SPEC.md)
 
-当前为试读版，有 39 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，再和同伴看标签、买野餐用的水果和点心。每课两道判断、一道自主拼写和三道分期复习，共 234 道常规任务；另有 78 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
+当前为试读版，有 43 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌。每课两道判断、一道自主拼写和三道分期复习，共 258 道常规任务；另有 86 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
 ## 使用和开发
 
@@ -31,7 +31,7 @@ python3 -m http.server 8000
 ## 第 16–20 课与复习数据来源
 
 - [标准发音法第 5、13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)：复合元音与连读。词例 [왕](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66307)、[아니요](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17189)，并核对国语院的 [아니에요](https://m.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330130) 与 [뭐예요](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=6414&mn_id=) 说明。
-- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。39 课之后的内容仍按规格建设。
+- 日历和拼写测试可以独立核验，但不等于已完成新手走读、真人音频或外部考试验收。43 课之后的内容仍按规格建设。
 
 ## 第 21–23 课图卡
 
@@ -62,3 +62,10 @@ python3 -m http.server 8000
 - 用[梨 배](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31454)比较 ㅐ 和 ㅔ 的短横，再读[猕猴桃 키위](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=81824)、[威化饼 웨이퍼](https://www.korean.go.kr/nkview/nklife/1998_2/1998_0206.pdf#page=9)和[韩国甜瓜 참외](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24873)。威化饼用通用名称，包装上也可能印着品牌名。
 - [《标准发音法》第 4 条及解说](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002)区分 ㅐ、ㅔ，也说明现实中常听不出差别。[国立国语院答疑](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=329158&searchCondition=&searchKeyword=)说明 ㅟ、ㅚ 都可以平稳地读，也可以在一拍中滑动。甜瓜词条列出 [차뫼]、[차뭬] 两种读音。方括号里的字只标读音，标签都写 참외。
 - 拿两张纸，一张画梨，一张画甜瓜，在背面各写一个韩文标签。打乱顺序，一人看着图猜，另一人确认或纠正，再翻过来检查。读到甜瓜时，先指出哪一格写了方框，再试着连起来读，想想在哪一拍听到双唇打开的声音。四张图卡均为自制。屏幕拼写只核对字母；设备合成音不替代真人听辨和口语评估。
+
+## 第 40–43 课：读图画书，给物品写名牌
+
+- 看两张书签，找出[이야기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=60321)和[얘기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74194)里的“故事”，再认[돼지（猪）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62269)和[의자（椅子）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71121)。词典的长音记号只标读音。对照[从舌前滑出的 ㅒ 和圆唇起步的 ㅙ](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=320580)，辨认字形，不靠合成音判断两个元音是否读得一样。
+- 把“小猪的椅子”写在纸上。用手遮住物品名，只留下主人和[表示所属的助词](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=86290)。助词 의 可以读 [의] 或 [에]，椅子开头的 의 仍读 [의]。对照[《标准发音法》第 5 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)和[国立国语院答疑](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=314648)，另用 희 观察有发音的辅音作开头时，ㅢ 读成 [ㅣ]。暂不考其他词中非首音节的 의。
+- 换个主人，再换一件东西。照[《韩文正字法》第 41 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0001)检查助词是否紧跟主人。第 43 课有专门的分写判断题，屏幕拼字仍只核对字母。四张插图自制。
+- 至此 21 个元音字母都出现过，另有 14 个基本辅音作开头、4 种收音。还要学紧音、其他收音、更多音变和交际任务。这里只验证了文字任务和页面交互，不代表真人听辨、口语或考试能力已达标。

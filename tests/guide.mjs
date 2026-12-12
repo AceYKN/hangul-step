@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
@@ -55,10 +55,13 @@ function validate(book,notes){
     for(const letter of block)valid(allowed.has(letter)&&taught.has(letter),'untaught letter '+letter+' in '+c)
     if(block.length===3)valid(known.has(finales[block[2]]),'untaught final in '+c)
    }
+   // A carrier 의 in 의자 and possessive 의 are not interchangeable.
+   if(/(?:돼지|고양이)의/u.test(s))valid(known.has('ui-owner'),'untaught owner marker')
    for(const word of words(s)){
     for(const [form,id] of [['예요','copula-open'],['이에요','copula-closed'],['아니요','negative'],['아니에요','negative'],['뭐','what'],['주세요','counter-request'],['보리','r-between'],['차','ch-start'],
      ['코코아','k-aspirated'],['커피','p-aspirated'],['토스트','t-aspirated'],['홍차','h-start'],
-     ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon']]){
+     ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon'],
+     ['이야기','yae-story'],['얘기','yae-story'],['돼지','wae-pig'],['의자','ui-chair']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){
@@ -108,7 +111,9 @@ for(const [i,l] of course.entries()){
 const total=validate(course,guides)
 // A spelling such as 참외 is not a license to link any consonant to 외.
 // Likewise a task may not quietly reveal a first answer in its own hint.
-const withHint=text=>guides.map((g,i)=>i===38?{...g,hints:[text,g.hints[1]]}:g)
+const withHint=(text,where=38)=>guides.map((g,i)=>i===where?{...g,hints:[text,g.hints[1]]}:g)
 assert.throws(()=>validate(course,withHint('몸외')),/untaught transition in 몸외/)
 assert.throws(()=>validate(course,withHint(guides[38].variants[0][1])),/repeated or exposed answer/)
+assert.throws(()=>validate(course,withHint('고양이의 모자',41)),/untaught owner marker/)
+assert.throws(()=>validate(course,withHint(guides[42].variants[0][1],42)),/repeated or exposed answer/)
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')
