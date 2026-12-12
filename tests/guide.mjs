@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
@@ -57,7 +57,8 @@ function validate(book,notes){
    }
    for(const word of words(s)){
     for(const [form,id] of [['예요','copula-open'],['이에요','copula-closed'],['아니요','negative'],['아니에요','negative'],['뭐','what'],['주세요','counter-request'],['보리','r-between'],['차','ch-start'],
-     ['코코아','k-aspirated'],['커피','p-aspirated'],['토스트','t-aspirated'],['홍차','h-start']]){
+     ['코코아','k-aspirated'],['커피','p-aspirated'],['토스트','t-aspirated'],['홍차','h-start'],
+     ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){
@@ -65,6 +66,9 @@ function validate(book,notes){
      if(!last||parts(word[j])[0]!=='ㅇ')continue
      // The sole deliberate wrong suffix in the closed-form choice is not a reading model.
      if(word==='문예요'&&g.id==='copula-closed'&&l.checks[0].slice(3).includes(text))continue
+     // This dictionary entry has a taught ㅁ + 외 link, not a blanket rule
+     // for any ㅁ-final word or for two unrelated labels.
+     if(j===1&&word.startsWith('참외')&&known.has('oe-melon'))continue
      valid(word[j]==='이'&&known.has(beforeI[last]),'untaught transition in '+word)
     }
    }
@@ -81,5 +85,30 @@ function validate(book,notes){
  }
  return responses.size
 }
+// A label, a dialogue, and the two post-correction tasks must be new as
+// complete outputs even when a later lesson has already been opened.
+const examples=[],written=new Set()
+for(const [i,l] of course.entries()){
+ const g=guides[i],{write,revisit,...body}=l
+ const tasks=[write,...revisit,...g.variants]
+ const publicText=[body,g.check,g.explain,g.listen,g.glossary,g.hints,
+  tasks.map(([prompt,,hint])=>[prompt,hint])]
+ examples.push(...strings(publicText).map(keys))
+}
+for(const [i,l] of course.entries()){
+ for(const [,answer] of [l.write,...l.revisit,...guides[i].variants]){
+  const clean=keys(answer)
+  if(i>=35){
+   assert.ok(!written.has(clean),'reused task: '+answer)
+   assert.ok(!examples.some(example=>example.includes(clean)),'already demonstrated: '+answer)
+  }
+  written.add(clean)
+ }
+}
 const total=validate(course,guides)
+// A spelling such as 참외 is not a license to link any consonant to 외.
+// Likewise a task may not quietly reveal a first answer in its own hint.
+const withHint=text=>guides.map((g,i)=>i===38?{...g,hints:[text,g.hints[1]]}:g)
+assert.throws(()=>validate(course,withHint('몸외')),/untaught transition in 몸외/)
+assert.throws(()=>validate(course,withHint(guides[38].variants[0][1])),/repeated or exposed answer/)
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')
