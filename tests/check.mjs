@@ -9,7 +9,9 @@ assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
-assert.equal(course.length,88)
+assert.equal(course.length,92)
+assert.deepEqual(course.slice(88,92).map(l=>l.word),['국밥','신다','결심','갈 곳'])
+assert.equal(course.slice(88,92).map(l=>l.add).join(''),'')
 assert.deepEqual(course.slice(82,88).map(l=>l.word),['값','값이','넓다','닭','많다','닭 앞에'])
 assert.deepEqual(course.slice(82,88).map(l=>l.add),['ㅄㄵㄳ','','ㄼㄽㄾ','ㄺㄻㄿ','ㄶㅀ',''])
 assert.equal(spell('값이'),'ㄱㅏㅄㅇㅣ')
@@ -341,6 +343,10 @@ for(const l of course.slice(72,76)){
 }
 // Fully specified answers include spacing, punctuation, word order and speaker turns.
 const counterAnswers=new Map([
+ ['tensify-stops',['책상','국수','접시','약속','택배','식사']],
+ ['tensify-stem-nm',['앉고','감고','안고','넓고','핥고','여덟도']],
+ ['tensify-sino-l',['갈증','결석','물질','일지','결단, 발표','일반, 결정']],
+ ['tensify-adnominal-clinic',['갈게요.','할 것','먹을 곳','먹을게요.','만들게요.','먹을수록']],
  ['double-coda-left-1',['없다, 값','넋, 앉다','앉다, 없다','값, 넋','앉다, 값','없다, 넋']],
  ['double-coda-link',['아이가 앉아요.','빵이 없어요.','값을 봐요.','커피가 없어요.','토끼가 앉아요.','우산이 없어요.']],
  ['double-coda-left-2',['바지가 짧아요.','여덟, 밟다','밭이 넓어요.','핥다, 밟아','짧다, 외곬','의자가 넓어요.']],
@@ -634,9 +640,9 @@ location.hash='#learn/61';route();assert.equal(current,null)
 location.hash='#learn/62';route();assert.equal(current,null)
 location.hash='#learn/63';route();assert.equal(current,null)
 location.hash='#learn/64';route();assert.equal(current,null)
-for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87]){location.hash='#learn/'+n;route();assert.equal(current,null)}
-assert.ok(main.innerHTML.includes('88 课'))
-for(const [lesson,step,kind] of [[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5,'flow'],[16,3,'flow'],[65,5,'parts'],[66,4,'flow'],[67,5,'flow'],[68,7,'flow'],[69,5,'parts'],[70,5,'parts'],[70,7,'parts'],[71,4,'flow'],[71,6,'flow'],[72,4,'flow'],[72,5,'parts'],[73,4,'flow'],[73,5,'flow'],[74,4,'parts'],[74,5,'parts'],[75,5,'flow'],[75,6,'flow'],[75,7,'parts'],[76,4,'flow'],[76,7,'parts'],[77,10,'flow'],[78,6,'parts'],[79,5,'flow'],[80,6,'flow'],[81,6,'flow'],[82,3,'stack'],[82,7,'flow'],[83,5,'flow'],[84,11,'flow'],[85,7,'flow'],[86,8,'flow'],[87,7,'flow']]){
+for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91]){location.hash='#learn/'+n;route();assert.equal(current,null)}
+assert.ok(main.innerHTML.includes('92 课'))
+for(const [lesson,step,kind] of [[88,6,'flow'],[88,7,'flow'],[89,4,'flow'],[89,8,'parts'],[89,10,'flow'],[90,4,'flow'],[90,8,'flow'],[91,6,'flow'],[91,8,'flow'],[91,10,'flow'],[91,12,'flow'],[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5,'flow'],[16,3,'flow'],[65,5,'parts'],[66,4,'flow'],[67,5,'flow'],[68,7,'flow'],[69,5,'parts'],[70,5,'parts'],[70,7,'parts'],[71,4,'flow'],[71,6,'flow'],[72,4,'flow'],[72,5,'parts'],[73,4,'flow'],[73,5,'flow'],[74,4,'parts'],[74,5,'parts'],[75,5,'flow'],[75,6,'flow'],[75,7,'parts'],[76,4,'flow'],[76,7,'parts'],[77,10,'flow'],[78,6,'parts'],[79,5,'flow'],[80,6,'flow'],[81,6,'flow'],[82,3,'stack'],[82,7,'flow'],[83,5,'flow'],[84,11,'flow'],[85,7,'flow'],[86,8,'flow'],[87,7,'flow']]){
  const html=studyMap(course[lesson],step)
  assert.ok(html.includes('class="study-map map-'+kind+'"')&&html.includes('<figcaption>'))
  assert.ok(!html.includes('data-word='))
@@ -644,7 +650,7 @@ for(const [lesson,step,kind] of [[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5
 assert.ok(studyMap(course[68],7).includes('비치'))
 assert.ok(!studyMap(course[67],5).includes('비치'))
 assert.equal(studyMap(course[0],1),'')
-assert.ok(pathPage().includes('88 课试读'))
+assert.ok(pathPage().includes('92 课试读'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
 // Opening the exact teaching step must not restart the lesson or grade an attempt.
@@ -757,6 +763,15 @@ for(let i=0;i<course.length;i++){
   checkRecap(i,2)
   for(const k of wrong)click('undo')
  }
+ if(i>=88&&i<92){
+  // The literal sounds in the diagrams must not pass as orthography.
+  const wrong=spell(['책쌍','안꼬','갈쯩','갈께요.'][i-88])
+  for(const k of wrong)click('key',{key:k})
+  click('submit')
+  assert.ok(!solved&&state.mistakes.includes(i+':2'))
+  checkRecap(i,2)
+  for(const k of wrong)click('undo')
+ }
  if(i>=82&&i<88){
   // Literal sound transcriptions must not pass as standard written answers.
   const wrong=spell(['업따, 갑','아이가 안자요.','바지가 짤바요.','아이가 일거요.','빵이 마나요.','토끼가 다가페 안자요.'][i-82])
@@ -805,7 +820,13 @@ assert.ok(main.innerHTML.includes('查看复习'))
 assert.ok(!main.innerHTML.includes('href="#learn/76"'))
 assert.ok(!main.innerHTML.includes('href="#learn/82"'))
 assert.ok(!main.innerHTML.includes('href="#learn/88"'))
-assert.ok(home().includes('88 课'))
+assert.ok(!main.innerHTML.includes('href="#learn/92"'))
+assert.ok(home().includes('92 课'))
+assert.equal(groups.length,26)
+assert.equal(groups[25].slice(0,2).join(','),'88,92')
+for(const [w,detail] of [['국밥','汤'],['신다','鞋'],['결심','计划'],['갈 곳','地图']]){
+ assert.ok(cards[w][0].includes(detail)&&!/[가-힣]/u.test(cards[w][0]))
+}
 for(const [word,alt] of [['야옹','小猫'],['양','羊'],['고기','肉'],['고양이','猫'],['바구니','篮子'],['바나나','香蕉'],
  ['여기','红点'],['이거','篮子'],['구두','皮鞋'],['어디','问号'],['모자','帽子'],['바지','裤'],['우산','雨伞'],
  ['차','茶杯'],['보리','大麦'],['보리차','麦穗'],['물','清水'],['주세요','递过来'],
@@ -898,7 +919,7 @@ click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/55/2';route()
 for(const k of spell('웃'))click('key',{key:k})
 click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('55:2'))
-for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87]){
+for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91]){
  assert.ok(state.mistakes.includes(i+':2'))
  location.hash='#mistake/'+i+'/2';route()
  for(const k of spell(course[i].write[1]))click('key',{key:k})
@@ -1048,4 +1069,4 @@ assert.equal(state.records[0].due,0)
 assert.equal(known(),course.length)
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
-console.log('OK · 88 lessons · 528 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 92 lessons · 552 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

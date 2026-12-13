@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill',
  'ㅄ':'double-coda-left-1','ㄵ':'double-coda-left-1','ㄳ':'double-coda-left-1',
  'ㄼ':'double-coda-left-2','ㄽ':'double-coda-left-2','ㄾ':'double-coda-left-2',
@@ -34,7 +34,10 @@ const contexts={
  'double-coda-left-2':['넓다','여덟이','짧다','외곬이','핥다','핥아','밟다','밟아','밟아요','넓죽하다','넓적하다','넓둥글다','넓어요','짧아요','밥따','넙쭈카다','넙쩌카다','넙뚱','넙뚱글다'],
  'double-coda-right':['닭이','닭을','읽다','읽어요','읽고','읽게','맑다','맑고','맑아요','닭고기','삶이','젊다','굶다','읊다','읊어','익따','막따','닥꼬기','읍따'],
  'double-coda-h':['많다','않다','많지','싫다','잃다','많고','싫지','많아요','싫어요','많소','싫네','많네','뚫는'],
- 'double-coda-summary':['닭 앞','닭 앞에','앞에','값없다','가법따']
+ 'double-coda-summary':['닭 앞','닭 앞에','앞에','값없다','가법따'],
+ 'tensify-stops':['국밥','국빱','학교','학꾜','식당','식땅','학생','학쌩','옷 가게','옫까게','값지다','갑찌다','국물','책상','책쌍','국수','국쑤','접시','접씨','약속','약쏙','택배','택빼','식사','식싸'],
+ 'tensify-stem-nm':['젊고','굶기다','넓게','앉고','넓고','핥고','여덟도'],
+ 'tensify-adnominal-clinic':['먹다','먹따','먹을','먹을게요','먹을수록']
 }
 const cues={
  'letter-name-link':'디그시 지으시 치으시 키으기 티으시 피으비 히으시 디그슬 디그세 키으글 피으블 키으게 피으베 어키 어기',
@@ -68,6 +71,29 @@ const newForms={
 const hStems={'놓':'stem-ending-intro','좋':'h-aspiration','넣':'h-elision','닿':'h-before-s-n'}
 const scoped=(table,known)=>new Set(Object.entries(table).flatMap(([id,values])=>
   known.has(id)?(typeof values==='string'?values.split(' '):values):[]))
+
+// Unit 26 distinguishes complete, space-sensitive spellings from bracketed
+// sounds. Some controls, e.g. the noun 신고, have the same spelling and
+// reading. This does not license the pronunciation of the verb as a spelling.
+const tensifyTokens={
+ 'tensify-stops':[
+  '국밥|국|밥|학교|학|교|식당|식|당|학생|생|옷 가게|옷|가게|값지다|값|다|읽고|국물|빵|책상|국수|접시|약속|택배|식사',
+  '국빱|ㅃ|학꾜|ㄱ|식땅|학쌩|옫|가ː게|ㄷ|옫까게|ㅂ|ㅉ|갑찌다|ㄲ|ㄸ|ㅆ|ㄹ|책쌍|국쑤|접씨|약쏙|택빼|식싸'
+ ],
+ 'tensify-stem-nm':[
+  '신다|신|다|고|신고|신도|도|산|산도|안다|앉다|감다|젊다|젊고|안기다|기|감기다|굶기다|넓게|넓다|게|핥다|알다|여덟|안|앉고|감고|안고|넓고|핥고|여덟도',
+  '신ː따|신ː꼬|ㄲ|신도|산도|신고|안ː따|안따|ㄴ|감ː따|ㅁ|점ː꼬|ㄸ|ㅆ|ㅉ|안기다|감기다|굼기다|ㄹ|널께|할따|알ː다|점ː따'
+ ],
+ 'tensify-sino-l':[
+  '결심|결|심|갈등|발전|활동|일시|결근|일기|일반|발표|표|길다|다|절절하다|하다|절|갈증|결석|물질|일지|결단|결정',
+  '결씸|갈뜽|발쩐|활똥|일씨|ㄸ|ㅆ|ㅉ|결근|일기|일반|발표|길ː다|절절하다|갈쯩|결썩|물찔|일찌|결딴|결쩡'
+ ],
+ 'tensify-adnominal-clinic':[
+  '갈 곳|곳|갈|가다|다|가|의|먹다|먹|을|먹을|먹을 것|것|만들다|만들|만들 것|으|할 수|하다|하|할|수|있다|할 수 있다|도리|바|적|할게요|게|요|할수록|수록|록|게요|을게요|을수록|갈게요|할 것|먹을 곳|먹을게요|만들게요|먹을수록|할 도리|할 바|할 적|국밥|젊고|넓게|결심',
+  '곧|갈|ㄷ|갈꼳|먹따|머글|걷|머글껃|만들껃|할쑤|수|ㄲ|ㄸ|ㅃ|ㅆ|ㅉ|할께요|할쑤록|할또리|할빠|할쩍'
+ ]
+}
+for(const [id,pair] of Object.entries(tensifyTokens))tensifyTokens[id]=pair.map(row=>new Set(row.split('|')))
 
 function validate(book,notes){
  assert.equal(notes.length,book.length,'One guide for every lesson')
@@ -160,8 +186,18 @@ function validate(book,notes){
      }
     }
     for(const cue of ['오시','비시','비지','비치','빋','옫','받','바틀','바치','바다래']){
-     valid(!s.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
+     const example=g.id==='tensify-stops'?s.replaceAll('[옫까게]',''):s
+     valid(!example.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
+   }
+   if(tensifyTokens[g.id]){
+    const [written,cues]=tensifyTokens[g.id]
+    const bare=s.replace(/\[([^\]]*)\]/gu,(_,cue)=>{
+     valid(cues.has(cue),'untaught reading '+cue)
+     return '/'
+    })
+    valid(!/[\[\]]|[가-힣]ː|ː[가-힣]/u.test(bare),'unmarked sound cue in '+s)
+    for(const word of bare.match(/[가-힣]+(?:\s+[가-힣]+)*/gu)||[])valid(written.has(word),'untaught spelling '+word)
    }
    if(i>=76&&i<88){
     const bare=s.replace(/\[[^\]]*\]/gu,'')
@@ -196,6 +232,14 @@ function validate(book,notes){
      valid(links.has(word)||(word[j]==='이'&&known.has(beforeI[last])),'untaught transition in '+word)
     }
    }
+  }
+  if(tensifyTokens[g.id]){
+   // Only exclude hidden answer slots, never a prompt/hint of equal value.
+   const {write,revisit,...shown}=l
+   const tasks=[write,...revisit,...g.variants]
+   const visible=strings([shown,studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,
+     tasks.map(([prompt,,hint])=>[prompt,hint])]).map(keys)
+   for(const [,answer] of tasks)valid(!visible.some(t=>t.includes(keys(answer))),'repeated or exposed answer '+answer)
   }
   for(const [j,[prompt,answer]] of g.variants.entries()){
    const body=keys(answer)
@@ -284,7 +328,7 @@ assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
 assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
 assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
- if(i<76||i>=88)continue
+ if(i<76||i>=92)continue
  const g=guides[i]
  const coverage=[l.word,g.listen,...l.steps.map(([word])=>word),...g.glossary.map(([word])=>word)]
  const tasks=[l.write,...l.revisit,...g.variants]
@@ -448,4 +492,22 @@ for(const [i,cue] of [[82,'안따'],[83,'갑씨'],[84,'밥따'],[85,'일꼬'],[8
 }
 assert.throws(()=>validate(course,withHint('[업서요]',83)),/untaught/)
 assert.throws(()=>validate(course,withHint('[만하요]',86)),/untaught/)
+// Reject premature boundaries, unmarked readings, wrong tense consonants,
+// overgeneralisation to loanwords/particles and missing/extra word breaks.
+for(const [i,value] of [[87,'국밥'],[88,'옷가게'],[88,'옫까게'],[88,'[옫] 옫'],[88,'[옫가게]'],
+ [88,'학꾜'],[88,'국빱'],[88,'[궁물]'],[88,'신고'],[89,'신꼬'],[89,'[신꼬]'],[89,'[안끼다]'],
+ [89,'[산또]'],[89,'여덟 도'],[89,'결심'],[90,'[일끼]'],[90,'[일빤]'],[90,'[발뾰]'],
+ [90,'[절쩔하다]'],[90,'갈 곳'],[91,'갈곳'],[91,'할수'],[91,'할께요'],[91,'할 게요'],
+ [91,'할 수록'],[91,'먹을수'],[91,'먹을것'],[91,'[갈꼳] 갈꼳']]){
+ assert.throws(()=>validate(course,withHint(value,i)),/untaught|unmarked/)
+}
+for(const [i,deps] of [[88,[83,86]],[89,[79,85,86,89]],[90,[30,89]],[91,[90,91]]]){
+ const l=course[i],g=guides[i]
+ assert.deepEqual([...g.requires],deps)
+ assert.equal(g.variants.length,2)
+ assert.ok(l.steps.length>=10)
+ for(const [,answer] of [l.write,...l.revisit,...g.variants]){
+  assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
+ }
+}
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

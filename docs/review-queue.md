@@ -25,3 +25,15 @@
 
 - 国立国语院[《标准发音法》](https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002)第 9–12、14–15、20、23–25 条。另参照[第 10 条例外](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=307219)、[谓词词干 ㄺ](https://www.korean.go.kr/nkview/nknews/199912/17_5.htm)、[第 14 条](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=305870)、[带 ㅎ 的双收音](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=90&pageIndex=1&qna_seq=312329)与[싫네](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=327963)。
 - [《韩文正字法》](https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001)总则第 2 条与第 15、41、47 条。第 88 课对照[第 15 条的连读](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=315792)和[值不值的形容词 값없다](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=330620)，不把带空格的两张词卡当作同一个词的拼写。
+
+## 单元 26：第 89–92 课 · 紧音化试读，未正式验收
+
+- [ ] **母语审校**：复核“衣店”停顿与连读、穿鞋动作和“申报”两个场景的同形异读、抱与坐的词长变化、被动与使动的 -기-，以及切切、缺勤、日记、发表这四张反例卡。再核对第 92 课修饰名词、口头承诺和“越……越……”的接续及自然度。读法里的词典长音不作辨义门槛。
+- [ ] **无日语基础的中文读者**：由两名未学过韩语的新手分别关闭、按需开启日语，记录能否独立从两拍菜名推出五组起音，分辨同形的动作与名词，利用给出的词源卡识别重叠，按三类词干填写新便笺；检查 D1、D4、D11 与两道迁移题，尤其是“要做的事”与“我来做”的差别。屏幕键盘只验字母，须另看纸笔或真实输入的分写。
+- [ ] **录音与设备**：补齐获许可的自然语境母语录音、同一说话者停顿/连读对照及不同说话者的陌生盲听。设备合成可能选错同形词义，不能用于判正误；未取得母语录音许可，未进行盲听、口语或真人验收。另测真机小屏与读屏下五行图及错误回看。
+
+### 复核依据与用例选择
+
+- 国立国语院[《标准发音法》第 23–27 条及解说](https://www.korean.go.kr/front/page/pageView.do?page_id=P000102)：以规则和边界为准，不将规格中没有统计出处的 80% 作为定量结论。按[国立国语院分写问答](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=331287)及[《韩国语基础词典》用例](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17287)，衣店正字取 옷 가게；连读的提示不替代正字。承诺尾拼法另见[正字法第 53 条答疑](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=314870)。
+- 第 90 课区分[穿鞋](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17192)与[申报](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=65328)，对照[抱](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=72225)、[闭眼](https://krdict.korean.go.kr/tha/dicSearch/SearchView?ParaWordNo=45747&nation=tha)、[年轻](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=75773)和[知道](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=89445)。第 91 课以[日记](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70780)、[缺勤](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=30267)示范 ㄹ 后的 ㄱ，以[一般](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70784)示范真正的 ㅂ。發表的后一格是送气的 ㅍ，不拿它当 ㅂ。
+- 为避免给旧课单格独立产出题泄题，不在可见材料使用含 입、과 的三个规格示例。第 89 课用“盘子”练双唇塞音收尾后接松音，第 90 课仍用“山”换贴“也”示范名词加助词，第 91 课用上述两个汉字词替代 ㄹ 后的 ㄱ。不会因此扩开任意名词、双收音或音变组合。
