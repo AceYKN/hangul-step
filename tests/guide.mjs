@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions n-insertion saisiot-sound saisiot-spelling ui-four-ways modern-spoken-vowels'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill',
  'ㅄ':'double-coda-left-1','ㄵ':'double-coda-left-1','ㄳ':'double-coda-left-1',
  'ㄼ':'double-coda-left-2','ㄽ':'double-coda-left-2','ㄾ':'double-coda-left-2',
@@ -41,7 +41,12 @@ const contexts={
  'nasalize-basic':['국물','먹는','닫는','꽃만','꽃이','밥물','없는','작년','한국말','학년','앞문','옛날','국밥','잡는','꽃망울','꼰망울','국빱'],
  'nasalize-double':['독립','협력','백로','법률','국립','합리','막론','섭리','격려','속력','독닙','협녁'],
  'liquidize-lr':['싫네','놀이','물놀이'],
- 'liquidize-exceptions':['동원령']
+ 'liquidize-exceptions':['동원령'],
+ 'n-insertion':['꽃잎','한여름','꽃이','서울역','식용','연예인','고양이','금융','색연필','솜이불','금요일','물약','식용유','목요일'],
+ 'saisiot-sound':['나뭇가지','나묻까지','촏뿔','콧날','깻잎','옷이','나뭇잎','빗물','촛불','아랫니','꽃잎','냇물','찻잎'],
+ 'saisiot-spelling':['숫자','나뭇가지','횟수','횓쑤','휃쑤','곳간','곧깐','셋방','찻간','툇간','윋빵','최댓값','윗방'],
+ 'ui-four-ways':['희망의'],
+ 'modern-spoken-vowels':['먹고','먹꼬','먹꾸']
 }
 const cues={
  'letter-name-link':'디그시 지으시 치으시 키으기 티으시 피으비 히으시 디그슬 디그세 키으글 피으블 키으게 피으베 어키 어기',
@@ -124,6 +129,32 @@ const contactTokens={
  ]
 }
 for(const [id,pair] of Object.entries(contactTokens))contactTokens[id]=pair.map(row=>new Set(row.split('|')))
+
+// Unit 28: terms and the sounds used in derivation are separate allowlists.
+// The last lesson distinguishes reading models from observations of everyday speech.
+const bridgeTokens={
+ 'n-insertion':[
+  '꽃잎|꽃|잎|한여름|여름|한|이|야|여|요|유|꽃이|서울역|서울|역|약|물|이불|솜|연필|색|식용|요일|금|목|연예인|고양이|금융|색연필|솜이불|금요일|물약|식용유|목요일',
+  '꼰닙|ㄴ|한녀름|닙|ㄷ|꼬치|ㄹ|서울력|물략|솜ː니불|생년필|시굥|시굥뉴|그묘일|모교일|여ː녜인|고양이|금늉|그뮹|니|냐|녀|뇨|뉴|녁'
+ ],
+ 'saisiot-sound':[
+  '나뭇가지|나무|가지|사이시옷|초|불|콧날|코|날|비|내|아래|이|니|깻잎|깨|잎|베개|옷|옷이|나뭇잎|빗물|촛불|아랫니|꽃잎|냇물|찻잎',
+  '나무까지|ㄷ|나묻까지|초뿔|촏뿔|ㄴ|콘날|빈물|낸ː물|아랜니|깬닙|나문닙|찬닙|베갠닏|오시|ㄲ|ㄸ|ㅃ|ㅆ|ㅉ'
+ ],
+ 'saisiot-spelling':[
+  '숫자|나무|가지|수|자|나뭇가지|인사|말|횟수|곳간|셋방|찻간|툇간|개|점|가|최대|값|위|방|최댓값|개수|초점|인사말|윗방|대가',
+  '수ː짜|숟ː짜|개ː쑤|회쑤|훼쑤|횓쑤|휃쑤|고깐|곧깐|세ː빵|섿ː빵|초쩜|대ː까|최ː대깝|위빵|윋빵'
+ ],
+ 'ui-four-ways':[
+  '의|의사|희망|무늬|가|주의|나의 집|나|집|우리|서울|돼지의 의자|민주주의|의의|민주주의의 의의|구두|모자|빛|의사의 의자|나의 모자|무늬가 커요|우리의 희망|의사의 구두|희망의 빛',
+  '의사|ㅣ|히망|무니|주ː의|주ː이|에|의|이|우리의|우리에|민주주의|민주주이|의ː의|의ː이'
+ ],
+ 'modern-spoken-vowels':[
+  '게|개|베개|배|외투|돼지|웨이퍼|눈|그리고|먹고|먹|고|나무가 커요|가|커요|를|봐요|이거|예요|게가 커요|개를 봐요|베개가 커요|이거 외투예요|돼지가 커요|웨이퍼를 봐요',
+  '외ː투|웨ː투|ㅞ|눈ː|눈|그리고|그리구|먹꼬|먹꾸'
+ ]
+}
+for(const [id,pair] of Object.entries(bridgeTokens))bridgeTokens[id]=pair.map(row=>new Set(row.split('|')))
 
 function validate(book,notes){
  assert.equal(notes.length,book.length,'One guide for every lesson')
@@ -220,8 +251,8 @@ function validate(book,notes){
      valid(!example.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
-   if(tensifyTokens[g.id]||contactTokens[g.id]){
-    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]
+   if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]){
+    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]
     const bare=s.replace(/\[([^\]]*)\]/gu,(_,cue)=>{
      valid(cues.has(cue),'untaught reading '+cue)
      return '/'
@@ -263,7 +294,7 @@ function validate(book,notes){
     }
    }
   }
-  if(tensifyTokens[g.id]||contactTokens[g.id]){
+  if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]){
    // Only exclude hidden answer slots, never a prompt/hint of equal value.
    const {write,revisit,...shown}=l
    const tasks=[write,...revisit,...g.variants]
@@ -367,7 +398,7 @@ assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
 assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
 assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
- if(i<76||i>=97)continue
+ if(i<76||i>=102)continue
  const g=guides[i]
  const coverage=[l.word,g.listen,...l.steps.map(([word])=>word),...g.glossary.map(([word])=>word)]
  const tasks=[l.write,...l.revisit,...g.variants]
@@ -581,6 +612,27 @@ for(const [i,value] of [[91,'먹는'],[92,'[굼물]'],[92,'[꼼만]'],[92,'[업�
 for(const [i,deps,back,count] of [[92,[51,52,54,56,59,62,78,82,83,89,92],[7,5,10],13],
  [93,[10,11,29,42,93],[2,7,8],9],[94,[93,94],[3,7,5],9],
  [95,[30,87,94,95],[2,6,8],10],[96,[42,91,95,96],[3,5,9],10]]){
+ const l=course[i],g=guides[i],tasks=[l.write,...l.revisit,...g.variants]
+ assert.deepEqual([...g.requires],deps)
+ assert.deepEqual([...g.back],back)
+ assert.equal(g.variants.length,2)
+ assert.ok(l.steps.length>=count)
+ for(const [,answer] of tasks){
+  assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
+ }
+}
+// Unit 28: reject guessed insertions, replacing a written interfix with a sound,
+// over-extending a reading of ㅢ, and promoting casual vowels to spelling.
+for(const [i,value] of [[96,'꽃잎'],[97,'[꼰니]'],[97,'[서우력]'],[97,'[그뇨일]'],[97,'식용 유'],
+ [98,'[나무가지]'],[98,'[나묻가지]'],[98,'나문닙'],[98,'[빔물]'],[98,'숫자'],
+ [99,'숫짜'],[99,'최대값'],[99,'갯수'],[99,'인삿말'],[99,'[숟ː자]'],
+ [100,'[이사]'],[100,'[주ː에]'],[100,'의사 의자'],[100,'[희망]'],[100,'[무늬]'],
+ [101,'그리구'],[101,'먹꾸'],[101,'[먹고]'],[101,'[왜ː투]'],[101,'먹 고']]){
+ assert.throws(()=>validate(course,withHint(value,i)),/untaught|unmarked/)
+}
+for(const [i,deps,back,count] of [[97,[22,59,62,69,78,93,96],[5,6,8],12],
+ [98,[28,30,36,56,57,68,75,89,93,98],[2,8,8],10],[99,[36,39,54,83,99],[8,5,9],11],
+ [100,[3,25,26,42,43,59,66,67,98],[3,9,10],11],[101,[24,36,38,39,41,66,67,70,71,79,80,89,99,101],[3,9,10],11]]){
  const l=course[i],g=guides[i],tasks=[l.write,...l.revisit,...g.variants]
  assert.deepEqual([...g.requires],deps)
  assert.deepEqual([...g.back],back)

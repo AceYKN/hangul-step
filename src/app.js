@@ -34,7 +34,7 @@ const target=()=>Math.min(known(),course.length-1)
 const dates=r=>r.repair===null?'待独立练习':Number.isInteger(r.repair)?'待纠正':r.round===3?'三轮复习已通过':new Date(r.dueDate+'T00:00:00').toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' 复习'
 const extraCount=()=>state.records.filter((_,i)=>nextExtra(state,i)>=0).length
 const stages=[
- ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答，辨紧音、鼻音与边音'],
+ ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答，分清读音和写法'],
  ['入门','发音与听写','补齐其余音变、分写、听辨与输入'],
  ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
  ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
@@ -42,7 +42,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,course.length,'鼻音和舌侧音怎样相接？']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,97,'鼻音和舌侧音怎样相接？'],[97,course.length,'听到的音，哪些要写？']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -189,14 +189,21 @@ cards['종로']=['一座悬钟下方有指向右边的路牌','<path d="M48 64V3
 cards['독립']=['独立主题的展览牌上，一只小鸟离开巢穴向天空飞去','<rect x="9" y="7" width="94" height="57" rx="6" fill="#ecf6fd"/><path d="M15 44q18 6 36 0-3 15-18 13-14 0-18-13Z" fill="#d7a472"/><path d="M20 40l18 6m-12-7 15 6m6-6-13 6" stroke="#8c552b"/><path d="M46 29q10 5 20-1-9-11-14-11 13-5 24 8 9-8 13 0l6 3-7 2Q66 49 46 29Z" fill="#f2b88d"/><path d="M83 25h1M34 34l5-6m0 5v-5h-6"/>']
 cards['신라']=['玻璃展柜里陈列着一顶树枝形的新罗金冠','<path d="M13 61h86v5H13Z" fill="#a5c9df"/><path d="M17 60V13q0-8 8-8h62q8 0 8 8v47" stroke="#7dabc8"/><path d="M31 46h50v10H31Z" fill="#fac961"/><path d="M36 44V22m-7 6 7 7 7-7m13 15V12M45 19l11 10 11-10M45 30l11 10 11-10m9 14V22m-7 6 7 7 7-7" stroke="#9a6217" stroke-width="4"/><path d="M39 51h2m13 0h4m13 0h2"/>']
 cards['생산량']=['工厂旁有一张柱状图，记下三组产品的产量','<path d="M6 60V12h9v21l15-9v9l15-9v36Z" fill="#c5ddea"/><path d="M16 44h6v8h-6zm14 0h6v8h-6Z" fill="#fff5dd"/><rect x="50" y="8" width="56" height="52" rx="4" fill="#fff2dd"/><path d="M58 51V40h9v11zm16 0V19h9v32zm16 0V30h9v21Z" fill="#f3ad70"/><path d="M55 51h47M6 61h100"/>']
+// Unit 28: the drawing identifies the meaning without disclosing letters.
+cards['꽃잎']=['花瓣落在了树枝下，花心旁留下一个小缺口','<path d="M7 63Q47 59 41 26M42 46Q23 30 11 42Q21 55 42 46" fill="#98d3bf"/><path d="M42 22C17-2 68-2 51 23C76 5 81 40 51 30C37 55 17 45 37 30C6 33 18 4 42 22Z" fill="#f6b2bd"/><circle cx="45" cy="26" r="7" fill="#ffd67f"/><path d="M69 41Q78 40 81 48" stroke-dasharray="2 4"/><path d="M71 59C84 43 107 47 100 58S81 65 71 59Z" fill="#f6b2bd"/>']
+cards['나뭇가지']=['一根棕色的树枝在中间分岔，枝头长着三片叶子','<path d="M8 58L47 38L54 12L59 11L55 33L91 24L93 28L67 38L83 49L81 53L58 42L13 66Z" fill="#d09b68"/><path d="M56 13Q35 18 29 4Q43 2 56 13ZM91 26Q89 10 107 7Q107 20 91 26ZM82 51Q101 43 104 63Q86 63 82 51Z" fill="#9ad4ac"/><path d="M17 58L29 52M47 42L51 40"/>']
+cards['숫자']=['一张写有数字 7 的号码牌，旁边小盒里放了三个球','<rect x="8" y="8" width="41" height="55" rx="7" fill="#fff2cc"/><path d="M19 24H38L25 49" stroke="#b56739" stroke-width="5"/><path d="M55 26H101L107 43L99 59H61L54 43Z" fill="#acd5eb"/><circle cx="79" cy="25" r="10" fill="#f7c561"/><circle cx="67" cy="35" r="10" fill="#e79e95"/><circle cx="91" cy="35" r="10" fill="#d9b7ec"/><path d="M54 43H107L99 59H61Z" fill="#acd5eb"/>']
+cards['의사']=['诊室里一位穿白大褂的医生，肩上搭着听诊器','<path d="M20 67L23 50Q30 37 55 37Q83 38 89 49L94 67Z" fill="#fff"/><path d="M42 40L55 63L69 40Z" fill="#91c8e7"/><circle cx="55" cy="23" r="18" fill="#ffdabe"/><path d="M36 21Q34-1 57 4Q79 3 73 23L63 15Q53 22 36 21" fill="#9c7457"/><path d="M48 25H49M62 25H63M52 32Q55 35 58 32M34 42Q22 66 47 55L45 45M76 43V55"/><circle cx="76" cy="58" r="5" fill="#76b4d7"/>']
+cards['게']=['水箱里一只螃蟹举起两只钳子，旁边冒出气泡','<path d="M4 6V63H108V6" fill="#ddf6fa"/><path d="M22 39Q48 57 88 39M36 47L19 50L15 57M36 51L27 56L25 61M76 47L93 50L97 57M76 51L85 56L87 61M37 34L25 30M75 34L87 30"/><path d="M26 33Q8 35 14 13L23 24L28 12Q41 24 26 33ZM86 33Q103 35 98 13L89 24L84 12Q71 24 86 33Z" fill="#fa9877"/><ellipse cx="56" cy="41" rx="24" ry="15" fill="#ffa58a"/><path d="M46 38H48M64 38H66M51 45Q56 50 61 45"/><circle cx="50" cy="14" r="4" fill="#fff"/><circle cx="64" cy="8" r="2" fill="#fff"/>']
 function studyMap(l,n){
  const diagram=studyMaps[l.lessonId]?.[n]
  if(!diagram)return ''
  const [kind,caption,...rows]=diagram
- const chain=l.lessonId==='nasalize-double'&&(n===3||n===4)?' data-chain':''
+ const chain=(l.lessonId==='nasalize-double'&&(n===3||n===4))||
+   (l.lessonId==='n-insertion'&&(n===4||n===6))?' data-chain':''
  const body=rows.map(([a,b,c])=>kind==='flow'?
    '<div class="map-line"><span>'+a+'</span><b>'+mark(b)+'</b>'+icon('arrow')+'<b>'+mark(c)+'</b></div>':
-   '<div class="map-tag"><b>'+ko(a)+'</b><span>'+b+'</span><em>'+c+'</em></div>').join('')
+   '<div class="map-tag"><b>'+mark(a)+'</b><span>'+mark(b)+'</span><em>'+mark(c)+'</em></div>').join('')
  return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div'+chain+'>'+body+'</div></figure>'
 }
 function picture(word){
