@@ -428,7 +428,7 @@ for(const [id,maps] of Object.entries(studyMaps)){
 }
 // The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,28).entries()){
+for(const [i,l] of course.slice(0,32).entries()){
  const g=guides[i]
  assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
@@ -438,6 +438,14 @@ for(const [i,l] of course.slice(0,28).entries()){
   const step=Number(hint?.match(/回看第 (\d+) 步/u)?.[1])
   assert.ok(l.steps[step-1]&&!hint.includes(answer),g.id+' missing or revealing review hint')
  }
+}
+// The two halves of the corrective exchange must not be printed on the
+// same lesson-32 panel, even in reverse order (example first, question below).
+const cocoa=guides[31].variants[0][1].split('? ')
+assert.equal(cocoa.length,2)
+for(const step of course[31].steps){
+ const visible=keys(step.join(' '))
+ assert.ok(!cocoa.every(line=>visible.includes(keys(line))),'paired cocoa task displayed together')
 }
 // The confirmation with cucumber belongs to lesson 20's D4, not lesson 18's model.
 assert.ok(!strings([course.slice(0,19),guides.slice(0,19),studyMaps.negative]).some(t=>
