@@ -18,6 +18,7 @@
 node build.mjs
 node tests/guide.mjs
 node tests/review.mjs
+node tests/progress.mjs
 node tests/check.mjs
 node tests/stage-validate.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -26,6 +27,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 在浏览器打开 <http://127.0.0.1:8000/>。Windows 最后一条命令也可用 `py -3 -m http.server 8000 --bind 127.0.0.1`。不再支持双击 index.html 载入课文。旧进度保存在原来的浏览器和网址下；若以前用 localhost，请继续用 <http://localhost:8000/>。发布时一并提交生成的 `index.html` 和 `stages/stage-0a.json`、`stages/stage-0b.json`，GitHub Pages 使用 main 分支根目录。不要手改生成文件。见[分卷、进度与测试](docs/stage-loading.md)。
 
 自动检查覆盖全部现代韩文预组音节的拆拼往返、各课字母前置、题目与选项结构、逐课推进、错题及复习时间。发音、例句自然度与读者体验仍需人工复核。欢迎在 Issues 里注明具体课号、遇到的困难和设备。
+
+## 把进度带到另一台设备
+
+1. 打开「复习 → [进度与备份](https://aceykn.github.io/hangul-step/#backup)」，点「下载 JSON 备份」。如果出现多卷，逐个保存同一套的全部文件。进度文件只在本机生成，不包含答题原文或录音。
+2. 在新设备打开同一入口，选择刚才的 JSON 文件；多卷要一次选齐。先对照两份记录的完成课数、错题数、来源、备份时间和分项记录数。旧文件没有时间时显示“未记录”。
+3. 想继续用原记录就选「取消」；确定要用文件中的进度，再选「确认替换」。两份记录不会合并。误操作时，在下次保存学习进度前，点「预览上一次替换前的记录」，核对清楚再撤销。
+4. 旧课的书面轨迹不会自动换算成阅读、听力或口语通过。清理网站数据前先确认自己已保存文件。若出现其他标签页已更新或存储空间不足的提示，不要清除本站数据。
+
+[存储、分卷与撤销合同](docs/progress-v2.md)。配好[浏览器测试环境](audio/README.md)后运行 `node tests/progress-browser.mjs` 与 `node tests/backup-browser.mjs`。
 
 ## 第一次用韩语键盘
 

@@ -2,9 +2,16 @@ const $=s=>document.querySelector(s),main=$('main'),key='hangul-step.v1'
 // The full-source VM tests have every lesson available synchronously.
 const book=typeof stageStore==='undefined'?null:stageStore
 let persistent=true,state=emptyState(),savedProgress=null,restored=false,pendingSave=false,navigation=0
-try{savedProgress=localStorage.getItem(key)}catch{persistent=false}
+let progressBridge=null,closeBackup=null,backupFlash=''
+try{
+ savedProgress=localStorage.getItem(key)
+ if(book)progressBridge=createProgressBridge(book,localStorage,savedProgress,message=>$('#notice').textContent=message)
+}catch{persistent=false}
 function save(){
-  try{if(persistent)localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}
+  try{
+   if(persistent&&progressBridge)return progressBridge.save(state)
+   if(persistent)localStorage.setItem(key,JSON.stringify(state))
+  }catch{persistent=false}
   if(!persistent)$('#notice').textContent='当前浏览器无法保存进度，关闭页面后记录可能丢失。'
 }
 const glyphs={
@@ -77,7 +84,7 @@ function pathPage(){
  <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?(known()>=76?link('learn/76','从第 77 课看起','text'):'第 76 课后开放'):(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>带“录音来源”的词用录音示范，慢速按原速的 0.8 倍播放。其余词句用设备的韩语合成音。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
- <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
+ ${link('backup','进度与备份 →','text')}　<a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
 }
 let current,typed='',solved=false,missed=false,lab
 function enter(i,step){
@@ -393,6 +400,7 @@ function review(){
  const retry=state.records.flatMap((r,i)=>r.repair===null?[i]:[])
  const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
  return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错后先改对原题，再独立答对一道新题，次日从第一轮开始。错题需在这里一次答对才会移出。</p>
+ ${link('backup','进度与备份 →','text')}
  ${earLinks()}
  ${known()>=115?link('four','四句计时练习','text'):''}
  ${known()>=116?link('zero','四项自查','text'):''}
@@ -586,6 +594,8 @@ function display(html,move=true){
  if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
 }
 function route(){
+ closeBackup?.()
+ closeBackup=null
  const hash=location.hash,turn=++navigation
  current=null
  const active=()=>turn===navigation&&location.hash===hash
@@ -613,6 +623,23 @@ function route(){
   })
   return true
  }
+ if(progressBridge?.committing){
+  display('<section class="narrow card pad"><p role="status">正在恢复进度…</p></section>')
+  progressBridge.committing.catch(()=>{if(active())route()})
+  return
+ }
+ if(!restored&&progressBridge?.needsLoad){
+  display('<section class="narrow card pad"><p role="status">正在读取本机记录…</p></section>')
+  progressBridge.load().then(value=>{
+   if(!active())return
+   state=value;restored=true;savedProgress=null;pendingSave=false;route()
+  },()=>{
+   if(active())display('<section class="narrow card pad"><h1>暂时打不开本机记录</h1>'+
+    '<p role="alert">请检查网络或刷新到新版教材。没有覆盖当前存档，也没有改用旧进度。</p>'+
+    button('retry-stage','重新读取','primary')+'</section>')
+  })
+  return
+ }
  if(!restored){
   let previous
   if(book){
@@ -633,11 +660,21 @@ function route(){
  }
  const [p,a,b]=hash.slice(1).split('/'),i=Number(a),q=Number(b)
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
  if(book&&okay&&(p==='learn'||
     p==='mistake'&&state.mistakes.includes(i+':'+q)||
     p==='due'&&due(state,Date.now()).includes(i)||
     p==='extra'&&state.records[i]?.repair===null)&&waitFor([i]))return
+ if(p==='backup'&&book){
+  const flash=backupFlash
+  backupFlash=''
+  closeBackup=showBackup(progressBridge,(projection,message)=>{
+   state=projection;restored=true;savedProgress=null;pendingSave=false
+   if(location.hash==='#backup')backupFlash=message
+   route()
+  },flash)
+  return
+ }
  if(pendingSave){
   pendingSave=false
   try{
@@ -701,6 +738,9 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#lesson-recap:not([hidden])'))closeRecap(true)
+})
+if(book)window.addEventListener('beforeunload',event=>{
+ if(progressBridge?.pending){event.preventDefault();event.returnValue=true}
 })
 window.addEventListener('pagehide',stopSound)
 window.addEventListener('hashchange',route)

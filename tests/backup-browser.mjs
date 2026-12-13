@@ -1,0 +1,162 @@
+// New temporary browser profiles and loopback only. Drive the real links,
+// file picker and buttons, never a simulated import or a learner's profile.
+import assert from 'node:assert/strict'
+import {createServer} from 'node:http'
+import {readFileSync} from 'node:fs'
+import {createRequire} from 'node:module'
+import {serveStage} from './lib/serve-stage.mjs'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const html=readFileSync('index.html')
+const server=createServer((req,res)=>{
+ if(serveStage(req,res))return
+ if(req.url==='/hangul-step/')res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
+ else res.writeHead(404).end()
+})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const base='http://127.0.0.1:'+server.address().port+'/hangul-step/'
+const errors=[],external=[]
+const v1='hangul-step.v1',v2='hangul-step.v2'
+const sample=n=>JSON.stringify({records:Array.from({length:n},()=>({round:3,due:0})),step:1,mistakes:['0:2']})
+let browser
+try{
+ browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
+ for(const width of [320,390,1280]){
+  const context=await browser.newContext({viewport:{width,height:820},reducedMotion:'reduce',timezoneId:'Asia/Taipei'})
+  await context.route('**/*',route=>{
+   const url=route.request().url()
+   if(!url.startsWith(base)&&!url.startsWith('blob:')){external.push(url);return route.abort()}
+   return route.continue()
+  })
+  const page=await context.newPage()
+  page.setDefaultTimeout(15000)
+  page.on('pageerror',e=>errors.push(e.message))
+  const state=key=>page.evaluate(k=>localStorage.getItem(k),key)
+  const el=id=>page.locator('#backup-'+id)
+  const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
+    [...document.querySelectorAll('.backup button,.backup a,.backup select,.backup table,.backup input')]
+     .every(n=>n.getBoundingClientRect().right<=innerWidth))
+  const use=raw=>el('files').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(raw)})
+  const visible=async id=>el(id).waitFor({state:'visible'})
+  const ready=()=>page.locator('#backup-downloads a').first().waitFor()
+  const message=text=>page.waitForFunction(v=>document.getElementById('backup-status')?.textContent.includes(v),text)
+  const download=async()=>{
+   const transfer=page.waitForEvent('download')
+   await page.locator('#backup-downloads a').first().click()
+   const f=await transfer
+   assert.match(f.suggestedFilename(),/^hangul-step-\d+\.json$/)
+   return readFileSync(await f.path(),'utf8')
+  }
+  await page.goto(base+'#backup')
+  await ready()
+  assert.equal(await state(v1),null)
+  assert.equal(await state(v2),null)
+  assert(await fit())
+  const empty=await download()
+  assert.equal(JSON.parse(empty).data.meta.origin,'new')
+  assert.equal(await state(v1),null)
+  const seed=sample(3)
+  await page.evaluate(([k,raw])=>localStorage.setItem(k,raw),[v1,seed])
+  await page.goto(base+'#review')
+  await page.reload()
+  await page.locator('a[href="#backup"]').click()
+  await ready()
+  const prior=await download()
+  assert.equal(JSON.parse(prior).data.records.length,3)
+  assert.equal(JSON.parse(prior).data.meta.origin,'v1')
+  assert(Number.isSafeInteger(JSON.parse(prior).data.meta.savedAt))
+  assert(!/[ㄱ-ㅣ가-힣]/u.test(prior))
+  assert.equal((await el('scores').innerText()).match(/未测/g).length,3)
+  assert((await el('scores').innerText()).includes('旧版书面轨迹'))
+  assert.equal(await state(v1),seed)
+  assert.equal(await state(v2),null)
+  await use(prior.replace('"step":1','"step":2'))
+  await message('校验失败')
+  assert(!await el('confirm').isVisible())
+  assert.equal(await state(v2),null)
+  await use(empty)
+  await visible('preview')
+  assert(await fit())
+  assert((await el('warning').innerText()).includes('将少 3 课'))
+  assert((await el('diff').innerText()).includes('备份时间'))
+  assert((await el('diff').innerText()).includes('答题来源'))
+  assert.equal(await state(v2),null)
+  await el('cancel').click()
+  await message('已取消')
+  assert.equal(await state(v2),null)
+  await use(empty)
+  await visible('preview')
+  await el('confirm').click()
+  await message('已恢复')
+  await ready()
+  assert.equal(await state(v1),seed)
+  const imported=await state(v2)
+  assert.equal(JSON.parse(imported).current.data.records.length,0)
+  // An old open tab may still write random changes to v1. The current
+  // edition must neither follow it nor lose the saved pre-import copy.
+  const oldTab=await context.newPage()
+  await oldTab.goto(base)
+  await oldTab.evaluate(([k,raw])=>localStorage.setItem(k,raw),[v1,sample(5)])
+  await page.reload()
+  await ready()
+  assert((await el('current').innerText()).includes('已完成 0 / 116'))
+  await el('undo').click()
+  await visible('preview')
+  assert((await el('warning').innerText()).includes('3 课、1 道错题'))
+  assert.equal(await state(v2),imported)
+  await el('confirm').click()
+  await message('已撤销')
+  await ready()
+  assert((await el('current').innerText()).includes('已完成 3 / 116'))
+  assert.equal(await state(v1),sample(5))
+  await page.goto(base+'#learn/3')
+  await page.locator('[data-act="next"]').click()
+  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).current.data.step===2,v2)
+  await page.reload()
+  await page.waitForFunction(()=>restored&&state.step===2&&state.records.length===3)
+  assert.equal(await state(v1),sample(5))
+  await page.goto(base+'#path')
+  await page.locator('a[href="#backup"]').click()
+  await ready()
+  assert(!await el('undo').isVisible())
+  const fresh=await download()
+  assert.equal(JSON.parse(fresh).data.meta.origin,'v2')
+  assert.equal(JSON.parse(fresh).data.step,2)
+  await use(sample(7))
+  await visible('preview')
+  assert(await fit())
+  assert((await el('diff').innerText()).includes('未记录'))
+  // Deliberately change the current revision after preview.
+  const updated=await oldTab.evaluate(k=>{
+   const s=JSON.parse(localStorage.getItem(k))
+   s.revision++
+   const raw=JSON.stringify(s)
+   localStorage.setItem(k,raw)
+   return raw
+  },v2)
+  await el('confirm').click()
+  await message('另一页')
+  assert.equal(await state(v2),updated)
+  assert.equal(await state(v1),sample(5))
+  await page.reload()
+  await ready()
+  await use(sample(7))
+  await visible('preview')
+  await el('confirm').click()
+  await message('已恢复')
+  await ready()
+  assert((await el('current').innerText()).includes('7 / 116'))
+  await page.evaluate(k=>localStorage.setItem(k,'broken'),v2)
+  await page.reload()
+  await page.getByRole('heading',{name:'暂时打不开本机记录'}).waitFor()
+  assert.equal(await state(v2),'broken')
+  assert.equal(await state(v1),sample(5))
+  await context.close()
+  console.log('OK · '+width+'px · real backup file, preview/cancel, restore and undo, v1 stale tab, v2 conflict, resume, malformed protection')
+ }
+ assert.deepEqual(external,[])
+ assert.deepEqual(errors,[])
+}finally{
+ await browser?.close()
+ server.closeAllConnections()
+ server.close()
+}
