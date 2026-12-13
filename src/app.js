@@ -58,12 +58,16 @@ function header(page){
   $('#progress').innerHTML='<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
 }
 const volumes=[[0,76,'认字与拼读'],[76,course.length,'发音与听写']]
+function lessonSlot(number,phase){
+ return typeof lessonReading==='undefined'?'':lessonReading.slot(number,phase)
+}
 function home(){
   const i=target(),l=course[i],done=known()===course.length
   return `<section class="hero"><div><div class="eyebrow"><b></b> ${done?'已完成全部课程':'单元 '+num(groups.findIndex(([a,b])=>a<=i&&i<b)+1)+'　/　第 '+num(i+1)+' 课'+(state.step?'　·　上次学到第 '+(state.step+1)+' 步':'')}</div>
   <h1>${done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
   <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
   <div class="today">${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}${done?'':link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back')}</div></div>${$('#art').innerHTML}</section>
+  ${lessonSlot(known(),'welcome')}
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
   ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门试读（S01–S20 样板）</h3><p>第 3 单元即开口说「안녕하세요 / 감사합니다」，配四层折叠讲解、遮字听辨门控与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','体验 S01–S20'+icon('arrow'),'primary')+'</article>':''}
   <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
@@ -263,7 +267,7 @@ function renderLesson(i,step){
   ${!compare&&typingModels[i+1]?'<p>'+link('typing/'+(i+1),'跟打 · 第 '+(i+1)+' 课','text')+'</p>':''}
   ${compare?recapGuide(i):''}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
-  </div></article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
+  </div></article>${compare?lessonSlot(i+1,'review'):''}<div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
   ${button('next',(compare?'开始练习':step===n-1?(japanese?'回顾与对照':'回顾一下'):'下一步')+icon('arrow'),'primary')}</div>`))
 }
 function spellingPad(i,format){
@@ -483,6 +487,7 @@ function completed(i){
  finish(state,i,Date.now());save();header('home')
  display(`<section class="narrow card pad"><p class="eyebrow">第 ${num(i+1)} 课 · 已完成</p><h1>${ko(course[i].word)} · ${course[i].meaning}</h1>
  <p>试着不看屏幕，把刚学的内容说一遍。</p><p class="tip">${dates(state.records[i])}　·　复习进度 ${state.records[i].round} / 3</p>
+ ${lessonSlot(i+1,'complete')}
  ${i===114?link('four','四句计时练习','text'):i===115?link('zero','四项自查','text'):''}
  ${typeof HangulV2UI!=='undefined'?link('speak/'+i,icon('sound')+' 开口跟读自查','text'):''}
  <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
@@ -619,8 +624,9 @@ function clipPath(text){
  const id=(hash>>>0).toString(16).padStart(8,'0')
  return './audio/ko/'+id[0]+'/'+id+'.mp3'
 }
-let currentClip=null,cancelClip=null
+let currentClip=null,cancelClip=null,stopReading=null
 function stopSound(){
+ stopReading?.()
  cancelClip?.()
  $('#notice').textContent=persistent?'':'当前浏览器无法保存进度。'
 }
@@ -661,7 +667,12 @@ function speak(word,slow,control){
 }
 function display(html,move=true){
  stopSound()
+ stopReading=null
  main.innerHTML=html
+ if(typeof lessonReading!=='undefined'){
+  const host=main.querySelector('[data-reading]')
+  if(host)stopReading=lessonReading.mount(host,stopSound)
+ }
  if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
 }
 function route(){

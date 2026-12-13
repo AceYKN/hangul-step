@@ -14,7 +14,7 @@
 
 ## 听读小馆
 
-[听读小馆](https://aceykn.github.io/hangul-step/library/)有 5 组熟词、1 个第一单元试听练习、10 篇韩语故事选段和 3 张首尔场馆告示。30 段真人朗读配有原图、中文讲解和可选提示。学完第 4 课，可以先试试[在故事里听出 나](https://aceykn.github.io/hangul-step/library/#listen-na)。[选材、录音授权和验证方法](library/README.md)
+[听读小馆](https://aceykn.github.io/hangul-step/library/)有 5 组熟词、1 个第一单元试听练习、10 篇韩语故事选段和 3 张首尔场馆告示。30 段真人朗读配有原图、中文讲解和可选提示。材料会在对应课程中自动出现，熟词在回顾时听，故事和告示在学完本课后练。可以跳过，不影响下一课。第 4 课会遇到[在故事里听出 나](https://aceykn.github.io/hangul-step/library/#listen-na)。[选材、录音授权和验证方法](library/README.md)
 
 ## 使用和开发
 

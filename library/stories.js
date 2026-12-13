@@ -58,10 +58,62 @@ const stories = [
     ]
   },
   {
+    "id": "0327",
+    "title": "动物去喝水",
+    "level": 1,
+    "after": 30,
+    "goal": "动物用 마리 来数。跟着听开头的 한 和 두。",
+    "q": "去喝水的长颈鹿有几只？",
+    "choices": [
+      "两只",
+      "一只",
+      "三只"
+    ],
+    "why": "두 마리 指两只，接在后面的 기린 是长颈鹿。",
+    "source": "https://global-asp.github.io/storybooks-korea/stories/ko/0327/",
+    "original": "https://africanstorybook.org/reader.php?id=9671",
+    "koTitle": "동물을 세다",
+    "by": [
+      "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+      "Rob Owen",
+      "Scarlet Kim (김새봄)",
+      "Scarlet Kim"
+    ],
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "lines": [
+      {
+        "clip": "0327-02",
+        "ko": "한 마리의 코끼리가 물을 마실 것이다.",
+        "zh": "一头大象要去喝水。",
+        "note": "한 마리 是一只，코끼리 是大象。물을 마시다 是喝水。"
+      },
+      {
+        "clip": "0327-03",
+        "ko": "두 마리의 기린이 물을 마실 것이다.",
+        "zh": "两只长颈鹿要去喝水。",
+        "note": "두 마리 是两只。两句末尾相同，只换了数量和动物。"
+      }
+    ],
+    "words": [
+      [
+        "코끼리",
+        "大象"
+      ],
+      [
+        "기린",
+        "长颈鹿"
+      ],
+      [
+        "마리",
+        "只、头"
+      ]
+    ]
+  },
+  {
     "id": "0302",
     "title": "看看火吧",
     "level": 1,
-    "after": 30,
+    "after": 59,
     "goal": "先听后两句，留意 해 줘요 前面的词。",
     "q": "最后一句说火能帮我们做什么？",
     "choices": [
@@ -116,62 +168,10 @@ const stories = [
     ]
   },
   {
-    "id": "0327",
-    "title": "动物去喝水",
-    "level": 1,
-    "after": 30,
-    "goal": "动物用 마리 来数。跟着听开头的 한 和 두。",
-    "q": "去喝水的长颈鹿有几只？",
-    "choices": [
-      "两只",
-      "一只",
-      "三只"
-    ],
-    "why": "두 마리 指两只，接在后面的 기린 是长颈鹿。",
-    "source": "https://global-asp.github.io/storybooks-korea/stories/ko/0327/",
-    "original": "https://africanstorybook.org/reader.php?id=9671",
-    "koTitle": "동물을 세다",
-    "by": [
-      "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
-      "Rob Owen",
-      "Scarlet Kim (김새봄)",
-      "Scarlet Kim"
-    ],
-    "license": "https://creativecommons.org/licenses/by/3.0/",
-    "lines": [
-      {
-        "clip": "0327-02",
-        "ko": "한 마리의 코끼리가 물을 마실 것이다.",
-        "zh": "一头大象要去喝水。",
-        "note": "한 마리 是一只，코끼리 是大象。물을 마시다 是喝水。"
-      },
-      {
-        "clip": "0327-03",
-        "ko": "두 마리의 기린이 물을 마실 것이다.",
-        "zh": "两只长颈鹿要去喝水。",
-        "note": "두 마리 是两只。两句末尾相同，只换了数量和动物。"
-      }
-    ],
-    "words": [
-      [
-        "코끼리",
-        "大象"
-      ],
-      [
-        "기린",
-        "长颈鹿"
-      ],
-      [
-        "마리",
-        "只、头"
-      ]
-    ]
-  },
-  {
     "id": "0210",
     "title": "廷吉的一家",
     "level": 1,
-    "after": 43,
+    "after": 70,
     "goal": "틴지 是人名。两句都有 할머니，先认出这个人。",
     "q": "廷吉和谁一起养牛？",
     "choices": [
@@ -403,7 +403,7 @@ const stories = [
     "id": "0156",
     "title": "鳄鱼的故事",
     "level": 3,
-    "after": 76,
+    "after": 92,
     "goal": "第二段里，听听 악어는 和 먹을 것을 之间是怎么说的。",
     "q": "鳄鱼找食物时，动作是什么样的？",
     "choices": [
@@ -461,7 +461,7 @@ const stories = [
     "id": "0095",
     "title": "早晨的阳光",
     "level": 3,
-    "after": 76,
+    "after": 110,
     "goal": "先分清 동생 和 나。第一句提到两个人，只需听出谁起得早。",
     "q": "谁起得更早？",
     "choices": [
@@ -519,7 +519,7 @@ const stories = [
     "id": "0342",
     "title": "拉希姆和水果",
     "level": 3,
-    "after": 76,
+    "after": 112,
     "goal": "拉希姆尝了很多水果。听到他自己说话时，留意他提到的身体部位。",
     "q": "拉希姆小声说自己哪里疼？",
     "choices": [

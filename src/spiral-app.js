@@ -130,6 +130,7 @@
        <p style="margin-top:12px">${button('spiral-ja',japanese?'收起日韩对照':'展开日韩对照','text')}</p>
       </div>
      </article>
+     ${pos===lesson.coreSteps.length-1?lessonSlot(lesson.code,'review'):''}
      <div class="line actions">
       ${pos>0?'<button type="button" class="back" id="sp-prev">'+icon('left')+' 上一步</button>':link('spiral','返回目录','text')}
       <button type="button" class="primary" id="sp-next">${pos===lesson.coreSteps.length-1?'进入练习':'下一步'}${icon('arrow')}</button>
@@ -331,6 +332,7 @@
     <h1>${ko(lesson.word)} · ${lesson.meaning}</h1>
     <p>试着不看屏幕，把刚才学到的词或句子大声说一遍。</p>
     <p class="tip">${status}</p>
+    ${lessonSlot(lesson.code,'complete')}
     <div class="line actions">
      ${link('spiral','返回螺旋目录','text')}
      ${idx+1<SPIRAL_LESSONS.length?link('spiral/'+(idx+1),'下一课 '+SPIRAL_LESSONS[idx+1].code+icon('arrow'),'primary'):link('spiral','完成前 20 课样板！','primary')}

@@ -1,3 +1,4 @@
+import {checkLessons} from './lesson-reading-browser.mjs'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {readFileSync,existsSync} from 'node:fs'
@@ -14,6 +15,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const base=process.env.HANGUL_URL||'http://127.0.0.1:'+server.address().port+'/hangul-step/'
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
 try{
+ await checkLessons(browser,base)
  const page=await browser.newPage({viewport:{width:390,height:844}})
  page.setDefaultTimeout(15000)
  const errors=[]
@@ -40,7 +42,7 @@ try{
  const position=await action('pick-0').textContent()==='第 1 段'?0:1
  assert.match(await page.locator('#review .ko').nth(position).textContent(),/^나는/)
  await page.goto(url+'#people')
- await page.waitForFunction(()=>state.b.id==='people')
+ await page.waitForFunction(()=>shelfPage.current==='people')
  await action('all').click()
  await page.waitForSelector('.choice')
  await action('pick-0').click()
@@ -67,7 +69,7 @@ try{
  const ids=await page.locator('.book').evaluateAll(cards=>cards.map(c=>c.hash))
  for(const id of ids){
   await page.goto(url+id)
-  await page.waitForFunction(()=>document.querySelector('h1')?.textContent===state.b.title&&location.hash==='#'+state.b.id)
+  await page.waitForFunction(()=>location.hash==='#'+shelfPage.current)
   if(await action('read').count())await action('read').click()
   await action('pick-0').click()
   await page.waitForSelector('.correct')
@@ -85,7 +87,7 @@ try{
  await action('all').click()
  await page.locator('.reader > .row:first-child a[href="#shelf"]').click()
  await page.waitForSelector('#card-first')
- assert.equal(await page.evaluate(()=>player===null),true)
+ assert.equal(await page.evaluate(()=>!shelfPage.playing),true)
  await fit()
  const count=await page.evaluate(async()=>{
   const ctx=new AudioContext()

@@ -4,9 +4,21 @@ import {runInNewContext} from 'node:vm'
 const read=file=>readFileSync('library/'+file,'utf8')
 const js=read('shelf.js')
 assert.doesNotMatch(js,/speechSynthesis|SpeechSynthesisUtterance/)
-const entries=runInNewContext(read('stories.js')+'\n'+js.split('const main=document')[0]+'\nentries')
+const entries=runInNewContext(read('stories.js')+'\n'+js+'\nentries')
 assert.equal(entries.length,19)
 assert.equal(new Set(entries.map(b=>b.id)).size,entries.length)
+const lessonSource=readFileSync('src/lesson-reading.js','utf8')
+const reader=runInNewContext([read('stories.js'),js,lessonSource,'makeLessonReading("")'].join('\n'))
+assert.equal(new Set(entries.map(b=>b.after)).size,entries.length)
+for(const item of entries){
+ const phase=item.pool?'review':'complete'
+ assert.ok(reader.slot(item.after,phase).includes('data-reading="'+item.id+'"'),item.id)
+ assert.equal(reader.slot(item.after,item.pool?'complete':'review'),'')
+}
+for(const [code,id] of Object.entries({S01:'first',S03:'people',S04:'listen-na',S14:'family',S19:'where'}))
+ assert.ok(reader.slot(code,code==='S04'?'complete':'review').includes('data-reading="'+id+'"'))
+assert.equal(reader.slot(3,'welcome'),'')
+assert.equal(reader.slot(9,'welcome'),'')
 const clips=new Set()
 for(const item of entries){
  assert.ok(item.title&&item.after>=1&&item.after<=116)
