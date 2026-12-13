@@ -1,5 +1,7 @@
 # 阶段课程校验边界 · v2 / 首个单元
 
+这是当前校验器支持的范围。新版教学角色和入门课包属于设计稿。引入前先为跟练、回忆和迁移分别补充正反样例及旧档测试。原有保护仍生效，不能直接把新版提案写进现行 JSON。
+
 ## 两道独立门，不用示例代替交付
 
 1. 完成阶段 0B 后，构建器只发行核准清单中的两包。用 `node tests/stage-validate.mjs --contract-only` 对比 1–116 的原始 JS 与 0A/0B 两份 JSON，核对稳定 ID、依赖拓扑、图解、选错回看、分写格式。此模式明示 **阶段 1 验证课数为零**，禁止阶段 1 的源码或产物混入。最小正、反例只在测试中使用：`tests/fixtures/stage-v2-sample.mjs` 的第二个样本仅向 FAQ 塞入一个修复答案，必须拒绝。额外音频样本只检查结构边界，不计课程、盲听、学业或授权证据。
@@ -8,7 +10,7 @@
 ## 作者源、数据与浏览器
 
 - 构建期 `src/stages/stage-1.js` 导出 `lessons`，它是完全可序列化的数组。按单元显式合入，禁止扫描目录自动发布。浏览器读取相对路径 `stages/stage-1.json`，不是直接求值作者 JS。包外壳为 `{schema:2,stage:'stage-1',first:117,last:121,lessons:[...]}`；下一单元获准才改 last。旧的 stage-0a 与 stage-0b 的 lesson 行分别为 `{course,guide,studyMaps,wrongStepByChoice,writingFormats}`，后三项没有就是 null。
-- 每课沿用作者指南 2.2。课号从 1 起算，ID 和版次独立于页面索引，在全量前置有向图中不能重复或指向未来。每个步骤都有真实正字、中文义、讲解和示范声音元数据。图是 `[kind,caption,...三列行]`，类型包括 parts、stack、flow、matrix、tree、timeline、register；颜色不能是唯一线索。比较日语隐藏时，中文要独立成立。
+- 当前可执行样例见 [stage-v2-sample.mjs](../tests/fixtures/stage-v2-sample.mjs)。课号从 1 起算，ID 和版次独立于页面索引，在全量前置有向图中不能重复或指向未来。每个步骤都有真实正字、中文义、讲解和示范声音元数据。图是 `[kind,caption,...三列行]`，类型包括 parts、stack、flow、matrix、tree、timeline、register；颜色不能是唯一线索。比较日语隐藏时，中文要独立成立。
 - `vocabNew[].reviewOf` 指已见词形的来源。新义可能仍需细教，不能据此把复现词都计作新增词。词典注音独立于词头，需有规则或词典依据。每单元用固定词形清单分别审核正字、读音、故意错形及词形接续；不可现从被测数据生成一份“白名单”。
 - `checks[].choices[]` 各含 `correct, text, why, backStep`。回看锚点从 1 起算，错因须说清直觉、当下检验动作和同一步号。不能按选项原下标猜正确答案；所有已答练习要保留当前现场。
 - `production=p1`、`revisit=d1/d4/d11`、`repairVariants=v1/v2/…`。第 1 单元的产出为 write/ime。各题独立配置 `format`（sentence、pair、sort、label、dialogue）、`acceptableNotes`、`rubric`、`hint`、`modelWhy`、`backStep`。提交时先 NFC，逐条完整比对 `accepted`；不全局吞标点或空格。规范容许式可同槽列出，不能换数字、空格或标点另计一次迁移。说“题目限定”不等于否定其他表达在真实韩语中的存在。

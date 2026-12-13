@@ -1,3 +1,4 @@
+import './teaching-spec.mjs'
 import './stages.mjs'
 import './blind.mjs'
 import './audio-assets.mjs'
