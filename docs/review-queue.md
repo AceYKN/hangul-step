@@ -86,3 +86,12 @@
 - **105**：同书第 10–12 条及例外；[术语的分写](https://www.korean.go.kr/nkview/nknews/200505/82_5.html)、[南北写法](https://www.korean.go.kr/nkview/nknews/200209/50_11.html)。逐词核对：[女子](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=27369)、[男女](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=60628)、[历史](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EC%97%AD%EC%82%AC)、[履历](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71710)、[简历](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24807)、[劳动](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=28568)、[勤劳](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=37174)、[明天](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=30193)、[未来](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=61518)、[比率](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15723)。
 - **106**：同书第 18、34–36 条；[来只能用合式](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=318662)、[看](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=61190)、[给](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=82136)、[大](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66586)、[忙](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66248)。这里限定为已列出的当前词例，不提前要求掌握下一阶段的不规则词干。
 - **107**：[《标准发音法》](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)第 9–20、23、29、30 条及本文件中第 24–28 单元的证据；[好](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=79033)、[没有](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=89917)、[韩国](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70029)、[韩国话](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31508) 补词典长度提示。[花瓣添音与鼻音化](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=27&pageIndex=1&qna_seq=330937)只作分步推导，不当作唯一分析顺序。未把第 93 课隐藏的三格词写进正文，保留前后两步的纸笔推导。
+
+## 单元 30 · 第 108–111 课（试读，未验收）
+
+- [ ] 母语教师复核 108 的六组三分对比。记录发音人、地域、年龄范围、前后停顿、元音条件；核听松音与送气音的起始时间、后续元音高度及词中浊化，不用固定阈值。核对长短、同音多义及搭配。
+- [ ] 109 核听四组同起收音词与两组滑向整词。后两组还可能借收尾或起首辨别，不当作纯元音测试。不拿单独的合流音判错。
+- [ ] 110 核听六个有语境的词或片段，至少留五个从未示范的新语境给正式听写，复查不同语境同音词是否仍然多解。
+- [ ] 111 另录三组同字不同意图的自然问答及三句 3–5 音节新短句。核对节奏、口气和文字标点；测试合成音无法表达的语调，不能把合成语音事件当成通过证据。
+- [ ] 逐项取得真人常速、自然慢速录音与再发布许可，再由另一位母语者复听。未录制，不继承旧跟读音频许可。当前纸笔自核不计分、不保存，不能充当未见材料证据。
+- [ ] 零基础中文读者关闭日语走读，实测听不清、无语音、读屏、手机切页与错后迁移。记录混淆的是词义、音变、语调、分写还是标点；缺实测前只标试读。

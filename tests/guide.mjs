@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions n-insertion saisiot-sound saisiot-spelling ui-four-ways modern-spoken-vowels spacing-fundamentals spacing-punctuation initial-sound-law vowel-contraction-preview orthography-sound-gap'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions n-insertion saisiot-sound saisiot-spelling ui-four-ways modern-spoken-vowels spacing-fundamentals spacing-punctuation initial-sound-law vowel-contraction-preview orthography-sound-gap blind-listen-triads blind-listen-vowels blind-listen-codas-changes intonation-dictation'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill',
  'ㅄ':'double-coda-left-1','ㄵ':'double-coda-left-1','ㄳ':'double-coda-left-1',
  'ㄼ':'double-coda-left-2','ㄽ':'double-coda-left-2','ㄾ':'double-coda-left-2',
@@ -51,7 +51,11 @@ const contexts={
  'spacing-punctuation':[],
  'initial-sound-law':['두음 법칙','법칙','역사','역싸','이력서','력써'],
  'vowel-contraction-preview':['먹다','먹따','먹어요'],
- 'orthography-sound-gap':['같이','꽃이','꽃 위','디귿이','닭고기','닥꼬기','없어요','놓고','놓는','좋아요','국물','서울역','꽃잎','콧날']
+ 'orthography-sound-gap':['같이','꽃이','꽃 위','디귿이','닭고기','닥꼬기','없어요','놓고','놓는','좋아요','국물','서울역','꽃잎','콧날'],
+ 'blind-listen-triads':[],
+ 'blind-listen-vowels':[],
+ 'blind-listen-codas-changes':['문이','국밥','국빱','국물','같이','없어요','좋아요'],
+ 'intonation-dictation':['물이에요','왕이 와요','달을 봐요','풀이 커요','달이 커요','풀이에요','뿔이 커요','차가 좋아요','좋아요','굴을 봐요','글을 봐요','굴을','글을','왕이','달을']
 }
 const cues={
  'letter-name-link':'디그시 지으시 치으시 키으기 티으시 피으비 히으시 디그슬 디그세 키으글 피으블 키으게 피으베 어키 어기',
@@ -197,6 +201,28 @@ const contrastExamples=[
  ['spacing-fundamentals',0,'고양이의모자','挤掉了空格'],
  ['spacing-fundamentals',0,'구두아래','挤掉了空格']
 ]
+// Unit 30: terms and the sounds used in derivation are separate allowlists.
+// Strict orthography cannot be replaced by a phonetic transcription.
+const listenTokens={
+ 'blind-listen-triads':[
+  '불|풀|뿔|달|탈|딸|기|키|끼|자다|차다|짜다|다|치다|지다|찌다|빼다|배다|패다|고기|바보',
+  '탈ː|g|b'
+ ],
+ 'blind-listen-vowels':[
+  '벌|볼|어|오|검|곰|글|으|우|굴|둘|들|커피|코코아|구두|왕|와|워|원|줘요|오다|와요|주다|게|개',
+  '벌ː|검ː|줘ː요'
+ ],
+ 'blind-listen-codas-changes':[
+  '문이|문|이|국밥|국|밥|국물|물|같이|같|가치|없어요|없|어|요|좋아요|좋|아요|빗|빚|빛',
+  '무니|국빱|궁물|가치|업ː써요|조ː아요|빋'
+ ],
+ 'intonation-dictation':[
+  '물이에요|차예요|예요|뭐예요|물 주세요|왕이 와요|이|달을 봐요|을|풀이 커요|차가 커요|가|달이 커요|풀이에요|뿔이 커요|차가 좋아요|물|이에요|차|뭐|주세요|왕|와요|달|글|뿔|굴|풀|봐요|커요|좋아요|굴을 봐요|글을 봐요|왕이|달을',
+  '무리에요|다를|푸리'
+ ]
+}
+for(const [id,pair] of Object.entries(listenTokens))listenTokens[id]=pair.map(row=>new Set(row.split('|')))
+
 function validate(book,notes){
  assert.equal(notes.length,book.length,'One guide for every lesson')
  const previous=new Map(),responses=new Set(),prompts=new Set(),exposed=new Set()
@@ -299,8 +325,8 @@ function validate(book,notes){
      valid(!example.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
-   if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]){
-    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]
+   if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]){
+    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]
     const bare=s.replace(/\[([^\]]*)\]/gu,(_,cue)=>{
      valid(cues.has(cue),'untaught reading '+cue)
      return '/'
@@ -342,7 +368,7 @@ function validate(book,notes){
     }
    }
   }
-  if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]){
+  if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]){
    // Only exclude hidden answer slots, never a prompt/hint of equal value.
    const {write,revisit,...shown}=l
    const tasks=[write,...revisit,...g.variants]
@@ -409,9 +435,19 @@ function checkLegacy(parts,n){
     'Lesson '+n+' panel exposes lesson '+lesson+' answer: '+answer)
  }
 }
+// A learner can ignore bracketed readings and copy just the highlighted
+// headwords. Keep the full panel scan and also test this orthography-only view.
+const withoutReadings=parts=>parts.map(t=>String(t??'').replace(/\[[^\]]*\]/gu,' '))
+assert.throws(()=>checkLegacy(withoutReadings(['빗','[빋]','빚']),110),/exposes lesson 58 answer: 빗, 빚/)
+assert.throws(()=>checkLegacy(withoutReadings(['빚','빗','[빋]','빛']),110),/exposes lesson 59 answer: 빚, 빗, 빛/)
 for(const [i,g] of guides.entries()){
  const l=course[i]
  const panel=parts=>{
+  if(i>=107){
+   const printed=withoutReadings(parts)
+   checkLegacy(printed,i+1)
+   samePanel.push(panelLine(printed))
+  }
   samePanel.push(panelLine(parts))
   if(i>=76)checkLegacy(parts,i+1)
  }
@@ -446,7 +482,7 @@ assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
 assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
 assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
- if(i<76||i>=107)continue
+ if(i<76||i>=111)continue
  const g=guides[i]
  const coverage=[l.word,g.listen,...l.steps.map(([word])=>word),...g.glossary.map(([word])=>word)]
  const tasks=[l.write,...l.revisit,...g.variants]
@@ -759,4 +795,28 @@ for(const lesson of guides.slice(102,107)){
  }
 }
 assert.match(course[106].steps[13][2],/最下方的读音.*中间的写法/u)
+// Unit 30: writing, exact sound cues and transfer keys are disjoint.
+for(const [i,value] of [[107,'[빨]'],[107,'뿔딸'],[108,'그두'],[108,'[조요]'],[109,'무니'],[109,'궁물'],[109,'국빱'],[109,'[업서요]'],[110,'[무리예요]'],[110,'푸리'],[110,'달이커요']]){
+ assert.throws(()=>validate(course,withHint(value,i)),/untaught|unmarked|unlicensed|exposed/)
+}
+for(const [i,prereqs,back,count] of [
+ [107,[22,30,36,44,45,46,48,50,102,106,107],[4,10,1],11],
+ [108,[5,6,16,19,25,32,33,38,102,106,108],[3,8,3],10],
+ [109,[57,58,59,66,78,81,84,88,89,92,93,97,98,107,109],[5,3,6],10],
+ [110,[17,19,20,28,30,31,66,67,70,72,81,103,104,106,108,109,110],[2,4,8],10]
+]){
+ const l=course[i],g=guides[i]
+ assert.deepEqual([...g.requires],prereqs)
+ assert.deepEqual([...g.back],back)
+ assert.ok(l.steps.length>=count&&Object.keys(studyMaps[g.id]).length>=5)
+ assert.equal(g.variants.length,2)
+ l.checks.forEach((check,k)=>{
+  for(const j of [4,6])assert.ok(check[j].includes('第 '+g.back[k]+' 步'))
+ })
+ for(const [,key,hint] of [l.write,...l.revisit,...g.variants.map(([p,a],k)=>[p,a,g.hints[k]])]){
+  const n=Number(hint.match(/回看第 (\d+) 步/u)?.[1])
+  assert.ok(l.steps[n-1]&&hint.length>20)
+  assert.throws(()=>validate(course,withHint(key,i)),/repeated or exposed answer/)
+ }
+}
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

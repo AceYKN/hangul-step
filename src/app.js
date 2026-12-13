@@ -42,7 +42,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,97,'鼻音和舌侧音怎样相接？'],[97,102,'听到的音，哪些要写？'],[102,course.length,'从词的接缝到整句书写']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,97,'鼻音和舌侧音怎样相接？'],[97,102,'听到的音，哪些要写？'],[102,107,'从词的接缝到整句书写'],[107,course.length,'从声音到短句听写']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -201,6 +201,12 @@ cards['띄어쓰기']=['横线上有三组字块，两处空格各用一个凹�
 cards['김민수 씨']=['挂绳下的姓名牌，姓名和称呼之间留着空白','<path d="M37 4L52 20H61L76 4" stroke="#5289ab" stroke-width="6"/><rect x="9" y="18" width="94" height="48" rx="6" fill="#fef7dc"/><path d="M49 24H63"/><circle cx="27" cy="37" r="7" fill="#ffc590"/><path d="M16 56Q17 46 27 46T38 56Z" fill="#a2cdde"/><path d="M48 39H74M84 39H91M48 49H70" stroke-width="4"/>']
 cards['여자']=['同一位女性独自站在左边，右边是她与另一人并肩的照片','<rect x="5" y="9" width="35" height="52" rx="3" fill="#fff1c8"/><rect x="47" y="9" width="60" height="52" rx="3" fill="#deefff"/><circle cx="23" cy="28" r="9" fill="#ffca98"/><circle cx="91" cy="28" r="9" fill="#ffca98"/><circle cx="64" cy="28" r="9" fill="#efbe95"/><path d="M11 54Q11 39 23 39Q35 39 35 54ZM79 54Q79 39 91 39Q103 39 103 54Z" fill="#ab95d6"/><path d="M52 54Q52 39 64 39Q76 39 76 54Z" fill="#8ecab8"/>']
 cards['봐요']=['一只眼睛正看向右边的星星','<path d="M5 36Q32-1 60 36Q33 73 5 36Z" fill="#fff"/><circle cx="39" cy="36" r="13" fill="#81bddb"/><circle cx="44" cy="36" r="5" fill="#3b536f"/><path d="M67 36H73" stroke-dasharray="2 2"/><path d="M91 16L96 29L109 30L99 39L102 52L91 45L80 52L83 39L73 30L86 29Z" fill="#ffd66a"/>']
+// Unit 30. No card is mounted on the blind practice screen.
+cards['불']=['蜡烛的烛芯上有一簇橙黄的火焰','<path d="M43 43h26v24H43Z" fill="#fff1c6"/><path d="M56 49V37"/><path d="M55 4q0 9-10 17C30 39 58 49 68 34Q76 21 55 4Z" fill="#f7964c"/><path d="M55 23q-16 17 1 17Q68 37 55 23Z" fill="#fff092"/>']
+cards['벌']=['花边飞着一只蜜蜂，身上有两条深色花纹','<ellipse cx="44" cy="20" rx="18" ry="11" fill="#d5eff5" transform="rotate(32 44 20)"/><ellipse cx="66" cy="18" rx="15" ry="9" fill="#d5eff5" transform="rotate(-33 66 18)"/><ellipse cx="56" cy="40" rx="27" ry="16" fill="#fcca55"/><path d="M44 26q-7 13 0 28m13-29q-7 15 0 30" stroke-width="6"/><circle cx="71" cy="38" r="2"/><path d="M26 41H11m15-7h-9"/><g fill="#f39e9e"><circle cx="97" cy="54" r="6"/><circle cx="91" cy="61" r="6"/><circle cx="103" cy="61" r="6"/></g><circle cx="97" cy="60" r="4" fill="#ffdc77"/>']
+cards['문이']=['门上方的小箭头指明说话人正在谈哪件物品','<path d="M32 68V20h48v48M28 68h56" stroke-width="4"/><path d="M38 67V25h37v42Z" fill="#f7bd6e"/><circle cx="67" cy="48" r="3" fill="#fffdf7"/><path d="M56 3v11l-6-6m6 6 6-6" stroke="#9b4b26" stroke-width="3"/>']
+cards['물이에요?']=['水杯旁边的箭头往上抬，表示在向对方确认','<path d="M14 12h45l-5 50H19Z" fill="#e7f4fb"/><path d="M17 34q8-4 20 0t19 0l-3 26H21Z" fill="#80cae8"/><path d="M67 52Q87 49 97 16m-13 8 13-8 4 15" stroke="#b45232" stroke-width="4"/>']
+cards['물이에요.']=['水杯旁边的箭头落下，表示在告诉对方这是什么','<path d="M14 12h45l-5 50H19Z" fill="#e7f4fb"/><path d="M17 34q8-4 20 0t19 0l-3 26H21Z" fill="#80cae8"/><path d="M67 16Q87 19 97 52m-13-8 13 8 4-15" stroke="#b45232" stroke-width="4"/>']
 function studyMap(l,n){
  const diagram=studyMaps[l.lessonId]?.[n]
  if(!diagram)return ''
@@ -372,6 +378,7 @@ function review(){
  const retry=state.records.flatMap((r,i)=>r.repair===null?[i]:[])
  const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
  return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错后先改对原题，再独立答对一道新题，次日从第一轮开始。错题需在这里一次答对才会移出。</p>
+ ${earLinks()}
  ${blindPool(known()).length?link('blind',icon('sound')+' 熟词听辨 · 遮住韩文再听','text'):''}
  <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
  ${retry.length?'<h2>改对之后 · 独立练习</h2><div class="card">'+retry.map(i=>{
@@ -565,11 +572,12 @@ function route(){
  const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
  current=null
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
  if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
  if(p==='ime'&&imeExamplesFor(known()).length)return imePractice()
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
+ if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='extra'&&okay&&q>=0&&q===nextExtra(state,i))return quiz(i,q,'extra')
  if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
