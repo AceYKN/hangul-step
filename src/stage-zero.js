@@ -183,7 +183,7 @@ function zeroWorkshop(){
     (r?.review||[]).map(n=>stageBack(n)).join('　')+
     '<div>'+stageButton('go-'+axis,r?'再练这一项':'开始'+title,'back')+'</div></article>'
  }
- stageShell('四项自查','<p>先不翻讲解。每栏只显示本页最近一次练习，刷新清空。听辨和听写使用设备合成音，不计真人听力成绩。没有声音，可以先做其他两项。</p>'+
+ stageShell('四项自查','<p>先不翻讲解。每栏只显示本页最近一次练习，刷新清空。听辨和听写使用预制合成音，不计真人听力成绩。没有声音，可以先做其他两项。</p>'+
   Object.entries(stageNames).map(([k,v])=>line(k,v)).join('')+
   '<p>重新练同一题不能证明已经会迁移。真人听力、发音和真实键盘操作仍需另外核验。这里不授予 TOPIK 等级。</p>'+
   link('letters','加练：19 种开头、21 种元音、27 种格底的键位','text'),link('review','返回复习','text'))
@@ -271,11 +271,11 @@ function zeroEar(dictate){
      if(ok&&++plays===1)ready()
      controls()
      play.textContent=plays===3?'已播放三遍':plays?'重听':'播放'
-     status.textContent=(ok?'':'未能完整播放，不扣次数。检查设备音量和韩语语音。')+'还可听 '+(3-plays)+' 遍。'
+     status.textContent=(ok?'':'未能完整播放，不扣次数。检查网络和音量。')+'还可听 '+(3-plays)+' 遍。'
    })
  }
  $('#zero-skip').onclick=()=>{
    answered=true
-   zeroReport(axis,'本次跳过，未测。没有声音请检查韩语语音和音量。',[dictate?110:108])
+   zeroReport(axis,'本次跳过，未测。没有声音请检查网络和音量。',[dictate?110:108])
  }
 }

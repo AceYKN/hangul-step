@@ -11,8 +11,8 @@ const clips = { 아:'a', 이:'i', 아이:'ai', 나:'na', 너:'neo', 물:'mul', �
 const files = new Set(['index.html','audio/credits.html',...Object.values(clips).map(id=>'audio/'+id+'.mp3')])
 const server = createServer(async (request,response)=>{
   if(serveStage(request,response))return
-  const path = request.url === '/hangul-step/' ? 'index.html' : request.url.replace(/^\/hangul-step\//,'')
-  if(files.has(path)){
+  const path = request.url === '/hangul-step/' ? 'index.html' : request.url.split('?')[0].replace(/^\/hangul-step\//,'')
+  if(files.has(path)||/^audio\/ko\/[a-f0-9]\/[a-f0-9]{8}\.mp3$/.test(path)){
     try{
       const bytes=await readFile(new URL('../'+path,import.meta.url))
       response.writeHead(200,{'Content-Type':path.endsWith('.mp3')?'audio/mpeg':'text/html; charset=utf-8','Content-Length':bytes.length})
@@ -30,15 +30,7 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.addInitScript(()=>{
-    // Only speechSynthesis is simulated. Audio and Web Audio remain native.
-    const syn=new EventTarget()
-    syn.voices=[]
-    syn.getVoices=()=>syn.voices
-    syn.calls=[]
-    syn.cancel=()=>{}
-    syn.speak=u=>{syn.calls.push(u);u.onstart?.()}
-    Object.defineProperty(window,'speechSynthesis',{value:syn})
-    Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}})
+    Object.defineProperty(window,'speechSynthesis',{get(){throw Error('Unexpected device speech')}})
   })
   await page.goto(base+'#learn/0')
   await page.locator('.listen .sound').waitFor()
@@ -78,7 +70,7 @@ try{
         credit:document.querySelector('.audio-credit')?.getAttribute('href')
       }
     })
-    assert.deepEqual(dimensions,{overflow:false,siblings:3,rows:1,credit:'./audio/credits.html'},'player layout: '+width+'px '+JSON.stringify(dimensions))
+    assert.deepEqual(dimensions,{overflow:false,siblings:3,rows:width>800?2:1,credit:'./audio/credits.html'},'player layout: '+width+'px '+JSON.stringify(dimensions))
   }
   await page.setViewportSize({width:320,height:800})
   // Real clicks for both speeds. Require a completed playback and media time
@@ -94,12 +86,12 @@ try{
       })
       return {src:clip.currentSrc,rate:clip.playbackRate,pitch:clip.preservesPitch,time:clip.currentTime,duration:clip.duration}
     })
-    assert.equal(result.src,base+'audio/ai.mp3')
+    assert.equal(result.src,base+'audio/ai.mp3?v=2')
     assert.equal(result.rate,rate)
     assert.equal(result.pitch,true)
     assert.ok(result.time>.25&&Math.abs(result.duration-result.time)<.05)
   }
-  assert.equal(await page.evaluate(()=>speechSynthesis.calls.length),0)
+
   // Cancel a clip on navigation; the former clip must not launch a fallback.
   await page.locator('.listen .slow').click()
   await page.evaluate(()=>{window.previousClip=currentClip})
@@ -115,41 +107,16 @@ try{
   assert.match(await credits.locator('body').innerText(),/HappyMidnight[\s\S]*CC BY-SA 4.0/)
   await credits.close()
   console.log('OK · 320/390/1280px, original and slow playback ended (1×, 0.8×), cancellation,',Object.keys(clips).length,'source links')
-  const fail='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'
-  const notice=page.locator('#notice')
-  await page.evaluate(()=>{
-    speechSynthesis.voices=[{lang:'en-US',name:'English',default:true}]
-    speak('아이예요',false)
-  })
-  assert.equal(await notice.textContent(),fail)
-  assert.equal(await page.evaluate(()=>speechSynthesis.calls.length),0)
-  const choice=await page.evaluate(()=>{
-    const syn=speechSynthesis
-    syn.voices=[]
-    speak('아이예요',false)
-    speak('물 주세요',true)
-    syn.voices=[{lang:'en-US',name:'English',default:true},{lang:'ko',name:'Korean'},{lang:'ko-KR',name:'Standard',localService:true},{lang:'ko_KR',name:'Natural'}]
-    syn.dispatchEvent(new Event('voiceschanged'))
-    return syn.calls.map(u=>[u.text,u.voice.name,u.rate,u.lang])
-  })
-  assert.deepEqual(choice,[['물 주세요','Natural',.78,'ko-KR']])
-  await page.route('**/audio/ai.mp3',r=>r.fulfill({status:404,body:''}))
+  await page.evaluate(()=>speak('오이',false))
+  await page.waitForFunction(()=>currentClip?.currentTime>0)
+  await page.waitForFunction(()=>!currentClip)
+  assert.equal(await page.locator('#notice').innerText(),'')
+  await page.route('**/audio/ai.mp3*',r=>r.fulfill({status:404,body:''}))
   await page.locator('.listen .sound').click()
-  await page.waitForFunction(()=>speechSynthesis.calls.length===2)
-  assert.equal(await notice.textContent(),'录音暂不可用，改用设备合成音。')
-  assert.deepEqual(await page.evaluate(()=>speechSynthesis.calls.map(u=>[u.text,u.rate])),[['물 주세요',.78],['아이',1]])
-  await page.evaluate(()=>{speechSynthesis.voices=[{lang:'en-US',name:'English'}]})
-  await page.locator('.listen .slow').click()
-  await page.waitForFunction(f=>document.querySelector('#notice').textContent===f,fail)
-  assert.equal(await page.evaluate(()=>speechSynthesis.calls.length),2)
-  await page.evaluate(()=>{
-    speechSynthesis.voices=[]
-    speak('오이',true)
-  })
-  await page.waitForFunction(f=>document.querySelector('#notice').textContent===f,fail,{timeout:5000})
-  assert.equal(await page.evaluate(()=>speechSynthesis.calls.length),2)
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('没能播放'))
+  assert.equal(await page.evaluate(()=>currentClip),null)
   assert.deepEqual(errors,[])
-  console.log('OK · simulated Korean voice preference, delayed voice list, missing MP3, missing Korean voice, empty-list timeout')
+  console.log('OK · pre-rendered MP3 and 404 with no speech fallback')
 }finally{
   await browser?.close()
   server.close()

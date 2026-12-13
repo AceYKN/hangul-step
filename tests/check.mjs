@@ -1,5 +1,6 @@
 import './stages.mjs'
 import './blind.mjs'
+import './audio-assets.mjs'
 import './ime.mjs'
 import './stage-zero.mjs'
 import './ear.mjs'
@@ -714,7 +715,7 @@ const position=()=>{
 const document={querySelector:s=>s==='#feedback [data-position]'?position():controls[s]??=node(),querySelectorAll:()=>[],addEventListener:(e,f)=>events[e]=f}
 const location={hash:'#learn/13'}
 document.fire=e=>events.click(e)
-const test={document,location,window:{addEventListener(){},scrollTo(){}},localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},assert}
+const test={setTimeout,clearTimeout,document,location,window:{addEventListener(){},scrollTo(){}},localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},assert}
 runInNewContext(fullSources+`
 const click=(act,extra={})=>{const button={dataset:{act,...extra},classList:{add(){}}}
  document.fire({target:{closest(){return button}}})}
@@ -1116,11 +1117,11 @@ assert.equal(state.mistakes.length,course.length-1)
  for(const [i,g] of guides.entries()){
   const n=course[i].steps.length
   renderLesson(i,n-1)
-  assert.ok(!main.innerHTML.includes('合上讲解，试着说一说'))
+  assert.ok(!main.innerHTML.includes('想一想，再看答案'))
   renderLesson(i,n)
   const panel=recapGuide(i)
   assert.ok(main.innerHTML.includes(panel)&&panel.startsWith('<details class="unit"><summary>'))
-  assert.ok(panel.includes(mark(g.check)+'</p><details class="pad"><summary>核对想法'))
+  assert.ok(panel.includes(mark(g.check)+'</p><details class="pad"><summary>看答案'))
   assert.ok(panel.includes('</summary><p class="prose">'+mark(g.explain)+'</p>'))
   assert.equal(panel.includes('<dl>'),i>=76)
   assert.equal(panel.includes('data-word='),i>=76)
@@ -1301,7 +1302,7 @@ go('mistake/1/0')
 click('choose',{index:1});reviewRecovery()
 click('recap');click('choose',{index:0})
 assert.ok(solved&&$('#lesson-recap').hidden&&state.mistakes.includes('1:0'))
-speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
+speak('아',false);assert.ok($('#notice').textContent.includes('没能播放'))
 // Check authored one-based destinations, not the order after shuffling.
 // The UI never parses explanatory text to decide where a learner lands.
 for(const [id,rows] of Object.entries(wrongStepByChoice)){
@@ -1389,4 +1390,4 @@ for(const mode of ['learn','mistake']){
  assert.deepEqual(state.records.slice(0,i),JSON.parse(stored).records.slice(0,i))
 }
 `,test)
-console.log('OK · 116 lessons · 696 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 116 lessons · 696 exercises · 11,172 Hangul syllables · progression, storage, review and audio failure')

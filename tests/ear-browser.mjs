@@ -1,6 +1,7 @@
+import {mockMedia} from './lib/media.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 // Optional: use the same external Playwright installation as tests/audio.mjs.
-// The lesson is real browser UI. Speech callbacks are simulated, not heard.
+// The lesson is real browser UI. Media callbacks are simulated, not heard.
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -20,18 +21,8 @@ try{
  const page=await browser.newPage()
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- page.setDefaultTimeout(3000)
- await page.addInitScript(()=>{
-   const syn=new EventTarget()
-   syn.calls=[]
-   syn.voices=[{lang:'ko-KR',name:'Simulated'}]
-   syn.getVoices=()=>syn.voices
-   syn.cancel=()=>{}
-   syn.speak=u=>{syn.calls.push(u);u.onstart()}
-   Object.defineProperty(window,'speechSynthesis',{value:syn})
-   Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}})
-   localStorage.setItem('hangul-step.ja','off')
- })
+ page.setDefaultTimeout(12000)
+ await page.addInitScript(mockMedia)
  const seed=async count=>{
    await page.evaluate(n=>{
      const records=Array.from({length:n},()=>({round:3,due:0}))
@@ -52,7 +43,7 @@ try{
    return {dom,ax}
  }
  const hear=page.locator('#hear'),choices=page.locator('#hear-options button')
- const end=()=>page.evaluate(()=>speechSynthesis.calls.at(-1).onend())
+ const end=()=>page.evaluate(()=>media.calls.at(-1).onended())
  // The old pool and its interrupted/late-event cases remain covered in
  // blind-browser.mjs. Here every new track is exercised through all six pages.
  await page.goto(base+'#review')
@@ -86,21 +77,21 @@ try{
          return {word:rows[k][0],count:rows.length+1,step:rows[k][2]}
        },[n,j,index])
        await checkWidth()
-       assert.match(await page.locator('main').innerText(),/设备合成音 · 不计分/)
+       assert.match(await page.locator('main').innerText(),/预制合成音 · 不计分/)
        const start=await snapshots()
        if(index===0&&j===0){
-         await page.evaluate(()=>speechSynthesis.voices=[{lang:'en'}])
+         await page.evaluate(()=>media.blocked=true)
          await hear.click()
          assert.match(await page.locator('#hear-status').innerText(),/不扣次数.*3 遍/)
-         await page.evaluate(()=>speechSynthesis.voices=[{lang:'ko'}])
+         await page.evaluate(()=>media.blocked=false)
          await hear.click()
-         await page.evaluate(()=>speechSynthesis.calls.at(-1).onerror())
+         await page.evaluate(()=>media.calls.at(-1).onerror())
          assert.equal(await choices.count(),0)
          await snapshots()
        }
        await hear.click()
        assert.equal(await choices.count(),0)
-       const text=await page.evaluate(()=>speechSynthesis.calls.at(-1).text)
+       const text=await page.evaluate(()=>media.calls.at(-1).text)
        assert.equal(text,expected.word)
        seen.add(n+'|'+text)
        await end()
@@ -141,7 +132,7 @@ try{
  await snapshots()
  assert.deepEqual(await progress(),before)
  assert.deepEqual(errors,[])
- console.log('OK · Chromium 320/390/1280 · 45 stimuli · no DOM/AX spoilers, TTS simulation only, v1 unchanged')
+ console.log('OK · Chromium 320/390/1280 · 45 stimuli · no DOM/AX spoilers, simulated media events, v1 unchanged')
 }finally{
  await browser?.close()
  server.close()

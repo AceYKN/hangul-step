@@ -96,3 +96,127 @@ summary{list-style:none;padding:20px 24px;gap:15px;font-weight:700;font-size:18p
  .backup th,.backup td{font-size:14px}
  .backup tr>:first-child{width:27%}
 }
+
+/* Keep listening and reading together. The small-screen layout follows
+   the same reading order, with navigation within thumb reach. */
+.today,.lesson-track,.contrast,.contrast button,.warmup>div,#blocks,.block>div{display:flex;align-items:center;gap:12px}
+.today{margin-top:22px;gap:20px;flex-wrap:wrap}
+.today .primary{margin-top:0}
+.warmup p{font-size:15px;color:var(--sub);margin:0}
+.warmup>div{gap:6px;flex-wrap:wrap}
+.warmup .chip{flex:1;text-align:center;padding:10px;font-size:15px}
+.warmup .chip:hover{background:#ccead7}
+.classroom{max-width:960px}
+.classroom .meter{margin:15px 0 10px}
+.classroom .meter i:last-child,.classroom .meter i:nth-last-child(3){margin-left:4px}
+.lesson-track{margin-bottom:16px;font-size:14px;color:var(--sub);min-height:32px}
+.lesson-track span[aria-current]{background:var(--mint);color:var(--green);font-weight:700;border-radius:8px;padding:4px 10px}
+.lesson-track button{margin-left:auto;min-height:36px}
+.classroom>.card:not(.lesson-page),.classroom>.card:not(.lesson-page)+.actions{max-width:720px;margin-inline:auto}
+.lesson-page{display:grid;grid-template-columns: minmax(0, 39fr) minmax(0,61fr);padding:0;gap:0;overflow:visible}
+.model{background:linear-gradient(155deg,#e1f3e7,#eff7ef);border-radius:18px 0 0 18px;padding:28px 16px;text-align:center}
+.model .board{background:transparent;padding:0;margin:18px 0 0;position:sticky;top:22px}
+.model .big{font-size:clamp(36px,4vw,56px)}
+.model .pieces{margin-top:12px;font-size:19px}
+.model .sound,.model .slow{height:46px;min-width:46px}
+.model .audio-credit{display:flex;justify-content:center;flex-basis:100%;min-height:24px}
+.explanation{padding:clamp(20px,3vw,36px);align-self:center;overflow-wrap:anywhere}
+.explanation .prose{line-height:1.9}
+.explanation .tip{font-size:15px}
+.explanation .unit{margin:16px 0 0}
+.explanation summary{font-size:16px;padding:14px}
+.explanation .unit p,.explanation .unit dl{padding:0 14px;font-size:16px}
+.contrast{margin-top:16px;gap:8px}
+.contrast button{justify-content:center;flex:1;border:1px solid #c9ded4;color:var(--green);border-radius:12px;gap:6px;padding:8px 3px}
+.contrast [lang=ko]{font-size:24px;font-weight:650}
+.contrast button:hover,.builder .slow:hover{background:var(--mint)}
+button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
+.builder{max-width:440px;width:100%;margin:auto}
+.builder .listen{margin:0 0 14px}
+.builder .slow{background:#eef6f0;box-shadow:none;font-size:16px;font-weight:600;border:1px solid #c7e3d4}
+#blocks{justify-content:center;gap:10px}
+.block{border:1px solid #d5dfda;border-radius:14px;text-align:center;padding:6px 10px 9px;min-width:108px;background:#f8f9f6}
+.block.active{border-color:#398568;background:#effaf1}
+.block b{display:block;font-size:38px;line-height:1.45;color:var(--green)}
+.block>div{gap:5px}
+.block button{flex:1;min-width:40px;min-height:38px;font-size:19px;background:white;border-radius:7px;border:1px solid var(--line)}
+.block [aria-pressed=true]{background:var(--green);color:white}
+.builder .line{margin-top:6px;min-height:44px}
+.builder .back{font-size:15px}
+#clue:not(:empty){padding:8px 12px;background:#fff5df;border-radius:10px;color:#75441c}
+.builder .keys{flex-wrap:nowrap;margin:6px 0 10px}
+.builder .keys small{flex:none}
+.builder .keys button{flex:1;min-width:0;font-size:24px;min-height:48px;line-height:1.2;padding:6px}
+.builder .keys button:enabled{color:var(--green);border-color:#88af9c}
+.builder button:disabled{opacity:.45;transform:none}
+.builder.complete .keys,.builder.complete .line:last-child{display:none}
+.builder.complete .line{justify-content:center}
+.builder.complete .block button{opacity:1}
+.builder .primary{flex:1;max-width:76%}
+.builder .back:disabled{opacity:.6}
+@media(max-width:800px){
+ .lesson-page{display:block}
+ .model{border-radius:18px 18px 0 0;padding:15px 10px}
+ .model .board{position:static;margin-top:4px}
+ .model .big{margin-bottom:0;font-size:40px}
+ .model .pieces{margin-top:4px;font-size:17px}
+ .model .listen{margin-top:8px;gap:8px}
+ .model .audio-credit{flex-basis:auto}
+ .model .sound,.model .slow{height:42px;min-width:42px}
+ .explanation{padding:18px}
+ .explanation h2,#quiz-prompt{font-size:20px}
+ .explanation p.prose{margin-top:8px}
+ .classroom .actions{padding:8px 0 max(10px,env(safe-area-inset-bottom));margin-top:4px}
+ .classroom>.card{margin-bottom:6px}
+ .classroom .meter{margin:10px 0 6px}
+ .lesson-track{font-size:13px;gap:9px;margin-bottom:10px}
+ .lesson-track .text{font-size:13px}
+ .lesson-track .icon{display:none}
+ .contrast small{font-size:12px}
+ .classroom .pad:has(.builder){padding:14px}
+ .classroom .choices:has(.builder),.classroom .eyebrow+#quiz-prompt{margin-top:10px}
+ .builder .listen{margin-bottom:8px}
+ .builder .line,.builder .keys{margin:4px 0}
+ .builder .line{font-size:14px}
+ .builder .keys button{min-height:44px}
+ .block b{font-size:32px}
+ .block{padding:3px 7px 6px}
+ .builder .slow{height:40px}
+ .classroom:has(.builder) .lesson-track{display:none}
+}
+@media(max-width:540px){
+ .hero{padding-bottom:24px}
+ .scenery{display:none}
+ .today{gap:14px;margin-top:14px}
+ .hero .primary{font-size:15px}
+ .bar{padding-top:9px}
+ nav{height:46px}
+ .dashboard{margin-top:18px}
+ .contrast button{gap:4px}
+ .contrast .icon{width:16px}
+}
+@media(max-width:365px){
+ .classroom .actions{gap:4px}
+ .classroom .actions button{font-size:13px}
+ .contrast .icon{display:none}
+ .lesson-track{gap:6px}
+ .lesson-track span[aria-current]{padding:3px 6px}
+ .explanation{padding:14px}
+}
+.warmup{display:flex;align-items:center;gap:16px;margin:18px 0 0;padding:12px 22px}
+.warmup>div{margin-left:auto;min-width:280px}
+.builder .primary:disabled{background:#e3eae6;color:#50685d;opacity:1}
+.builder button:disabled[aria-pressed=true]{opacity:1}
+.model svg[role=img]{display:block;margin:0 auto 12px}
+.model .board:has(svg[role=img]){margin-top:12px}
+@media(max-width:950px){
+ .warmup{display:block;padding:16px}
+ .warmup p{font-size:14px;margin:4px 0 10px}
+ .warmup>div{min-width:0}
+}
+@media(max-width:800px){
+ .model svg[role=img]{display:inline-block;width:76px;height:50px;margin:0 8px 0 0;vertical-align:middle}
+ .model svg[role=img]+.big{display:inline-block;vertical-align:middle}
+ .model svg[role=img]~strong{display:block}
+ .classroom:has(.builder) .actions{margin-top:0}
+}

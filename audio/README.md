@@ -21,7 +21,7 @@
 - 第 24、25 课：여기 指位置，이거 指东西，어디 问位置。先读单词，问句仍用整句示范。
 - 第 40、42、43 课：이야기 是未缩短的三格；의자 以 의 起首，不能取出第一个音用于表示所属的助词。
 
-| 文本与原件 | 站内文件 | 音量调整 (dB) | 原始 OGG 的 SHA-256 |
+| 文本与原件 | 站内文件 | 原转码增益 (dB) | 原始 OGG 的 SHA-256 |
 | --- | --- | ---: | --- |
 | [어머니](https://commons.wikimedia.org/wiki/File:Ko-어머니.ogg) · [核对版](https://commons.wikimedia.org/w/index.php?oldid=644121341) | [eomeoni.mp3](eomeoni.mp3) | -4 | `9d845d5abe468f6d6d2b1ae314d870b62a703a87f937fa20cab688d252bcd834` |
 | [안](https://commons.wikimedia.org/wiki/File:Ko-안.ogg) · [核对版](https://commons.wikimedia.org/w/index.php?oldid=915916930) | [an.mp3](an.mp3) | +4 | `251a5d6d988384082a47f3b728939e6b9810008d1062056f9f2b7bcea5e344bd` |
@@ -33,20 +33,18 @@
 | [이야기](https://commons.wikimedia.org/wiki/File:Ko-이야기.ogg) · [核对版](https://commons.wikimedia.org/w/index.php?oldid=505714974) | [iyagi.mp3](iyagi.mp3) | -6 | `dd77540d1ed1757a063f73bd2b130d0324f436b9edc73880972f663af3229060` |
 | [의자](https://commons.wikimedia.org/wiki/File:Ko-의자.ogg) · [核对版](https://commons.wikimedia.org/w/index.php?oldid=1018819180) | [uija.mp3](uija.mp3) | 0 | `8c53379aebecc3492a263012af01ff9d98dc01f866727a1892c5df1b8b9ae1e0` |
 
-## 复核步骤
+## 播放和响度
 
-从上表原文件页下载 OGG，例如将 아이 保存为 ai.ogg，核对 SHA-256。在临时目录中转码，避免覆盖原文件。
+以上 17 条是授权录音。原转码增益和 OGG 校验值用于追溯原素材。当前 MP3 在旧版文件的基础上缩短了首尾静音，并重新调整了响度。
 
-```sh
-ffmpeg -i ai.ogg -ac 1 -ar 44100 -b:a 96k -map_metadata -1 ai.mp3
-```
+其余词句和拼读台示范使用 [Supertonic 2](https://huggingface.co/Supertone/supertonic-2) 预先生成，模型版本为 `75e6727618a02f323c720cba9478152d4bc16ca4`，韩语模式，主要使用 F1。整词、整句分别生成，保留问号和句号。日期按韩语展开，外来模型不支持的 외곬 按单独读音 외골 输入。拼读台里单独读音相同的收音共用对应示范。遇到双收音和 ㅎ，播放教材指定的完整例词。模型和语音引擎均不随网页运行。
 
-首批八个文件已从原件复转并逐字节比对一致。追加录音只做恒定增益调整和格式转换；按表中分贝数在 `-ac 1` 前加参数，如 어머니 使用 `-af volume=-4dB`。标 0 的不加参数。不同编码器版本的文件头及输出可能不同。常速为原速，慢速请求浏览器保持音高、以 0.8 倍速播放同一文件，不是另一份慢读。录音无法加载时先提示，再尝试设备韩语语音；未收录的词句直接请求合成（常速 1，慢速 0.78）。无韩语语音时只提示练习口型，不计听说成绩。
+所有音频为 24 kHz 单声道 MP3，80 kbps。每条用 pyloudnorm 测量整段响度，目标为 −19 LUFS，限制峰值后重新编码、解码复测。常速和 0.8 倍速使用同一文件。听辨练习还提供 1.15 倍速。加载失败可重试，不调用设备合成，也不扣听辨次数。
 
-## 浏览器检查
+新增示范时，用 `src/app.js` 中的 `clipPath` 确定文件位置。合成音路径按完整文本计算，文件名不写出答案。检查指令如下。
 
-为开发环境另行安装 Playwright 和 Chromium 后，在仓库根目录运行 `node build.mjs`、`node tests/check.mjs` 和 `node tests/audio.mjs`。浏览器检查在本机临时启动静态服务，使用项目子路径，结束即关闭。可用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 指定已有的 Chromium。
+- `node tests/audio-assets.mjs` 校验两卷课文、写作答案、复习、听辨、听写和拼读台所需文件，检查文件名冲突。
+- `node tests/audio.mjs` 用 Chromium 解码真人录音，验证播放结束、速度、切页停止、预制音频播放和 404 提示。
+- `node tests/intro-browser.mjs` 从零进度完成第一单元并重练，实际播放四个目标词。浏览器测试需另装 Playwright 和 Chromium，可用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 指定浏览器。
 
-- Chromium 解码全部本地 MP3、检查非静音采样，实点首课 아이 的常速、慢速，确认播放到结尾及切换步骤时停止。检查 320、390、1280 像素宽度的播放器、出处链接。
-- 用受控的语音列表验证韩语声音选择、延迟载入、无韩语声音、音频缺失时改用合成和超时提示。这部分不是真机语音试听。
-- 自动检查不判断发音自然度、音调、语义或学习效果。仍需母语者听审、中文初学者试读及真机验证，不能作为听力测试或口语评定。
+自动检查只验证文件和操作。合成音在语调、音变和孤立音节上仍可能有偏差，需要母语者听审。

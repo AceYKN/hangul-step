@@ -1,6 +1,7 @@
+import {mockMedia} from './lib/media.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 // Optional: use the same external Playwright installation as tests/audio.mjs.
-// The lesson is real browser UI. Speech callbacks are simulated, not heard.
+// The lesson is real browser UI. Media callbacks are simulated, not heard.
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -21,17 +22,7 @@ try{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.setDefaultTimeout(15000)
- await page.addInitScript(()=>{
-   const syn=new EventTarget()
-   syn.calls=[]
-   syn.voices=[{lang:'ko-KR',name:'Simulated'}]
-   syn.getVoices=()=>syn.voices
-   syn.cancel=()=>{}
-   syn.speak=u=>{syn.calls.push(u);u.onstart()}
-   Object.defineProperty(window,'speechSynthesis',{value:syn})
-   Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}})
-   localStorage.setItem('hangul-step.ja','off')
- })
+ await page.addInitScript(mockMedia)
  await page.goto(base)
  // Use one UI loop per width. Submitting goes through rendered buttons;
  // simulated composition and speech never stand for hardware validation.
@@ -128,7 +119,7 @@ try{
        const audio=!!$('#zero-hear')
        if(audio)btn('#zero-hear')
        btn('main a[href="#zero"]')
-       if(audio)speechSynthesis.calls.at(-1).onend()
+       if(audio)media.calls.at(-1).onended()
        verify($('#go-read')&&!$('#zero-input'),'same hash return '+axis)
      }
      btn('#go-read')
@@ -148,7 +139,7 @@ try{
        btn('#go-'+axis)
        verify(!/[가-힣ㄱ-ㅣ]/u.test(main.outerHTML),'unmasked before hearing')
        btn('#zero-hear')
-       speechSynthesis.calls.at(-1).onerror()
+       media.calls.at(-1).onerror()
        verify(!$('#zero-input').childElementCount&&$('#zero-status').innerText.includes('3 遍'),'bad audio')
        btn('#zero-skip')
        verify(zeroResults[axis].summary.includes('未测'),'skipping')
@@ -156,9 +147,9 @@ try{
        for(let i=0;i<3;i++){
          btn('#zero-hear')
          verify($('#zero-input').inert,'not locked while busy')
-         speechSynthesis.calls.at(-1).onend()
+         media.calls.at(-1).onended()
        }
-       const word=speechSynthesis.calls.at(-1).text
+       const word=media.calls.at(-1).text
        verify($('#zero-hear').disabled&&!main.outerHTML.includes(word),'replay or leak')
        if(axis==='dictate')ime(word)
        else{

@@ -7,51 +7,13 @@ const blindGroups=[
 ]
 const blindPool=count=>blindGroups.filter(group=>group.every(([n])=>n<=count))
 
-// Do not call the demonstration player: its labels name the word and it may
-// silently switch sources. This practice explicitly requests device speech.
-// A late event from an earlier play cannot advance this one.
-let cancelBlind=null
+// Keep the target out of the DOM. Only a complete playback consumes a turn.
 function blindSpeech(text,rate,done){
- const syn=window.speechSynthesis
- let pending=true,started=false,utterance,timer
- function finish(ok){
-   if(!pending)return
-   pending=false
-   cancelBlind=null
-   clearTimeout(timer)
-   syn?.removeEventListener?.('voiceschanged',start)
-   if(!ok&&utterance)syn.cancel?.()
-   done(ok)
- }
- function start(){
-   if(!pending||utterance)return
-   try{
-     const voices=syn.getVoices(),voice=koreanVoice(voices)
-     if(!voices.length&&syn.addEventListener){
-       syn.addEventListener('voiceschanged',start)
-       return
-     }
-     if(!voice)return finish(false)
-     const u=utterance=new SpeechSynthesisUtterance(text)
-     u.lang='ko-KR';u.voice=voice;u.rate=rate
-     u.onerror=()=>finish(false)
-     u.onstart=()=>{
-       if(!pending)return
-       started=true
-       clearTimeout(timer)
-       timer=setTimeout(()=>finish(false),10000)
-     }
-     u.onend=()=>finish(started)
-     syn.speak(u)
-   }catch{finish(false)}
- }
- cancelBlind=()=>finish(false)
- timer=setTimeout(()=>finish(false),4000)
- start()
+ playClip(text,rate,done)
 }
 
 // A group samples one contrast at a time. The paper lines are deliberately
-// not written to v1; neither revealing a key nor a TTS event proves listening.
+// not written to v1; neither revealing a key nor a playback event proves listening.
 // Rows: orthography, meaning, source step, cue to check after an attempt.
 const earPractice={
  108:['六组起音',[
@@ -114,7 +76,7 @@ function blindPractice(track=0,round=0){
    set?'听完整个词，在纸上先写字，再按这里的场景选意思。':'先听完整个词，再从三个中文意思里选一个。'
  // No transcript, hidden solution, target-specific link, lesson number, title,
  // image or accessible name in the question. Choices have no correctness flag.
- display(`<section class="narrow"><p class="eyebrow">${heading} · 设备合成音 · 不计分</p>
+ display(`<section class="narrow"><p class="eyebrow">${heading} · 预制合成音 · 不计分</p>
  <h1>${paper?'先听，写在纸上':item?.tone?'听听句尾':'先听，再选意思'}</h1>
  <article class="card pad">
  <p>${instruction}每次最多听三遍，换速度也算一遍。合成音只供练习，不算真人听力测验。</p>
@@ -137,9 +99,9 @@ function blindPractice(track=0,round=0){
    const n=lessonOf(target),step=stepOf(target),cue=cueOf(target)
    // Don't join two Korean labels here: even after this task is over, that
    // pair might spell an unanswered review or repair elsewhere in the book.
-   const compare=choice&&choice!==target?'<p>你选的是“'+label(choice)+'”。'+(item?.tone?'设备未必读出这层区别。':cueOf(choice))+
+   const compare=choice&&choice!==target?'<p>你选的是“'+label(choice)+'”。'+(item?.tone?'这段音频的语气可能不够明显。':cueOf(choice))+
      ' 可对照第 '+lessonOf(choice)+' 课第 '+stepOf(choice)+' 步。</p>':''
-   display(`<section class="narrow"><p class="eyebrow">${heading} · 设备合成音 · 不计分</p>
+   display(`<section class="narrow"><p class="eyebrow">${heading} · 预制合成音 · 不计分</p>
    <h1>${paper?'和纸上的字对一对':item?.tone?'对照这次的用意':choice===target?'听到的意思对上了':choice?'对照两个词':'再认一遍'}</h1>
    <article class="card pad"><h2>刚才播的是 ${ko(spoken(target))} · ${mark(label(target))}</h2>
    <p>${cue} 可回看第 ${n} 课第 ${step} 步。</p>${compare}
@@ -173,7 +135,7 @@ function blindPractice(track=0,round=0){
      }
      controls()
      play.textContent=remaining?'再听一遍':'已播放 3 遍'
-     status.textContent=(ok?(paper?'在纸上写好再对照。':item?.tone?'请选择用意。':'请选择意思。'):'没能完整播放，不扣次数。请检查韩语语音和设备音量，或返回复习。')+
+     status.textContent=(ok?(paper?'在纸上写好再对照。':item?.tone?'请选择用意。':'请选择意思。'):'没能完整播放，不扣次数。请检查网络，再试一次。')+
        '还可听 '+remaining+' 遍。'
    })
  }

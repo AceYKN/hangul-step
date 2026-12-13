@@ -6,11 +6,15 @@
 
 当前为试读版，有 116 课。从 아이 的两个音节开始，学会问「뭐예요?」、用简短的礼貌句回答，再从图卡过渡到逛商场时问位置、认物品和纠正猜测，学会在饮品柜台点单，和同伴买野餐用的水果和点心，再读图画书、给主角的物品写名牌，走进兔子开的食品店，帮它把写乱的标签放回原位。先借汤和米饭练收音，再用时间卡、字母名和衣架上的牌子分清收尾的动作与写法。梳子、欠款和光线三个词单独念起来竟然一样。再到屋后，看看菜地的牌子怎么写成了米饭。然后给猕猴桃开头的字母写张名牌，站到小猪的位置指一指哪边是前方。地上画了一个圈，小猪转过身后还在圈外吗？接着查一查，梳子的标签为何念对了却写错了。给红茶开头的字母也写张名片。试着描述面包和树的大小，给三个本来同音的词加主语标记，听听它们还一样吗？顺着窗前的视线分清谁看谁，试着把角色对调。再到山坡上找钥匙，听听“看菜地”“菜地很大”“菜地下方”里同一个词怎样变了读音。进入单元 24，比较字母名和普通名词，拆解词干、词尾，辨别 ㅎ 收音的四条路。单元 25 从商店价签上的一个字读到“在鸡的前面”，学会处理 11 组双收音。单元 26 从念菜名、看申报单和辨认汉字词学紧音化，再用行程便笺区分词尾与名词。单元 27 跟着报站找路，练习分清鼻音和边音，按意思找回原字。单元 28 从花瓣读到星期名，再辨间音、助词和日常口语中的元音。单元 29 在留言和日历里补空格，拆开汉字词和礼貌说法，再把听见的音还原成文字。单元 30 串起起音、元音、音变与短句听写，另附不计分的遮字自练。单元 31 在双式键盘上从敲一个字到输入短句，最后分别检查读音、听辨、听写与打字。每课两道判断、一道自主拼写和三道分期复习，共 696 道常规任务；另有 232 道复习纠错用的陌生拼写题。普通错题可单独重练。间隔以本地日历日计算；错后先纠正，再用未见过的变式重新验证，同一题重做不当作独立证据。后续计划延伸到日常交际、TOPIK I 和 TOPIK II 6 级。当前内容仅覆盖起步部分。
 
+## 第一单元
+
+四课分别学会读写“孩子、黄瓜、我、树”。讲解里可以点两个音来回听。最后一题听词拼写，先选开头，再选元音，拼好的字会直接显示在格子里。点格子下面的小字母就能单独改这一笔。学过的课可以从讲解页直接进入拼写练习。
+
 ## 使用和开发
 
 第 1–102 课的拼写键盘只查韩文字母。第 103 课核对字母和空格，第 104 课加入标点和日期；第 105–110 课专注字母还原，第 111–116 课核对空格和标点。分写题的键盘可单独测试（`node tests/spacing.mjs`），用 ␣ 显示一次空格，按题目要求另查标点或日期；测试用例不计入课程数量。
 
-从[在线课表](https://aceykn.github.io/hangul-step/)开始学习。第 1–76 课和第 77–116 课分两卷，按需打开。进度保存在本浏览器。少数词与音节有[授权录音](audio/credits.html)，其余朗读依赖设备韩语语音。网站不会给口语自动评分。
+从[在线课表](https://aceykn.github.io/hangul-step/)开始学习。第 1–76 课和第 77–116 课分两卷，按需打开。进度保存在本浏览器。课程使用[授权录音和预制合成音](audio/credits.html)，直接播放站内 MP3。网站不会给口语自动评分。
 
 源文件在 src 下。course.js 存放讲解和练习，guide.js 保管复习指引与变式，engine.js 负责字母、进度及复习，app.js 处理页面交互。修改后使用 Node.js 20 或以上运行下列命令，无需安装依赖。
 
@@ -49,13 +53,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 第 112–115 课，在讲解下方点「跟打」。跟着箭头敲键，普通的大写字母表示键的位置；只有写明 Shift 才要换挡。第一组练梨和饮料；第二组练紧音和复合元音；第三组看格底怎样留住；第四组把童话里的陈述改成问句。点回原课，再用新组合检验自己。
 
-写完第 115 课，在完成页或「复习」打开「四句计时练习」。目标是六分钟内写完四句，超时也能留下来改。这次有没有一次写对、用的是哪种键盘，分句列出。写完第 116 课，再打开「四项自查」。每一项可以单独做，错了点对应的课号回去补。声音由设备合成，播不出来就先跳过；跳过不是答错，也不算通过。想逐个查键位，再选最下面的加练。自查结果只留在当前页面，刷新就清空，不改复习日期。
+写完第 115 课，在完成页或「复习」打开「四句计时练习」。目标是六分钟内写完四句，超时也能留下来改。这次有没有一次写对、用的是哪种键盘，分句列出。写完第 116 课，再打开「四项自查」。每一项可以单独做，错了点对应的课号回去补。声音来自站内音频，播不出来就先跳过；跳过不是答错，也不算通过。想逐个查键位，再选最下面的加练。自查结果只留在当前页面，刷新就清空，不改复习日期。
 
-开发检查：`node tests/stage-zero.mjs` 核对键位、讲解和新题；`node tests/stage-zero-browser.mjs` 在安装好 Playwright 与 Chromium 的环境里走完整个入口。模拟输入与合成音事件不能替代真机或真人验收。
+开发检查：`node tests/stage-zero.mjs` 核对键位、讲解和新题；`node tests/stage-zero-browser.mjs` 在安装好 Playwright 与 Chromium 的环境里走完整个入口。模拟输入和播放事件不能替代真机或真人验收。
 
 ## 遮住韩文，听熟词
 
-学完第 45 课后，点「复习 → 熟词听辨」。先点播放，听完再选中文意思。三种速度合计最多听三遍。没听清可以直接看讲解，对照自己选的词和刚才的词，再回原课找发音动作。第 89 和 96 课后各多一组。设备没装韩语语音时，仍可做文字复习。
+学完第 45 课后，点「复习 → 熟词听辨」。先点播放，听完再选中文意思。三种速度合计最多听三遍。没听清可以直接看讲解，对照自己选的词和刚才的词，再回原课找发音动作。第 89 和 96 课后各多一组。音频无法播放时，仍可做文字复习。
 
 这是已学词的合成音练习，不计分，也不占常规题和独立变式名额。没有使用跟读录音，不是第 108 课要求的真人新材料听测。`src/blind.js` 处理遮字和播放；`node tests/check.mjs` 包含无浏览器测试。按[录音检查](audio/README.md)配置 Playwright 后，另跑 `node tests/blind-browser.mjs` 检查页面、读屏可访问树、倍速、播放中断和进度；语音回调为模拟，不代替耳听。
 
@@ -66,7 +70,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 第 15 课的核对范围
 
 - [韩国基础词典：예](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=73966&nation=jpn&nationCode=7&viewTypes=on) 是单独回应的用法；[国立国语院对 이에요 和 예요 的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=332922)解释了无收音名词后的缩写，不把完整形式一概判错。
-- 词义与单词读音：[마음](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=20911)、[우엉](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=69506)、[몸](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74138)。句子由教材编写，方括号是按[标准发音法第 13 项及解说](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)推导的读音提示，另见[收音 ㅇ 不移到下一音节](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=328836&searchCondition=&searchKeyword=)。不是词典整句录音或对设备合成音的认证。
+- 词义与单词读音：[마음](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=20911)、[우엉](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=69506)、[몸](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74138)。句子由教材编写，方括号是按[标准发音法第 13 项及解说](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)推导的读音提示，另见[收音 ㅇ 不移到下一音节](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=328836&searchCondition=&searchKeyword=)。不是词典整句录音或对预制合成音的认证。
 - 练习分别检查用法判断、对读音规则的文字判断与拼写。只教新词 몸，不在示范或选项中先给出整句。未测真实听辨和口语；系统目前记录逐课完成、错题与复习，不单独记分“首次无提示迁移”。
 
 ## 第 16–20 课与复习数据来源
@@ -77,14 +81,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 第 21–23 课图卡
 
 - 第 21 课先用旧词复盘前 20 课，再区分叫声和动物名。第 22、23 课只学新字母作开头时的拼法，不提前开放新收音。图卡和练习为本课自制，单格练习音不要求记词义。
-- [标准发音法第 2、5 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[国立国语院的发音部位说明](https://kli.korean.go.kr/term/trgtWord/indexTrgtWord.do?trgtWordNo=2215915)用于核对元音、辅音分类与舌唇动作。口型文字和设备朗读只供练习。
+- [标准发音法第 2、5 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[国立国语院的发音部位说明](https://kli.korean.go.kr/term/trgtWord/indexTrgtWord.do?trgtWordNo=2215915)用于核对元音、辅音分类与舌唇动作。口型文字和示范音频只供练习。
 - 《韩国语基础词典》词义：[야옹](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=14289)、[양](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=14318)、[고기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31685)、[고양이](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=18779)、[바나나](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31451)。篮子的用法可对照 [장바구니 释义里的 바구니](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73700)，只参考语境，不套用复合词的读音。
 
 ## 第 24–27 课：从平面图走到柜台
 
 - 新字母依次为 ㅕ、ㄷ、ㅈ、ㅅ。三个新辅音只教开头，不提前作为收音。物品前的口语指示词和后面的话分写，答案展示规范空格和标点，键盘只检查字母。最后的对话按名词的写法拼，不能把读音提示当作答案。
 - 用法：[여기](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17863)、[이거](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71128)、[어디](https://krdict.korean.go.kr/m/eng/searchResultView?ParaWordNo=60319&currentPage=1&exaType=&font_size=12&mainSearchWord=%EC%96%B4%EB%94%94&nation=eng&nationCode=6&proverbType=&searchType=W&sort=W&viewType=A&wordMatchFlag=N)、[国立国语院对问地点的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=327300&searchCondition=&searchKeyword=)和[问句拼写说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=326555)。另参照词典例句中的 [이거 뭐예요?](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84661) 和 [구두 搭配](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=17192)。
-- 物品与读音：[모자](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=69297&nation=jpn)、[바지](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66249)、[우산](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71103)。按[标准发音法第 13 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)给出 ㄴ 后接 이 的连读提示。词典的长音符号只用于说明，不进入朗读文本或拼写答案。[Woo 与 Wiltshire 的实证研究](https://pubmed.ncbi.nlm.nih.gov/43071350/)比较了不同年龄和地区说话人的元音长短，不能据此判定某一个人的发音。设备合成音不作听辨或口语合格证据。
+- 物品与读音：[모자](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=69297&nation=jpn)、[바지](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66249)、[우산](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71103)。按[标准发音法第 13 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)给出 ㄴ 后接 이 的连读提示。词典的长音符号只用于说明，不进入朗读文本或拼写答案。[Woo 与 Wiltshire 的实证研究](https://pubmed.ncbi.nlm.nih.gov/43071350/)比较了不同年龄和地区说话人的元音长短，不能据此判定某一个人的发音。预制合成音不作听辨或口语合格证据。
 
 ## 第 28–31 课：饮品柜台
 
@@ -95,14 +99,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 第 32–35 课：读菜单，认对餐点
 
 - [코코아（可可饮品，第 2 义）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=81213)、[커피（咖啡饮品，第 2 义）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=27372)、[토스트（烤面包片）](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80740)各带出一个送气的开头。红茶 홍차 的使用场景可参看《韩国语基础词典》[冰茶释义](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=23120)和[茶室词条例句](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24342)。
-- 把第 28 课的 ㅊ 和这次的 ㅋ、ㅍ、ㅌ 放在一起，比一比[四个送气音](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=27331)发音时舌头和嘴唇的动作。另用红茶的第一格练 [ㅎ 的喉部起音](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=330066)。至此练过 14 个基本辅音作开头，收音仍限 ㄴ、ㅁ、ㅇ、ㄹ；其余开头和收音、音变并未全部教完。四张图卡自制。设备朗读只供参考，不能据此判断真人听辨或口语水平。
+- 把第 28 课的 ㅊ 和这次的 ㅋ、ㅍ、ㅌ 放在一起，比一比[四个送气音](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=27331)发音时舌头和嘴唇的动作。另用红茶的第一格练 [ㅎ 的喉部起音](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=330066)。至此练过 14 个基本辅音作开头，收音仍限 ㄴ、ㅁ、ㅇ、ㄹ；其余开头和收音、音变并未全部教完。四张图卡自制。示范音频只供参考，不能据此判断真人听辨或口语水平。
 - 换一份订单试试：两人各选一样，先后把自己的请求说完。再互换角色，一人指着已经做好的饮料，故意猜错名称，另一人更正。检查第二个人是否先回应了猜测，再报出真正的饮品名，而不是请店员再做一杯。拼写题只核对字母，空格和标点看反馈中的完整写法。
 
 ## 第 36–39 课：野餐前读标签
 
 - 用[梨 배](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=31454)比较 ㅐ 和 ㅔ 的短横，再读[猕猴桃 키위](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=81824)、[威化饼 웨이퍼](https://www.korean.go.kr/nkview/nklife/1998_2/1998_0206.pdf#page=9)和[韩国甜瓜 참외](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24873)。威化饼用通用名称，包装上也可能印着品牌名。
 - [《标准发音法》第 4 条及解说](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002)区分 ㅐ、ㅔ，也说明现实中常听不出差别。[国立国语院答疑](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=329158&searchCondition=&searchKeyword=)说明 ㅟ、ㅚ 都可以平稳地读，也可以在一拍中滑动。甜瓜词条列出 [차뫼]、[차뭬] 两种读音。方括号里的字只标读音，标签都写 참외。
-- 拿两张纸，一张画梨，一张画甜瓜，在背面各写一个韩文标签。打乱顺序，一人看着图猜，另一人确认或纠正，再翻过来检查。读到甜瓜时，先指出哪一格写了方框，再试着连起来读，想想在哪一拍听到双唇打开的声音。四张图卡均为自制。屏幕拼写只核对字母；设备合成音不替代真人听辨和口语评估。
+- 拿两张纸，一张画梨，一张画甜瓜，在背面各写一个韩文标签。打乱顺序，一人看着图猜，另一人确认或纠正，再翻过来检查。读到甜瓜时，先指出哪一格写了方框，再试着连起来读，想想在哪一拍听到双唇打开的声音。四张图卡均为自制。屏幕拼写只核对字母；预制合成音不替代真人听辨和口语评估。
 
 ## 第 40–43 课：读图画书，给物品写名牌
 
@@ -116,7 +120,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 看柜台后面的[兔子 토끼](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%ED%86%A0%EB%81%BC&nation=eng)，指着[草莓 딸기](https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EB%94%B8%EA%B8%B0&nation=eng)点单，再分清两袋东西：[面包 빵](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=23402)和大米 쌀。大米的用法参考《韩国语基础词典》[米缸词条的用例](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66101)。四张插图自制。
 - 先固定元音，换开头：기、키、끼 用舌头后部，다、타、따 用舌尖，바、파、빠 用双唇。最后比较 사 和 싸。参看国立国语院对[松音和紧音](https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=317681)和[为什么 ㅅ、ㅆ 没有对应送气音](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=335426&searchCondition=&searchKeyword=)的说明。练习音只练动作，不要求背词义。
 - 画两个纸袋，背面分别写面包和大米的标签。一人指袋子猜，另一人翻面核对、纠正，再交换角色。回答时两种商品都接 이에요，为什么只有说到大米时，第二拍才会听到舌尖的轻碰？试着用第 30 课的“水”解释。连读提示据[《标准发音法》第 13 条](https://korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)推导，拼写要保留标签上的收音。
-- 到第 47 课，已引入 21 个元音字母，19 个辅音中有 18 个用过作开头，另有 ㄴ、ㅁ、ㅇ、ㄹ 四种收音。仍需学习 ㅉ、其余收音和音变。点键和设备合成音不能验证真人听辨、口语或 TOPIK 能力。
+- 到第 47 课，已引入 21 个元音字母，19 个辅音中有 18 个用过作开头，另有 ㄴ、ㅁ、ㅇ、ㄹ 四种收音。仍需学习 ㅉ、其余收音和音变。点键和预制合成音不能验证真人听辨、口语或 TOPIK 能力。
 
 ## 第 48–50 课：帮店主分标签
 
@@ -130,14 +134,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 先练同一个位置的两种收尾。**舌头后部**：给 구 添上鼻音，读练习音 궁，再把底下换成 ㄱ，读出[汤 국](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=36778)。**双唇**：从 바 到练习音 밤，最后把 ㅁ 换成 ㅂ，读出[米饭 밥](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=62683&nation=eng&nationCode=6)。练习音只借拼法和动作，不要求记其他词义。
 - 换到[米糕 떡](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=20199)，先盖住上半格。它的收音和哪一张牌相同？再按题目要求只换一处。每课的第一次拼写和纠错后的第一道新题都要自己拼一格没示范过的练习音，不靠认出图片过关。
 - 新学的 ㄱ、ㅂ 收音只练单独读到停顿，不接句尾或请求。发音参看[国立国语院《标准发音法》第 8 条](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002)与[韩语收尾动作研究，第 65 页](https://linguistics.northwestern.edu/documents/dissertations/2016-04-28_Kyounghee_Lee_PhD_Dissertation_Revised_2.pdf#page=65)。七类收音指读音，不是七种写法。到第 53 课练过六类，先不接后面的音。
-- 点击发音只请求设备合成示范；未做真人录音听辨、口语或考试验收。三张图卡为自制。
+- 点喇叭播放示范音频；未做真人录音听辨、口语或考试验收。三张图卡为自制。
 
 ## 第 54–56 课：同一个收尾，底下写什么？
 
 - [곧](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=26802&nation=eng) 只取时间义“不久”。固定 고，把练习音 곤、골 和这个词分开念。三个收音都用舌尖，但要分别看鼻音、舌侧的气流和挡住就停的动作。参看[国语院对舌尖收尾的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=90&pageIndex=1&qna_seq=329190)。
 - [디귿](https://krdict.korean.go.kr/eng/dicSearch/wordLinkViewPopup?ParaWordNo=69076&nation=eng&nationCode=6) 是字母名。先看第一个 ㄷ 和最后一个 ㄷ 的位置，再把第二格的上半部保留，比较七种收尾。字母名在元音开头的助词前有[第 16 条规定的特殊读法](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=321718&searchCondition=&searchKeyword=)，这里单独念完就停，不接助词。
 - [衣服 옷](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=30159) 单独念作 [옫]。只引入这一种新的收音写法 ㅅ。请把底下的字母指给同伴看，再分别用手势示意：哪一个是雨伞一词中让气擦过的开头，哪一个是这次要停住的收音？换元音后，再试着按原标签的写法拼一个练习音。参看[国语院对第 8、9 条的说明及举例](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=318280)。
-- 到第 56 课为止学过七类词末收音、八种对应写法。拼读台按学完的课逐一开放，另有一个“无”键。其他写法和后接条件分开教。三张词卡自制；键盘检查文字，不用设备合成音替代真人听辨、口语或 TOPIK 评估。
+- 到第 56 课为止学过七类词末收音、八种对应写法。拼读台按学完的课逐一开放，另有一个“无”键。其他写法和后接条件分开教。三张词卡自制；键盘检查文字，不用预制合成音替代真人听辨、口语或 TOPIK 评估。
 
 ## 第 57–59 课：三张卡，同一个读音
 
@@ -154,13 +158,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - 第 61 课给 ㅋ 写名牌。拼 키읔 时，第一下和最后一下按同一个键。第一处送气去接 ㅣ，末尾却像汤里的 ㄱ 一样用舌头后部收住。字母名单独念作 [키윽]。[字母名后接元音助词的特殊读法](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=329438)留到后续单独练。
 - 第 62 课站到小猪的位置，给它[面朝的方向 앞（第 1 义）](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=88648)配上卡片。单独念作 [압]。比较咖啡的第二格和方向卡，一次双唇放开送气，一次合上就停。最后和米饭、菜地分别比较开头、元音、收音。
-- 两个读音参考[国立国语院《标准发音法》第 9 条的例子](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=318280)。完成第 61、62 课后，拼读台依次开放收音 ㅋ、ㅍ。七种收尾动作已有十三种写法。方括号只供对照，拼写时仍要写原词。设备语音不是听力测验。
+- 两个读音参考[国立国语院《标准发音法》第 9 条的例子](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=318280)。完成第 61、62 课后，拼读台依次开放收音 ㅋ、ㅍ。七种收尾动作已有十三种写法。方括号只供对照，拼写时仍要写原词。预制音频不是听力测验。
 
 ## 第 63–64 课：双写的字母放到底下
 
 - 第 63 课看小猪站在蓝圈的哪一边。表示[外面 밖（第 1 义）](https://krdict.korean.go.kr/m/eng/searchResult?mainSearchWord=%EB%B0%96&nation=eng&nationCode=6)要先找界线，和看朝向的 앞 区分。밖 单独念作 [박]。下方两个拐角在屏幕键盘上只点一次 ㄲ，和汤一样只用舌头后部挡住一次。
 - 第 64 课把梳子 빗 底下的 ㅅ 换成 ㅆ，得到练习格 빘。这是演示用的拼法，不是“梳子”的另一种写法，也不当作新词。分开念，两格都读作 [빋]。练习时看清任务要写标签还是要改字母，不能根据孤立的声音判定写法。
-- 收音对照按[国立国语院对 ㅆ 的说明及《标准发音法》第 9 条](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=311797)推导，只练单独停顿，不引入词干和词尾。完成两课后拼读台依次开放收音 ㄲ、ㅆ，共七种收尾、十五种写法。设备朗读只供尝试，未对真人听说能力做评估。
+- 收音对照按[国立国语院对 ㅆ 的说明及《标准发音法》第 9 条](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=311797)推导，只练单独停顿，不引入词干和词尾。完成两课后拼读台依次开放收音 ㄲ、ㅆ，共七种收尾、十五种写法。示范音频只供尝试，未对真人听说能力做评估。
 
 ## 第 65 课：红茶开头的字母叫什么？
 
@@ -183,14 +187,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 第 73–76 课：同一块菜地，三个读法
 
 - 从“看菜地”到“菜地很大”，对比两个紧贴名词的助词。[国语院释例](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=5748&mn_id=261&pageIndex=1)分别给出 밭을 [바틀]、밭이 [바치]。先复习舌尖送气和舌面先挡再擦，再对比 [第 13、17 条](https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002)。本组不引入其他带收音的名词接法或词尾变形。
-- 在树下找钥匙，先说方位名词 아래，再把整个位置作为看的对象。换到山坡上，分清菜地和菜地下方。按[第 15 条及国语院答疑](https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=98&pageIndex=1&qna_seq=325209)对照真正停顿与连着念时的 밭 아래 [바다래]。示范按钮朗读正字，设备合成音不作为检验音变的标准。
+- 在树下找钥匙，先说方位名词 아래，再把整个位置作为看的对象。换到山坡上，分清菜地和菜地下方。按[第 15 条及国语院答疑](https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=98&pageIndex=1&qna_seq=325209)对照真正停顿与连着念时的 밭 아래 [바다래]。示范按钮朗读正字，预制合成音不作为检验音变的标准。
 - 新增 9 张步骤图和 4 张图卡。用选择题单独检查分写，屏幕键盘仍只检查字母。测试覆盖错抄音注、还原名词、选错宾语标记、旧进度和错题修复。未完成人工发音验收、母语审校与新手走读。
 
 ## 第 77–82 课：同一处收音，先看后面接什么
 
 - 第 77 课把七个字母名分组，给它们换主语、宾语和位置标记。第 78 课用花、草坪和外衣比较四种衔接。厨房第一格请自己拼出：上方 ㅂ、下方 ㅜ，接 엌；两个容许读法里的中拍也逐笔拆开。这样既可核对读音，也不会把早前的单格拼写任务变成抄写。
 - 第 79 课用“看、大、放”练习查词。第 80–82 课把同一个词干接上不同词尾，比较送气、脱落、紧音与鼻音。最后一课完成后，在拼读台选 ㄴ + ㅗ、ㅈ + ㅗ、ㄴ + ㅓ 或 ㄷ + ㅏ，才会出现 ㅎ 收音键。播放的是本单元已学的完整形式，不是孤立词干。
-- 新单元每课讲解末尾都有自查问题。先试答，再展开看解释和词卡；关闭日语也能用。新课不计听说认证，设备语音不能代替母语录音。母语者录音、自然度和中文零基础试读均尚待[复核](docs/review-queue.md)。
+- 新单元每课讲解末尾都有自查问题。先试答，再展开看解释和词卡；关闭日语也能用。新课不计听说认证，预制音频不能代替母语录音。母语者录音、自然度和中文零基础试读均尚待[复核](docs/review-queue.md)。
 
 ## 第 83–88 课：一个格底，两个不同的辅音
 
@@ -202,7 +206,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 第 89–92 课：招牌怎么写，开口怎么念
 
 - 在菜单上找汤饭、在鞋店问鞋，再看“申报”的同形字。先认出词的各部分，听到紧音时才知道该不该双写。汉字词卡给出词源，不凭中文读音猜韩语。
-- 最后一课把行程便笺、主动承诺和“越……越……”放在一起，练习有无收音、已有 ㄹ 和真正停顿时的不同处理。键盘核对字母，分写需自行对照；设备语音仅作示范。[第 23–27 条、分写依据和待复核项](docs/review-queue.md)。
+- 最后一课把行程便笺、主动承诺和“越……越……”放在一起，练习有无收音、已有 ㄹ 和真正停顿时的不同处理。键盘核对字母，分写需自行对照；预制音频仅作示范。[第 23–27 条、分写依据和待复核项](docs/review-queue.md)。
 
 ## 第 93–97 课：从汤碗到路牌，听到的音该写在哪一格？
 
@@ -214,7 +218,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 从一朵花开始。跟着图先指右边，看看是用花作主语，还是在说一片花瓣。再把同一套动作拿去听报站：两处边音是怎么接上的？选择“减少动态效果”后，图里的先后顺序仍保留。
 - 拆开树枝、鼻梁和苏子叶三个词，比较原来就有的收音、只在读音里多出来的鼻音和需要写在格底的间音。给盒里的球计数时，再检查“数字”“个数”“次数”三个标签里，哪些要多写一笔。
 - 给诊室家具挂牌，在一条标题里分清四个 의 的身份。最后到水箱、狗窝和零食架前，试着不凭音色猜字，而从场景选出正确的元音。
-- 五课共 55 个教学步骤、5 张图卡和 19 幅逐步图解。系统语音不保证复现每种自然口音。方括号只标读法，时长记号不用输入；屏幕键盘核对字母，写完请在纸上另查空格和标点。
+- 五课共 55 个教学步骤、5 张图卡和 19 幅逐步图解。预制音频不保证复现每种自然口音。方括号只标读法，时长记号不用输入；屏幕键盘核对字母，写完请在纸上另查空格和标点。
 
 ## 第 103–107 课：从便条上的空白到一整个词
 
@@ -225,8 +229,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ### 单元 30：从听到的声音写回文字
 
-写完第 108、109、110、111 课后，「复习」分别出现四个遮字入口。准备一张纸。起音和元音先听、写、选中文意思，再核对；音变先读场景再还原字；短句既要辨意，也要把字写全。各组完整播放后才出现作答或揭示操作。合成语音可能念不准语调，不算听测；无韩语语音直接返回，不扣分也不记完成。
+写完第 108、109、110、111 课后，「复习」分别出现四个遮字入口。准备一张纸。起音和元音先听、写、选中文意思，再核对；音变先读场景再还原字；短句既要辨意，也要把字写全。各组完整播放后才出现作答或揭示操作。合成语音可能念不准语调，不算听测；播放失败可直接返回，不扣分也不记完成。
 
 - 词首声学不是拼写规则。参考 [Kang 2014 首尔音变研究](https://www.sciencedirect.com/science/article/pii/S0095447014000357)、[不同位置与元音的起音对比](https://doi.org/10.1017/S002510032510087X)、[Yun 与 Lee 的问句语调研究](https://linguistics.stonybrook.edu/jiwonyun/publication/2022_Yun_Lee_KL.pdf)。对比现代发音线索，不把音高或时长当成放之四海皆准的分界。
 - 词义核对举例：[旗](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=32481)、[一餐](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=38436)、[面具](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=81493)、[圆形](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=26713)。[标准发音法](https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002)第 9、12–14、17、18、23 条分别对应停顿收尾、弱化与连读、腭化、鼻音化和紧音化。
-- `node tests/ear.mjs` 核验词组与题面，已加入总检查。装好 Playwright 后运行 `node tests/ear-browser.mjs` 检查四种练习、进度隔离、读屏泄题与失败分支。模拟语音事件不是人耳校听。
+- `node tests/ear.mjs` 核验词组与题面，已加入总检查。装好 Playwright 后运行 `node tests/ear-browser.mjs` 检查四种练习、进度隔离、读屏泄题与失败分支。模拟播放事件不是人耳校听。

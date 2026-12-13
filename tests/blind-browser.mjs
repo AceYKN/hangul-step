@@ -1,6 +1,7 @@
+import {mockMedia} from './lib/media.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 // Optional: use the same external Playwright installation as tests/audio.mjs.
-// The lesson is real browser UI. Speech callbacks are simulated, not heard.
+// The lesson is real browser UI. Media callbacks are simulated, not heard.
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -20,18 +21,8 @@ try{
  const page=await browser.newPage()
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- page.setDefaultTimeout(3000)
- await page.addInitScript(()=>{
-   const syn=new EventTarget()
-   syn.calls=[]
-   syn.voices=[{lang:'ko-KR',name:'Simulated'}]
-   syn.getVoices=()=>syn.voices
-   syn.cancel=()=>{}
-   syn.speak=u=>{syn.calls.push(u);u.onstart()}
-   Object.defineProperty(window,'speechSynthesis',{value:syn})
-   Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}})
-   localStorage.setItem('hangul-step.ja','off')
- })
+ page.setDefaultTimeout(12000)
+ await page.addInitScript(mockMedia)
  const seed=async count=>{
    await page.evaluate(n=>{
      const records=Array.from({length:n},()=>({round:3,due:0}))
@@ -52,7 +43,7 @@ try{
    return {dom,ax}
  }
  const hear=page.locator('#hear'),choices=page.locator('#hear-options button')
- const end=()=>page.evaluate(()=>speechSynthesis.calls.at(-1).onend())
+ const end=()=>page.evaluate(()=>media.calls.at(-1).onended())
  await page.goto(base+'#blind')
  for(const count of [0,44]){
    await seed(count)
@@ -83,7 +74,7 @@ try{
      assert.equal(await choices.count(),0)
      await snapshots()
      const expected=await page.evaluate(([g,i])=>course[blindGroups[g][i][0]-1].word,[group,index])
-     assert.deepEqual(await page.evaluate(()=>speechSynthesis.calls.map(u=>[u.text,u.rate])),[[expected,1]])
+     assert.deepEqual(await page.evaluate(()=>media.calls.map(u=>[u.text,u.playbackRate])),[[expected,1]])
      await end()
      assert.equal(await choices.count(),4)
      await checkWidth()
@@ -97,7 +88,7 @@ try{
        await end()
      }
      await page.evaluate(()=>document.querySelector('#hear').click())
-     assert.deepEqual(await page.evaluate(()=>speechSynthesis.calls.map(u=>u.rate)),[1,.8,1.15])
+     assert.deepEqual(await page.evaluate(()=>media.calls.map(u=>u.playbackRate)),[1,.8,1.15])
      await snapshots()
      // For each group try matching, mismatching and transparent opt-out.
      await choices.nth([0,2,3][index]).click()
@@ -108,24 +99,24 @@ try{
      assert.equal(await page.locator('main h1').innerText(),['听到的意思对上了','对照两个词','再认一遍'][index])
      await checkWidth()
      assert.deepEqual(await progress(),before)
-     await page.evaluate(()=>speechSynthesis.calls.length=0)
+     await page.evaluate(()=>media.calls.length=0)
    }
  }
  await page.locator('#hear-next').click()
- await page.evaluate(()=>speechSynthesis.voices=[{lang:'en-US'}])
+ await page.evaluate(()=>media.blocked=true)
  await hear.click()
  assert.match(await page.locator('#hear-status').innerText(),/不扣次数.*3 遍/)
  assert.equal(await choices.count(),0)
  await snapshots()
- await page.evaluate(()=>speechSynthesis.voices=[{lang:'ko'}])
+ await page.evaluate(()=>media.blocked=false)
  await hear.click()
- await page.evaluate(()=>speechSynthesis.calls[0].onerror())
+ await page.evaluate(()=>media.calls[0].onerror())
  assert.equal(await choices.count(),0)
  await hear.click()
  await reviews.click()
  await page.locator('main a[href="#blind"]').click()
  await hear.click()
- await page.evaluate(()=>speechSynthesis.calls[1].onend())
+ await page.evaluate(()=>media.calls[1].onended())
  assert.equal(await choices.count(),0)
  await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
  await end()
@@ -138,7 +129,7 @@ try{
  await snapshots()
  assert.deepEqual(await progress(),before)
  assert.deepEqual(errors,[])
- console.log('OK · Chromium 320/390/1280, masked DOM + AX, 9 choices, 3 rates, unavailable/expired playback, refresh, v1 unchanged (simulated speech)')
+ console.log('OK · Chromium 320/390/1280, masked DOM + AX, 9 choices, 3 rates, unavailable/expired playback, refresh, v1 unchanged (simulated playback)')
 }finally{
  await browser?.close()
  server.close()

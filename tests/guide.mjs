@@ -635,8 +635,11 @@ assert.ok(!strings([course.slice(0,19),guides.slice(0,19),studyMaps.negative]).s
  keys(t).includes(keys(course[19].revisit[1][1]))),'early example reveals the full confirmation')
 assert.ok(course[0].steps[0][2].includes('没声音'))
 assert.ok(course[1].steps[1][2].includes('叫它主笔'))
-assert.ok(!strings([course[2].steps,course[2].checks,course[2].write[0],course[2].write[2],
- studyMaps['n-start'],guides[2].glossary,guides[2].explain]).some(t=>t.includes(course[2].write[1])))
+// The four guided tasks deliberately practise the word that was just taught.
+for(const l of course.slice(0,4)){
+ assert.equal(l.write[1],l.word)
+ assert.ok(!l.write[0].includes(l.word))
+}
 const total=validate(course,guides)
 // A spelling such as 참외 is not a license to link any consonant to 외.
 // Likewise a task may not quietly reveal a first answer in its own hint.

@@ -7,13 +7,12 @@ import { runInNewContext } from 'node:vm'
 const read=src=>readFileSync('src/'+src+'.js','utf8')
 const timers=new Map(),calls=[]
 let seq=0,cancels=0
-const window={}
-const env={window,SpeechSynthesisUtterance:class{constructor(t){this.text=t}},
+const env={$:()=>({}),persistent:true,
  setTimeout(fn){timers.set(++seq,fn);return seq},clearTimeout(id){timers.delete(id)}}
 const app=read('app')
-const {pool,speak,cancel,course,guides}=runInNewContext([read('course'),read('guide'),read('blind'),
- app.slice(app.indexOf('function koreanVoice('),app.indexOf('function clearSpeechWait(')),
- '({pool:blindPool,speak:blindSpeech,cancel:()=>cancelBlind?.(),course,guides})'].join('\n'),env)
+const {pool,speak,cancel,course,guides,clipPath}=runInNewContext([read('course'),read('guide'),read('blind'),
+ app.slice(app.indexOf('const speechClips='),app.indexOf('function display(')),
+ '({pool:blindPool,speak:blindSpeech,cancel:stopSound,course,guides,clipPath})'].join('\n'),env)
 
 assert.equal(pool(44).length,0)
 assert.equal(pool(45).length,1)
@@ -44,45 +43,31 @@ const expect=ok=>{
  assert.equal(timers.size,0)
 }
 request();expect(false) // API absent
-const syn=window.speechSynthesis=new EventTarget()
-syn.voices=[{lang:'en'}]
-syn.getVoices=()=>syn.voices
-syn.speak=u=>calls.push(u)
-syn.cancel=()=>{cancels++;calls.at(-1)?.onerror?.()}
-request();expect(false) // wrong language only
-assert.equal(calls.length,0)
-syn.voices=[]
-request()
+env.Audio=class{
+ constructor(path){this.path=path}
+ play(){calls.push(this)}
+ pause(){cancels++}
+}
 const timeout=()=>[...timers.values()][0]()
-timeout();expect(false)
-request();cancel();expect(false)
-syn.voices=[{lang:'ko-KR',name:'test'}]
-syn.dispatchEvent(new Event('voiceschanged'))
-assert.equal(calls.length,0) // both listeners retired
-syn.voices=[]
-request()
-syn.voices=[{lang:'en'},{lang:'ko-KR',name:'test'}]
-syn.dispatchEvent(new Event('voiceschanged'))
-syn.dispatchEvent(new Event('voiceschanged'))
-assert.equal(calls.length,1)
-const [u]=calls
-assert.equal(u.text,'키위')
-assert.equal(u.rate,.8)
-assert.equal(u.voice,syn.voices[1])
-u.onstart()
-assert.equal(results.length,0)
-u.onend();u.onend();u.onerror();expect(true)
-request();calls.at(-1).onend();expect(false) // no start
-request();calls.at(-1).onerror();expect(false)
 request();timeout();expect(false)
-request();calls.at(-1).onstart();timeout();expect(false)
+request();cancel();expect(false)
+request()
+const u=calls.at(-1)
+assert.equal(u.path,clipPath('키위'))
+assert.equal(u.playbackRate,.8)
+u.onplaying()
+assert.equal(results.length,0)
+u.onended();u.onended();u.onerror();expect(true)
+request();calls.at(-1).onended();expect(false)
+request();calls.at(-1).onerror();expect(false)
+request();calls.at(-1).onplaying();timeout();expect(false)
 request()
 const stale=calls.at(-1)
-stale.onstart();cancel();expect(false)
-request();stale.onstart();stale.onend();stale.onerror()
+stale.onplaying();cancel();expect(false)
+request();stale.onplaying();stale.onended();stale.onerror()
 assert.equal(results.length,0)
-calls.at(-1).onstart();calls.at(-1).onend();expect(true)
+calls.at(-1).onplaying();calls.at(-1).onended();expect(true)
 assert.ok(cancels>0)
-syn.speak=()=>{throw Error('blocked')}
+env.Audio.prototype.play=()=>{throw Error('blocked')}
 request();expect(false)
 console.log('OK · blind practice prerequisites, disclosure data and simulated playback lifecycle')
