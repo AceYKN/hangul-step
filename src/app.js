@@ -219,7 +219,7 @@ function renderLesson(i,step){
   ${!compare&&step?'<div class="pieces">'+writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>':''}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
   <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():studyMap(l,step+1)}
-  ${compare&&i>=76?recapGuide(i):''}
+  ${compare?recapGuide(i):''}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
   ${button('next',(compare?'开始练习':step===n-1?(japanese?'看看日语对照':'回忆一下'):'下一步')+icon('arrow'),'primary')}</div>`))
@@ -370,7 +370,11 @@ const hLab={
 }
 function recapGuide(i){
  const g=guides[i]
- return '<details class="unit"><summary>合上讲解，试着说一说'+icon('next')+'</summary><p class="prose">'+mark(g.check)+'</p><details class="pad"><summary>核对想法和词卡</summary><p class="prose">'+mark(g.explain)+'</p><div class="listen">'+ko(g.listen)+audio(g.listen)+'</div><dl>'+g.glossary.map(([word,meaning])=>'<dt>'+ko(word)+'</dt><dd>'+mark(meaning)+'</dd>').join('')+'</dl></details></details>'
+ // The earlier audio and glossary order can spell a later exercise verbatim.
+ // Only the question and its explanation are cleared for that screen.
+ const withCards=i>=76
+ const cards=withCards?'<div class="listen">'+ko(g.listen)+audio(g.listen)+'</div><dl>'+g.glossary.map(([word,meaning])=>'<dt>'+ko(word)+'</dt><dd>'+mark(meaning)+'</dd>').join('')+'</dl>':''
+ return '<details class="unit"><summary>合上讲解，试着说一说'+icon('next')+'</summary><p class="prose">'+mark(g.check)+'</p><details class="pad"><summary>'+(withCards?'核对想法和词卡':'核对想法')+'</summary><p class="prose">'+mark(g.explain)+'</p>'+cards+'</details></details>'
 }
 // Only offer attested blocks. Play the whole example, not a bare stem
 // or an invented block: 읽다 and 닭고기 do not license the same inference.

@@ -344,6 +344,13 @@ for(const [i,g] of guides.entries()){
   panel(recap)
   panel([l.word,l.meaning,l.goal,...recap])
   panel([l.word,l.ja,l.compare,...recap])
+ }else{
+  // In 0A, only the question and explanation join the learner's screen.
+  const recap=[g.check,g.explain]
+  for(const view of [recap,[l.word,l.meaning,l.goal,...recap],[l.word,l.ja,l.compare,...recap]]){
+   checkLegacy(view,i+1)
+   panel(view)
+  }
  }
  for(const [word,title,text,meaning] of l.steps)panel([word,meaning,title,text])
  for(const [,a,,b,,c] of l.checks)panel([a,b,c])
@@ -352,6 +359,8 @@ for(const [i,g] of guides.entries()){
   for(let k=0;k<3;k++)panel(rows.map(row=>row[k]))
  }
 }
+// Lesson 10's old explanation supplied its D4 spelling before the learner tried.
+assert.throws(()=>checkLegacy(['안','암'],10),/exposes lesson 10 answer: 암/)
 // Regression: these two adjacent glossary entries revealed lesson 65's D4.
 assert.throws(()=>checkLegacy(['히읗','키읔'],77),/exposes lesson 65 answer: 히읗, 키읔/)
 assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)

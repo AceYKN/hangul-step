@@ -959,6 +959,23 @@ for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,93,94
 }
 location.hash='#mistake/0/0';route();click('choose',{index:0})
 assert.equal(state.mistakes.length,course.length-1)
+// Opening the last teaching screen is optional and is not a scored attempt.
+{
+ const progress=JSON.stringify(state)
+ for(const [i,g] of guides.entries()){
+  const n=course[i].steps.length
+  renderLesson(i,n-1)
+  assert.ok(!main.innerHTML.includes('合上讲解，试着说一说'))
+  renderLesson(i,n)
+  const panel=recapGuide(i)
+  assert.ok(main.innerHTML.includes(panel)&&panel.startsWith('<details class="unit"><summary>'))
+  assert.ok(panel.includes(mark(g.check)+'</p><details class="pad"><summary>核对想法'))
+  assert.ok(panel.includes('</summary><p class="prose">'+mark(g.explain)+'</p>'))
+  assert.equal(panel.includes('<dl>'),i>=76)
+  assert.equal(panel.includes('data-word='),i>=76)
+ }
+ assert.equal(JSON.stringify(state),progress)
+}
 for(const page of ['home','review','lab','path']){location.hash='#'+page;route();assert.ok(main.innerHTML.length>200)}
 // A failed review isn't a new schedule. Leave, reload, correct, fail a
 // new task, correct it and pass a different one on the first try.

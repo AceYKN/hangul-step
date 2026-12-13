@@ -22,6 +22,10 @@ python3 -m http.server 8000
 
 自动检查覆盖全部现代韩文预组音节的拆拼往返、各课字母前置、题目与选项结构、逐课推进、错题及复习时间。发音、例句自然度与读者体验仍需人工复核。欢迎在 Issues 里注明具体课号、遇到的困难和设备。
 
+## 怎样自查
+
+在每课最后一步点「合上讲解，试着说一说」。先用自己的话回答，再点「核对想法」，对照自己漏掉了哪个条件。关闭日语也能用。第 77 课起这一栏还有词卡和发音示范。展开讲解不计分，也不代替独立作答。
+
 ## 第 15 课的核对范围
 
 - [韩国基础词典：예](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=73966&nation=jpn&nationCode=7&viewTypes=on) 是单独回应的用法；[国立国语院对 이에요 和 예요 的说明](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=332922)解释了无收音名词后的缩写，不把完整形式一概判错。
