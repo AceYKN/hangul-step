@@ -1,3 +1,4 @@
+import './library.mjs'
 import './teaching-spec.mjs'
 import './retrieval.mjs'
 import './v2-ui.mjs'

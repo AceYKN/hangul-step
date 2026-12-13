@@ -243,3 +243,4 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .rubric-pts{display:flex;gap:6px}
 .rubric-pts button{min-width:34px;min-height:34px;border:1px solid #b9c6be;border-radius:8px;font-weight:650}
 .rubric-pts button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.reading-link.card{margin:16px 0 0;background:#f1f7ed}.reading-link h3{font-size:17px}.reading-link small{display:block;line-height:1.5}

@@ -250,6 +250,7 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .rubric-pts{display:flex;gap:6px}
 .rubric-pts button{min-width:34px;min-height:34px;border:1px solid #b9c6be;border-radius:8px;font-weight:650}
 .rubric-pts button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.reading-link.card{margin:16px 0 0;background:#f1f7ed}.reading-link h3{font-size:17px}.reading-link small{display:block;line-height:1.5}
 </style>
 </head>
 <body>
@@ -2953,6 +2954,7 @@ function home(){
   <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
   <div class="today">${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}${done?'':link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back')}</div></div>${$('#art').innerHTML}</section>
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
+  <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
   ${groups.map(([start,end,name],g)=>start<from||end>to?'':`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
@@ -3385,6 +3387,7 @@ function review(){
  const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
  return `<section class="narrow"><p class="eyebrow">复习计划</p><h1>我的复习</h1><p>学完一课，隔 1 天、3 天、7 天再练。错题在这里一次答对，就会从错题本里移除。</p>
  ${link('backup','进度与备份 →','text')}
+ <a class="text" href="./library/?after=${known()}">听读小馆 · 真人朗读与生活阅读 →</a>
  ${earLinks()}
  ${known()>=115?link('four','四句计时练习','text'):''}
  ${known()>=116?link('zero','四项自查','text'):''}
