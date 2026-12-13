@@ -428,7 +428,7 @@ for(const [id,maps] of Object.entries(studyMaps)){
 }
 // The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,32).entries()){
+for(const [i,l] of course.slice(0,36).entries()){
  const g=guides[i]
  assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
@@ -446,6 +446,11 @@ assert.equal(cocoa.length,2)
 for(const step of course[31].steps){
  const visible=keys(step.join(' '))
  assert.ok(!cocoa.every(line=>visible.includes(keys(line))),'paired cocoa task displayed together')
+}
+// Later role-play must not supply the earlier coffee D4 or tea production task.
+for(const [lesson,earlier] of [[course[33],course[32].revisit[1]],[course[34],course[27].write]]){
+ assert.ok(!strings(lesson.steps).some(text=>keys(text).includes(keys(earlier[1]))),
+  'a later role-play exposes an earlier practice answer: '+earlier[1])
 }
 // The confirmation with cucumber belongs to lesson 20's D4, not lesson 18's model.
 assert.ok(!strings([course.slice(0,19),guides.slice(0,19),studyMaps.negative]).some(t=>
