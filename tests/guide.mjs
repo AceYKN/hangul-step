@@ -479,7 +479,7 @@ for(const [id,maps] of Object.entries(studyMaps)){
 }
 // The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,52).entries()){
+for(const [i,l] of course.slice(0,56).entries()){
  const g=guides[i]
  assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
