@@ -356,6 +356,23 @@ for(const [id,maps] of Object.entries(studyMaps)){
   assert.ok(rows.length>=2&&rows.every(row=>row.length===3&&row.every(v=>v.trim())))
  }
 }
+// The first unit must work without Japanese or a device voice. Keep the
+// unfamiliar combination out of the example that teaches how to build it.
+for(const [i,l] of course.slice(0,4).entries()){
+ const g=guides[i]
+ assert.ok(studyMaps[g.id],'missing first-unit diagram: '+g.id)
+ l.checks.forEach((choice,q)=>{
+  for(const reason of [choice[4],choice[6]])assert.ok(reason.includes('第 '+g.back[q]+' 步'),g.id+' wrong recap')
+ })
+ for(const [,answer,hint] of l.revisit){
+  const step=Number(hint?.match(/回看第 (\d+) 步/u)?.[1])
+  assert.ok(l.steps[step-1]&&!hint.includes(answer),g.id+' missing or revealing review hint')
+ }
+}
+assert.ok(course[0].steps[0][2].includes('没声音'))
+assert.ok(course[1].steps[1][2].includes('叫它主笔'))
+assert.ok(!strings([course[2].steps,course[2].checks,course[2].write[0],course[2].write[2],
+ studyMaps['n-start'],guides[2].glossary,guides[2].explain]).some(t=>t.includes(course[2].write[1])))
 const total=validate(course,guides)
 // A spelling such as 참외 is not a license to link any consonant to 외.
 // Likewise a task may not quietly reveal a first answer in its own hint.
