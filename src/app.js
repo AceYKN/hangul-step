@@ -170,6 +170,7 @@ function renderLesson(i,step){
 function quiz(i,q,mode,step=0){
   current={i,q,mode,step}
   typed='';solved=false;missed=false
+  const recapAttrs=mode==='learn'?'aria-controls="lesson-recap" aria-expanded="false"':mode==='extra'?'hidden':''
   const item=question(i,q),opts=item.choices?.slice()
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
@@ -177,10 +178,36 @@ function quiz(i,q,mode,step=0){
    <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
    <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
   const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':mode==='extra'?'独立练习 · 新题':'错题重练'}</p>
-   <h2>${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
+   <h2 id="quiz-prompt" tabindex="-1">${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
    <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
-   ${button('recap','重看讲解','back',mode==='extra'?'hidden':'')}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>`
+   ${button('recap','重看讲解','back',recapAttrs)}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>
+   ${mode==='learn'?'<section id="lesson-recap" class="card pad" aria-labelledby="recap-title" hidden></section>':''}`
   display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
+}
+// Only the three in-lesson prompts have authored, one-based review anchors.
+// Keep the original controls mounted: replacing them shuffles choices and loses work.
+function showRecap(i,q){
+  const n=guides[i].back[q],l=course[i],[word,title,body,gloss]=l.steps[n-1]
+  const meaning=word===l.word?l.meaning:gloss||'练习音 · 不用记词义'
+  const panel=$('#lesson-recap'),control=$('[data-act="recap"]')
+  stopSound()
+  panel.innerHTML=`<h3 id="recap-title" tabindex="-1">第 ${n} 步 · ${mark(title)}</h3>
+    <div class="board">${picture(word)}<div class="pieces">${ko(word)} · ${mark(meaning)}</div>
+    ${writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')}
+    <div class="listen">${audio(word)}${audio(word,true)}</div></div>
+    <p class="prose">${mark(body)}</p>${button('resume','返回本题','back')}`
+  panel.hidden=false
+  control.ariaExpanded='true'
+  control.textContent='收起讲解'
+  $('#recap-title').focus()
+}
+function closeRecap(resume){
+  const control=$('[data-act="recap"]')
+  stopSound()
+  $('#lesson-recap').hidden=true
+  control.ariaExpanded='false'
+  control.textContent='重看讲解'
+  if(resume)$('#quiz-prompt').focus()
 }
 // Keep each spelling equation together when a long answer wraps on a phone.
 function markFeedback(text){
@@ -211,6 +238,7 @@ function grade(b){
     }
   }else{
     solved=true
+    if(mode==='learn'&&$('[data-act="recap"]').ariaExpanded==='true')closeRecap(false)
     if(mode==='due'&&!missed)recordReview(state,i,true,Date.now())
     if(mode==='extra'&&!missed)recordExtra(state,i,q,true,Date.now())
     if(mode==='mistake'&&!missed)state.mistakes=state.mistakes.filter(v=>v!==id)
@@ -339,8 +367,9 @@ document.addEventListener('click',e=>{
  const {i,q,step,mode}=current
  if(act==='prev')return enter(i,step-1)
  if(act==='next')return enter(i,step+1)
+ if(act==='resume')return closeRecap(true)
  if(act==='recap'){
-   if(mode==='learn')return enter(i,0)
+   if(mode==='learn')return b.ariaExpanded==='true'?closeRecap(true):showRecap(i,q)
    location.hash='learn/'+i;return
  }
  if(act==='advance'&&solved){
@@ -357,6 +386,9 @@ document.addEventListener('click',e=>{
    $('#feedback [data-position]')?.remove()
    $('#input').textContent=typed.split('').join(' ')
  }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#lesson-recap:not([hidden])'))closeRecap(true)
 })
 window.addEventListener('hashchange',route)
 save();route()

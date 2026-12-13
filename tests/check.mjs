@@ -590,6 +590,22 @@ assert.ok(main.innerHTML.includes('65 课'))
 assert.ok(pathPage().includes('65 课试读'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
+// Opening the exact teaching step must not restart the lesson or grade an attempt.
+function checkRecap(i,q){
+ const n=guides[i].back[q], [word,title,body]=course[i].steps[n-1]
+ const snapshot=()=>JSON.stringify([current,state,typed,missed,solved,$('#feedback').innerHTML])
+ const before=snapshot(),panel=$('#lesson-recap'),control=$('[data-act="recap"]')
+ click('recap')
+ assert.equal(panel.hidden,false)
+ assert.equal(control.ariaExpanded,'true')
+ assert.ok(panel.innerHTML.includes('第 '+n+' 步 · '+mark(title)))
+ assert.ok(panel.innerHTML.includes(ko(word))&&panel.innerHTML.includes(mark(body)))
+ assert.equal(snapshot(),before)
+ click('resume')
+ assert.equal(panel.hidden,true)
+ assert.equal(control.ariaExpanded,'false')
+ assert.equal(snapshot(),before)
+}
 for(let i=0;i<course.length;i++){
  location.hash='#learn/'+i;route()
  assert.equal(current.i,i)
@@ -633,9 +649,22 @@ for(let i=0;i<course.length;i++){
  assert.equal(current.q,0)
  click('choose',{index:1})
  assert.ok(!solved);assert.ok(state.mistakes.includes(i+':0'))
+ checkRecap(i,0)
  route();assert.equal(current.q,0)
- for(let q=0;q<2;q++){click('choose',{index:0});assert.ok(solved);click('advance')}
+ for(let q=0;q<2;q++){
+  if(q===1)checkRecap(i,1)
+  click('choose',{index:0});assert.ok(solved);click('advance')
+ }
  click('submit');assert.ok(!solved)
+ if(i===0){
+  click('key',{key:'ㅇ'});click('submit')
+  assert.ok(missed&&!solved&&state.mistakes.includes('0:2'))
+ }
+ checkRecap(i,2)
+ if(i===0){
+  assert.equal(typed,'ㅇ')
+  click('undo');click('recap')
+ }
  if(i===14){
   assert.ok(!main.innerHTML.includes('몸이에요'))
   for(const k of spell('모미에요'))click('key',{key:k})
@@ -672,6 +701,7 @@ for(let i=0;i<course.length;i++){
  }
  for(const k of spell(course[i].write[1]))click('key',{key:k})
  click('submit');assert.ok(solved)
+ assert.ok($('#lesson-recap').hidden)
  if(i>=17)assert.ok($('#feedback').innerHTML.includes('data-word="'+l.write[1]+'"'))
  assert.equal(($('#feedback').innerHTML.match(/class="assembly"/g)||[]).length,writingUnits(l.write[1]).length)
  click('advance')
@@ -750,7 +780,7 @@ click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/55/2';route()
 for(const k of spell('웃'))click('key',{key:k})
 click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('55:2'))
-for(const i of [62,63,64]){
+for(const i of [0,62,63,64]){
  assert.ok(state.mistakes.includes(i+':2'))
  location.hash='#mistake/'+i+'/2';route()
  for(const k of spell(course[i].write[1]))click('key',{key:k})
