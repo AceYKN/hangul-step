@@ -189,13 +189,15 @@ function validate(book,notes){
 }
 // A label, a dialogue, and the two post-correction tasks must be new as
 // complete outputs even when a later lesson has already been opened.
-const examples=[],written=new Set()
+const examples=[],earlyExamples=new Set(),written=new Set()
 for(const [i,l] of course.entries()){
  const g=guides[i],{write,revisit,...body}=l
  const tasks=[write,...revisit,...g.variants]
  const publicText=[body,studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,
   tasks.map(([prompt,,hint])=>[prompt,hint])]
- examples.push(...strings(publicText).map(keys))
+ const shown=strings(publicText).map(keys)
+ examples.push(...shown)
+ if(i<35)for(const example of shown)earlyExamples.add(example)
 }
 for(const [i,l] of course.entries()){
  for(const [,answer] of [l.write,...l.revisit,...guides[i].variants]){
@@ -210,13 +212,43 @@ for(const [i,l] of course.entries()){
 // A diagram column or list of glossary headwords can give away an entire
 // transcription even when no *single* source string contains the answer.
 const samePanel=[]
-function panel(parts){
- samePanel.push(parts.join('').normalize('NFC').replace(/[^가-힣]/gu,''))
+// Lessons 1–35 sometimes ask for a demonstrated syllable or word (e.g. 아,
+// 토스트). Protect every transfer and the *unseen* early tasks, respecting
+// word boundaries: 옷이 [오시] is not a demonstration of the drill 이오.
+const panelLine=parts=>parts.join('').normalize('NFC').replace(/[^가-힣]/gu,'')
+const tokenLine=text=>'|'+words(text).join('|')+'|'
+const legacy=[]
+for(const [i,l] of course.slice(0,76).entries()){
+ const tasks=[l.write,...l.revisit,...guides[i].variants]
+ for(const [q,[,answer]] of tasks.entries()){
+  const clean=keys(answer)
+  if(i<35&&q<4&&earlyExamples.has(clean))continue
+  legacy.push({lesson:i+1,answer,needle:i<35?tokenLine(answer):clean})
+ }
+}
+function checkLegacy(parts,n){
+ const line=panelLine(parts)
+ const tokens=tokenLine(parts.join(' '))
+ for(const {lesson,answer,needle} of legacy){
+  assert.ok(!(lesson<36?tokens:line).includes(needle),
+    'Lesson '+n+' panel exposes lesson '+lesson+' answer: '+answer)
+ }
 }
 for(const [i,g] of guides.entries()){
  const l=course[i]
- panel(g.glossary.map(([w])=>w))
- if(i>=76)panel([g.check,g.explain,g.listen,...g.glossary.flat()])
+ const panel=parts=>{
+  samePanel.push(panelLine(parts))
+  if(i>=76)checkLegacy(parts,i+1)
+ }
+ const heads=g.glossary.map(([word])=>word)
+ panel(heads)
+ if(i>=76){
+  const recap=[g.check,g.explain,g.listen,...g.glossary.flat()]
+  panel([g.listen,...heads])
+  panel(recap)
+  panel([l.word,l.meaning,l.goal,...recap])
+  panel([l.word,l.ja,l.compare,...recap])
+ }
  for(const [word,title,text,meaning] of l.steps)panel([word,meaning,title,text])
  for(const [,a,,b,,c] of l.checks)panel([a,b,c])
  for(const [,,...rows] of Object.values(studyMaps[g.id]||{})){
@@ -224,6 +256,11 @@ for(const [i,g] of guides.entries()){
   for(let k=0;k<3;k++)panel(rows.map(row=>row[k]))
  }
 }
+// Regression: these two adjacent glossary entries revealed lesson 65's D4.
+assert.throws(()=>checkLegacy(['히읗','키읔'],77),/exposes lesson 65 answer: 히읗, 키읔/)
+assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
+assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
+assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
  if(i<76||i>=82)continue
  const g=guides[i]
