@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
-const {course,guides,parts,letters}=runInNewContext(source+'\n;({course,guides,parts,letters})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name'.split(' ')
+const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill'}
-const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end'}
+const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end','ㅅ':'si-link','ㅈ':'link-trio','ㅊ':'link-trio'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
 const keys=text=>text.normalize('NFC').replace(/[.,?\s]/g,'')
 function strings(value){
@@ -22,7 +22,7 @@ function validate(book,notes){
  // A remedial task can first appear after a later lesson. Check all visible examples,
  // including distractors and the review queue; punctuation is not a typed skill.
  for(const [i,g] of notes.entries()){
-  const visible=[book[i],g.check,g.explain,g.listen,g.glossary,g.hints,g.variants.map(v=>v[0])]
+  const visible=[book[i],studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,g.variants.map(v=>v[0])]
   for(const text of strings(visible))for(const word of words(keys(text)))exposed.add(word)
  }
  for(const [i,g] of notes.entries()){
@@ -47,7 +47,7 @@ function validate(book,notes){
   const taught=new Set([...known].map(id=>book[ids.indexOf(id)].add).join(''))
   const allowed=new Set(letters(i))
   // Includes options, answer keys, all feedback, hints, Japanese comparisons and glosses.
-  for(const text of strings([l,g])){
+  for(const text of strings([l,g,studyMaps[g.id]])){
    const s=text.normalize('NFC')
    valid(!/[\u1100-\u11ff]/u.test(s),'standalone decomposed jamo')
    for(const c of s.match(/[가-힣ㄱ-ㅣ]/gu)||[]){
@@ -74,6 +74,22 @@ function validate(book,notes){
      for(const c of [...part.trim()].slice(0,-1)){
       valid(!['ㄱ','ㅂ','ㄷ','ㅅ','ㅈ','ㅊ','ㅌ','ㅋ','ㅍ','ㄲ','ㅆ','ㅎ'].includes(parts(c)[2]),'stop not at pause in '+part)
      }
+    }
+   }
+   // Starting with the subject markers, new non-pause stops are an allowlist:
+   // a glued 이 is not the same as a separate word beginning with the same sound.
+   if(i>=65){
+    for(const part of s.match(/[가-힣][가-힣\s]*/gu)||[]){
+     const line=part.trim()
+     for(let j=0;j<line.length-1;j++){
+      if(!'ㄱㅂㄷㅅㅈㅊㅌㅋㅍㄲㅆㅎ'.includes(parts(line[j])[2]))continue
+      const allowed=(known.has('si-link')&&'옷빗'.includes(line[j]))||
+        (known.has('link-trio')&&'빚빛'.includes(line[j]))
+      valid(allowed&&line[j+1]==='이'&&(!line[j+2]||line[j+2]===' '),'untaught stop transition in '+line)
+     }
+    }
+    for(const cue of ['오시','비시','비지','비치','빋','옫']){
+     valid(!s.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
    // A carrier 의 in 의자 and possessive 의 are not interchangeable.
@@ -118,7 +134,7 @@ const examples=[],written=new Set()
 for(const [i,l] of course.entries()){
  const g=guides[i],{write,revisit,...body}=l
  const tasks=[write,...revisit,...g.variants]
- const publicText=[body,g.check,g.explain,g.listen,g.glossary,g.hints,
+ const publicText=[body,studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,
   tasks.map(([prompt,,hint])=>[prompt,hint])]
  examples.push(...strings(publicText).map(keys))
 }
@@ -130,6 +146,15 @@ for(const [i,l] of course.entries()){
    assert.ok(!examples.some(example=>example.includes(clean)),'already demonstrated: '+answer)
   }
   written.add(clean)
+ }
+}
+for(const [id,maps] of Object.entries(studyMaps)){
+ const lesson=course.find(l=>l.lessonId===id)
+ assert.ok(lesson,'unattached study diagram '+id)
+ for(const [anchor,[mode,caption,...rows]] of Object.entries(maps)){
+  assert.ok(lesson.steps[Number(anchor)-1]&&caption.trim(),'missing diagram anchor or caption')
+  assert.ok(['flow','parts','stack'].includes(mode))
+  assert.ok(rows.length>=2&&rows.every(row=>row.length===3&&row.every(v=>v.trim())))
  }
 }
 const total=validate(course,guides)
@@ -222,4 +247,13 @@ for(const sample of ['읗','다읗','나히읗'])assert.throws(()=>validate(cour
 for(const sample of ['히읗이','히읗만','히읗 아래','히읗 주세요'])assert.throws(()=>validate(course,withHint(sample,64)),/stop not at pause/)
 for(const sample of ['히읃','[읃]','[히읃] 写 히읃'])assert.throws(()=>validate(course,withHint(sample,64)),/unmarked sound cue/)
 for(const [,answer] of guides[64].variants)assert.throws(()=>validate(course,withHint(answer,64)),/repeated or exposed answer/)
+for(const [i,sample] of [[65,'빗이'],[66,'옷이'],[67,'빚이'],[67,'빛이'],[68,'밭이'],[68,'빗 이'],[68,'빛이에요'],[68,'빚 아래']]){
+ assert.throws(()=>validate(course,withHint(sample,i)),/untaught stop transition|untaught final/)
+}
+for(const cue of ['오시','비시','비지','비치','빋','옫']){
+ assert.throws(()=>validate(course,withHint(cue,68)),/unmarked sound cue/)
+}
+for(let i=65;i<69;i++)for(const [,answer] of guides[i].variants){
+ assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
+}
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

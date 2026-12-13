@@ -21,7 +21,11 @@ const mark=t=>t.replace(/[가-힣ㄱ-ㅣ]+/g,ko)
 const num=n=>String(n).padStart(2,'0')
 const link=(url,label,cls='')=>'<a class="'+cls+'" href="#'+url+'">'+label+'</a>'
 const button=(act,label,cls='',opt='')=>'<button class="'+cls+'" data-act="'+act+'" '+opt+'>'+label+'</button>'
-const audio=(s,slow=false)=>button('play',icon('sound')+(slow?'慢速':''),slow?'slow':'sound','data-word="'+s+'" aria-label="'+(slow?'慢速':'朗读')+s+'"')
+const audio=(s,slow=false)=>{
+ const hasClip=speechClips.has(s),label=hasClip?'录音':'设备合成音'
+ return button('play',icon('sound')+(slow?'慢速':''),slow?'slow':'sound','data-word="'+s+'" title="'+label+'" aria-label="'+(slow?'慢速':'朗读')+s+' · '+label+'"')+
+  (slow?'':hasClip?'<a class="audio-source audio-credit" href="./audio/credits.html" target="_blank" rel="noopener noreferrer">录音来源</a>':'<span class="audio-source">设备合成音</span>')
+}
 let japanese=true
 try{japanese=localStorage.getItem('hangul-step.ja')!=='off'}catch{}
 const toggle=()=>button('ja',japanese?'收起日语对照':'展开日语对照','text','aria-expanded="'+japanese+'"')
@@ -38,7 +42,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,course.length,'一张特别的字母名片']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,course.length,'接上助词再读读']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -68,7 +72,7 @@ function pathPage(){
  return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
  <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?'规划中':(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
- <p>朗读由设备的韩语合成语音提供。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
+ <p>带“录音来源”的词用录音示范，慢速按原速的 0.8 倍播放。其余词句用设备的韩语合成音。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
 }
 let current,typed='',solved=false,missed=false,lab
@@ -143,6 +147,19 @@ const cards={
  '바나나':['一根弯弯的黄香蕉','<path fill="#ffe078" d="M15 42Q71 61 81 10l9-2C99 47 54 83 14 50Z"/><path d="M24 48q43 15 61-28m-6-9 12-4M11 45l6 6"/>']
 }
 cards['이거']=['箭头指着手边的篮子',cards['바구니'][1]+'<path d="M99 4 82 21m0-10v10h10" stroke="#c95034" stroke-width="5"/>']
+cards['빵이 커요.']=['金黄的圆面包比盘子还宽','<ellipse cx="56" cy="54" rx="38" ry="14" fill="#b3d5ed"/>'+cards['빵'][1]]
+cards['나무가 커요.']=['树冠比旁边的小屋还宽','<path d="M5 66H107" stroke="#829768"/><path d="M71 46H100V66H71Z" fill="#fff2be"/><path d="M67 46L86 30L105 46Z" fill="#e38a67"/><path d="M81 66V54H90V66" fill="#ac7953"/><path d="M34 66L36 30H46L49 66Z" fill="#bb8156"/><path d="M23 45C3 47 1 24 14 19Q14 5 29 9C36-1 57 2 58 13C78 9 83 37 64 39Q59 52 42 43Q32 52 23 45Z" fill="#aad48c"/><path d="M27 24Q33 12 43 14M52 32Q60 24 64 27" stroke="#6c9a51"/>']
+cards['시']=['左边的窄缝中有三股气流连续通过','<path d="M9 6H40Q55 6 55 19V23H35Q27 23 22 19L9 13Z" fill="#fbc19f"/><path d="M9 66H40Q55 66 55 53V49H35Q27 49 22 53L9 59Z" fill="#fbc19f"/><path d="M25 30H65Q85 30 92 15M25 36H104M25 42H65Q85 42 92 57M84 18L92 15L93 23M97 31L104 36L97 41M84 54L92 57L93 49" stroke="#33739e"/>']
+cards['빛이']=['窗边照进来的亮光，句子还没有说完',cards['빛'][1]]
+function studyMap(l,n){
+ const diagram=studyMaps[l.lessonId]?.[n]
+ if(!diagram)return ''
+ const [kind,caption,...rows]=diagram
+ const body=rows.map(([a,b,c])=>kind==='flow'?
+   '<div class="map-line"><span>'+a+'</span><b>'+mark(b)+'</b>'+icon('arrow')+'<b>'+mark(c)+'</b></div>':
+   '<div class="map-tag"><b>'+ko(a)+'</b><span>'+b+'</span><em>'+c+'</em></div>').join('')
+ return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div>'+body+'</div></figure>'
+}
 function picture(word){
  const card=cards[word]
  if(!card)return ''
@@ -162,7 +179,7 @@ function renderLesson(i,step){
   ${compare&&japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+caption+'</strong>'}
   ${!compare&&step?'<div class="pieces">'+writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>':''}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
-  <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():''}
+  <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():studyMap(l,step+1)}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
   ${button('next',(compare?'开始练习':step===n-1?(japanese?'看看日语对照':'回忆一下'):'下一步')+icon('arrow'),'primary')}</div>`))
@@ -195,7 +212,7 @@ function showRecap(i,q){
     <div class="board">${picture(word)}<div class="pieces">${ko(word)} · ${mark(meaning)}</div>
     ${writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')}
     <div class="listen">${audio(word)}${audio(word,true)}</div></div>
-    <p class="prose">${mark(body)}</p>${button('resume','返回本题','back')}`
+    <p class="prose">${mark(body)}</p>${studyMap(l,n)}${button('resume','返回本题','back')}`
   panel.hidden=false
   control.ariaExpanded='true'
   control.textContent='收起讲解'
@@ -307,29 +324,89 @@ function labPage(){
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
  <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':stopTip('ㅅ','不再摩擦'),'ㅈ':stopTip('ㅈ','不放开摩擦'),'ㅊ':stopTip('ㅊ','不再送气'),'ㅌ':stopTip('ㅌ','不再送气，也不补元音'),'ㅋ':stopTip('ㅋ','不再送气，也不补元音','ㄱ','舌头后部挡住'),'ㅍ':stopTip('ㅍ','不再送气，也不补元音','ㅂ','双唇合上'),'ㄲ':stopTip('ㄲ','两个拐角不分开读，也不补元音','ㄱ','舌头后部挡住一次'),'ㅆ':stopTip('ㅆ','不再摩擦，也不补元音','ㄷ','舌尖挡住一次')})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
-let speechToken=0
+let speechToken=0,speechTimer=null,currentClip=null,waitingForVoices=null
+// A recording matches the entire spelling. Never splice clips into a phrase:
+// pronunciation can change between adjacent syllables.
+const speechClips=new Map([['아','./audio/a.mp3'],['이','./audio/i.mp3'],['아이','./audio/ai.mp3'],['나','./audio/na.mp3'],['너','./audio/neo.mp3'],['물','./audio/mul.mp3'],['입','./audio/ip.mp3'],['시','./audio/si.mp3']])
+function koreanVoice(voices){
+ const ko=voices.filter(v=>/^ko($|[-_])/i.test(v.lang))
+ const score=v=>(/^ko[-_]kr$/i.test(v.lang)?8:0)+(/natural|neural|premium|enhanced|자연|향상/i.test(v.name)?4:0)+(v.localService?2:0)+(v.default?1:0)
+ return ko.reduce((best,voice)=>!best||score(voice)>score(best)?voice:best,null)
+}
+function clearSpeechWait(){
+ if(speechTimer!==null&&typeof clearTimeout==='function')clearTimeout(speechTimer)
+ speechTimer=null
+ if(waitingForVoices){
+   window.speechSynthesis?.removeEventListener?.('voiceschanged',waitingForVoices)
+   waitingForVoices=null
+ }
+}
 function stopSound(){
  speechToken++
- if('speechSynthesis' in window)window.speechSynthesis.cancel()
+ clearSpeechWait()
+ if(currentClip){currentClip.pause();currentClip=null}
+ window.speechSynthesis?.cancel?.()
  $('#notice').textContent=persistent?'':'当前浏览器无法保存进度。'
 }
 function speak(word,slow){
  stopSound()
- const token=speechToken
- const fail=()=>{if(token===speechToken)$('#notice').textContent='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'}
- try{
+ const token=speechToken,src=speechClips.get(word)
+ const fail=()=>{
+   if(token!==speechToken)return
+   clearSpeechWait()
+   $('#notice').textContent='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'
+ }
+ const useDevice=()=>{
+   if(token!==speechToken)return
+   clearSpeechWait()
+   if(src)$('#notice').textContent='录音暂不可用，改用设备合成音。'
    const syn=window.speechSynthesis
-   const voices=syn.getVoices(),koVoice=voices.find(v=>/^ko($|[-_])/i.test(v.lang))
-   if(voices.length&&!koVoice)return fail()
-   const u=new SpeechSynthesisUtterance(word)
-   u.lang='ko-KR';if(koVoice)u.voice=koVoice
-   u.rate=slow?.65:.9
-   u.onerror=fail
-   let started=false
-   u.onstart=()=>{started=true}
-   syn.speak(u)
-   setTimeout(()=>{if(!started)fail()},4000)
- }catch{fail()}
+   if(!syn||typeof SpeechSynthesisUtterance!=='function')return fail()
+   const start=()=>{
+     if(token!==speechToken)return
+     try{
+       const voices=syn.getVoices(),voice=koreanVoice(voices)
+       // Some browsers initially return []. Wait for them instead of reading
+       // the Hangul text with an unrelated default language.
+       if(!voices.length&&syn.addEventListener&&typeof setTimeout==='function'){
+         if(!waitingForVoices){
+           waitingForVoices=start
+           syn.addEventListener('voiceschanged',start)
+           speechTimer=setTimeout(fail,3000)
+         }
+         return
+       }
+       clearSpeechWait()
+       if(!voice)return fail()
+       const u=new SpeechSynthesisUtterance(word)
+       u.lang='ko-KR';u.voice=voice;u.rate=slow?.78:1
+       u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')fail()}
+       u.onstart=()=>{if(token===speechToken)clearSpeechWait()}
+       if(typeof setTimeout==='function')speechTimer=setTimeout(fail,3000)
+       syn.speak(u)
+     }catch{fail()}
+   }
+   start()
+ }
+ if(!src||typeof Audio!=='function')return useDevice()
+ try{
+   const clip=new Audio(src)
+   currentClip=clip
+   const fallback=()=>{
+     if(token!==speechToken||clip!==currentClip)return
+     currentClip=null
+     clip.pause()
+     useDevice()
+   }
+   clip.onended=()=>{if(currentClip===clip){currentClip=null;clearSpeechWait()}}
+   clip.onplaying=()=>{if(currentClip===clip)clearSpeechWait()}
+   clip.onerror=fallback
+   clip.defaultPlaybackRate=clip.playbackRate=slow?.8:1
+   clip.preservesPitch=true
+   clip.webkitPreservesPitch=true
+   if(typeof setTimeout==='function')speechTimer=setTimeout(fallback,5000)
+   clip.play()?.catch(fallback)
+ }catch{currentClip=null;useDevice()}
 }
 function display(html,move=true){
  stopSound()
@@ -390,5 +467,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#lesson-recap:not([hidden])'))closeRecap(true)
 })
+window.addEventListener('pagehide',stopSound)
 window.addEventListener('hashchange',route)
 save();route()

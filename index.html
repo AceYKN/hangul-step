@@ -20,9 +20,39 @@ summary{list-style:none;padding:20px 24px;gap:15px;font-weight:700;font-size:18p
 @media(max-width:760px){.bar{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}.brand{font-size:19px}.brand svg{width:34px}nav{order:3;width:100%;height:52px;justify-content:space-between;gap:4px}nav a{font-size:14px;gap:4px}nav .icon{width:17px}.wrap{width:92%}main{padding:19px 0 36px}.dashboard{display:block;margin-top:23px}aside{margin-top:25px}.hero{min-height:240px;padding:24px}.hero>div{max-width:70%}.scenery{width:46%;right:-5%}.hero p{max-width:22ch;font-size:14px}.hero .primary{margin-top:19px}.line h2{font-size:20px}summary{padding:17px 14px;font-size:16px;gap:10px}.chip{font-size:12px}.stage{display:grid;gap:4px 8px;grid-template-columns:54px 1fr}.stage small{grid-column:2;margin:0}.stage p{font-size:14px}footer,small,.text{font-size:13px}.prose{font-size:17px}.keys{gap:7px}.keys button{min-width:44px}.primary{padding:12px 16px;gap:7px}.sample{font-size:15px}.tile{width:44px;height:44px}.row h3{font-size:16px}.row>.icon{margin:0}.row{gap:10px}.row strong{font-size:13px}.unit .row>div{margin-right:auto}.unit .sample{margin-left:0}.actions{flex-wrap:wrap}.board{padding:18px 8px}.word .big{font-size:44px}}
 @media(max-width:540px){.hero{align-items:start;padding:24px 20px 112px;border-radius:20px}.hero>div{max-width:100%}.hero h1{font-size:clamp(22px,6.4vw,29px);margin:10px 0 6px}.hero p{max-width:100%}.hero .primary{margin-top:20px;font-size:14px}.scenery{width:68%;right:-3%}.eyebrow{font-size:12px}.row{padding:15px 12px}.sample{display:none}.unit .row h3{font-size:15px}.stage{padding:16px}.board .big{font-size:44px}.meter{margin:15px 0}.actions .primary{font-size:14px}.line small{font-size:12px}.keys button{padding:7px 10px}.line{flex-wrap:wrap}}
 @media(max-width:365px){nav .icon{display:none}.hero{padding-bottom:100px}.scenery{width:62%}.primary{padding:11px 12px}.row{gap:8px}summary{gap:7px;font-size:15px}.prose{font-size:16px}}
+.audio-source{display:inline-flex;align-items:center;font-size:13px;line-height:1.5;color:var(--sub);white-space:nowrap}
+.audio-credit{min-height:42px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.listen{flex-wrap:wrap}.listen .audio-source{order:1}.slow{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .pieces span,.assembly{display:inline-block;max-width:100%}
 .board .big [lang=ko],#feedback [lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
+
+/* Visual explanations share a caption and explicit, non-colour labels. */
+.study-map{margin:18px 0 0;padding:16px;border:1px solid #dae3e2;border-radius:14px;background:#f8fbfb;color:#233f48}
+.study-map figcaption{margin-bottom:14px;font-size:15px;font-weight:650}
+.study-map b{font-size:clamp(18px,3vw,23px);font-weight:680;line-height:1.5}
+.study-map>div{max-width:490px;margin:auto;display:grid;gap:7px}
+.map-line{display:grid;grid-template-columns:4.25em 1.1fr 18px 1fr;gap:6px;align-items:center;font-size:14px}
+.map-line b,.map-tag b{background:#deedf8;color:#194c75;border-radius:9px;text-align:center;padding:5px 1px}
+.map-line .icon{color:#526b72;width:100%}
+.map-line b:last-child,.map-tag:nth-child(2) b{background:#fcead0;color:#80400f}
+.map-parts>div{grid-auto-flow:column;grid-auto-columns:1fr}
+.map-tag{display:grid;gap:3px;text-align:center;font-size:14px}
+.map-tag em{font-style:normal;color:#4d5d68}
+.map-tag span{font-weight:650}
+.map-tag:nth-child(3) b{background:#e8e3fa;color:#513489}
+.map-parts .map-tag>span:before{content:'';display:block;width:1px;height:15px;background:#65818b;margin:0 auto 3px}
+.map-stack>div{gap:2px;max-width:365px}
+.map-stack .map-tag{grid-template-columns:2.4fr 2fr 5fr;gap:10px;align-items:center}
+.map-stack b{padding:1px}
+.map-stack em{text-align:left}
+@media(max-width:420px){
+ .study-map{padding:12px 9px}
+ .map-line{gap:4px;grid-template-columns:4em 1.1fr 15px 1fr;font-size:13px}
+ .map-line b{font-size:17px}
+ .map-tag{font-size:13px}
+ .map-stack .map-tag{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -1118,6 +1148,76 @@ lesson('红茶的第一个字母叫什么？','히읗','字母 ㅎ 的名称','�
 ['两张字母名片的第二格都从普通圆圈和长横开始。一张是猕猴桃开头那个字母的名字，另一张是红茶开头那个字母的名字。先写单独念完用舌尖收住的，再写用舌头后部收住的。分别念。','히읗, 키읔','第一张首尾都是戴帽子的圆圈，第二张首尾都是带横的拐角。两张都要写全两格。'],
 ['把红茶的杯签拆开看。先写第一格最上面那个字母的完整韩语名字。再把杯签第二格单独写出来，表示“茶”。分开念。','히읗, 차','先写两格，首尾都按戴帽子的圆圈。另写一格，用送气的开头和向右伸出短横的元音。']])
 
+lesson('面包有多大？','빵이 커요.','面包很大。','パンが大きいです。','',
+'听懂“什么东西大”，看清贴在名词后面的 이 是做什么的。',[
+['빵이 커요.','一只盘子装不下','兔子烤了个面包，连最大的盘子也盛不下。小猪想告诉你面包个头大。先听全句。听不到也没关系：左手指着面包，右手比划大小。韩语也按这个顺序说。'],
+['빵','先找说的是谁','如果只说“大”，你能确定是盘子大，还是面包大吗？这里大的是面包。能回答“什么东西大”的这一部分，叫这句话的主语。“面包”是一个名词，也就是事物的名称。先把它写完整，包括最下面的圆圈。','面包'],
+['빵이','给面包贴个小标签','看第二格 이。这里它不表示一种新东西，而是贴在名词后面，标出谁是主语。这种贴在词后、帮助表示关系的小成分叫助词。看名词最后一格：빵 底下有收音，这里就贴 이，中间不空格。整个开头读 [빵이]，舌后鼻音留在第一格。','面包（标出主语，话还没说完）'],
+['커요','现在才说它怎么样','커 就是第 33 课咖啡 커피 的第一格：点 ㅋ 和 ㅓ。接着写悠悠球 요요 里的一个 요。合起来是礼貌地说“大”。这里说话人知道你在看什么，单说这两格就能表示“很大”。先把它当一个说法学，不用自己变词尾。','很大（礼貌说法）'],
+['빵이 커요.','哪里紧贴，哪里空开？','写完面包，紧贴助词，再空一格写“很大”。中文常说“很大”，这里不需要给“很”另配一个字。试着用手遮住右边：左边只说了谁。遮住左边：右边只说了怎么样。'],
+['빵이에요.','同一个开头，回答的问题不一样','有人不认识盘子里的东西，问“这是什么？”这才回答“是面包”。这里的 이에요 整体接在名词后面，表示“是……”。不要从里面单独拆出一个主语标签。要说大小，就换回刚才的句子。','是面包。'],
+['문이','换一扇门，为什么听到了另一个音？','第 9 课的门是 문。底下有 ㄴ，还是贴 이。接着念，舌尖放开连到 ㅣ，听成 [무니]。写的时候先点 ㅁ、ㅜ、ㄴ，再点 ㅇ、ㅣ。声音连到后面，字母没搬家。雨伞 우산 的最后一格也用舌尖收尾，接起来读 [우사니]。','门（标出主语）'],
+['몸이','再换一张图试试看','身体 몸 的底下是 ㅁ。贴上相同的标签，双唇放开接到后面，读 [모미]。换成第 21 课的绵羊 양、膝盖的淤青 멍 或第 15 课菜摊上的牛蒡 우엉，末尾的鼻音都像面包那样留在原位。练习时每句话都写出主语、标签和大小。','身体（标出主语）']
+],'对照「パンが大きいです」。这句的「が」提示你谁大。韩语先看名词末尾，面包有收音就贴 이。后面的 커요 已是礼貌说法，别再照「です」补一个“是”。',[
+['盘子里是什么？顾客想知道名称，不是大小。该答哪一句？','빵이에요.','整段句尾表示“是……”，正好告诉顾客这是什么。','빵이 커요.','这句说面包大，回答的是大小。','빵이','只把面包标成了主语，还没说它怎么样，也没有回答“是什么”。'],
+['别人说门很大，开头听起来像 [무니]。照写法，第三下该按什么？','ㄴ，先把门的收音写完','先写名词，再贴标签。舌尖在读的时候才接到后面。','ㅇ，马上开始写助词','这样门那一格只剩开头和元音，丢了舌尖收音。','ㅣ，直接接上听见的元音','第二格还没写开头。先补第一格的收音，再写圆圈和竖线。']
+],['巨人家的门比两个人还高。请完整写“门很大”，用本课的礼貌说法，写出主语和助词。','문이 커요.','先拼好带舌尖收音的门，再贴标签。最后两个音节分别取自咖啡和悠悠球。'],[
+['两个人躲雨都绰绰有余。完整写“雨伞很大”，保留主语和助词，用礼貌说法。','우산이 커요.','先写雨伞的两格，不把第二格的收音挪走。接助词，再说大小。'],
+['牧场上这只羊个头很大。完整写“羊很大”，用助词标出主语，礼貌地说。','양이 커요.','羊用两个圆圈，中间是向右伸出两笔的元音。下一个圆圈才属于助词。'],
+['小猪膝盖上的青印有手掌那么大。完整写“淤青很大”，保留助词，用礼貌说法。','멍이 커요.','名词用双唇起音、舌后收尾。再写出标记主语的一格和说明大小的两格。']])
+
+lesson('树的末尾没有收音','나무가 커요.','树很大。','木が大きいです。','',
+'先找完整的名词，再看最后一格，自己选择主语标记 이 或 가。',[
+['나무가 커요.','树冠比小屋还宽','刚才说面包大，现在说树大。把右边说大小的两格盖住。左边能认出第 4 课的树吗？指一指，树这个名词到哪一格结束？'],
+['나무','看最后一格，不数横线','名词是 나무。最后的 무 由 ㅁ 和 ㅜ 拼成。虽然元音在下方，元音下面却没有第三个字母，所以没有收音。别把元音的位置当成收音。','树'],
+['가','换标签，不换意思','先点第 22 课的 ㄱ，再点 ㅏ，读 가。这里练的是助词的声音，用的时候要贴着名词。给物品或动物的普通名称标出主语，末格没收音就贴 가，有收音就贴上一课的 이。两种只选一种。','本课无收音名词后的主语标记'],
+['나무가 커요.','把两半接起来','从树出发，最后的 무 没收音，紧贴 가。再空一格写熟悉的“很大”。对比面包：빵 底下有 ㅇ，所以是 빵이。换标记的原因在名词末尾，跟物品大小无关。'],
+['고양이','猫的尾巴能剪吗？','第 22 课学过猫。单独给猫写标签，也得写完 고、양、이 三格，最后的 이 本来就是名称的一部分。不能因为见过上一课的助词就把它删掉。','猫'],
+['고양이가','找到真正的最后一格','中间的 양 有鼻音，但最后的 이 只有开头和元音，它才决定贴什么。保留整个猫的名字，再紧贴 가。这里写了四格：前三格说谁，第四格标出它是主语。','猫（标出主语）'],
+['모자','练习前，给物品分两摞','帽子 모자、篮子 바구니、草莓 딸기、兔子 토끼、椅子 의자，逐个指到末格。哪一个末格还有收音？答案是都没有。再放一块面包进去，只有它的末格底下多了一个鼻音。现在把词卡盖住，试着换主语。','帽子']
+],'「木が大きいです」和「パンが大きいです」都用「が」。韩语并非都写 가：先圈出完整名词，再看它的最后一格有没有收音。这里练普通名称，先不拿表示“我、你”的词套用。',[
+['给“猫”贴主语标记，为什么要先把三格写完？','末尾的 이 属于猫这个词，再贴 가','看最后一格，不看中间的鼻音，也不省掉名词的一部分。','中间有鼻音，所以写完三格再贴 이','决定标记的是末格。回到猫的第三格，元音下面没有收音。','猫已经以 이 结束，所以无需再贴','单独写猫也有这格。题目要求标出主语，还要加助词。'],
+['树的最后一格下方有一条带短竖的横线，应该怎样判断？','它是元音，下面没有收音，贴 가','开头和元音已经占了上下两层，没有第三个字母。','下方有笔画就是收音，贴 이','先找元音。收音要在元音之外多一个字母。','树和面包都很大，所以贴相同的助词','是名词末格决定助词，不是物品的大小决定。']
+],['镜子里帽檐遮住了眼睛。用礼貌说法完整写“帽子很大”，不要省去主语和助词。','모자가 커요.','名词有两格，最后一格是两笔上面加一横的开头和向右伸出一笔的元音。再检查有没有收音。'],[
+['纸箱几乎装不下这只猫。礼貌地写“猫很大”，包括完整名词和主语标记。','고양이가 커요.','先写够三格，再看第三格而不是中间那一格。别把名词的末格当标记删了。'],
+['两手都抱不住。请礼貌地写“篮子很大”，写全名词和助词。','바구니가 커요.','三格的篮子以舌尖开头、直竖元音的那一格收尾。看竖线下面还有没有收音。'],
+['一颗就占了半个盘子。请礼貌地写“草莓很大”，写全名词和助词。','딸기가 커요.','第一格虽然有收音，决定助词的却是第二格。写完标记再说大小。']])
+
+lesson('衣服后面听到什么？','시','练习音 · 先听气流','練習音 · シに近い音','',
+'先读出 ㅅ 和 ㅣ 拼在一起的声音，再给衣服、梳子标出主语，分清怎么读和怎么写。',[
+['시','让一小股气擦过去','把嘴角稍稍展开，先准备读 ㅣ。舌面前部向上靠近口腔上方硬硬的地方，留一道窄缝，不要贴死。先让气从缝里连续擦过，再顺势发出元音。两下合成一个音节。这格只练声音，暂不记词义。'],
+['사','对照着试一次','放低舌面，张口，读这格练习音。再准备读竖线 ㅣ，把舌面前部抬回去。注意嘴还没发出元音时，前面的摩擦声就有区别了。别先读完 사 再加一个 이。'],
+['시','动手拼，再自查','点 ㅅ，再点 ㅣ。慢慢拖长前面的摩擦声，气能一直出来吗？如果起头先堵死再弹开，就没有练到这一步。别用汉字记近似音，直接从窄缝和元音试起。'],
+['옷','衣服只读一格时','第 56 课的衣服。指着最下面的 ㅅ。把这个词单独念完，读 [옫]。舌尖挡住就停。没有下一格给它接，听不到刚才那一小股摩擦声。','衣服'],
+['옷이','这一次不在衣服后停','现在要说衣服怎么样。名词有收音，紧贴助词 이。连着念，先读 오，再让原来底部的 ㅅ 接到后面的 ㅣ。两格听起来是 [오시]。不先挡成一个尾音再重来一次。方括号只写声音；动笔仍先写衣服，再写助词。','衣服（标出主语）'],
+['빗','换到梳妆台','第 57 课的梳子。和衣服一样，单独念到停顿，舌尖挡住就停。再检查上半格：开头是 ㅂ，元音是 ㅣ。底下仍是 ㅅ。','梳子'],
+['빗이','用手指跟着两格走','第一格上面先拼成 비。指到下方的 ㅅ，念时把它跟后面的竖线合成刚才练的声音。合起来读 [비시]。写时第三下仍点 ㅅ，第四下仍是圆圈。换成面包 빵，底下是 ㅇ，读时就留在第一格。','梳子（标出主语）'],
+['커요','把话说完','问“多大？”时，右边可以接熟悉的“很大”。写一整句，就在主语标记后空一格再写这两格。只做句首卡，就写名词加标记，到这里放下笔。两种任务先看清再动手。','很大（礼貌说法）']
+],'读「シ」时的舌面位置可以帮你找感觉，但这里先把韩语 ㅅ 和 ㅣ 拼成一格。给衣服标主语时，听到类似「シ」的声音，写法仍保留衣服的收音和助词。',[
+['练本课开头那一格时，哪种动作能让摩擦声持续一会儿？','舌面前部抬起，留一道窄缝让气通过','先保持缝隙，再接竖线元音。两部分在一格里。','堵住气流，突然放开再送气','气被完全挡住了。先试着让气不停地从缝里出来。','先张口读完整的 사，再读一格 이','这样成了两格。要从一开始就准备好竖线元音的舌位。'],
+['把衣服标成主语，开头连读像 [오시]。写的时候，衣服那一格最下面怎么办？','保留 ㅅ，下一格仍写 이','接过去的是读音，不是写在纸上的字母。','换成 ㄷ，因为单独读衣服时舌尖挡住','单独念到停顿的动作不能替你选字母。仍要认衣服原来的词形。','下面留空，把摩擦音写到第二格开头','那是在抄读音提示。请先写完整的名词，再写助词。']
+],['试衣间里袖子长了很多。礼貌地写整句“衣服很大”，写出主语和助词。','옷이 커요.','第一格圆圈和圆唇元音下方还有两笔。再写圆圈、竖线，最后说大小。'],[
+['这把梳子占了整个抽屉。请礼貌地写整句“梳子很大”，写出主语和助词。','빗이 커요.','先给梳妆工具写完整标签，不按连读改写。再加标记和说大小的两格。'],
+['给两张图做句首卡。先写衣服加主语标记，再写梳子加主语标记。只写两个开头，不写大小。','옷이, 빗이','第一张上面是圆圈和向上伸出一笔的元音，第二张上面是 ㅂ 和竖线。底下相同，都要贴标签。'],
+['把读法变回写法。先给 [비시] 所说的梳子写出带主语标记的句首，再单独写一个衣服的名词，不加标记。','빗이, 옷','第一张两格，第二张一格。两张名词的底部都是两笔。']])
+
+lesson('同一个尾音，接起来还一样吗？','빛이','光（标出主语）','光が…','',
+'在三张同音词卡上贴同一个助词，听出差别，再根据意思把原词写回来。',[
+['빛이','窗边这张是哪一种声音？','手里有梳子、欠款、光三张卡。第 59 课里它们各自单独读完都像 [빋]。现在给每一张紧贴一个主语标记。先看窗边的光，听一听它贴上标记后的声音。这只是一个句子开头，不是完整的句子。'],
+['빗이','第一张：梳理头发的工具','先复习上一课。梳子最下面的 ㅅ 连到后面的竖线，读 [비시]。舌面抬起，留缝让气擦过，不先堵死。接下来保持名词的开头和元音不变，只换它的收音。','梳子（标出主语）'],
+['지','把缝合一下再放开','这是第 26 课裤子 바지 的第二格，单拿出来练声音。换成 ㅈ，舌面前部先短暂挡住气，再稍微放开，让气擦过，紧接着读 ㅣ。和上一张从一开始就留缝不同。'],
+['빚이','第二张：账本上欠的钱','名词 빚 是欠款。看底下：两笔上多一横，是 ㅈ。接着读助词，前面先读 비，后面用刚练的起音，合读 [비지]。写下欠款时，别把 ㅈ 丢在账本外面。','欠款（标出主语）'],
+['치','试试手心里的气','第 49 课奶酪 치즈 的第一格，单拿出来练声音。这一次点 ㅊ 和 ㅣ。舌面也先挡住再放开，但放开时多送一股气。手掌离嘴几厘米，轮流读 지 和 치 试试。手心的感觉只帮你练，不能单独判定读得对不对。'],
+['빛이','第三张：窗帘缝里的亮光','表示光的名词是 빛。它的 ㅊ 接到下一格起音，两格合读 [비치]。写法仍是 ㅂ、ㅣ、ㅊ，加上助词的 ㅇ 和 ㅣ。和欠款只差第三下，哪一张要多送气？'],
+['빛이','盖住一列，自测两遍','先挡住读音，看三个词的底部，分别试读。再遮住写法，从意思选收音。只有孤零零一个 [빋]，没有图、没有上下文，就不能判断是哪一张。今天只比较这三个词接主语助词的情形，不能据此猜所有收音的连读。']
+],'「くしが、借金が、光が」也可以先只说出句子开头。日语的助词听起来相同；这里虽然都写 이，接过来的三个辅音却不同。先保留名词，再写标记。',[
+['三张卡中哪一张接上助词后，第二格开头就留缝摩擦，不先把气堵住？','梳子','词末写 ㅅ，连到后面时读出上一课的摩擦音。','欠款','欠款用 ㅈ，读时舌面要先短暂挡住气再放开。','光','光用 ㅊ，也要先挡住，放开的时候还要多送一股气。'],
+['账本旁写着 [비지]，窗边写着 [비치]。改成带主语标记的词卡，应当换的是哪个位置？','第一格底部，账本用 ㅈ，窗边用 ㅊ','两个名词的写法不同。后面贴的是同一个助词，仍以圆圈开头。','第二格开头，直接抄括号里的读音','提示写的是声音。还原时先把起音放回原名词的底部。','两张底下都用 ㄷ，因为单独读一样','单独念到停顿才都用舌尖挡住，不能据此决定写法。']
+],['还原两张带主语标记的句首卡。先写账本上的欠款，再写穿过窗帘的光。每张都加上助词，不续写句子。','빚이, 빛이','两张名词上半格相同。第一张下方的字母上面有横，第二张比它再多一笔。读时才把收音接过去。'],[
+['把读音提示换回写法。先写 [비치] 所说的光，再写 [비시] 所说的梳子。两张都保留主语标记。','빛이, 빗이','第一张读起来送气，第二张起头就留缝。按意思写名词，再各贴一个标记。'],
+['先写梳妆工具，再写还没还的钱。两张都做带主语标记的句首卡。','빗이, 빚이','第二张名词下方比第一张多一横。别把连读时听见的起音写到助词里。'],
+['账本上的卡要“欠款”加主语标记。窗边的卡只要名词“光”。按顺序写，一张写完再写另一张。','빚이, 빛','第一张两格，前一格的收音上面只有一横。第二张一格，底下的字母有送气标记。']])
+
 // 跟课本采用同一顺序。requires 和 back 从 1 起算；程序里的 course[i] 从 0 起算。
 // back 依次指两道判断、一道拼写该回看的步骤。listen 仅供示范，不是听力成绩。
 // 词卡是讲解；变式不把未说明的词当先决条件。hints 仅在交卷后用于纠错。
@@ -1582,11 +1682,65 @@ guide('h-name','히읗',[1,6,11,25,28,32,35,37,54,55,61],[5,6,2],
  ['摊上有一杯红茶和一只猕猴桃。先挑出名称从喉部呼气起音的那一样，只写它第一个字母的完整韩语名字。再把另一样的物品名称写出来。分开念。','히읗, 키위','先找饮品。它开头那个字母的名字第一下和最后一下都戴帽子。再写水果，第二格从普通圆圈开始，元音往下又往右。'],
  ['热饮单上只剩可可和红茶。先挑出名字以舌头后部挡气再放开送气开头的那一杯，写下饮品名。另一杯不写饮品名，只写它第一个字母的完整韩语名字。分开念。','코코아, 히읗','第一张有三格，前两格相同。第二张只有两格，写到最后一格，别把读音提示当成收音的写法。'])
 
+guide('subject-i','빵이 커요.',[8,9,14,15,17,21,27,33,46],[6,7,7],
+ '“是面包”和“面包很大”分别在回答什么？门后加主语标记时，听到的第二格开头和写下的第二格开头一样吗？',
+ '前一句说名称，用完整的判断句尾。后一句说大小，面包末尾有收音，要贴主语助词。门后听到的是接过来的舌尖音，写时门下面仍留 ㄴ，下一格仍以 ㅇ 起头。',
+ '빵이 커요.',[['빵','面包。'],['이','本课贴在有收音的普通名词后标出主语。'],['커요','礼貌地说大。'],['문이','门加主语标记，读 [무니]。'],['몸이','身体加主语标记，读 [모미]。']],
+ ['画的是两只不同大小的兔子。指着其中一只，写完整的“身体很大”，保留主语和助词，用礼貌说法。','몸이 커요.','先找人体图卡的名称。开头和收音都是方框，两唇合起的声音连到下一格，写法不动。'],
+ ['看菜摊上那根很粗的长根。写完整的“牛蒡很大”，用本课的礼貌说法和主语标记。','우엉이 커요.','名词有两格，前一格圆唇，后一格用舌后鼻音收尾。贴上标记，再说明大小。'])
+
+guide('subject-ga','나무가 커요.',[4,22,23,26,42,44,45,66],[6,2,4],
+ '猫的中间有收音，给它标主语要看哪一格？树的末格下面有一条横线，算收音吗？',
+ '先完整写猫，最后的 이 本身属于名词，没有收音。树的最后一格下方只是元音，也没有收音。这里两个名词都贴 가。',
+ '나무가 커요.',[['나무','树。'],['가','本课贴在无收音的普通名词后标出主语。'],['고양이','猫，末格是名称的一部分。'],['모자','帽子。']],
+ ['图中兔子快要挤出画框。请礼貌地写“兔子很大”，标出主语，不加别的词。','토끼가 커요.','动物名的第二格用双写拐角起音。判断标记看第二格末尾，不看开头的笔画有多少。'],
+ ['椅子占了半间屋。请礼貌地写“椅子很大”，标出主语，不加别的词。','의자가 커요.','名词第一格要用横线和竖线组合的元音键。第二格开头是两笔上方多一横，末尾有没有收音？'])
+
+guide('si-link','시',[27,54,56,57,66,67],[3,5,5],
+ '单独念完衣服和给衣服加上主语标记，舌尖还会在同一个地方停住吗？衣服底下改字吗？',
+ '单念到停顿时挡住。接助词后不停下来，舌面前部抬高、留缝，摩擦着接到后面的元音。原来写在底下的 ㅅ 不动。',
+ '옷이',[['시','先留缝摩擦再接竖线元音，练习音。'],['옷이','衣服作主语，读 [오시]。'],['빗이','梳子作主语，读 [비시]。']],
+ ['衣店的卡只写衣服这个词；梳妆台的卡要写梳子带主语标记的开头。依次写出两张。','옷, 빗이','第一张一格。第二张先写完整的工具名，再贴圆圈和竖线。'],
+ ['第一张要写衣服加主语标记，第二张也要带主语标记，但指的是面包。依次写这两个句首。','옷이, 빵이','第一张名词下方是两笔，能接到后面读；第二张的圆圈作收音时不挪动。'])
+
+guide('link-trio','빛이',[26,28,49,57,58,59,68],[2,6,7],
+ '要给梳子、欠款、光贴上一样的主语标记。读音从哪一格开始不同？写法在哪一格不同？',
+ '读时第一格都是 비，第二格分别是留缝摩擦、先挡再放、先挡再放且多送气。写时第一格底下就要区分，第二格却都写 이。',
+ '빛이',[['빗이','梳子作主语，读 [비시]。'],['빚이','欠款作主语，读 [비지]。'],['빛이','光作主语，读 [비치]。']],
+ ['给会发光的窗景图和账本各配一个句子开头。先写光，再写欠款。两个名词后都标出主语。','빛이, 빚이','两张卡各两格。第一张的收音读到后面会多送气。第二张的收音少一笔。'],
+ ['按听到的顺序还原两张带主语标记的卡：[비지] 指欠款，[비시] 指梳子。只写句首。','빚이, 빗이','先写账上的名词，收音上方有一横；再写梳妆用具，收音上没有那一横。两张都要贴标签。'])
+
 course.forEach((lesson,i)=>{
  const g=guides[i]
  if(!g||g.word!==lesson.word)throw Error('第 '+(i+1)+' 课与自学指引顺序不符')
  Object.assign(lesson,{lessonId:g.id,edition:1,prerequisites:g.requires.map(n=>guides[n-1].id)})
 })
+
+// Authored on the same one-based steps as the explanation links. Diagrams are
+// reading aids, never additional prompts, recorded speech or scored answers.
+const studyMaps={
+ 'block':{
+  2:['parts','一格就够了：看左右两边',['ㅇ','左边','占位置'],['ㅏ','右边','发出声音']],
+  4:['flow','先把字母放进格子，再把两格连起来',['第一格','ㅇ + ㅏ','아'],['第二格','ㅇ + ㅣ','이'],['一个词','아 + 이','아이']]
+ },
+ 'n-end':{3:['stack','手指从上往下走，只读一格',['ㅁ','开头','双唇先合上'],['ㅜ','元音','放开，嘴唇收圆'],['ㄴ','收音','舌尖抵住上牙龈']]},
+ 'copula-open':{3:['parts','认出饮料的名字，再说“是……”',['우유','名词','牛奶'],['예요','句尾','是……']]},
+ 'link-m':{5:['flow','只看中间两格：写法不搬家，读时双唇接到后面',['写法','음 + 이','음이'],['读音','으 + 미','[으미]']]},
+ 'hold-ng':{3:['flow','看收音接到哪里。左边写法，右边读音',['舌尖接后','문이','[무니]'],['双唇接后','몸이','[모미]'],['舌后留前','왕이','[왕이]']]},
+ 'subject-i':{
+  5:['parts','左边两部分紧贴，说明大小前空一格',['빵','面包','说的是谁'],['이','助词','标出主语'],['커요.','很大','怎么样']],
+  7:['flow','门的最后一笔还写在门上，念时才连到后面',['写法','문 + 이','문이'],['读音','무 + 니','[무니]']]
+ },
+ 'subject-ga':{
+  4:['flow','给名词标出主语：只看末格有没有收音',['有收音','빵 + 이','빵이'],['没收音','나무 + 가','나무가']],
+  6:['parts','数清楚：前三格是猫，第四格才是标记',['고양이','名词','猫'],['가','助词','标出主语']]
+ },
+ 'si-link':{
+  5:['flow','同一件衣服，单读和连读。左边写法，右边读音',['念到停顿','옷','[옫]'],['接上助词','옷이','[오시]']],
+  7:['flow','第一格的底部和第二格的元音，读在一起',['写法','빗 + 이','빗이'],['第二格','ㅅ + ㅣ','시'],['连读','비 + 시','[비시]']]
+ },
+ 'link-trio':{7:['flow','先遮右侧试读。再遮左侧，按词义写出带标记的开头',['梳子','빗이','[비시]'],['欠款','빚이','[비지]'],['光','빛이','[비치]']]}
+}
 
 const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
 const vowels='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'
@@ -1752,7 +1906,11 @@ const mark=t=>t.replace(/[가-힣ㄱ-ㅣ]+/g,ko)
 const num=n=>String(n).padStart(2,'0')
 const link=(url,label,cls='')=>'<a class="'+cls+'" href="#'+url+'">'+label+'</a>'
 const button=(act,label,cls='',opt='')=>'<button class="'+cls+'" data-act="'+act+'" '+opt+'>'+label+'</button>'
-const audio=(s,slow=false)=>button('play',icon('sound')+(slow?'慢速':''),slow?'slow':'sound','data-word="'+s+'" aria-label="'+(slow?'慢速':'朗读')+s+'"')
+const audio=(s,slow=false)=>{
+ const hasClip=speechClips.has(s),label=hasClip?'录音':'设备合成音'
+ return button('play',icon('sound')+(slow?'慢速':''),slow?'slow':'sound','data-word="'+s+'" title="'+label+'" aria-label="'+(slow?'慢速':'朗读')+s+' · '+label+'"')+
+  (slow?'':hasClip?'<a class="audio-source audio-credit" href="./audio/credits.html" target="_blank" rel="noopener noreferrer">录音来源</a>':'<span class="audio-source">设备合成音</span>')
+}
 let japanese=true
 try{japanese=localStorage.getItem('hangul-step.ja')!=='off'}catch{}
 const toggle=()=>button('ja',japanese?'收起日语对照':'展开日语对照','text','aria-expanded="'+japanese+'"')
@@ -1769,7 +1927,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,course.length,'一张特别的字母名片']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,course.length,'接上助词再读读']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -1799,7 +1957,7 @@ function pathPage(){
  return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
  <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?'规划中':(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
- <p>朗读由设备的韩语合成语音提供。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
+ <p>带“录音来源”的词用录音示范，慢速按原速的 0.8 倍播放。其余词句用设备的韩语合成音。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
 }
 let current,typed='',solved=false,missed=false,lab
@@ -1874,6 +2032,19 @@ const cards={
  '바나나':['一根弯弯的黄香蕉','<path fill="#ffe078" d="M15 42Q71 61 81 10l9-2C99 47 54 83 14 50Z"/><path d="M24 48q43 15 61-28m-6-9 12-4M11 45l6 6"/>']
 }
 cards['이거']=['箭头指着手边的篮子',cards['바구니'][1]+'<path d="M99 4 82 21m0-10v10h10" stroke="#c95034" stroke-width="5"/>']
+cards['빵이 커요.']=['金黄的圆面包比盘子还宽','<ellipse cx="56" cy="54" rx="38" ry="14" fill="#b3d5ed"/>'+cards['빵'][1]]
+cards['나무가 커요.']=['树冠比旁边的小屋还宽','<path d="M5 66H107" stroke="#829768"/><path d="M71 46H100V66H71Z" fill="#fff2be"/><path d="M67 46L86 30L105 46Z" fill="#e38a67"/><path d="M81 66V54H90V66" fill="#ac7953"/><path d="M34 66L36 30H46L49 66Z" fill="#bb8156"/><path d="M23 45C3 47 1 24 14 19Q14 5 29 9C36-1 57 2 58 13C78 9 83 37 64 39Q59 52 42 43Q32 52 23 45Z" fill="#aad48c"/><path d="M27 24Q33 12 43 14M52 32Q60 24 64 27" stroke="#6c9a51"/>']
+cards['시']=['左边的窄缝中有三股气流连续通过','<path d="M9 6H40Q55 6 55 19V23H35Q27 23 22 19L9 13Z" fill="#fbc19f"/><path d="M9 66H40Q55 66 55 53V49H35Q27 49 22 53L9 59Z" fill="#fbc19f"/><path d="M25 30H65Q85 30 92 15M25 36H104M25 42H65Q85 42 92 57M84 18L92 15L93 23M97 31L104 36L97 41M84 54L92 57L93 49" stroke="#33739e"/>']
+cards['빛이']=['窗边照进来的亮光，句子还没有说完',cards['빛'][1]]
+function studyMap(l,n){
+ const diagram=studyMaps[l.lessonId]?.[n]
+ if(!diagram)return ''
+ const [kind,caption,...rows]=diagram
+ const body=rows.map(([a,b,c])=>kind==='flow'?
+   '<div class="map-line"><span>'+a+'</span><b>'+mark(b)+'</b>'+icon('arrow')+'<b>'+mark(c)+'</b></div>':
+   '<div class="map-tag"><b>'+ko(a)+'</b><span>'+b+'</span><em>'+c+'</em></div>').join('')
+ return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div>'+body+'</div></figure>'
+}
 function picture(word){
  const card=cards[word]
  if(!card)return ''
@@ -1893,7 +2064,7 @@ function renderLesson(i,step){
   ${compare&&japanese?'<span lang="ja">'+l.ja+'</span>':'<strong>'+caption+'</strong>'}
   ${!compare&&step?'<div class="pieces">'+writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>':''}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
-  <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():''}
+  <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():studyMap(l,step+1)}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
   ${button('next',(compare?'开始练习':step===n-1?(japanese?'看看日语对照':'回忆一下'):'下一步')+icon('arrow'),'primary')}</div>`))
@@ -1926,7 +2097,7 @@ function showRecap(i,q){
     <div class="board">${picture(word)}<div class="pieces">${ko(word)} · ${mark(meaning)}</div>
     ${writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')}
     <div class="listen">${audio(word)}${audio(word,true)}</div></div>
-    <p class="prose">${mark(body)}</p>${button('resume','返回本题','back')}`
+    <p class="prose">${mark(body)}</p>${studyMap(l,n)}${button('resume','返回本题','back')}`
   panel.hidden=false
   control.ariaExpanded='true'
   control.textContent='收起讲解'
@@ -2038,29 +2209,89 @@ function labPage(){
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
  <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':stopTip('ㅅ','不再摩擦'),'ㅈ':stopTip('ㅈ','不放开摩擦'),'ㅊ':stopTip('ㅊ','不再送气'),'ㅌ':stopTip('ㅌ','不再送气，也不补元音'),'ㅋ':stopTip('ㅋ','不再送气，也不补元音','ㄱ','舌头后部挡住'),'ㅍ':stopTip('ㅍ','不再送气，也不补元音','ㅂ','双唇合上'),'ㄲ':stopTip('ㄲ','两个拐角不分开读，也不补元音','ㄱ','舌头后部挡住一次'),'ㅆ':stopTip('ㅆ','不再摩擦，也不补元音','ㄷ','舌尖挡住一次')})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }
-let speechToken=0
+let speechToken=0,speechTimer=null,currentClip=null,waitingForVoices=null
+// A recording matches the entire spelling. Never splice clips into a phrase:
+// pronunciation can change between adjacent syllables.
+const speechClips=new Map([['아','./audio/a.mp3'],['이','./audio/i.mp3'],['아이','./audio/ai.mp3'],['나','./audio/na.mp3'],['너','./audio/neo.mp3'],['물','./audio/mul.mp3'],['입','./audio/ip.mp3'],['시','./audio/si.mp3']])
+function koreanVoice(voices){
+ const ko=voices.filter(v=>/^ko($|[-_])/i.test(v.lang))
+ const score=v=>(/^ko[-_]kr$/i.test(v.lang)?8:0)+(/natural|neural|premium|enhanced|자연|향상/i.test(v.name)?4:0)+(v.localService?2:0)+(v.default?1:0)
+ return ko.reduce((best,voice)=>!best||score(voice)>score(best)?voice:best,null)
+}
+function clearSpeechWait(){
+ if(speechTimer!==null&&typeof clearTimeout==='function')clearTimeout(speechTimer)
+ speechTimer=null
+ if(waitingForVoices){
+   window.speechSynthesis?.removeEventListener?.('voiceschanged',waitingForVoices)
+   waitingForVoices=null
+ }
+}
 function stopSound(){
  speechToken++
- if('speechSynthesis' in window)window.speechSynthesis.cancel()
+ clearSpeechWait()
+ if(currentClip){currentClip.pause();currentClip=null}
+ window.speechSynthesis?.cancel?.()
  $('#notice').textContent=persistent?'':'当前浏览器无法保存进度。'
 }
 function speak(word,slow){
  stopSound()
- const token=speechToken
- const fail=()=>{if(token===speechToken)$('#notice').textContent='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'}
- try{
+ const token=speechToken,src=speechClips.get(word)
+ const fail=()=>{
+   if(token!==speechToken)return
+   clearSpeechWait()
+   $('#notice').textContent='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'
+ }
+ const useDevice=()=>{
+   if(token!==speechToken)return
+   clearSpeechWait()
+   if(src)$('#notice').textContent='录音暂不可用，改用设备合成音。'
    const syn=window.speechSynthesis
-   const voices=syn.getVoices(),koVoice=voices.find(v=>/^ko($|[-_])/i.test(v.lang))
-   if(voices.length&&!koVoice)return fail()
-   const u=new SpeechSynthesisUtterance(word)
-   u.lang='ko-KR';if(koVoice)u.voice=koVoice
-   u.rate=slow?.65:.9
-   u.onerror=fail
-   let started=false
-   u.onstart=()=>{started=true}
-   syn.speak(u)
-   setTimeout(()=>{if(!started)fail()},4000)
- }catch{fail()}
+   if(!syn||typeof SpeechSynthesisUtterance!=='function')return fail()
+   const start=()=>{
+     if(token!==speechToken)return
+     try{
+       const voices=syn.getVoices(),voice=koreanVoice(voices)
+       // Some browsers initially return []. Wait for them instead of reading
+       // the Hangul text with an unrelated default language.
+       if(!voices.length&&syn.addEventListener&&typeof setTimeout==='function'){
+         if(!waitingForVoices){
+           waitingForVoices=start
+           syn.addEventListener('voiceschanged',start)
+           speechTimer=setTimeout(fail,3000)
+         }
+         return
+       }
+       clearSpeechWait()
+       if(!voice)return fail()
+       const u=new SpeechSynthesisUtterance(word)
+       u.lang='ko-KR';u.voice=voice;u.rate=slow?.78:1
+       u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')fail()}
+       u.onstart=()=>{if(token===speechToken)clearSpeechWait()}
+       if(typeof setTimeout==='function')speechTimer=setTimeout(fail,3000)
+       syn.speak(u)
+     }catch{fail()}
+   }
+   start()
+ }
+ if(!src||typeof Audio!=='function')return useDevice()
+ try{
+   const clip=new Audio(src)
+   currentClip=clip
+   const fallback=()=>{
+     if(token!==speechToken||clip!==currentClip)return
+     currentClip=null
+     clip.pause()
+     useDevice()
+   }
+   clip.onended=()=>{if(currentClip===clip){currentClip=null;clearSpeechWait()}}
+   clip.onplaying=()=>{if(currentClip===clip)clearSpeechWait()}
+   clip.onerror=fallback
+   clip.defaultPlaybackRate=clip.playbackRate=slow?.8:1
+   clip.preservesPitch=true
+   clip.webkitPreservesPitch=true
+   if(typeof setTimeout==='function')speechTimer=setTimeout(fallback,5000)
+   clip.play()?.catch(fallback)
+ }catch{currentClip=null;useDevice()}
 }
 function display(html,move=true){
  stopSound()
@@ -2121,6 +2352,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#lesson-recap:not([hidden])'))closeRecap(true)
 })
+window.addEventListener('pagehide',stopSound)
 window.addEventListener('hashchange',route)
 save();route()
 </script>
