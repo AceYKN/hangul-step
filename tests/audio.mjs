@@ -1,3 +1,4 @@
+import {serveStage} from './lib/serve-stage.mjs'
 // Optional browser QA: install Playwright and its Chromium separately.
 // Run after node build.mjs. No request goes to a voice provider.
 import assert from 'node:assert/strict'
@@ -9,6 +10,7 @@ const clips = { 아:'a', 이:'i', 아이:'ai', 나:'na', 너:'neo', 물:'mul', �
   어머니:'eomeoni', 안:'an', 마음:'maeum', 몸:'mom', 여기:'yeogi', 이거:'igeo', 어디:'eodi', 이야기:'iyagi', 의자:'uija' }
 const files = new Set(['index.html','audio/credits.html',...Object.values(clips).map(id=>'audio/'+id+'.mp3')])
 const server = createServer(async (request,response)=>{
+  if(serveStage(request,response))return
   const path = request.url === '/hangul-step/' ? 'index.html' : request.url.replace(/^\/hangul-step\//,'')
   if(files.has(path)){
     try{
@@ -39,6 +41,7 @@ try{
     Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}})
   })
   await page.goto(base+'#learn/0')
+  await page.locator('.listen .sound').waitFor()
   assert.deepEqual(await page.evaluate(()=>[...speechClips.keys()].sort()),Object.keys(clips).sort())
   assert.equal(new Set(Object.values(clips)).size,Object.keys(clips).length)
   // Decode, check actual samples rather than accepting a non-empty file, and

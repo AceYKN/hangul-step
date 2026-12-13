@@ -1,3 +1,4 @@
+import './stages.mjs'
 import './blind.mjs'
 import './ime.mjs'
 import './stage-zero.mjs'
@@ -8,10 +9,14 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
-const scripts=['course','guide','engine','blind','ime','stage-zero','app'].map(x=>read('src/'+x+'.js')).join('\n')
+import {compileSite} from '../lib/site-build.mjs'
+const {scripts,html,packets}=compileSite()
+assert.equal(read('index.html'),html,'Rebuild index.html')
+for(const [name,text] of Object.entries(packets))assert.equal(read('stages/'+name),text,'Rebuild '+name)
+const fullSources=['course','guide','engine','blind','ime','stage-zero','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
-runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
+runInNewContext(fullSources.slice(0,fullSources.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
 assert.equal(course.length,116)
 assert.deepEqual(course.slice(111,116).map(l=>l.word),['배','토끼','문이','나무가 바지를 봐요.','꽃이 커요.'])
@@ -710,7 +715,7 @@ const document={querySelector:s=>s==='#feedback [data-position]'?position():cont
 const location={hash:'#learn/13'}
 document.fire=e=>events.click(e)
 const test={document,location,window:{addEventListener(){},scrollTo(){}},localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},assert}
-runInNewContext(scripts+`
+runInNewContext(fullSources+`
 const click=(act,extra={})=>{const button={dataset:{act,...extra},classList:{add(){}}}
  document.fire({target:{closest(){return button}}})}
 assert.equal(current,null)

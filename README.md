@@ -10,17 +10,20 @@
 
 第 1–102 课的拼写键盘只查韩文字母。第 103 课核对字母和空格，第 104 课加入标点和日期；第 105–110 课专注字母还原，第 111–116 课核对空格和标点。分写题的键盘可单独测试（`node tests/spacing.mjs`），用 ␣ 显示一次空格，按题目要求另查标点或日期；测试用例不计入课程数量。
 
-直接打开 index.html 即可学习。进度保存在本浏览器。少数词与音节有[授权录音](audio/credits.html)，其余朗读依赖设备韩语语音。网站不会给口语自动评分。
+从[在线课表](https://aceykn.github.io/hangul-step/)开始学习。第 1–76 课和第 77–116 课分两卷，按需打开。进度保存在本浏览器。少数词与音节有[授权录音](audio/credits.html)，其余朗读依赖设备韩语语音。网站不会给口语自动评分。
 
 源文件在 src 下。course.js 存放讲解和练习，guide.js 保管复习指引与变式，engine.js 负责字母、进度及复习，app.js 处理页面交互。修改后使用 Node.js 20 或以上运行下列命令，无需安装依赖。
 
 ```sh
 node build.mjs
+node tests/guide.mjs
+node tests/review.mjs
 node tests/check.mjs
-python3 -m http.server 8000
+node tests/stage-validate.mjs
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-在浏览器打开 http://localhost:8000/ 。发布时一并提交生成的 index.html，GitHub Pages 使用 main 分支根目录。不要手改生成文件。
+在浏览器打开 <http://127.0.0.1:8000/>。Windows 最后一条命令也可用 `py -3 -m http.server 8000 --bind 127.0.0.1`。不再支持双击 index.html 载入课文。旧进度保存在原来的浏览器和网址下；若以前用 localhost，请继续用 <http://localhost:8000/>。发布时一并提交生成的 `index.html` 和 `stages/stage-0a.json`、`stages/stage-0b.json`，GitHub Pages 使用 main 分支根目录。不要手改生成文件。见[分卷、进度与测试](docs/stage-loading.md)。
 
 自动检查覆盖全部现代韩文预组音节的拆拼往返、各课字母前置、题目与选项结构、逐课推进、错题及复习时间。发音、例句自然度与读者体验仍需人工复核。欢迎在 Issues 里注明具体课号、遇到的困难和设备。
 

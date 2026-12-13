@@ -1,8 +1,10 @@
 const $=s=>document.querySelector(s),main=$('main'),key='hangul-step.v1'
-let persistent=true,state=emptyState()
-try{state=restore(localStorage.getItem(key))}catch{persistent=false}
+// The full-source VM tests have every lesson available synchronously.
+const book=typeof stageStore==='undefined'?null:stageStore
+let persistent=true,state=emptyState(),savedProgress=null,restored=false,pendingSave=false,navigation=0
+try{savedProgress=localStorage.getItem(key)}catch{persistent=false}
 function save(){
-  try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}
+  try{if(persistent)localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}
   if(!persistent)$('#notice').textContent='当前浏览器无法保存进度，关闭页面后记录可能丢失。'
 }
 const glyphs={
@@ -48,6 +50,7 @@ function header(page){
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
   $('#progress').innerHTML='<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
 }
+const volumes=[[0,76,'认字与拼读'],[76,course.length,'发音与听写']]
 function home(){
   const i=target(),l=course[i],done=known()===course.length
   return `<section class="hero"><div><div class="eyebrow"><b></b> 零基础试读 &nbsp; / &nbsp; 日韩对照</div>
@@ -55,12 +58,13 @@ function home(){
   <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
   ${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}</div>${$('#art').innerHTML}</section>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
-  ${groups.map(([start,end,name],g)=>`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
+  ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
+  ${groups.map(([start,end,name],g)=>start<from||end>to?'':`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
   ${course.slice(start,end).map((lesson,j)=>{
     const n=start+j,locked=n>known(),passed=n<known()
     const content=`<span class="tile t${g}">${ko(lesson.word[0])}</span><div><small>第 ${num(n+1)} 课</small><h3>${lesson.title}</h3></div><span class="sample">${ko(lesson.word)}</span>${locked?icon('lock'):passed?icon('check'):'<strong>学习'+icon('next')+'</strong>'}`
     return locked?'<div class="row locked" aria-label="完成前课后开放">'+content+'</div>':link('learn/'+n,content,'row '+(passed?'passed':'now'))
-  }).join('')}</details>`).join('')}
+  }).join('')}</details>`).join('')}</details>`).join('')}
   <small>逐课开放，完成本课练习后即可学习下一课。</small></section>
   <aside><div class="line"><h2>随课词卡</h2>${link('lab','试试拼读 '+icon('next'),'text')}</div>
   <article class="card word"><div class="line"><small>第 ${num(i+1)} 课</small>${audio(l.word)}</div>
@@ -378,6 +382,12 @@ function completed(i){
  ${i===114?link('four','四句计时练习','text'):i===115?link('zero','四项自查','text'):''}
  <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
 }
+function mistakeLabel(i,q){
+ // Show a useful label without fetching an entire stage merely to list it.
+ if(!book||book.ready(i))return mark(question(i,q).prompt)
+ const kind=q<2?'判断 '+(q+1):q===2?'拼写':q<firstExtra(i)?'复习 '+(q-2):'变式 '+(q-firstExtra(i)+1)
+ return mark(course[i].title)+' · '+kind
+}
 function review(){
  const ready=due(state,Date.now())
  const retry=state.records.flatMap((r,i)=>r.repair===null?[i]:[])
@@ -392,7 +402,7 @@ function review(){
    const q=nextExtra(state,i)
    return q<0?row('learn/'+i,i,'暂无新题 · 可回看本课，不计通过'):row('extra/'+i+'/'+q,i,'不看提示，试一道新题')
  }).join('')+'</div>':''}
- <h2>错题本 · ${state.mistakes.length}</h2><div class="card">${state.mistakes.map(k=>{const [i,q]=k.split(':').map(Number);return row('mistake/'+i+'/'+q,i,mark(question(i,q).prompt))}).join('')||'<p class="empty">做错的题会收在这里，方便再练一次。</p>'}</div>
+ <h2>错题本 · ${state.mistakes.length}</h2><div class="card">${state.mistakes.map(k=>{const [i,q]=k.split(':').map(Number);return row('mistake/'+i+'/'+q,i,mistakeLabel(i,q))}).join('')||'<p class="empty">做错的题会收在这里，方便再练一次。</p>'}</div>
  ${known()?'<h2>复习记录</h2><div class="card">'+state.records.map((r,i)=>'<div class="row"><strong>第 '+num(i+1)+' 课</strong><small>'+dates(r)+'</small><span>'+r.round+' / 3</span></div>').join('')+'</div>':''}</section>`
 }
 const onsetTips={
@@ -576,10 +586,65 @@ function display(html,move=true){
  if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
 }
 function route(){
- const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
+ const hash=location.hash,turn=++navigation
  current=null
+ const active=()=>turn===navigation&&location.hash===hash
+ if(book&&location.protocol==='file:'){
+  display('<section class="narrow card pad"><h1>请用本地服务器打开</h1>'+
+   '<p>双击网页无法载入分卷的课文。请在有 index.html 和 stages 的文件夹打开终端。装好 Python 3 后，复制下面一行并按回车：</p>'+
+   '<p><code>python3 -m http.server 8000 --bind 127.0.0.1</code></p>'+
+   '<p>Windows 也可以用：</p><p><code>py -3 -m http.server 8000 --bind 127.0.0.1</code></p>'+
+   '<p>保持终端打开，访问 <a class="text" href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>。不同网址的本地记录彼此独立，原记录没有改动。</p></section>')
+  return
+ }
+ function waitFor(indices){
+  const missing=indices.filter(i=>!book.ready(i))
+  if(!missing.length)return false
+  display('<section class="narrow card pad"><p role="status">正在打开课文…</p></section>')
+  Promise.all(missing.map(book.load)).then(()=>{
+   // Re-read the route and its eligibility, not a captured copy of user state.
+   if(active())route()
+  },()=>{
+   if(!active())return
+   display('<section class="narrow card pad"><h1>暂时打不开课文</h1>'+
+    '<p role="alert">请检查网络后重试。若站点刚刚更新，请刷新页面。本次未改动学习进度。</p>'+
+    '<div class="line actions">'+button('retry-stage','重新加载','primary')+
+    (restored?link('home','返回课表','text'):'')+'</div></section>')
+  })
+  return true
+ }
+ if(!restored){
+  let previous
+  if(book){
+   try{previous=JSON.parse(savedProgress)?.records}catch{}
+   if(Array.isArray(previous)&&previous.length>course.length){
+    display('<section class="narrow card pad"><h1>请刷新到新版教材</h1>'+
+     '<p role="alert">你的进度已超过本页课数。请刷新后再继续，原记录没有改动。</p></section>')
+    return
+   }
+   if(waitFor(book.restoreNeeds(savedProgress)))return
+  }
+  state=restore(savedProgress)
+  restored=true
+  // Legacy timestamps must acquire their local day once, before travel.
+  // Do not write a migration or initial record until this route can open.
+  pendingSave=!book||savedProgress==null||!persistent||
+   state.records.some((r,i)=>r.dueDate&&!previous[i].dueDate)
+ }
+ const [p,a,b]=hash.slice(1).split('/'),i=Number(a),q=Number(b)
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
  header(p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
+ if(book&&okay&&(p==='learn'||
+    p==='mistake'&&state.mistakes.includes(i+':'+q)||
+    p==='due'&&due(state,Date.now()).includes(i)||
+    p==='extra'&&state.records[i]?.repair===null)&&waitFor([i]))return
+ if(pendingSave){
+  pendingSave=false
+  try{
+   if(!book||!persistent||localStorage.getItem(key)===savedProgress)save()
+  }catch{persistent=false;save()}
+ }
+ savedProgress=null
  if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
  if(p==='typing'&&Number.isInteger(i)&&typingModels[i]&&i<=known()+1)return copyWorkshop(i)
  if(p==='four'&&known()>=115)return timedWorkshop()
@@ -600,6 +665,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]')
  if(!b||b.disabled)return
  const {act,word,slot,key:k}=b.dataset
+ if(act==='retry-stage')return route()
  if(act==='ja'){
    japanese=!japanese
    try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
@@ -638,4 +704,4 @@ document.addEventListener('keydown',e=>{
 })
 window.addEventListener('pagehide',stopSound)
 window.addEventListener('hashchange',route)
-save();route()
+route()

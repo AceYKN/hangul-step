@@ -64,6 +64,11 @@ function schedule(r,now){
   // Keep the numeric field for v1 readers. Recreate it in each device's zone.
   r.due=Date.parse(r.dueDate+'T00:00:00')
 }
+// Before a package arrives only these four counts are available. A count
+// cannot be used to grade an answer; variant checks still require the package.
+const checkCount=i=>course[i].checks?.length??course[i].checkCount
+const reviewCount=i=>course[i].revisit?.length??course[i].revisitCount
+const variantCount=i=>guides[i]?.variants.length??course[i].extraCount
 function restoreRecord(r,i){
   if(!r||!Number.isInteger(r.round)||r.round<0||r.round>gaps.length||
     !Number.isInteger(r.due)||!Number.isFinite(new Date(r.due).getTime()))return false
@@ -71,8 +76,8 @@ function restoreRecord(r,i){
      !r.attempted.every(key=>typeof key==='string'&&/^[ㄱ-ㅣ]+$/.test(key))))return false
   if(r.repair!==undefined){
     if(r.round!==0||r.due!==0||r.dueDate!==undefined)return false
-    if(r.repair!==null&&(!Number.isInteger(r.repair)||r.repair<course[i].checks.length+1||
-       r.repair>=firstExtra(i)+extras(i).length))return false
+    if(r.repair!==null&&(!Number.isInteger(r.repair)||r.repair<checkCount(i)+1||
+       r.repair>=firstExtra(i)+variantCount(i)))return false
     return true
   }
   if(r.round===gaps.length)return r.due===0
@@ -93,11 +98,11 @@ function restore(raw){
     // A retired question or step shouldn't invalidate other lessons.
     const active=course[s.records.length]
     if(!active||!Number.isInteger(s.step)||s.step<0||
-       s.step>active.steps.length+active.checks.length+1)s.step=0
+       s.step>(active.steps?.length??active.stepCount)+checkCount(s.records.length)+1)s.step=0
     s.mistakes=[...new Set((Array.isArray(s.mistakes)?s.mistakes:[]).filter(k=>{
       if(typeof k!=='string'||!/^(0|[1-9]\d*):(0|[1-9]\d*)$/.test(k))return false
       const [i,q]=k.split(':').map(Number),l=course[i]
-      if(!l||i>s.records.length||q>=firstExtra(i)+extras(i).length)return false
+      if(!l||i>s.records.length||q>=firstExtra(i)+variantCount(i))return false
       return q<firstExtra(i)||s.records[i]?.attempted?.includes(attemptKey(question(i,q).answer))
     }))]
     s.records.forEach((r,i)=>{
@@ -120,7 +125,7 @@ function due(s,now){
   return s.records.map((r,i)=>r.repair===undefined&&r.round<gaps.length&&r.dueDate<=today?i:-1).filter(i=>i>=0)
 }
 // Old question numbers stay put. New writing tasks follow the scheduled set.
-const firstExtra=i=>course[i].checks.length+1+course[i].revisit.length
+const firstExtra=i=>checkCount(i)+1+reviewCount(i)
 const extras=i=>guides[i].variants
 // repair: missing = scheduled, question number = correct it, null = try a new task.
 function beginRepair(r,q){

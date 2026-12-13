@@ -1,6 +1,6 @@
-import {readFileSync,writeFileSync} from 'node:fs'
-const read = name => readFileSync('src/'+name,'utf8')
-const code = ['course.js','guide.js','engine.js','blind.js','ime.js','stage-zero.js','app.js'].map(read).join('\n')
-const html = read('page.html').replace('/*STYLE*/',()=>read('style.css'))
-  .replace('<!--ART-->',()=>read('hero.svg')).replace('/*CODE*/',()=>code)
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {compileSite} from './lib/site-build.mjs'
+const {packets,html}=compileSite()
+mkdirSync('stages',{recursive:true})
+for(const [name,text] of Object.entries(packets))writeFileSync('stages/'+name,text)
 writeFileSync('index.html',html)

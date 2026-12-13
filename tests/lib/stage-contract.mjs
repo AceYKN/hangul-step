@@ -1,0 +1,270 @@
+// 此模块没有课号放行权。旧进度兼容、合成语音、听力证据与上线门禁另测。
+import assert from 'node:assert/strict'
+
+const raw=v=>typeof v==='string'?[v]:Array.isArray(v)?v.flatMap(raw):v&&typeof v==='object'?Object.values(v).flatMap(raw):[]
+const compact=t=>t.normalize('NFC').replace(/[^가-힣]/gu,'')
+const oldKeys=t=>t.normalize('NFC').replace(/[.,?\s]/gu,'')
+const tokenize=t=>'|'+(t.normalize('NFC').match(/[가-힣]+/gu)||[]).join('|')+'|'
+const index=(owner,answer)=>({owner,answer,key:compact(answer),token:tokenize(answer)})
+// Both renderings count. A pronunciation chip cannot shield the words to either
+// side, and the chip itself may contain the whole answer.
+const noCue=s=>s.replace(/\[[^\[\]\n]+\]|［[^［］\n]+］/gu,'')
+const line=(n,values,label)=>{
+ const text=values.join(''),tokens=values.join(' ')
+ const panel={n,label,text:compact(text),tokens:tokenize(tokens)}
+ if(/[\[［]/u.test(text)){
+  panel.noCueText=compact(noCue(text))
+  panel.noCueTokens=tokenize(noCue(tokens))
+ }
+ return panel
+}
+const contains=(panel,h)=>h.owner<36?
+ panel.tokens.includes(h.token)||!!panel.noCueTokens?.includes(h.token):
+ panel.text.includes(h.key)||!!panel.noCueText?.includes(h.key)
+// The three options may be shuffled independently of their source order.
+const orders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]
+const arrangements=c=>orders.map(order=>[c.prompt,...order.map(j=>c.choices[j].text)])
+const tasks=l=>[l.production,...l.revisit,...l.repairVariants]
+const fail=(n,why)=>'Lesson '+n+': '+why
+
+// 复用既有例外：第 1–35 课辨认练习中出现过的公开材料不当作未曝光产出。
+// 新增课绝无此例外。跨列、词表首词及拼接提示均纳入可见面扫描。
+export function legacyIndex({course,guides,studyMaps,workshops},reserved=[]){
+ assert.equal(course.length,guides.length,'old guide count')
+ const early=new Set(),panels=[],hidden=[],forms=new Set(),ids=new Map()
+ const todo=[]
+ for(const [i,l]of course.entries()){
+  const g=guides[i],n=i+1
+  assert(!ids.has(g.id),fail(n,'duplicate legacy id'))
+  ids.set(g.id,n)
+  const {write,revisit,...shown}=l, rows=[write,...revisit,...g.variants]
+  const values=raw([shown,studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,rows.map(([p,,h])=>[p,h])])
+  if(n<=35)for(const v of values)early.add(oldKeys(v))
+  for(const text of values)panels.push(line(n,[text],'v1 field'))
+  for(const [j,step]of l.steps.entries())panels.push(line(n,raw(step),'v1 step '+(j+1)))
+  panels.push(line(n,[g.listen,...g.glossary.map(w=>w[0])],'v1 words'))
+  for(const d of Object.values(studyMaps[g.id]??{})){
+   const [,,...rows]=d
+   for(const r of rows)panels.push(line(n,raw(r),'v1 row'))
+   for(let k=0;k<3;k++)panels.push(line(n,rows.map(r=>r[k]),'v1 column'))
+  }
+  todo.push([n,rows.map(r=>r[1])])
+ }
+ for(const {n,id,keys}of reserved){
+  assert(!ids.has(id)&&n===ids.size+1,'non-sequential key bank')
+  ids.set(id,n)
+  todo.push([n,keys])
+ }
+ if(workshops){
+  const {earPractice,timedPractice,stageDictation,stageKeyboard,typingModels}=workshops
+  const paper=earPractice[111][1].filter(item=>!item.tone)
+  const lines=[
+   [111,paper.flatMap(item=>item.rows.map(([answer])=>answer))],
+   [115,timedPractice.map(([,answer])=>answer)],
+   [116,[...stageDictation.map(([,answer])=>answer),stageKeyboard[1]]]
+  ]
+  assert.deepEqual(lines.map(([,answers])=>answers.length),[3,4,3],'paper, timed and capstone independent tasks')
+  todo.push(...lines)
+  // 跟打示范不是独立题。但它们也不能预先显示未来课要考的新答案。
+  for(const [n,rows]of Object.entries(typingModels))for(const [text]of rows)panels.push(line(Number(n),[text],'typing model'))
+  for(const [prompt,,,...hint]of [...timedPractice,...stageDictation,stageKeyboard])panels.push(line(116,[prompt,...hint],'workshop prompt'))
+  for(const item of paper)panels.push(line(111,[item.scene,...item.rows.map(row=>row.at(-1))],'dictation scene'))
+ }
+ for(const [n,answers]of todo)for(const [q,answer]of answers.entries()){
+  forms.add(compact(answer))
+  if(n<36&&q<4&&early.has(oldKeys(answer)))continue
+  const h=index(n,answer)
+  if(h.key)hidden.push(h)
+ }
+ return {ids,panels,hidden,forms}
+}
+
+export function lessonPanels(l){
+ const panels=[],n=l.lessonNo
+ const add=(v,label)=>{const texts=raw(v);panels.push(line(n,texts,label))}
+ add([l.title,l.focus,l.goal,l.register,l.l1Trap,l.examMapping.itemTypes],'header')
+ for(const s of l.steps){
+  const text=[s.display,s.gloss,s.title,s.body]
+  add(text,'step '+s.stepNo)
+  if(s.diagram){
+   const [,caption,...rows]=s.diagram
+   add([...text,caption,rows],'step+map '+s.stepNo)
+   for(const row of rows)add(row,'row')
+   for(let col=0;col<3;col++)add(rows.map(row=>row[col]),'column')
+  }
+  add([s.display,...l.vocabNew.map(w=>w.ko)],'display+headwords')
+ }
+ add(l.vocabNew,'word cards')
+ add(l.vocabNew.map(w=>w.ko),'word list')
+ add(l.faq,'faq')
+ add(l.compareJa,'comparison')
+ for(const c of l.checks){
+  for(const optionOrder of arrangements(c))add(optionOrder,c.id+' choices')
+  for(const v of c.choices)add([c.prompt,v.text,v.why],c.id+' feedback')
+ }
+ for(const t of tasks(l)){
+  add([t.prompt,t.acceptableNotes,t.hint,t.rubric],t.id+' prompt')
+  add([t.prompt,t.hint,t.modelWhy],t.id+' feedback')
+ }
+ return panels
+}
+
+export function checkSpoilers(lessons,prior){
+ const current=[],panels=[],seen=new Set(prior.forms)
+ for(const l of lessons){
+  panels.push(...lessonPanels(l))
+  for(const t of tasks(l)){
+   // 与 v1 同口径：空格、标点和数字不能制造独立迁移。同题可录入经审校的分写容许式。
+   const variants=new Set()
+   for(const answer of t.accepted){
+    const h=index(l.lessonNo,answer)
+    assert(h.key&&!seen.has(h.key),fail(l.lessonNo,'repeated response '+answer))
+    variants.add(h.key)
+    current.push({...h,slot:t.id})
+   }
+   for(const v of variants)seen.add(v)
+  }
+ }
+ const test=(target,items)=>{
+  for(const panel of target){
+   for(const h of items)if(contains(panel,h))assert.fail(fail(panel.n,panel.label+' exposes #'+h.owner+' '+h.answer))
+  }
+ }
+ test(panels,[...prior.hidden,...current])
+ test(prior.panels,current)
+ // 批改后展示的完整正答同样不能提前送出其他题的答案。一个题槽的容许式不互相计数。
+ for(const h of current){
+  const shown=line(h.owner,[h.answer],h.slot)
+  for(const other of prior.hidden)if(contains(shown,other)||other.key.includes(h.key)){
+   assert.fail(fail(h.owner,h.slot+' overlaps a protected old response #'+other.owner+' '+other.answer))
+  }
+  for(const other of current)if((other.owner!==h.owner||other.slot!==h.slot)&&contains(shown,other)){
+   assert.fail(fail(h.owner,h.slot+' overlaps another response #'+other.owner+' '+other.slot))
+  }
+ }
+ return {forms:current.length,panels:panels.length,legacy:prior.hidden.length}
+}
+
+const demandText=(t,why)=>assert.equal(typeof t==='string'&&!!t.trim(),true,why)
+const isKo=t=>typeof t==='string'&&/[가-힣]/u.test(t)&&!/[\[\]ːㄱ-ㆎ\u1100-\u11ff]/u.test(t)
+const plainKo=t=>isKo(t)&&/^[가-힣0-9]+(?:[.?,]? [가-힣0-9]+)*[.?]?$/u.test(t)
+const nonempty=(values,why)=>{assert(Array.isArray(values)&&values.length>0,why);for(const item of values)demandText(item,why)}
+function checkAnchor(node,l){
+ assert(Number.isInteger(node.backStep)&&node.backStep>=1&&node.backStep<=l.steps.length,fail(l.lessonNo,'backStep'))
+}
+function checkLesson(l,ids){
+ const n=l.lessonNo
+ assert(Number.isInteger(n)&&n===ids.size+1,'lesson sequence: '+n)
+ const check=(ok,why)=>assert(ok,fail(n,why))
+ const requireText=(v,label)=>demandText(v,fail(n,label))
+ check(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/u.test(l.lessonId)&&!ids.has(l.lessonId),'lessonId')
+ check(l.stage==='topik1-1'&&/^u1-\d\d$/u.test(l.unitId),'stage or unitId')
+ check(Number.isInteger(l.edition)&&l.edition>0,'edition')
+ for(const name of ['title','focus','goal','l1Trap'])requireText(l[name],name)
+ for(const v of raw(l))check(v===v.normalize('NFC'),'NFC')
+ nonempty(l.register,'register')
+ nonempty(l.prerequisites,'prerequisites')
+ check(new Set(l.prerequisites).size===l.prerequisites.length,'prerequisite repetition')
+ for(const id of l.prerequisites)check(ids.has(id)&&ids.get(id)<n,'unknown or forward prerequisite '+id)
+ check(l.examMapping?.topikLevel===1,'TOPIK mapping')
+ nonempty(l.examMapping.itemTypes,'TOPIK item types')
+ check(Array.isArray(l.faq)&&l.faq.length>0,'faq')
+ for(const entry of l.faq){requireText(entry.q,'faq.q');requireText(entry.a,'faq.a')}
+ requireText(l.compareJa?.text,'compareJa')
+ check(Array.isArray(l.compareJa.examples)&&l.compareJa.examples.length>0,'compareJa examples')
+ for(const pair of l.compareJa.examples){
+  check(pair.length===2&&/[ぁ-ゟァ-ヿ一-龯]/u.test(pair[0])&&isKo(pair[1]),'ja and ko comparison')
+ }
+ check(Array.isArray(l.vocabNew)&&l.vocabNew.length>0,'vocabNew')
+ for(const word of l.vocabNew){
+  check(plainKo(word.ko),'word orthography')
+  requireText(word.zh,'gloss')
+  requireText(word.pos,'part of speech')
+  if(word.reading!=null){
+   check(/^\[[가-힣ː ]+\]$/u.test(word.reading),'dictionary reading')
+   requireText(word.ruleRef,'reading source')
+  }
+  if(word.reviewOf)check(ids.has(word.reviewOf),'unknown reviewOf '+word.reviewOf)
+ }
+ check(Array.isArray(l.steps)&&l.steps[0]?.kind==='scene_demo','scene demo')
+ for(const [i,s] of l.steps.entries()){
+  check(s.stepNo===i+1,'step order')
+  check(['scene_demo','decompose','morphology','contrast','boundary','register_switch','text_analysis'].includes(s.kind),'step kind')
+  for(const key of ['title','gloss','body'])requireText(s[key],'step '+key)
+  check(plainKo(s.display),'display orthography '+s.display)
+  check(s.audio?.text===s.display&&s.audio.blind===false&&s.audio.evidence===false&&s.audio.clipId===null,'demonstration audio')
+  check(Array.isArray(s.audio.speed)&&['1.0','0.8'].every(v=>s.audio.speed.includes(v)),'demonstration speed')
+  if(s.diagram!==null){
+   const [kind,caption,...rows]=s.diagram
+   check(['parts','flow','stack','matrix','tree','timeline','register'].includes(kind),'diagram kind')
+   requireText(caption,'diagram caption')
+   check(rows.length>=2&&rows.every(r=>Array.isArray(r)&&r.length===3),'diagram rows')
+   for(const row of rows)nonempty(row,'diagram cells')
+  }
+ }
+ check(Array.isArray(l.checks)&&l.checks.length>=2&&l.checks.length<=4,'diagnostic quantity')
+ const prompts=new Set()
+ for(const [j,c]of l.checks.entries()){
+  check(c.id==='c'+(j+1),'check id')
+  check(['read','listen','grammar','spacing','register'].includes(c.skill),'check skill')
+  checkAnchor(c,l)
+  requireText(c.prompt,'check prompt')
+  check(c.choices?.length===3&&new Set(c.choices.map(v=>v.text.trim())).size===3,'diagnostic options')
+  if(c.skill==='listen'){
+   const a=c.audio
+   check(a?.blind===true&&plainKo(a.text),'unseen audio')
+   check(['0.8','1.0','1.15'].every(speed=>a.speed?.includes(speed)),'unseen audio speeds')
+   check(Number.isInteger(a.playLimit)&&a.playLimit>0,'unseen audio play limit')
+   if(a.kind==='tts')check(a.evidence===false&&a.clipId===null,'TTS is not evidence')
+   else {
+    check(a.kind==='native','audio provenance')
+    for(const k of ['clipId','source','license','review'])requireText(a[k],'recording '+k)
+   }
+   for(const order of arrangements(c)){
+    const p=line(n,order,'listening choices')
+    check(!contains(p,index(n,a.text)),'transcript visible before submission')
+   }
+  }else check(c.audio===null,'unexpected check audio')
+  check(!prompts.has(c.prompt),'repeated question')
+  prompts.add(c.prompt)
+  check(c.choices.filter(v=>v.correct).length===1,'one correct option')
+  for(const v of c.choices){
+   requireText(v.text,'option text');requireText(v.why,'option feedback')
+   check(typeof v.correct==='boolean','answer flag')
+   checkAnchor(v,l)
+   if(!v.correct)check(new RegExp('回看第\\s*'+v.backStep+'\\s*步','u').test(v.why)&&v.why.split(/[。？！]/u).filter(Boolean).length>=3,'wrong option needs diagnosis, action and anchor')
+  }
+ }
+ check(l.revisit?.length===3&&l.repairVariants?.length>=2,'recall and repair counts')
+ for(const [j,t]of tasks(l).entries()){
+  check(t.id===(['p1','d1','d4','d11'][j]??'v'+(j-3)),'task identity')
+  check(t.skill==='write'&&t.inputMode==='ime','unsupported production contract')
+  const shapes={
+   sentence:/^[가-힣0-9]+(?:,? [가-힣0-9]+)*[.?]$/u,
+   pair:/^[가-힣]+ (?:아니에요|아녜요)\. [가-힣]+(?:이에요|예요)\.$/u,
+   sort:/^[가-힣]+ (?:동사|형용사), [가-힣]+ (?:동사|형용사)$/u,
+   label:/^[가-힣0-9]+(?: [가-힣0-9]+)*$/u,
+   dialogue:/^[가-힣0-9]+(?:,? [가-힣0-9]+)*\? [가-힣0-9]+(?:,? [가-힣0-9]+)*\.$/u
+  }
+  check(Object.hasOwn(shapes,t.format),'unknown task format')
+  checkAnchor(t,l)
+  for(const key of ['prompt','hint','modelWhy','acceptableNotes'])requireText(t[key],'task '+key)
+  nonempty(t.rubric,'rubric')
+  nonempty(t.accepted,'accepted')
+  check(new Set(t.accepted).size===t.accepted.length,'duplicate spelling variant')
+  for(const a of t.accepted)check(plainKo(a)&&shapes[t.format].test(a),'accepted orthography '+a)
+  check(!prompts.has(t.prompt),'repeated question')
+  prompts.add(t.prompt)
+ }
+ ids.set(l.lessonId,n)
+}
+
+export function validateStage1(lessons,prior){
+ assert.equal(prior.ids.size,116,'Stage 1 needs the full stage 0 prerequisite index')
+ assert.equal(prior.ids.get('stage0-capstone'),116,'Stage 0 capstone prerequisite')
+ const ids=new Map(prior.ids)
+ for(const l of lessons)checkLesson(l,ids)
+ const info=checkSpoilers(lessons,prior)
+ return {lessonCount:lessons.length,steps:lessons.flatMap(l=>l.steps).length,maps:lessons.flatMap(l=>l.steps).filter(s=>s.diagram).length,
+  checks:lessons.flatMap(l=>l.checks).length,writes:lessons.flatMap(tasks).length,...info}
+}

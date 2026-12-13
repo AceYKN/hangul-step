@@ -1,3 +1,4 @@
+import {serveStage} from './lib/serve-stage.mjs'
 // Chromium dispatches page events for simulated CDP composition sequences.
 // This does not type on the user's keyboard or certify any operating-system IME.
 import assert from 'node:assert/strict'
@@ -7,6 +8,7 @@ import { readFileSync } from 'node:fs'
 const { chromium }=createRequire(import.meta.url)('playwright')
 const html=readFileSync('index.html')
 const server=createServer((req,res)=>{
+ if(serveStage(req,res))return
  if(req.url==='/hangul-step/')res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
  else res.writeHead(404).end()
 })
@@ -140,6 +142,7 @@ try{
    assert.equal(await field.inputValue(),'')
    await empty()
    assert.deepEqual(await progress(),before)
+   await page.evaluate(()=>stageStore.load(82))
    // Exercise a temporary classroom fixture in this disposable page only.
    // No candidate text or lesson number is added to the shipped book.
    await page.evaluate(()=>{

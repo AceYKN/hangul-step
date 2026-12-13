@@ -1,3 +1,4 @@
+import {serveStage} from './lib/serve-stage.mjs'
 // Optional: use the same external Playwright installation as tests/audio.mjs.
 // The lesson is real browser UI. Speech callbacks are simulated, not heard.
 import assert from 'node:assert/strict'
@@ -7,6 +8,7 @@ import { readFileSync } from 'node:fs'
 const { chromium }=createRequire(import.meta.url)('playwright')
 const html=readFileSync('index.html')
 const server=createServer((req,res)=>{
+ if(serveStage(req,res))return
  if(req.url==='/hangul-step/')res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
  else res.writeHead(404).end()
 })
