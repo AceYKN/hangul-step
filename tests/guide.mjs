@@ -428,7 +428,7 @@ for(const [id,maps] of Object.entries(studyMaps)){
 }
 // The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,44).entries()){
+for(const [i,l] of course.slice(0,48).entries()){
  const g=guides[i]
  assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
@@ -459,6 +459,11 @@ assert.ok(!strings(course[38].steps).some(text=>keys(text).includes(keys(course[
 for(const [number,earlier] of [[41,course[21].write],[42,course[23].revisit[2]],[44,course[21].write]]){
  assert.ok(!strings(course[number-1].steps).some(text=>keys(text).includes(keys(earlier[1]))),
   'lesson '+number+' reveals an earlier response: '+earlier[1])
+}
+// Contrast the two codas and practise customer turns without handing over the full lines.
+for(const earlier of [course[29].revisit[1],course[23].revisit[2]]){
+ assert.ok(!strings(course[45].steps).some(text=>keys(text).includes(keys(earlier[1]))),
+  'counter rehearsal displays a complete review line: '+earlier[1])
 }
 // The confirmation with cucumber belongs to lesson 20's D4, not lesson 18's model.
 assert.ok(!strings([course.slice(0,19),guides.slice(0,19),studyMaps.negative]).some(t=>
