@@ -9,7 +9,18 @@ assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
-assert.equal(course.length,92)
+assert.equal(course.length,97)
+assert.deepEqual(course.slice(92,97).map(l=>l.word),['국물','종로','독립','신라','생산량'])
+assert.equal(course.slice(92,97).map(l=>l.add).join(''),'')
+for(const [i,models] of [[92,'궁물 멍는 단는 꼰만 밤물 엄ː는 감ː기 장년 항년 한궁말 암문 인몸 옌ː날 꼰망울 잠는'],
+ [93,'종노 심니 정뉴장 대ː통녕 담ː녁 강능 항노 음녁 종ː뉴 장ː녜 침ː냑'],
+ [94,'동닙 혐녁 뱅노 범뉼 음ː뇨수 궁닙 송녁 경녀 함니 섬니 망논'],
+ [95,'실라 열락 설ː랄 철리 실래 일련 노리 물로리 월리 불리 질리 달림 별라라'],
+ [96,'생산냥 열락 이붠뇨 결딴녁 횡단노 상견녜 동ː원녕 이ː원논 구근뉴 정신녁 생산녁 판단녁']]){
+ const text=course[i].steps.map(row=>row[2]).join(' ')
+ for(const cue of models.split(' '))assert.ok(text.includes('['+cue+']'),cue)
+}
+assert.ok(course[95].steps.some(([word])=>word==='일 년'))
 assert.deepEqual(course.slice(88,92).map(l=>l.word),['국밥','신다','결심','갈 곳'])
 assert.equal(course.slice(88,92).map(l=>l.add).join(''),'')
 assert.deepEqual(course.slice(82,88).map(l=>l.word),['값','값이','넓다','닭','많다','닭 앞에'])
@@ -343,6 +354,11 @@ for(const l of course.slice(72,76)){
 }
 // Fully specified answers include spacing, punctuation, word order and speaker turns.
 const counterAnswers=new Map([
+ ['nasalize-basic',['한국말','학년','앞문','옛날','잡는','꽃망울']],
+ ['nasalize-r',['강릉','항로','음력','장례','종류','침략']],
+ ['nasalize-double',['국립','합리','막론','섭리','격려','속력']],
+ ['liquidize-lr',['물놀이','원리','달님','분리','진리','별나라']],
+ ['liquidize-exceptions',['동원령','이원론','구근류','정신력','생산력','판단력']],
  ['tensify-stops',['책상','국수','접시','약속','택배','식사']],
  ['tensify-stem-nm',['앉고','감고','안고','넓고','핥고','여덟도']],
  ['tensify-sino-l',['갈증','결석','물질','일지','결단, 발표','일반, 결정']],
@@ -640,9 +656,11 @@ location.hash='#learn/61';route();assert.equal(current,null)
 location.hash='#learn/62';route();assert.equal(current,null)
 location.hash='#learn/63';route();assert.equal(current,null)
 location.hash='#learn/64';route();assert.equal(current,null)
-for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91]){location.hash='#learn/'+n;route();assert.equal(current,null)}
-assert.ok(main.innerHTML.includes('92 课'))
-for(const [lesson,step,kind] of [[88,6,'flow'],[88,7,'flow'],[89,4,'flow'],[89,8,'parts'],[89,10,'flow'],[90,4,'flow'],[90,8,'flow'],[91,6,'flow'],[91,8,'flow'],[91,10,'flow'],[91,12,'flow'],[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5,'flow'],[16,3,'flow'],[65,5,'parts'],[66,4,'flow'],[67,5,'flow'],[68,7,'flow'],[69,5,'parts'],[70,5,'parts'],[70,7,'parts'],[71,4,'flow'],[71,6,'flow'],[72,4,'flow'],[72,5,'parts'],[73,4,'flow'],[73,5,'flow'],[74,4,'parts'],[74,5,'parts'],[75,5,'flow'],[75,6,'flow'],[75,7,'parts'],[76,4,'flow'],[76,7,'parts'],[77,10,'flow'],[78,6,'parts'],[79,5,'flow'],[80,6,'flow'],[81,6,'flow'],[82,3,'stack'],[82,7,'flow'],[83,5,'flow'],[84,11,'flow'],[85,7,'flow'],[86,8,'flow'],[87,7,'flow']]){
+for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96]){location.hash='#learn/'+n;route();assert.equal(current,null)}
+assert.ok(main.innerHTML.includes('97 课'))
+for(const step of [3,4])assert.ok(studyMap(course[94],step).includes('data-chain'))
+assert.ok(!studyMap(course[94],7).includes('data-chain'))
+for(const [lesson,step,kind] of [[92,5,'flow'],[92,7,'flow'],[92,10,'flow'],[93,4,'flow'],[93,7,'parts'],[94,3,'flow'],[94,4,'flow'],[94,7,'flow'],[95,6,'flow'],[95,8,'parts'],[96,3,'flow'],[96,6,'flow'],[96,7,'parts'],[88,6,'flow'],[88,7,'flow'],[89,4,'flow'],[89,8,'parts'],[89,10,'flow'],[90,4,'flow'],[90,8,'flow'],[91,6,'flow'],[91,8,'flow'],[91,10,'flow'],[91,12,'flow'],[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5,'flow'],[16,3,'flow'],[65,5,'parts'],[66,4,'flow'],[67,5,'flow'],[68,7,'flow'],[69,5,'parts'],[70,5,'parts'],[70,7,'parts'],[71,4,'flow'],[71,6,'flow'],[72,4,'flow'],[72,5,'parts'],[73,4,'flow'],[73,5,'flow'],[74,4,'parts'],[74,5,'parts'],[75,5,'flow'],[75,6,'flow'],[75,7,'parts'],[76,4,'flow'],[76,7,'parts'],[77,10,'flow'],[78,6,'parts'],[79,5,'flow'],[80,6,'flow'],[81,6,'flow'],[82,3,'stack'],[82,7,'flow'],[83,5,'flow'],[84,11,'flow'],[85,7,'flow'],[86,8,'flow'],[87,7,'flow']]){
  const html=studyMap(course[lesson],step)
  assert.ok(html.includes('class="study-map map-'+kind+'"')&&html.includes('<figcaption>'))
  assert.ok(!html.includes('data-word='))
@@ -650,7 +668,7 @@ for(const [lesson,step,kind] of [[88,6,'flow'],[88,7,'flow'],[89,4,'flow'],[89,8
 assert.ok(studyMap(course[68],7).includes('비치'))
 assert.ok(!studyMap(course[67],5).includes('비치'))
 assert.equal(studyMap(course[0],1),'')
-assert.ok(pathPage().includes('92 课试读'))
+assert.ok(pathPage().includes('97 课试读'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
 // Opening the exact teaching step must not restart the lesson or grade an attempt.
@@ -763,6 +781,15 @@ for(let i=0;i<course.length;i++){
   checkRecap(i,2)
   for(const k of wrong)click('undo')
  }
+ if(i>=92&&i<97){
+  // Standard orthography is required even if the sound cue has been copied perfectly.
+  const wrong=spell(['한궁말','강능','궁닙','물로리','동원녕'][i-92])
+  for(const k of wrong)click('key',{key:k})
+  click('submit')
+  assert.ok(!solved&&state.mistakes.includes(i+':2'))
+  checkRecap(i,2)
+  for(const k of wrong)click('undo')
+ }
  if(i>=88&&i<92){
   // The literal sounds in the diagrams must not pass as orthography.
   const wrong=spell(['책쌍','안꼬','갈쯩','갈께요.'][i-88])
@@ -821,8 +848,13 @@ assert.ok(!main.innerHTML.includes('href="#learn/76"'))
 assert.ok(!main.innerHTML.includes('href="#learn/82"'))
 assert.ok(!main.innerHTML.includes('href="#learn/88"'))
 assert.ok(!main.innerHTML.includes('href="#learn/92"'))
-assert.ok(home().includes('92 课'))
-assert.equal(groups.length,26)
+assert.ok(home().includes('97 课'))
+assert.ok(!main.innerHTML.includes('href="#learn/97"'))
+assert.equal(groups.length,27)
+assert.equal(groups[26].slice(0,2).join(','),'92,97')
+for(const [w,detail] of [['국물','汤汁'],['종로','路牌'],['독립','独立'],['신라','金冠'],['생산량','产量']]){
+ assert.ok(cards[w][0].includes(detail)&&!/[가-힣]/u.test(cards[w][0]))
+}
 assert.equal(groups[25].slice(0,2).join(','),'88,92')
 for(const [w,detail] of [['국밥','汤'],['신다','鞋'],['결심','计划'],['갈 곳','地图']]){
  assert.ok(cards[w][0].includes(detail)&&!/[가-힣]/u.test(cards[w][0]))
@@ -919,7 +951,7 @@ click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/55/2';route()
 for(const k of spell('웃'))click('key',{key:k})
 click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('55:2'))
-for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91]){
+for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96]){
  assert.ok(state.mistakes.includes(i+':2'))
  location.hash='#mistake/'+i+'/2';route()
  for(const k of spell(course[i].write[1]))click('key',{key:k})
@@ -1103,4 +1135,4 @@ click('recap');click('choose',{index:0})
 assert.ok(solved&&$('#lesson-recap').hidden&&state.mistakes.includes('1:0'))
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
-console.log('OK · 92 lessons · 552 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 97 lessons · 582 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

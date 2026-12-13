@@ -34,7 +34,7 @@ const target=()=>Math.min(known(),course.length-1)
 const dates=r=>r.repair===null?'待独立练习':Number.isInteger(r.repair)?'待纠正':r.round===3?'三轮复习已通过':new Date(r.dueDate+'T00:00:00').toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' 复习'
 const extraCount=()=>state.records.filter((_,i)=>nextExtra(state,i)>=0).length
 const stages=[
- ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答和紧音化'],
+ ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答，辨紧音、鼻音与边音'],
  ['入门','发音与听写','补齐其余音变、分写、听辨与输入'],
  ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
  ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
@@ -42,7 +42,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,course.length,'什么时候读紧，怎样写回去？']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,course.length,'鼻音和舌侧音怎样相接？']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -183,14 +183,21 @@ cards['국밥']=['陶碗里盛着汤和一勺米饭，热气向上飘起','<path
 cards['신다']=['脚正往一只鞋里伸，箭头指向鞋口','<path d="M16 33q2 8 24 7l10-9 16 11 26 7q8 1 7 10H13Z" fill="#98bedc"/><path d="M13 58h86v6H13Z" fill="#fffcf2"/><path d="M18 6h17v10l15 4q6 2 4 9H19Z" fill="#f8ce96"/><path d="M69 9v22m-6-7 6 7 6-7M58 37l-6 6m14-2-6 6"/>']
 cards['결심']=['摊开的读书计划旁边，第一天空格打上勾','<rect x="16" y="10" width="80" height="53" rx="5" fill="#fff4df"/><path d="M16 23h80M34 5v11M77 5v11"/><rect x="25" y="32" width="15" height="15" rx="2" fill="#ffcd7f"/><path d="m29 38 5 5 12-15M55 33h29M55 41h21M25 55h59"/>']
 cards['갈 곳']=['地图上从起点弯向尚未抵达的地点标记','<path d="M9 19 38 9l32 10L103 8v45L70 63 38 53 9 64Z" fill="#f3e6c5"/><path d="M38 9v44M70 19v44" opacity=".45"/><path d="M22 48q7-25 25-14t33 3" stroke-dasharray="4 6"/><circle cx="22" cy="48" r="5" fill="#94c8e3"/><path d="M82 39Q57 12 82 7q25 5 0 32Z" fill="#f29070"/><circle cx="82" cy="19" r="4" fill="#fff"/>']
+// Each scene is a cue to meaning, not a transcription of a spelling answer.
+cards['국물']=['舀起一勺金黄的汤汁，正滴回盛汤的碗里','<path d="M11 42Q14 65 49 66T90 42" fill="#9ecdea"/><ellipse cx="50" cy="42" rx="39" ry="11" fill="#fdd484"/><path d="M18 39q12 9 19 1M61 46q6-6 17-3M47 31q-6 6 0 9a5 5 0 0 0 4-7l-3-5Z" fill="#eba144"/><path d="m66 16 35-12q7-2 5 4L68 23Q47 34 27 21" fill="#b0c9d4"/><ellipse cx="47" cy="18" rx="21" ry="7" fill="#fdd484"/>']
+cards['종로']=['一座悬钟下方有指向右边的路牌','<path d="M48 64V30h14v34" fill="#b5cacf"/><path d="M10 37h75V32l18 14-18 14v-5H10Z" fill="#90c9ec"/><path d="M36 12Q55 2 74 12l3 14 5 5H28l5-5Z" fill="#f4c977"/><path d="M39 21h32M51 7V4h8v3M26 46h45m-5-5 6 5-6 5M38 64h34"/>']
+cards['독립']=['独立主题的展览牌上，一只小鸟离开巢穴向天空飞去','<rect x="9" y="7" width="94" height="57" rx="6" fill="#ecf6fd"/><path d="M15 44q18 6 36 0-3 15-18 13-14 0-18-13Z" fill="#d7a472"/><path d="M20 40l18 6m-12-7 15 6m6-6-13 6" stroke="#8c552b"/><path d="M46 29q10 5 20-1-9-11-14-11 13-5 24 8 9-8 13 0l6 3-7 2Q66 49 46 29Z" fill="#f2b88d"/><path d="M83 25h1M34 34l5-6m0 5v-5h-6"/>']
+cards['신라']=['玻璃展柜里陈列着一顶树枝形的新罗金冠','<path d="M13 61h86v5H13Z" fill="#a5c9df"/><path d="M17 60V13q0-8 8-8h62q8 0 8 8v47" stroke="#7dabc8"/><path d="M31 46h50v10H31Z" fill="#fac961"/><path d="M36 44V22m-7 6 7 7 7-7m13 15V12M45 19l11 10 11-10M45 30l11 10 11-10m9 14V22m-7 6 7 7 7-7" stroke="#9a6217" stroke-width="4"/><path d="M39 51h2m13 0h4m13 0h2"/>']
+cards['생산량']=['工厂旁有一张柱状图，记下三组产品的产量','<path d="M6 60V12h9v21l15-9v9l15-9v36Z" fill="#c5ddea"/><path d="M16 44h6v8h-6zm14 0h6v8h-6Z" fill="#fff5dd"/><rect x="50" y="8" width="56" height="52" rx="4" fill="#fff2dd"/><path d="M58 51V40h9v11zm16 0V19h9v32zm16 0V30h9v21Z" fill="#f3ad70"/><path d="M55 51h47M6 61h100"/>']
 function studyMap(l,n){
  const diagram=studyMaps[l.lessonId]?.[n]
  if(!diagram)return ''
  const [kind,caption,...rows]=diagram
+ const chain=l.lessonId==='nasalize-double'&&(n===3||n===4)?' data-chain':''
  const body=rows.map(([a,b,c])=>kind==='flow'?
    '<div class="map-line"><span>'+a+'</span><b>'+mark(b)+'</b>'+icon('arrow')+'<b>'+mark(c)+'</b></div>':
    '<div class="map-tag"><b>'+ko(a)+'</b><span>'+b+'</span><em>'+c+'</em></div>').join('')
- return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div>'+body+'</div></figure>'
+ return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div'+chain+'>'+body+'</div></figure>'
 }
 function picture(word){
  const card=cards[word]

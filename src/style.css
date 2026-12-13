@@ -46,3 +46,10 @@ summary{list-style:none;padding:20px 24px;gap:15px;font-weight:700;font-size:18p
  .map-tag{font-size:13px}
  .map-stack .map-tag{gap:6px}
 }
+
+/* The second row picks up the result of the first; both stay readable. */
+@keyframes pass-on{0%,100%{transform:translateX(0)}40%{transform:translateX(3px);color:#9a4f12}}
+@media(prefers-reduced-motion:no-preference){
+ [data-chain] .map-line .icon{animation:pass-on .65s ease-in-out .2s}
+ [data-chain] .map-line+.map-line .icon{animation-delay:1s}
+}

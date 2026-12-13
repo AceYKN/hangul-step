@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill',
  'ㅄ':'double-coda-left-1','ㄵ':'double-coda-left-1','ㄳ':'double-coda-left-1',
  'ㄼ':'double-coda-left-2','ㄽ':'double-coda-left-2','ㄾ':'double-coda-left-2',
@@ -37,7 +37,11 @@ const contexts={
  'double-coda-summary':['닭 앞','닭 앞에','앞에','값없다','가법따'],
  'tensify-stops':['국밥','국빱','학교','학꾜','식당','식땅','학생','학쌩','옷 가게','옫까게','값지다','갑찌다','국물','책상','책쌍','국수','국쑤','접시','접씨','약속','약쏙','택배','택빼','식사','식싸'],
  'tensify-stem-nm':['젊고','굶기다','넓게','앉고','넓고','핥고','여덟도'],
- 'tensify-adnominal-clinic':['먹다','먹따','먹을','먹을게요','먹을수록']
+ 'tensify-adnominal-clinic':['먹다','먹따','먹을','먹을게요','먹을수록'],
+ 'nasalize-basic':['국물','먹는','닫는','꽃만','꽃이','밥물','없는','작년','한국말','학년','앞문','옛날','국밥','잡는','꽃망울','꼰망울','국빱'],
+ 'nasalize-double':['독립','협력','백로','법률','국립','합리','막론','섭리','격려','속력','독닙','협녁'],
+ 'liquidize-lr':['싫네','놀이','물놀이'],
+ 'liquidize-exceptions':['동원령']
 }
 const cues={
  'letter-name-link':'디그시 지으시 치으시 키으기 티으시 피으비 히으시 디그슬 디그세 키으글 피으블 키으게 피으베 어키 어기',
@@ -94,6 +98,32 @@ const tensifyTokens={
  ]
 }
 for(const [id,pair] of Object.entries(tensifyTokens))tensifyTokens[id]=pair.map(row=>new Set(row.split('|')))
+
+// Unit 27: orthographic chunks and sound cues are deliberately distinct.
+// A correct cue is not a licence to put that spelling in a word or an answer.
+const contactTokens={
+ 'nasalize-basic':[
+  '국물|국|물|먹는|먹|는|닫는|닫|꽃만|꽃|만|이|꽃이|밥물|없는|없|비음화|우유|니다|우유예요|감기|작년|년|몸|한국말|학년|앞문|옛날|국밥|잡는|꽃망울',
+  '궁물|ㅇ|ㅁ|멍는|ㄱ|단는|ㄷ|꼰만|꼬치|밤물|ㅂ|엄ː는|ㄴ|ㄹ|니다|감ː기|장년|항년|한궁말|암문|인몸|옌ː날|꼰망울|잠는|국빱|국'
+ ],
+ 'nasalize-r':[
+  '종로|종|로|심리|정류장|대통령|통|령|담력|얼마|열매|강릉|항로|음력|장례|종류|침략',
+  '종노|ㄴ|심니|뉴|정뉴장|대ː통녕|담ː녁|얼마|열매|강능|항노|음녁|종ː뉴|장ː녜|침ː냑'
+ ],
+ 'nasalize-double':[
+  '독립|협력|력|백로|법률|음료수|국립|합리|막론|섭리|격려|속력',
+  '동닙|ㅇ|ㄴ|독닙|협녁|혐녁|뱅노|범뉼|ㅁ|음ː뇨수|궁닙|송녁|경녀|함니|섬니|망논'
+ ],
+ 'liquidize-lr':[
+  '신라|연락|편리|천리|설날|칼날|실내|유음화|일 년|일|년|싫네|놀이|달|별|님|나라|물놀이|원리|달님|분리|진리|별나라|심리',
+  '실라|열락|ㄹ|펼리|철리|설ː랄|칼랄|실래|일련|실레|노리|물로리|월리|불리|질리|달림|별라라|심니'
+ ],
+ 'liquidize-exceptions':[
+  '생산량|생산|량|산|연락|의견란|의견|란|원|이|료|결단력|결단|력|횡단로|횡단|로|상견례|상견|례|령|론|류|동원령|이원론|구근류|정신력|생산력|판단력|종로',
+  '생산냥|ㄴ|열락|의ː견|ㅏ|이붠|이붠뇨|결딴|결딴녁|횡단노|상견녜|동ː원녕|이ː원논|구근뉴|정신녁|생산녁|판단녁'
+ ]
+}
+for(const [id,pair] of Object.entries(contactTokens))contactTokens[id]=pair.map(row=>new Set(row.split('|')))
 
 function validate(book,notes){
  assert.equal(notes.length,book.length,'One guide for every lesson')
@@ -190,8 +220,8 @@ function validate(book,notes){
      valid(!example.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
-   if(tensifyTokens[g.id]){
-    const [written,cues]=tensifyTokens[g.id]
+   if(tensifyTokens[g.id]||contactTokens[g.id]){
+    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]
     const bare=s.replace(/\[([^\]]*)\]/gu,(_,cue)=>{
      valid(cues.has(cue),'untaught reading '+cue)
      return '/'
@@ -233,7 +263,7 @@ function validate(book,notes){
     }
    }
   }
-  if(tensifyTokens[g.id]){
+  if(tensifyTokens[g.id]||contactTokens[g.id]){
    // Only exclude hidden answer slots, never a prompt/hint of equal value.
    const {write,revisit,...shown}=l
    const tasks=[write,...revisit,...g.variants]
@@ -328,7 +358,7 @@ assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
 assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
 assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
- if(i<76||i>=92)continue
+ if(i<76||i>=97)continue
  const g=guides[i]
  const coverage=[l.word,g.listen,...l.steps.map(([word])=>word),...g.glossary.map(([word])=>word)]
  const tasks=[l.write,...l.revisit,...g.variants]
@@ -524,6 +554,27 @@ for(const [i,deps] of [[88,[83,86]],[89,[79,85,86,89]],[90,[30,89]],[91,[90,91]]
  assert.equal(g.variants.length,2)
  assert.ok(l.steps.length>=10)
  for(const [,answer] of [l.write,...l.revisit,...g.variants]){
+  assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
+ }
+}
+// Missing case boundaries, exchanged direction, stale tense rules, wrong
+// place of articulation, spaced compounds and unmarked cue regressions.
+for(const [i,value] of [[91,'먹는'],[92,'[굼물]'],[92,'[꼼만]'],[92,'[업는]'],[92,'[강ː기]'],
+ [92,'궁물'],[92,'학 년'],[92,'심리'],[93,'심니'],[93,'[종로]'],[93,'[심리]'],[93,'협력'],
+ [94,'독닙'],[94,'동닙'],[94,'[협력]'],[94,'[응뇨수]'],[94,'신라'],[95,'[신나]'],
+ [95,'[연낙]'],[95,'일년'],[95,'달 님'],[95,'생산량'],[96,'[생살량]'],[96,'[결단녁]'],
+ [96,'결딴녁'],[96,'[상결례]'],[96,'구근 류'],[96,'서울역']]){
+ assert.throws(()=>validate(course,withHint(value,i)),/untaught|unmarked/)
+}
+for(const [i,deps,back,count] of [[92,[51,52,54,56,59,62,78,82,83,89,92],[7,5,10],13],
+ [93,[10,11,29,42,93],[2,7,8],9],[94,[93,94],[3,7,5],9],
+ [95,[30,87,94,95],[2,6,8],10],[96,[42,91,95,96],[3,5,9],10]]){
+ const l=course[i],g=guides[i],tasks=[l.write,...l.revisit,...g.variants]
+ assert.deepEqual([...g.requires],deps)
+ assert.deepEqual([...g.back],back)
+ assert.equal(g.variants.length,2)
+ assert.ok(l.steps.length>=count)
+ for(const [,answer] of tasks){
   assert.throws(()=>validate(course,withHint(answer,i)),/repeated or exposed answer/)
  }
 }
