@@ -20,7 +20,7 @@ import {compileSite} from '../lib/site-build.mjs'
 const {scripts,html,packets}=compileSite()
 assert.equal(read('index.html'),html,'Rebuild index.html')
 for(const [name,text] of Object.entries(packets))assert.equal(read('stages/'+name),text,'Rebuild '+name)
-const fullSources=['course','guide','engine','retrieval','v2-ui','spiral-pilot','spiral-app','blind','ime','stage-zero','app'].map(x=>read('src/'+x+'.js')).join('\n')
+const fullSources=['course','guide','engine','retrieval','v2-ui','spiral-pilot','spiral-ext','ref-clinics','spiral-app','blind','ime','stage-zero','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(fullSources.slice(0,fullSources.indexOf('const $='))+`

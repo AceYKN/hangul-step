@@ -1,31 +1,40 @@
-// Automated contract & asset verification for Spiral Foundation Pilot (S01-S20).
+// Automated contract & asset verification for Full Spiral Stage 0 (S01-S48)
+// AND all 18 On-Demand Phonology & Orthography Reference Clinics (R01-R18).
 import assert from 'node:assert/strict'
 import {readFileSync,statSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {validateV2Lesson,validateV2Unit} from './lib/v2-lesson-contract.mjs'
+import {validateV2Unit} from './lib/v2-lesson-contract.mjs'
 
-const spiral=JSON.parse(JSON.stringify(runInNewContext(readFileSync('src/spiral-pilot.js','utf8')+'\n;globalThis.HangulSpiralPilot')))
+const vmCtx={}
+runInNewContext(readFileSync('src/spiral-pilot.js','utf8'),vmCtx)
+runInNewContext(readFileSync('src/spiral-ext.js','utf8'),vmCtx)
+runInNewContext(readFileSync('src/ref-clinics.js','utf8'),vmCtx)
+
+const spiral=JSON.parse(JSON.stringify(vmCtx.HangulSpiralPilot))
+const clinics=JSON.parse(JSON.stringify(vmCtx.HangulRefClinics))
 const {SPIRAL_UNITS,SPIRAL_LESSONS}=spiral
+const {REF_GROUPS,REF_CLINICS}=clinics
 
-// 1. Exact count, unit ranges, and 1-to-1 parity with spec/00-phonology-orthography.md & spec/foundation-plan.md
-assert.equal(SPIRAL_UNITS.length,5,'Expected 5 units for S01-S20')
-assert.equal(SPIRAL_LESSONS.length,20,'Expected 20 lessons for S01-S20')
+// 1. Exact count, unit ranges, and 1-to-1 parity with spec/00-phonology-orthography.md
+assert.equal(SPIRAL_UNITS.length,12,'Expected 12 units for S01-S48')
+assert.equal(SPIRAL_LESSONS.length,48,'Expected 48 lessons for S01-S48')
+assert.equal(REF_GROUPS.length,6,'Expected 6 clinic groups for R01-R18')
+assert.equal(REF_CLINICS.length,18,'Expected 18 reference clinics for R01-R18')
 
 const spec00=readFileSync('spec/00-phonology-orthography.md','utf8')
-const expectedIds=[]
+const expectedS=[],expectedR=[]
 for(const line of spec00.split(/\r?\n/)){
- const m=line.match(/^\|\s*(S\d{2})\s*\|\s*`([a-z0-9-]+)`\s*\|/)
- if(m&&expectedIds.length<20)expectedIds.push([m[1],m[2]])
+ const ms=line.match(/^\|\s*(S\d{2})\s*\|\s*`([a-z0-9-]+)`\s*\|/)
+ if(ms)expectedS.push([ms[1],ms[2]])
+ const mr=line.match(/\|\s*(R\d{2})\s*\|\s*`([a-z0-9-]+)`\s*\|/)
+ if(mr)expectedR.push([mr[1],mr[2]])
 }
-assert.equal(expectedIds.length,20)
-assert.deepEqual(
- SPIRAL_LESSONS.map(l=>[l.code,l.lessonId]),
- expectedIds,
- 'Spiral pilot codes/lessonIds must match spec/00-phonology-orthography.md S01-S20 exactly'
-)
+assert.equal(expectedS.length,48)
+assert.equal(expectedR.length,18)
+assert.deepEqual(SPIRAL_LESSONS.map(l=>[l.code,l.lessonId]),expectedS,'S01-S48 parity with spec/00')
+assert.deepEqual(REF_CLINICS.map(c=>[c.code,c.lessonId]),expectedR,'R01-R18 parity with spec/00')
 
-// 2. Validate every lesson and every unit against v2.1 Lesson Contract (Layer 1 caps,
-//    4-tier anti-leak, mute-proof audio gates, lexicon caps, Nation Four Strands!)
+// 2. Validate every Spiral lesson and every unit against v2.1 Lesson Contract
 const stats=[]
 for(const u of SPIRAL_UNITS){
  const slice=SPIRAL_LESSONS.slice(u.range[0],u.range[1])
@@ -34,23 +43,28 @@ for(const u of SPIRAL_UNITS){
  stats.push({unit:u.code,maxLayer1:Math.max(...unitCheck.stats.map(s=>s.layer1Zh))})
 }
 
-// 3. Explicit pedagogical regression checks from review report:
-//    - S11/S12 greetings are chunkOnly (NO spelling exercises on untaught letters!)
-//    - S08 recalls real word 요요 (NOT 요유!), S18 recalls real word 왕 (NOT 뫙!)
-for(const id of ['s11-greet-annyeong','s12-greet-thanks']){
+// 3. Validate all 18 reference clinics structure & concise summary (<300 zh chars)
+for(const c of REF_CLINICS){
+ const zh=(c.summary.match(/[\u4e00-\u9fff]/g)||[]).length
+ assert(zh>20&&zh<=260,`${c.code}: clinic summary length ${zh} out of bounds`)
+ assert(Array.isArray(c.examples)&&c.examples.length>=2,`${c.code}: needs >=2 examples`)
+ assert(c.check&&Array.isArray(c.check.options)&&c.check.options.length>=2,`${c.code}: needs diagnostic check`)
+}
+
+// 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
+for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
  assert.equal(l.chunkOnly,true,id+' must be chunkOnly')
  assert.ok(!l.exercises.some(e=>e.kind==='spell'),id+' must NOT force spelling of untaught letters')
 }
 const s08=SPIRAL_LESSONS.find(x=>x.lessonId==='s08-glide-yo')
-assert.ok(s08.exercises.some(e=>e.tier==='recall'&&e.answer==='요요'),'S08 must recall 요요')
-assert.ok(!JSON.stringify(s08).includes('요유'),'S08 must not contain 요유')
-
+assert.ok(s08.exercises.some(e=>e.tier==='recall'&&e.answer==='요요'))
+assert.ok(!JSON.stringify(s08).includes('요유'))
 const s18=SPIRAL_LESSONS.find(x=>x.lessonId==='s18-copula-closed')
-assert.ok(s18.exercises.some(e=>e.tier==='recall'&&e.answer==='왕'),'S18 must recall 왕')
-assert.ok(!JSON.stringify(s18).includes('뫙'),'S18 must not contain 뫙')
+assert.ok(s18.exercises.some(e=>e.tier==='recall'&&e.answer==='왕'))
+assert.ok(!JSON.stringify(s18).includes('뫙'))
 
-// 4. Verify 100% of audio references exist on disk as >1KB MP3s (using exact clipPath logic)
+// 5. Verify 100% of audio references across S01-S48 AND R01-R18 exist on disk as >1KB MP3s
 const appSrc=readFileSync('src/app.js','utf8')
 const {clipPath}=runInNewContext(
  appSrc.slice(appSrc.indexOf('const speechClips='),appSrc.indexOf('let currentClip='))+
@@ -70,10 +84,18 @@ for(const l of SPIRAL_LESSONS){
   if(ex.kind==='spell'&&(ex.tier==='recall'||ex.tier==='guided'))audioTexts.add(ex.audioWord||ex.answer)
  }
 }
+for(const c of REF_CLINICS){
+ audioTexts.add(c.word)
+ for(const ex of c.examples)audioTexts.add(ex.word)
+}
+const missingAudio=[]
 for(const text of audioTexts){
  const p=clipPath(text).split('?')[0]
- assert(statSync(p).size>1024,'Missing or tiny Spiral audio for: '+text+' ('+p+')')
+ try{
+  if(statSync(p).size<=1024)missingAudio.push(text)
+ }catch{missingAudio.push(text)}
 }
+assert.deepEqual(missingAudio,[],'Missing audio files: '+missingAudio.join(', '))
 
 const maxL1=Math.max(...stats.map(s=>s.maxLayer1))
-console.log(`OK · Spiral Pilot S01–S20: 5 units, 20 lessons (max Layer 1 = ${maxL1} zh chars <= 350), all Four Strands, 4-tier anti-leak, zero nonsense words, ${audioTexts.size} verified MP3s`)
+console.log(`OK · Full Stage 0 Spiral (S01–S48, 12 units, max Layer 1 = ${maxL1} zh chars <= 350) + 18 Reference Clinics (R01–R18), all Four Strands, 4-tier anti-leak, ${audioTexts.size} verified MP3s`)

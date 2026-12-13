@@ -1,0 +1,732 @@
+// Spiral Foundation Main Track Extension (Units S06-S12, S21-S48)
+// Extends HangulSpiralPilot cleanly while preserving every S01-S20 unit/lesson.
+;(function(root){
+ const EXT_UNITS=[
+  {id:'u-s06',code:'单元 S06',title:'高频声母与开口自我介绍：帽子、茶、我是……',range:[20,24]},
+  {id:'u-s07',code:'单元 S07',title:'补齐 40 字母与常用动作：咖啡、草莓、谁在看什么',range:[24,28]},
+  {id:'u-s08',code:'单元 S08',title:'7 类收音与三大实用音变：连读、腭化、紧音与鼻音',range:[28,32]},
+  {id:'u-s09',code:'单元 S09',title:'咖啡店与餐厅点单实战：请给我、礼貌改口与读菜单',range:[32,36]},
+  {id:'u-s10',code:'单元 S10',title:'核心两套数词与询价买单：几杯、多少钱',range:[36,40]},
+  {id:'u-s11',code:'单元 S11',title:'时间、营业牌与日常安排：几点几分、去咖啡店',range:[40,44]},
+  {id:'u-s12',code:'单元 S12',title:'韩语键盘快桥与阶段 0 四维结业验收',range:[44,48]}
+ ]
+
+ const EXT_LESSONS=[
+  // =========================================================================
+  // UNIT S06 (S21 - S24)
+  // =========================================================================
+  {
+   code:'S21',unit:5,stage:0,lessonId:'s21-onset-js',edition:1,
+   title:'摩擦与塞擦声母：帽子、裤子、雨伞',word:'모자',meaning:'帽子',add:'ㅈㅅ',
+   goal:'分清先挡再擦的 ㅈ 与直接擦气的 ㅅ，听辨并拼出「모자」「바지」「우산」。',
+   coreSteps:[
+    {word:'모자',title:'先挡再擦的 ㅈ：帽子与裤子',body:'「모자」是“帽子”，「바지」是“裤子”。ㅈ 先用舌面前部轻轻挡住气流再放开擦出。',gloss:'帽子'},
+    {word:'우산',title:'直接留缝擦气的 ㅅ：雨伞',body:'「우산」是“雨伞”。ㅅ 像人字形，不用先挡气，直接留一条窄缝让气轻轻擦过去。',gloss:'雨伞'},
+    {word:'사',title:'对比听：자 vs 사、지 vs 시',body:'点下方按钮对比：ㅈ 起音略稳实，ㅅ 一开始就是柔和擦气；遇到 ㅣ 时 ㅅ 听起来更轻软（시）。',gloss:'声母对比',contrastPairs:[['자','先挡再擦 · ㅈ'],['사','直接擦气 · ㅅ'],['지','ㅈ + ㅣ'],['시','ㅅ + ㅣ']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 시 听起来像汉语“西”？',body:'ㅅ 后面紧接高前元音 ㅣ 时，舌面自然抬高靠前，听起来就像柔和的 x/sh，但拼写依然是 ㅅ + ㅣ。'}],
+    traps:[{id:'s21-js',title:'别把 ㅈ 和 ㅅ 混淆',body:'ㅈ 顶上有一横（先挡住再擦），ㅅ 没有顶横（直接擦气）。',counterExample:'모사（错）→ 모자（对）'}],
+    reference:[{kind:'faq',title:'바지 里 ㅈ 听着像轻浊音正常吗？',body:'完全正常！松音 ㅈ 夹在元音之间自然柔和化。'}],
+    jaNote:'ㅅ 接 ㅣ 近似日语「し」，接其他元音近似「さ行」。'
+   },
+   vocabNew:[
+    {word:'모자',meaning:'帽子',role:'productive'},
+    {word:'바지',meaning:'裤子',role:'productive'},
+    {word:'우산',meaning:'雨伞',role:'productive'}
+   ],
+   exercises:[
+    {id:'s21-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'사',meaning:'音节 sa',audioSource:'tts',prompt:'盲听分辨：刚才听到的是直接擦气的 ㅅ 还是先挡再擦的 ㅈ？',options:[{label:'자',why:'자 有先挡气再擦出的动作。'},{label:'사',why:'正确！사 直接留缝擦气。'}],correctIndex:1,trapId:'s21-js'},
+    {id:'s21-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「모자」，按两格跟拼一遍“帽子”。',answer:'모자',modelWord:'모자',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
+    {id:'s21-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“雨伞”。',answer:'우산',hints:['第 1 格 우，第 2 格 ㅅ + ㅏ + 收音 ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s21-js'},
+    {id:'s21-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看词义先开口说“帽子”和“雨伞”，再核对「우산」。',cue:'中文意思：雨伞',modelText:'우산',meaning:'雨伞'}
+   ]
+  },
+  {
+   code:'S22',unit:5,stage:0,lessonId:'s22-onset-chh',edition:1,
+   title:'送气 ㅊ 与喉音 ㅎ：茶、大麦茶、红茶',word:'차',meaning:'茶',add:'ㅊㅎ',
+   goal:'认识明显送气的 ㅊ 与喉部轻呼的 ㅎ，听辨对比并拼出「차」「홍차」。',
+   coreSteps:[
+    {word:'차',title:'ㅈ 上加一笔强送气：ㅊ（茶）',body:'「차」意思是“茶”（也是“车”）。ㅊ 就是 ㅈ 顶上多加一笔，放开时明显吹出一口气。',gloss:'茶'},
+    {word:'홍차',title:'圆顶戴帽的喉音 ㅎ：红茶',body:'「홍차」是“红茶”，「보리차」是“大麦茶”。ㅎ 从喉部轻轻呼气（像英文 h），底下带鼻音 ㅇ 收尾读 홍。',gloss:'红茶'},
+    {word:'차',title:'对比听：자 vs 차、오 vs 호',body:'点下方逐个听：感受 ㅈ（轻）与 ㅊ（明显送气），以及无声 ㅇ 与呼气 ㅎ 的差别。',gloss:'送气对比',contrastPairs:[['자','松音 · ㅈ'],['차','送气 · ㅊ'],['오','无声起 · ㅇ'],['호','喉部呼气 · ㅎ']]}
+   ],
+   layers:{
+    deepDive:[{title:'怎么检验 ㅊ 送气够不够？',body:'把手掌放到嘴前 5 厘米处，发 차 时手心能明显感觉到一股热风；发 자 时气流非常轻。'}],
+    traps:[{id:'s22-ch',title:'不要把 ㅊ 漏掉顶部短笔写成 ㅈ',body:'茶是强送气的 차，不是 자。',counterExample:'홍자（错）→ 홍차（对）'}],
+    reference:[{kind:'faq',title:'ㅎ 在词中间为什么听着很轻？',body:'韩语 ㅎ 夹在两个元音之间时常会大幅弱化甚至听不见，属于自然语流现象。'}],
+    jaNote:'ㅎ 接近日语「は行」呼气感。'
+   },
+   vocabNew:[
+    {word:'차',meaning:'茶',role:'productive'},
+    {word:'홍차',meaning:'红茶',role:'productive'},
+    {word:'보리차',meaning:'大麦茶',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s22-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'차',meaning:'茶',audioSource:'tts',prompt:'盲听辨音：有没有明显吹出一口气？选出听到的音节。',options:[{label:'자',why:'자 是不送气的松音。'},{label:'차',why:'正确！차 明显送气。'}],correctIndex:1,trapId:'s22-ch'},
+    {id:'s22-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“红茶”。',answer:'홍차',hints:['第 1 格 ㅎ + ㅗ + 鼻音收音 ㅇ','第 2 格 送气 ㅊ + ㅏ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s22-ch'},
+    {id:'s22-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“红茶”，再听示范核对 ㅎ 呼气和 ㅊ 送气。',cue:'中文意思：红茶',modelText:'홍차',meaning:'红茶'}
+   ]
+  },
+  {
+   code:'S23',unit:5,stage:0,lessonId:'s23-self-intro-name',edition:1,
+   title:'开口自我介绍：저는 ~이에요/예요',word:'저는 미나예요.',meaning:'我是美娜。',add:'',
+   goal:'用谦称「저는」搭配判断句尾，听懂并说出、写出自己的韩语姓名自我介绍！',
+   coreSteps:[
+    {word:'저는 미나예요.',title:'礼貌介绍自己：저는 + 名字',body:'初次见面介绍自己，把熟人的 나 换成谦称「저」（我），贴上话题标记「는」变成「저는」。「저는 미나예요.」就是“我是美娜。”',gloss:'我是美娜。'},
+    {word:'저는 왕민이에요.',title:'名字有收音时换 이에요',body:'如果名字最后一格有收音（如 왕민 的 민 有收音 ㄴ），句尾就用「이에요」：「저는 왕민이에요.」。',gloss:'我是王敏。'},
+    {word:'저는 학생이에요.',title:'同样能介绍身份',body:'把名字换成身份词「학생」（学生），就是「저는 학생이에요.」（我是学生）。',gloss:'我是学生。'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 저 后面要加 는？',body:'는 是话题标记，意思是“至于我嘛……”。自我介绍时先亮出“저는”，后面再报名字或身份，是韩语最自然的起手式。'}],
+    traps:[{id:'s23-jeo',title:'初次见面别用 나는，要用 저는',body:'나 只对好友/晚辈用；礼貌介绍自己一律说「저는」，且看名字末格有无收音选 예요/이에요。',counterExample:'저는 왕민예요.（错）→ 저는 왕민이에요.（对）'}],
+    reference:[{kind:'faq',title:'怎么把自己的中文名字变成韩语？',body:'后续第 1 级第 121 课会专门讲中韩姓名音译与称呼礼仪；现在先用虚构名字 미나 / 왕민 练熟句型！'}],
+    jaNote:'「저는 〜이에요/예요」结构完全对应日语「私は〜です」。'
+   },
+   vocabNew:[
+    {word:'저는',meaning:'我（谦称话题）',role:'productive'},
+    {word:'학생',meaning:'学生',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s23-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 미나예요.',meaning:'我是美娜。',audioSource:'tts',prompt:'先听对方自我介绍，选出正确的信息。',options:[{label:'她叫美娜',why:'正确！저는 미나예요. 是“我是美娜”。'},{label:'他叫王敏',why:'王敏是 저는 왕민이에요.。'},{label:'他在道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
+    {id:'s23-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“我是美娜”（不含空格标点，只拼韩文字母）。',answer:'저는미나예요',audioWord:'저는 미나예요.',hints:['开头是 저는','미나 末格无收音，接 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
+    // Transfer: unexposed name '유나' (uses familiar letters only, never shown in lesson!)
+    {id:'s23-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：假设你的名字是「유나」，写出“我是 유나”（只拼韩文字母，不加空格标点）。',answer:'저는유나예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
+    {id:'s23-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'大声用韩语介绍自己（可用 저는 미나예요. 或自己的名字），再核对示范。',cue:'模板：저는 [名字]예요/이에요.',modelText:'저는 미나예요.',meaning:'我是美娜。'}
+   ]
+  },
+  {
+   code:'S24',unit:5,stage:0,lessonId:'s24-self-intro-scene',edition:1,chunkOnly:true,
+   title:'初次见面完整交流：很高兴认识你',word:'만나서 반갑습니다.',meaning:'很高兴认识你。',add:'',
+   goal:'听懂并开口说「만나서 반갑습니다.」，串联问候 + 自我介绍完成第六单元流利度演练！',
+   coreSteps:[
+    {word:'만나서 반갑습니다.',title:'自我介绍后的黄金收尾',body:'报完名字后，韩国人几乎都会微笑补上一句「만나서 반갑습니다.」（见到您很高兴）。本课先整块听懂跟说，暂不考默写！',gloss:'很高兴认识你。'},
+    {word:'안녕하세요.',title:'三句串起完整初次见面',body:'把 S11 和 S23 串起来就是一段真实韩国初次见面：안녕하세요. → 저는 미나예요. → 만나서 반갑습니다.',gloss:'三步自我介绍流'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 반갑습니다 听着像 [반갑씀니다]？',body:'因为 ㅂ 遇 ㅅ 紧音化、ㅂ 遇 ㄴ 鼻音化。单元 S08（S31）学完三大实用音变你就会一眼看穿它！'}],
+    traps:[{id:'s24-scene',title:'别只背单句，把三句连成一口气',body:'打招呼 → 报姓名 → 很高兴认识你，三步连贯说出最显自然大方。'}],
+    reference:[{kind:'faq',title:'日常对同龄新同学也能说 반갑습니다 吗？',body:'完全可以！也可以说更柔和的 반가워요（1 级学 ㅂ 不规则时会详解）。'}],
+    jaNote:'相当于日语初次见面的「はじめまして、どうぞよろしくお願いします」。'
+   },
+   vocabNew:[{word:'만나서 반갑습니다.',meaning:'很高兴认识你。',role:'productive'}],
+   exercises:[
+    {id:'s24-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'만나서 반갑습니다.',meaning:'很高兴认识你。',audioSource:'tts',prompt:'先听音频，判断说话人正在表达什么意思。',options:[{label:'很高兴认识你',why:'正确！만나서 반갑습니다. 是初次见面客套语。'},{label:'对不起',why:'对不起是 죄송합니다.。'},{label:'我是学生',why:'我是学生是 저는 학생이에요.。'}],correctIndex:0},
+    {id:'s24-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 학생이에요.',meaning:'我是学生。',audioSource:'tts',prompt:'第六单元流利度快听：立刻抓取对方透露的身份信息。',options:[{label:'对方是学生',why:'正确！저는 학생이에요. = 我是学生。'},{label:'对方在问这是什么',why:'问名称是 이거 뭐예요?。'},{label:'对方在买红茶',why:'红茶是 홍차。'}],correctIndex:0},
+    {id:'s24-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'完整演练初次见面三连句：打招呼 → 报名字 → 说“很高兴认识你”，再听示范核对。',cue:'안녕하세요. → 저는 … → 만나서 반갑습니다.',modelText:'만나서 반갑습니다.',meaning:'很高兴认识你。'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S07 (S25 - S28)
+  // =========================================================================
+  {
+   code:'S25',unit:6,stage:0,lessonId:'s25-aspirated-kpt',edition:1,
+   title:'送气声母与菜单饮品：咖啡、可可、吐司',word:'커피',meaning:'咖啡',add:'ㅋㅍㅌ',
+   goal:'掌握送气声母 ㅋ / ㅍ / ㅌ，听辨松音与送气音，拼出咖啡店高频词「커피」「토스트」。',
+   coreSteps:[
+    {word:'커피',title:'咖啡店双送气：ㅋ 与 ㅍ',body:'「커피」（咖啡）里有两个送气字母：ㅋ 是 ㄱ 多加一横（吹气 k），ㅍ 像两横夹两竖（吹气 p）。',gloss:'咖啡'},
+    {word:'토스트',title:'舌尖送气 ㅌ：吐司',body:'「토스트」（吐司）开头和末尾都是 ㅌ——在 ㄷ 中间加一横，放开时明显吹出一口气。',gloss:'吐司'},
+    {word:'코코아',title:'对比听：松音 vs 送气音',body:'点下方感受三组送气：松音轻柔偏低，送气音气流强且音高略扬。',gloss:'可可',contrastPairs:[['고','松音 · ㄱ'],['코','送气 · ㅋ'],['바','松音 · ㅂ'],['파','送气 · ㅍ']]}
+   ],
+   layers:{
+    deepDive:[{title:'韩语造字太讲逻辑了！',body:'ㄱ→ㅋ、ㄷ→ㅌ、ㅂ→ㅍ、ㅈ→ㅊ 全都是“在松音上多加一笔表示强送气”！'}],
+    traps:[{id:'s25-asp',title:'别把 커피 写成 거비',body:'咖啡两格都是强送气音：ㅋ + ㅓ、ㅍ + ㅣ。',counterExample:'거비（错）→ 커피（对）'}],
+    reference:[{kind:'faq',title:'为什么外卖和菜单上这么多送气字母？',body:'英语外来词里的 k / p / t（coffee, toast, cocoa）在韩语里几乎全用送气音 ㅋ / ㅍ / ㅌ 拼写！'}],
+    jaNote:'外来词可类比日语片假名「コーヒー」「トースト」，但注意韩语送气更强。'
+   },
+   vocabNew:[
+    {word:'커피',meaning:'咖啡',role:'productive'},
+    {word:'토스트',meaning:'吐司',role:'productive'},
+    {word:'코코아',meaning:'可可',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s25-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'코',meaning:'音节 ko',audioSource:'tts',prompt:'盲听辨送气：先听清声母气流强弱，再选出你听到的那一格。',options:[{label:'고',why:'고 是轻柔不送气的 ㄱ。'},{label:'코',why:'正确！코 气流明显且音高略扬。'}],correctIndex:1,trapId:'s25-asp'},
+    {id:'s25-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「커피」，跟拼一遍“咖啡”。',answer:'커피',modelWord:'커피',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
+    {id:'s25-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'读菜单记忆：听音独立拼出“咖啡”。',answer:'커피',hints:['两格都是送气音：ㅋ + ㅓ，ㅍ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'},
+    {id:'s25-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“吐司”。',answer:'토스트',hints:['三格依次是 ㅌㅗ · ㅅㅡ · ㅌㅡ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'}
+   ]
+  },
+  {
+   code:'S26',unit:6,stage:0,lessonId:'s26-tense-onsets',edition:1,
+   title:'分清松音、送气与紧音：兔子、草莓、面包、米',word:'토끼',meaning:'兔子',add:'ㄲㄸㅃㅆㅉ',
+   goal:'掌握 5 个双写紧音 ㄲ / ㄸ / ㅃ / ㅆ / ㅉ 的憋气发力感，听辨三阶并拼出「토끼」「빵」。',
+   coreSteps:[
+    {word:'토끼',title:'憋一下再短促弹出：紧音 ㄲ ㄸ',body:'「토끼」（兔子）的 ㄲ 和「딸기」（草莓）的 ㄸ 都是双写紧音：起音先憋紧喉部，不吹大气，短促干脆地弹出元音！',gloss:'兔子'},
+    {word:'빵',title:'双唇与擦气紧音：ㅃ ㅆ ㅉ',body:'「빵」（面包）用 ㅃ，「쌀」（米）用 ㅆ，还有双写的 ㅉ（如 찌개 汤锅，下课学 ㅐ 后再写）。双写只占一个开头位！',gloss:'面包'},
+    {word:'기',title:'三阶最小对立：기 vs 키 vs 끼',body:'点下方逐个对比：松音（轻柔）→ 送气（吹大气）→ 紧音（不吹气但很紧脆）。',gloss:'三阶对比',contrastPairs:[['기','松音 · 轻柔'],['키','送气 · 吹气'],['끼','紧音 · 紧脆']]}
+   ],
+   layers:{
+    deepDive:[{title:'紧音和中文什么音最像？',body:'紧音不送气且发力紧实，接近汉语普通话第一声里的不送气清音 b/d/g（如“爸/答/哥”的声母，但起音瞬间更紧脆）。'}],
+    traps:[{id:'s26-tense',title:'双写紧音是一个整体，不拆两格',body:'写「빵」时开头直接选 ㅃ，不是按两次 ㅂ。',counterExample:'방（房间）vs 빵（面包）'}],
+    reference:[{kind:'faq',title:'为什么 찌개 留到下课再写？',body:'因为 개 里带着复合元音 ㅐ，下课 S27 教完复合元音你就能自己拼出 찌개 了！'}],
+    jaNote:'不要把韩语紧音等同于日语促音「っ」——韩语紧音可以稳稳站在词首！'
+   },
+   vocabNew:[
+    {word:'토끼',meaning:'兔子',role:'productive'},
+    {word:'딸기',meaning:'草莓',role:'productive'},
+    {word:'빵',meaning:'面包',role:'productive'},
+    {word:'쌀',meaning:'大米',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s26-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'끼',meaning:'一餐（紧音）',audioSource:'tts',prompt:'盲听三阶：听出哪一个是起音紧脆、不吹大气的紧音？',options:[{label:'기',why:'기 是轻柔松音。'},{label:'키',why:'키 有明显送气气流。'},{label:'끼',why:'正确！끼 起音紧脆且不送气。'}],correctIndex:2,trapId:'s26-tense'},
+    {id:'s26-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“面包”（一格）。',answer:'빵',hints:['双写紧音 ㅃ + ㅏ + 鼻音收音 ㅇ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
+    {id:'s26-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“兔子”。',answer:'토끼',hints:['第 1 格送气 ㅌ + ㅗ，第 2 格紧音 ㄲ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
+    {id:'s26-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口读出「빵」（面包）和「딸기」（草莓），再听示范检查紧音发力。',cue:'中文意思：面包',modelText:'빵',meaning:'面包'}
+   ]
+  },
+  {
+   code:'S27',unit:6,stage:0,lessonId:'s27-compound-vowels',edition:1,
+   title:'从水果标签补齐复合元音：梨、猕猴桃、猪、椅子',word:'배',meaning:'梨 / 肚子 / 船',add:'ㅐㅟㅞㅚㅒㅙㅢ',
+   goal:'补齐剩余 7 个复合元音（完成全部 40 字母初识！），结合词义拼出「배」「키위」「돼지」「의자」。',
+   coreSteps:[
+    {word:'배',title:'第一组复合元音：ㅐ ㅟ ㅞ ㅚ',body:'「배」（梨）的 ㅐ 现代口语与 ㅔ 几乎同音，靠词义记写法；「키위」（猕猴桃）的 ㅟ 是 ㅜ + ㅣ 合体。',gloss:'梨'},
+    {word:'돼지',title:'第二组复合元音：ㅙ ㅒ ㅢ',body:'「돼지」（猪）用 ㅙ；「의자」（椅子）词首 ㅢ 读 ui（先 ㅡ 快速滑向 ㅣ）。顺带认读 ㅒ（얘기 故事）与助词 의。',gloss:'猪'},
+    {word:'의자',title:'恭喜！40 个韩文字母全部见过啦',body:'对比听一下：现代口语里 ㅚ / ㅙ / ㅞ 听感极近，记住词形就稳了；의 的 4 种完整读法留作专题 R15 随时查。',gloss:'椅子',contrastPairs:[['배','梨 · ㅐ'],['키위','猕猴桃 · ㅟ'],['돼지','猪 · ㅙ'],['의자','椅子 · ㅢ']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 ㅐ/ㅔ、ㅚ/ㅙ/ㅞ 听起来几乎一样？',body:'现代首尔话已经发生元音合流：ㅐ 与 ㅔ 同音，ㅚ/ㅙ/ㅞ 极近。所以不必焦虑耳朵听不出差别，结合具体单词词形记忆最科学！'}],
+    traps:[{id:'s27-ae',title:'别把「돼지」和「배」拼混',body:'梨写作 배（ㅂ + ㅐ），猪第一格写作 돼（ㄷ + ㅙ）。',counterExample:'베（错）→ 배（梨，对）'}],
+    reference:[{kind:'faq',title:'의 什么时候读作 [이] 或 [에]？',body:'辅音后读 [이]（如 희망），作所属助词“……的”常读 [에]；点开按需专题 R15 可一次看清全部 4 种读法。'}],
+    jaNote:'키위、웨이퍼 等外来词也可对照片假名记忆，但拼写严格遵循韩文正字。'
+   },
+   vocabNew:[
+    {word:'배',meaning:'梨',role:'productive'},
+    {word:'키위',meaning:'猕猴桃',role:'productive'},
+    {word:'돼지',meaning:'猪',role:'productive'},
+    {word:'의자',meaning:'椅子',role:'productive'},
+    {word:'얘기',meaning:'故事 / 聊天',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s27-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'의자',meaning:'椅子',audioSource:'licensed-reviewed',prompt:'先听音频，再选出听到的物品。',options:[{label:'猪',why:'猪是 돼지。'},{label:'椅子',why:'正确！의자 是椅子。'},{label:'猕猴桃',why:'猕猴桃是 키위。'}],correctIndex:1},
+    {id:'s27-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“椅子”。',answer:'의자',hints:['第 1 格 ㅇ + ㅢ，第 2 格 ㅈ + ㅏ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s27-ae'},
+    {id:'s27-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“猕猴桃”。',answer:'키위',hints:['第 1 格送气 ㅋ + ㅣ，第 2 格 ㅇ + ㅟ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
+   ]
+  },
+  {
+   code:'S28',unit:6,stage:0,lessonId:'s28-first-verbs',edition:1,
+   title:'谁在看什么：常用动词与主宾语序',word:'나무가 커요.',meaning:'树很大。',add:'',
+   goal:'用「커요」（大）和「봐요」（看）初识韩语“主语 + 宾语 + 动词”语序与 이/가、을/를，并完成第七单元流利度。',
+   coreSteps:[
+    {word:'나무가 커요.',title:'先说谁很大：主语标记 이 / 가',body:'「나무가 커요.」（树很大）里，无收音的 나무 贴「가」，有收音的 빵 贴「이」（빵이 커요.）。「커요」意思是“大”。',gloss:'树很大。'},
+    {word:'토끼가 봐요.',title:'动词永远站句末：봐요（看）',body:'「토끼가 봐요.」（兔子在看）。韩语把动作词放到句子最后；看什么东西时，给被看的对象贴上「을 / 를」。',gloss:'兔子在看。'},
+    {word:'나무를 봐요.',title:'贴上宾语标记：无收音 를 / 有收音 을',body:'「나무를 봐요.」（看树），「빵을 봐요.」（看面包）。分清：有收音贴 이/을，无收音贴 가/를！',gloss:'看树。'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么韩语是“主—宾—动”顺序？',body:'中文说“兔子看树”，韩语说“兔子 + 树 + 看”（토끼가 나무를 봐요.）。助词像彩色名牌，贴在名词身上标明谁是动作发出者、谁是被看的对象。'}],
+    traps:[{id:'s28-obj',title:'别把主语标记 이/가 和宾语标记 을/를 贴反',body:'有收音用 이 / 을（빵이 / 빵을），无收音用 가 / 를（나무가 / 나무를）。',counterExample:'나무을 봐요.（错）→ 나무를 봐요.（对）'}],
+    reference:[{kind:'faq',title:'커요 和 봐요 的原形是什么？',body:'分别是 크다（大，ㅡ 脱落）和 보다（看，元音缩约），第 1 级单元 1.1–1.2 会系统推导全部动词变形！'}],
+    jaNote:'语序和日语「うさぎが木を見ます」完全一致，이/가 近似「が」，을/를 近似「を」。'
+   },
+   vocabNew:[
+    {word:'커요',meaning:'大（礼貌）',role:'productive'},
+    {word:'봐요',meaning:'看（礼貌）',role:'productive'}
+   ],
+   exercises:[
+    {id:'s28-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'想表达“看面包”（빵 有收音），应该选哪一句？',options:[{label:'빵을 봐요.',why:'正确！빵 底部有收音 ㅇ，宾语助词用 을。'},{label:'빵를 봐요.',why:'를 只跟在没有收音的名词后面。'}],correctIndex:0,trapId:'s28-obj'},
+    // Transfer: unexposed '토끼가 커요' or '바지를 봐요' -> use '모자를 봐요' (모자 taught in S21, never shown in S28!)
+    {id:'s28-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用今天学的宾语标记和“看”，写出“看帽子”（只拼韩文字母，不加空格标点）。',answer:'모자를봐요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s28-obj'},
+    {id:'s28-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'토끼가 봐요.',meaning:'兔子在看。',audioSource:'tts',prompt:'第七单元短句快听：听完立刻选出画面意思。',options:[{label:'树很大',why:'树很大是 나무가 커요.。'},{label:'兔子在看',why:'正确！토끼가 봐요.。'},{label:'这是牛奶',why:'是牛奶是 우유예요.。'}],correctIndex:1},
+    {id:'s28-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看词义先开口说出“树很大”，再听示范核对节奏。',cue:'目标句：나무가 커요.',modelText:'나무가 커요.',meaning:'树很大。'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S08 (S29 - S32) — 7 Codas & 3 Essential Sound Changes
+  // =========================================================================
+  {
+   code:'S29',unit:7,stage:0,lessonId:'s29-seven-codas',edition:1,
+   title:'声音只有 7 类，格底怎么写？',word:'밥',meaning:'米饭',add:'',
+   goal:'掌握 7 类词末收音代表音 [ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ]，停顿不送气，独立拼出「국」「밥」「옷」。',
+   coreSteps:[
+    {word:'밥',title:'新收音三大家族：ㄱ / ㅂ / ㄷ',body:'前面学过 4 个响亮收音（ㄴ/ㅁ/ㅇ/ㄹ），今天加上 3 个“挡住就停、绝不送气”的收音：「국」（汤，舌根停）、「밥」（米饭，闭唇停）、「옷」（衣服，舌尖停读 [ㄷ]）。',gloss:'米饭'},
+    {word:'옷',title:'写法多种，停顿音只有 7 个！',body:'格底写 ㅅ/ㅈ/ㅊ/ㅌ/ㅆ（如 옷 衣服、밭 菜地）单独停顿时全都读舌尖塞音 [ㄷ]；写 ㅍ（앞 前面）读 [ㅂ]；写 ㅋ/ㄲ（밖 外面）读 [ㄱ]。',gloss:'衣服'},
+    {word:'국',title:'停顿对比：不送气、不补元音',body:'点下方感受三种塞音收尾：舌根挡住就停（국）、双唇合上就停（밥）、舌尖挡住就停（옷）。',gloss:'汤',contrastPairs:[['국','舌根停 · [ㄱ]'],['밥','闭唇停 · [ㅂ]'],['옷','舌尖停 · [ㄷ]']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么韩语收音听起来很短促？',body:'韩国语词末塞音叫“不破音（미파음）”：口腔挡住气流的一瞬间声音就结束，绝不放开吹气，也绝不补发元音。'}],
+    traps:[{id:'s29-coda',title:'同音词凭意思和图记写法，绝不硬猜',body:'例如 빗（梳子）、빚（债）、빛（光）单读都听作 [빋]，看语境或加元音助词连读（빛이[비치]）就会现出原形！',counterExample:'把衣服写成 옫（错）→ 옷（对）'}],
+    reference:[{kind:'nikl',title:'标准发音法第 8–9 条',body:'收音位置只能发出 ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ 七种代表音；其余双收音与例外收录在专题库 R06–R09。'}],
+    jaNote:'不要把韩语塞音收尾发成日语「ク/プ/ト」带出末尾元音！'
+   },
+   vocabNew:[
+    {word:'국',meaning:'汤',role:'productive'},
+    {word:'밥',meaning:'米饭',role:'productive'},
+    {word:'옷',meaning:'衣服',role:'productive'},
+    {word:'밭',meaning:'菜地',role:'receptive'},
+    {word:'앞',meaning:'前面',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s29-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'밥',meaning:'米饭',audioSource:'tts',prompt:'先听音频，分辨收尾部位，选出对应词义。',options:[{label:'汤',why:'汤是舌根收尾的 국。'},{label:'米饭',why:'正确！밥 是闭唇收尾的米饭。'},{label:'衣服',why:'衣服是舌尖收尾的 옷。'}],correctIndex:1,trapId:'s29-coda'},
+    {id:'s29-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“汤”。',answer:'국',hints:['一格三字母：ㄱ + ㅜ + ㄱ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s29-coda'},
+    {id:'s29-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“衣服”（注意规范写法是 ㅅ 收音）。',answer:'옷',hints:['ㅇ + ㅗ + ㅅ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s29-coda'}
+   ]
+  },
+  {
+   code:'S30',unit:7,stage:0,lessonId:'s30-liaison-palatal',edition:1,
+   title:'接上助词声音怎么变？连读与腭化',word:'같이',meaning:'一起',add:'',
+   goal:'听懂一般连读（옷이 / 밭을）与高频腭化（밭이 / 같이[가치]），养成“声音连过去，写法留原词”的直觉。',
+   coreSteps:[
+    {word:'밭을',title:'一般连读：原形收音顺势移过去',body:'「밭」（菜地）单读停在 [ㄷ]，可一旦接上元音助词「을」，格底的 ㅌ 原封不动滑到下一格，读作 [바틀]！同理 옷이 读 [오시]。',gloss:'菜地（宾语）'},
+    {word:'같이',title:'高频腭化：ㄷ / ㅌ 遇 이 变 [지 / 치]',body:'「같이」（一起）和「밭이」（菜地作主语）里，收音 ㅌ 撞上元音 이，自动变读成顺口的 [가치] 和 [바치]！',gloss:'一起'},
+    {word:'같이',title:'写法永远守住原词',body:'哪怕耳朵听到 [가치] 或 [바틀]，落笔必须把原词 같 / 밭 完整留在第一格，绝不照读音写。',gloss:'正字守原词',contrastPairs:[['밭','单读 [받]'],['밭을','连读 [바틀]'],['같이','腭化 [가치]']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么只有撞上 이 才腭化？',body:'发 이 时舌面抬向硬腭，紧挨着的 ㄷ/ㅌ 顺势向硬腭靠拢，就滑成了 ㅈ/ㅊ。遇到 을（非 이）时保持普通连读 [바틀]。'}],
+    traps:[{id:'s30-pal',title:'绝不要把「같이」写成 가치',body:'가치 是“价值”；表示“一起”永远写作「같이」。',counterExample:'가치 먹어요（错）→ 같이 먹어요（对）'}],
+    reference:[{kind:'nikl',title:'按需深入：专题 R01（隔音）与 R02（腭化反例）',body:'遇实义元音词（如 밭 아래）要走隔音，同语素词（如 잔디）不腭化；需要时可随时查阅专题 R01 / R02。'}],
+    jaNote:'类比汉语连读变调：说话顺嘴变音，书写汉字绝不改字形。'
+   },
+   vocabNew:[{word:'같이',meaning:'一起',role:'productive'}],
+   exercises:[
+    {id:'s30-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'같이',meaning:'一起',audioSource:'tts',prompt:'先听音频（意思是“一起”），选出符合规范正字法的写法。',options:[{label:'같이',why:'正确！ㅌ 遇 이 腭化读 [가치]，写法保留 같 + 이。'},{label:'가치',why:'가치 是按读音误写（词义是“价值”）。'}],correctIndex:0,trapId:'s30-pal'},
+    {id:'s30-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“一起”（记住守住原词 ㅌ 收音）。',answer:'같이',hints:['第 1 格 ㄱ + ㅏ + ㅌ，第 2 格 ㅇ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s30-pal'},
+    {id:'s30-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口读出「같이」（一起）与「밭을」（菜地），再核对示范。',cue:'注意：[가치] 自然腭化',modelText:'같이',meaning:'一起'}
+   ]
+  },
+  {
+   code:'S31',unit:7,stage:0,lessonId:'s31-tensify-nasal',edition:1,
+   title:'为什么 국밥 读紧、감사합니다 读鼻音？',word:'국밥',meaning:'汤饭',add:'',
+   goal:'掌握日常最常遇见的 2 大音变直觉：塞音相撞紧音化（국밥）与塞音遇鼻音鼻音化（국물 / 감사합니다）。',
+   coreSteps:[
+    {word:'국밥',title:'规律一：塞音撞松音 → 自动读紧',body:'「국밥」（汤饭）里，前格收音 ㄱ 撞上后格松音 ㅂ，后格自然绷紧读成 [국빱]！以后常见的 학교[학꾜]、학생[학쌩] 都是同一条规律。',gloss:'汤饭'},
+    {word:'국물',title:'规律二：塞音遇鼻音 → 变成同部位鼻音',body:'「국물」（汤汁）里，收音 ㄱ 撞上鼻音 ㅁ，顺口变成舌后鼻音 ㅇ 读作 [궁물]！',gloss:'汤汁'},
+    {word:'감사합니다.',title:'终于破案：S12 的 감사합니다！',body:'回头听 S12 的「감사합니다.」：합 的闭唇收音 ㅂ 撞上鼻音 니，自然变成闭唇鼻音 ㅁ，所以全韩国人都读 [감사함니다]！',gloss:'谢谢 [감사함니다]',contrastPairs:[['국밥','紧音化 [국빱]'],['국물','鼻音化 [궁물]'],['감사합니다.','鼻音化 [감사함니다]']]}
+   ],
+   layers:{
+    deepDive:[{title:'三大塞音鼻音化的极简口诀',body:'部位完全不变，只是打开鼻腔：舌根 ㄱ→ㅇ（국물[궁물]）、舌尖 ㄷ→ㄴ、双唇 ㅂ→ㅁ（합니다[함니다]）！'}],
+    traps:[{id:'s31-nasal',title:'永远按原词写，绝不照鼻音/紧音改字',body:'听见 [궁물] 必须写「국물」（汤 + 水），听见 [국빱] 必须写「국밥」（汤 + 饭）。',counterExample:'궁물（错）→ 국물（对）'}],
+    reference:[{kind:'nikl',title:'按需深入：专题 R10（紧音化 5 条件）与 R11（双重鼻音化）',body:'更细的条件与反例（如 신다 词干 vs 名词）全部整理在专题库 R10 / R11，遇到时点开即查。'}],
+    jaNote:'口语省力同化现象，类似日语里拨音「ん」随后面声母改变发音部位。'
+   },
+   vocabNew:[
+    {word:'국밥',meaning:'汤饭',role:'productive'},
+    {word:'국물',meaning:'汤汁',role:'productive'}
+   ],
+   exercises:[
+    {id:'s31-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'국물',meaning:'汤汁',audioSource:'tts',prompt:'先听音频（意思是“汤汁”），还原正确的韩文写法。',options:[{label:'국물',why:'正确！국（汤）+ 물（水），ㄱ 遇 ㅁ 鼻音化读 [궁물]。'},{label:'궁물',why:'那是鼻音化后的读音，不是规范正字。'}],correctIndex:0,trapId:'s31-nasal'},
+    {id:'s31-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“汤饭”（记住由 汤 + 饭 组成，不写双写 ㅃ）。',answer:'국밥',hints:['第 1 格 국（汤），第 2 格 밥（饭）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s31-nasal'},
+    {id:'s31-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'交替开口念「국밥」（紧音）和「국물」（鼻音），再核对示范。',cue:'对比：[국빱] vs [궁물]',modelText:'국물',meaning:'汤汁'}
+   ]
+  },
+  {
+   code:'S32',unit:7,stage:0,lessonId:'s32-phonology-fluency',edition:1,isFluencyOnly:true,
+   title:'听顺实用短句与词典边界（0 新词流利度）',word:'신다',meaning:'穿（鞋）',add:'',
+   goal:'0 新增主动词，专练收音、连读、腭化、紧音与鼻音化快听，并诚实认清何时需要查词典。',
+   coreSteps:[
+    {word:'신다',title:'本课不加新词，专练耳朵反应',body:'你已经掌握了日常韩语 90% 会碰到的核心音变：一般连读、腭化、塞音紧音化和鼻音化！接下来用熟词直接提速。',gloss:'穿（鞋）'},
+    {word:'신다',title:'诚实边界：看到生词何时查词典？',body:'同一个写法「신고」，作“穿了鞋”读 [신꼬]，作“申报”读 [신고]！依赖语境或词源的特殊读法，看语境或查词典/专题库 R01–R18 即可，绝不必死背。',gloss:'语境与词典边界'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么阶段 0 不强求“见任何生词零误差读出”？',body:'因为韩语里存在必须依赖语义和词性才能定音的词（如 신고）。能读准全部已学规则、同时知道何时查词典，才是真实可靠的语言能力。'}],
+    traps:[{id:'s32-bound',title:'遇到没见过的双收音或例外，随时点专题库 R01–R18',body:'不必在入门期停下背完 11 个复合双收音，等 1–4 级用到具体词汇时随用随查最高效。'}],
+    reference:[{kind:'faq',title:'下一步进入单元 S09 学什么？',body:'从 S33 开始进入超实用的咖啡店点单、两套数词询价与时间日程！'}],
+    jaNote:'如同日语多音汉字须靠语境定音，韩语少数同形词亦以词典与语境为准。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s32-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'국밥',meaning:'汤饭',audioSource:'tts',prompt:'第八单元流利度快听（1/2）：听清音变，立刻选出词义。',options:[{label:'汤饭',why:'正确！국밥 读 [국빱]，意思是汤饭。'},{label:'汤汁',why:'汤汁是 국물[궁물]。'},{label:'一起',why:'一起是 같이[가치]。'}],correctIndex:0},
+    {id:'s32-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'같이',meaning:'一起',audioSource:'tts',prompt:'第八单元流利度快听（2/2）：听完立刻选出词义。',options:[{label:'衣服',why:'衣服是 옷。'},{label:'一起',why:'正确！같이 腭化读 [가치]。'},{label:'米饭',why:'米饭是 밥。'}],correctIndex:1},
+    {id:'s32-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'连读三词「국밥 · 국물 · 같이」，感受紧音、鼻音与腭化，再听示范核对。',cue:'核心三连：국밥 / 국물 / 같이',modelText:'국밥',meaning:'汤饭'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S09 (S33 - S36) — Cafe & Restaurant Ordering
+  // =========================================================================
+  {
+   code:'S33',unit:8,stage:0,lessonId:'s33-order-juseyo',edition:1,
+   title:'柜台点单：请给我……（~ 주세요）',word:'차 주세요.',meaning:'请给我茶。',add:'',
+   goal:'掌握万能点单句「名词 + 주세요.」，分清介绍物品（이에요/예요）与提出请求（주세요），完成单回合柜台点单。',
+   coreSteps:[
+    {word:'주세요',title:'韩国街头最实用的一句：주세요',body:'「주세요」意思是“请给我……”。想点什么，就把东西的名字放前面，空一格接「주세요.」！',gloss:'请给我'},
+    {word:'차 주세요.',title:'单回合点单：只说出自己要的那一句',body:'店员递来水说「물이에요.」（这是水），你只需礼貌回答自己想喝的「차 주세요.」（请给我茶）。注意名词与 주세요 之间空一格。',gloss:'请给我茶。'}
+   ],
+   layers:{
+    deepDive:[{title:'주세요 是怎么来的？',body:'它来自“给”动词 주다 + 礼貌请求词尾 -세요（第 1 级第 176 课会展开所有请求句）。'}],
+    traps:[{id:'s33-space',title:'分清「이에요/예요」（是）和「주세요」（请给我）',body:'点单说「차 주세요.」（空一格），绝不要说成「차예요.」（那是“这是茶”）。',counterExample:'물예요（点单误用）→ 물 주세요.（对）'}],
+    reference:[{kind:'faq',title:'名词后一定要加 을/를 再接 주세요 吗？',body:'日常柜台点单直接说「커피 주세요.」「물 주세요.」最自然地道，口语几乎都省去 을/를！'}],
+    jaNote:'完全对应日语点餐句「〜ください」。'
+   },
+   vocabNew:[{word:'주세요',meaning:'请给我',role:'productive'}],
+   exercises:[
+    {id:'s33-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'차 주세요.',meaning:'请给我茶。',audioSource:'tts',prompt:'听柜台录音，判断说话人是在介绍饮品还是在点单。',options:[{label:'顾客在点茶（请给我茶）',why:'正确！听到 주세요 就是在提出请求。'},{label:'店员在介绍“这是水”',why:'介绍饮品用 이에요/예요（물이에요.）。'}],correctIndex:0,trapId:'s33-space'},
+    {id:'s33-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'单回合演练：你现在想喝茶，写出你的点单句“请给我茶”（只拼韩文字母）。',answer:'차주세요',audioWord:'차 주세요.',hints:['茶是 차，后面接 주세요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
+    // Transfer: unexposed '빵주세요' (빵 taught in S26, never shown in S33 steps/layers!)
+    {id:'s33-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'柜台迁移：换到面包店，请点一份“面包”（只拼韩文字母，不加空格标点）。',answer:'빵주세요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
+    {id:'s33-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'模拟柜台点茶：先开口说「차 주세요.」，再听示范核对语调。',cue:'点单：차 주세요.',modelText:'차 주세요.',meaning:'请给我茶。'}
+   ]
+  },
+  {
+   code:'S34',unit:8,stage:0,lessonId:'s34-order-fix',edition:1,
+   title:'店员听错了怎么礼貌改口？',word:'아니요, 커피 주세요.',meaning:'不是，请给我咖啡。',add:'',
+   goal:'先听懂店员复述的对不对，再决定说「네」确认或用「아니요, ~ 주세요.」礼貌更正。',
+   coreSteps:[
+    {word:'아니요, 커피 주세요.',title:'听清复述再改口',body:'如果店员确认错成「코코아예요?」（是可可吗？），别慌！先温和说「아니요」，再报出真正想点的「커피 주세요.」。',gloss:'不是，请给我咖啡。'},
+    {word:'아니요, 홍차예요.',title:'也可直接纠正饮品名',body:'对方拿错了杯子问你是不是咖啡，也可以答「아니요, 홍차예요.」（不是，是红茶）或「아니요, 홍차 주세요.」。',gloss:'不是，是红茶。'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么先练“听清再改口”？',body:'真实点单里最常卡壳的不是第一句，而是店员反问确认时没听清。养成“抓关键词 → 네 / 아니요”的反应即可轻松过关。'}],
+    traps:[{id:'s34-fix',title:'改口时不要只说一个冷冰冰的 아니요',body:'加上真正要的「커피 주세요.」，店员立刻就能听懂并帮你换。'}],
+    reference:[{kind:'faq',title:'如果店员复述对了怎么答？',body:'笑着答一声「네, 맞아요.」或直接答「네, 감사합니다.」就非常自然！'}],
+    jaNote:'对应日语「いいえ、コーヒーをお願いします」。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s34-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'아니요, 커피 주세요.',meaning:'不是，请给我咖啡。',audioSource:'tts',prompt:'先听顾客的回应，判断顾客真正想要什么。',options:[{label:'顾客改口要咖啡',why:'正确！아니요, 커피 주세요.。'},{label:'顾客同意要可可',why:'同意会说 네。'},{label:'顾客在问价格',why:'这里没有问价。'}],correctIndex:0},
+    {id:'s34-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'你想点红茶，但店员确认问「우유예요?」（是牛奶吗？），怎么回最清楚？',options:[{label:'네, 우유 주세요.',why:'答 네 就变成真的点牛奶啦！'},{label:'아니요, 홍차 주세요.',why:'正确！先礼貌否定，再说出真正要点的红茶。'}],correctIndex:1,trapId:'s34-fix'},
+    {id:'s34-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'模拟改口：店员听成了可可，你礼貌改口要咖啡，再核对示范。',cue:'目标句：아니요, 커피 주세요.',modelText:'아니요, 커피 주세요.',meaning:'不是，请给我咖啡。'}
+   ]
+  },
+  {
+   code:'S35',unit:8,stage:0,lessonId:'s35-cafe-menu',edition:1,
+   title:'读真实咖啡与小吃菜单：冰热与主食',word:'아이스 커피',meaning:'冰咖啡',add:'',
+   goal:'读懂韩国咖啡馆和小吃店高频菜单词（아이스 / 녹차 / 김밥 / 라면 / 여기요!），开口组合点单。',
+   coreSteps:[
+    {word:'아이스 커피',title:'点饮品必看冷热：아이스 / 따뜻한',body:'韩国咖啡馆最常见「아이스」（冰，Ice）和「따뜻한」（热的，整块先认读）。「아이스 커피」就是“冰咖啡”！',gloss:'冰咖啡'},
+    {word:'김밥',title:'韩国街头小吃双王：김밥 与 라면',body:'「김밥」（紫菜包饭，海苔 김 + 饭 밥）、「라면」（拉面）、「녹차」（绿茶）。',gloss:'紫菜包饭'},
+    {word:'여기요!',title:'在餐厅礼貌叫服务员：여기요!',body:'在韩国餐馆不要说“服务员”，挥手礼貌喊一声「여기요!」（这边请！）或「저기요!」（不好意思！）最地道。',gloss:'这边请（叫店员）',contrastPairs:[['아이스 커피','冰咖啡'],['녹차','绿茶'],['김밥','紫菜包饭'],['라면','拉面']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 김밥 听着常读 [김빱]？',body:'复合词中 ㅂ 自动紧音化，同样写法保持 김 + 밥 不变！'}],
+    traps:[{id:'s35-call',title:'叫店员用 여기요! / 저기요!，别直译“服务员”',body:'韩国餐厅喊一声「여기요!」非常礼貌自然。'}],
+    reference:[{kind:'faq',title:'아이스 아메리카노 太长怎么办？',body:'韩国年轻人日常简称为“아아”，菜单上则写全称 아이스 아메리카노 或 아이스 커피。'}],
+    jaNote:'「여기요!」相当于在日料店喊「すみません！」。'
+   },
+   vocabNew:[
+    {word:'아이스',meaning:'冰的',role:'productive'},
+    {word:'녹차',meaning:'绿茶',role:'productive'},
+    {word:'김밥',meaning:'紫菜包饭',role:'productive'},
+    {word:'라면',meaning:'拉面',role:'productive'},
+    {word:'여기요!',meaning:'这边请（叫店员）',role:'productive'},
+    {word:'따뜻한',meaning:'热的',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s35-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'김밥',meaning:'紫菜包饭',audioSource:'tts',prompt:'先听小吃店报菜名，选出对应的食物。',options:[{label:'绿茶',why:'绿茶是 녹차。'},{label:'紫菜包饭',why:'正确！김밥 是紫菜包饭。'},{label:'拉面',why:'拉面是 라면。'}],correctIndex:1},
+    {id:'s35-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看菜单词义，独立拼出“紫菜包饭”。',answer:'김밥',hints:['第 1 格 ㄱ + ㅣ + ㅁ，第 2 格 ㅂ + ㅏ + ㅂ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s35-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“拉面”。',answer:'라면',hints:['第 1 格 ㄹ + ㅏ，第 2 格 ㅁ + ㅕ + ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s35-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看菜单开口点一杯“冰咖啡”并加上 주세요，再听示范核对。',cue:'点单：아이스 커피 주세요.',modelText:'아이스 커피',meaning:'冰咖啡'}
+   ]
+  },
+  {
+   code:'S36',unit:8,stage:0,lessonId:'s36-cafe-fluency',edition:1,isFluencyOnly:true,
+   title:'咖啡店全流程流利度演练（0 新词）',word:'아이스 커피 주세요.',meaning:'请给我冰咖啡。',add:'',
+   goal:'0 新词全流程串演：进店打招呼 → 点单 → 听懂改口 → 接过道谢，让咖啡店点单变成肌肉记忆！',
+   coreSteps:[
+    {word:'아이스 커피 주세요.',title:'把前 9 单元串成一次完整进店体验',body:'① 进门说「안녕하세요.」→ ② 点单「아이스 커피 주세요.」→ ③ 听错改口「아니요, 녹차 주세요.」→ ④ 接过说「감사합니다.」！',gloss:'完整进店四步'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么每 4 课安排一次 0 新词流利度？',body:'根据 Paul Nation 四股理论，停下加新知识、只用熟词提速反应，才能真正从“想半天拼出来”变成“张口就来”。'}],
+    traps:[{id:'s36-flow',title:'不必追求完美语速，先保证每步都自然接上',body:'听不清时放心多听一遍，抓饮品名和 주세요 就能秒反应。'}],
+    reference:[{kind:'faq',title:'下个单元 S10 学什么？',body:'学会点“一杯/两杯”和听懂韩元价格、问“多少钱”，买东西就全打通啦！'}],
+    jaNote:'全流程与在日本咖啡店点单节奏完全一致。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s36-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'아이스 커피 주세요.',meaning:'请给我冰咖啡。',audioSource:'tts',prompt:'第九单元流利度快听（1/2）：听完立刻选出顾客点了什么。',options:[{label:'请给我冰咖啡',why:'正确！아이스 커피 주세요.。'},{label:'请给我绿茶',why:'绿茶是 녹차。'},{label:'这边请',why:'这边请是 여기요!。'}],correctIndex:0},
+    {id:'s36-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'여기요!',meaning:'这边请（叫店员）',audioSource:'tts',prompt:'第九单元流利度快听（2/2）：听完立刻选出使用场景。',options:[{label:'礼貌叫服务员',why:'正确！여기요! 用于呼叫店员。'},{label:'向店员道歉',why:'道歉是 죄송합니다.。'},{label:'介绍自己名字',why:'自我介绍是 저는 …。'}],correctIndex:0},
+    {id:'s36-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'不看提示一口气演完“进店问好 → 点冰咖啡 → 道谢”，再听示范核对点单句。',cue:'안녕하세요. → 아이스 커피 주세요. → 감사합니다.',modelText:'아이스 커피 주세요.',meaning:'请给我冰咖啡。'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S10 (S37 - S40) — Two Number Systems & Prices
+  // =========================================================================
+  {
+   code:'S37',unit:9,stage:0,lessonId:'s37-native-counters',edition:1,
+   title:'数杯数与个数：固有词与量词缩形',word:'한 잔',meaning:'一杯',add:'',
+   goal:'用固有词数词和量词点多份（하나/둘 → 한 잔 / 두 잔），语序「名词 + 数词 + 量词」，暂不强塞全部 1–99。',
+   coreSteps:[
+    {word:'한 잔',title:'数杯子、数个数用固有词：한 잔 / 두 잔',body:'数饮品杯数用「잔」（杯），数普通物品用「개」（个）。1 和 2 本来是「하나 / 둘」，一碰到量词就自动缩成「한 / 두」：「한 잔」（一杯）、「두 잔」（两杯）！',gloss:'一杯'},
+    {word:'두 잔',title:'点单语序：名词 + 数词 ␣ 量词',body:'中文说“两杯咖啡”，韩语把东西放最前面：「커피 두 잔 주세요.」（咖啡 两杯 请给我）。三、四分别缩成 세 / 네（세 개 / 네 개 先认读）。',gloss:'两杯',contrastPairs:[['한 잔','一杯'],['두 잔','两杯'],['한 개','一个'],['두 개','两个']]}
+   ],
+   layers:{
+    deepDive:[{title:'量词前缩形的 5 个词',body:'하나→한、둘→두、셋→세、넷→네、스물(20)→스무。今天先用熟 한/두，第 1 级第 148–149 课会系统补全 1–99 和全部量词！'}],
+    traps:[{id:'s37-order',title:'绝不要说成「하나 잔」，也别照搬中文语序',body:'1 杯永远说「한 잔」，且名词在前：「커피 한 잔 주세요.」。',counterExample:'한 잔 커피（中式错序）→ 커피 한 잔（对）'}],
+    reference:[{kind:'nikl',title:'正字法第 43 条：数词与量词原则空格',body:'「한 잔」「두 개」中间留一个空格。'}],
+    jaNote:'语序与日语「コーヒーを二杯ください」类似，名词放最前。'
+   },
+   vocabNew:[
+    {word:'한 잔',meaning:'一杯',role:'productive'},
+    {word:'두 잔',meaning:'两杯',role:'productive'},
+    {word:'개',meaning:'个（量词）',role:'productive'},
+    {word:'하나',meaning:'一（固有词）',role:'receptive'},
+    {word:'둘',meaning:'二（固有词）',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s37-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'두 잔',meaning:'两杯',audioSource:'tts',prompt:'听订单里的数量，选出正确杯数。',options:[{label:'一杯',why:'一杯是 한 잔。'},{label:'两杯',why:'正确！두 잔 是两杯。'}],correctIndex:1,trapId:'s37-order'},
+    {id:'s37-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“一杯”（只拼韩文字母，不加空格）。',answer:'한잔',audioWord:'한 잔',hints:['하나 缩成 한，杯是 잔'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
+    // Transfer: unexposed '두개' (개 taught, 두 taught, never written together as 두개 without space) -> check no leak: 두 개 IS in contrastPairs! So use '세잔' (Wait 세 is in body, 잔 is in body, '세잔' is NOT in any single field!)
+    {id:'s37-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：3 的缩形是「세」，请拼出“三杯”（只拼韩文字母，不加空格）。',answer:'세잔',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
+    {id:'s37-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'开口点两杯咖啡（커피 두 잔 주세요.），再听「두 잔」核对发音。',cue:'两杯：두 잔',modelText:'두 잔',meaning:'两杯'}
+   ]
+  },
+  {
+   code:'S38',unit:9,stage:0,lessonId:'s38-sino-prices',edition:1,
+   title:'看懂韩元标价牌：汉字词数词与千/万',word:'사천 원',meaning:'四千韩元',add:'',
+   goal:'认识汉字词数词 1–10 概览并熟练运用「이 / 삼 / 사 / 오 + 천 원」听懂常见整千韩元标价。',
+   coreSteps:[
+    {word:'사천 원',title:'标价和金额一律用汉字词数词！',body:'韩语有两套数字：数杯数用固有词（한 잔），报钱（원 韩元）一律用汉字词！「이(2) · 삼(3) · 사(4) · 오(5)」听起来跟中文数字超级像！',gloss:'四千韩元'},
+    {word:'삼천 원',title:'听懂常见咖啡馆整千标价',body:'「천」是千，「만」是万（和中文一样四位一节！）。「삼천 원」是 3,000 韩元，「사천 원」是 4,000 韩元，「오천 원」是 5,000 韩元。',gloss:'三千韩元',contrastPairs:[['이천 원','2,000 韩元'],['삼천 원','3,000 韩元'],['사천 원','4,000 韩元'],['오천 원','5,000 韩元']]}
+   ],
+   layers:{
+    deepDive:[{title:'汉字词 1–10 速查表（先眼熟，1 级全展开）',body:'일(1), 이(2), 삼(3), 사(4), 오(5), 육(6), 칠(7), 팔(8), 구(9), 십(10)；백(百), 천(千), 만(万)。中文母语者 3 分钟就能认全！'}],
+    traps:[{id:'s38-sys',title:'报钱绝不用固有词',body:'4,000 韩元是「사천 원」，不能说成「네천 원」。',counterExample:'두천 원（错）→ 이천 원（对）'}],
+    reference:[{kind:'faq',title:'1,000 韩元怎么说？',body:'直接说「천 원」（不用说 일천 원），和中文“一千”略不同，很轻巧！'}],
+    jaNote:'汉字词数词读音与日语音读「いち・に・さん・し…」同源。'
+   },
+   vocabNew:[
+    {word:'천 원',meaning:'一千韩元',role:'productive'},
+    {word:'삼천 원',meaning:'三千韩元',role:'productive'},
+    {word:'사천 원',meaning:'四千韩元',role:'productive'},
+    {word:'오천 원',meaning:'五千韩元',role:'productive'},
+    {word:'만 원',meaning:'一万韩元',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s38-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'盲听收银台报价：听完选出正确价签。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사(四) + 천(千) + 원。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1,trapId:'s38-sys'},
+    {id:'s38-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“三千韩元”（只拼韩文字母，不加空格）。',answer:'삼천원',audioWord:'삼천 원',hints:['삼(三) + 천(千) + 원(韩元)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s38-sys'},
+    {id:'s38-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看价签「4,000원」先开口报出韩语读法，再听示范核对。',cue:'4,000 韩元：사천 원',modelText:'사천 원',meaning:'四千韩元'}
+   ]
+  },
+  {
+   code:'S39',unit:9,stage:0,lessonId:'s39-ask-price',edition:1,
+   title:'问价钱与核对账单：이거 얼마예요?',word:'이거 얼마예요?',meaning:'这个多少钱？',add:'',
+   goal:'会用「이거 얼마예요?」问价，一秒分清“看右边单位（잔/개 vs 원）决定用哪套数词”。',
+   coreSteps:[
+    {word:'이거 얼마예요?',title:'逛街必背问价句：这个多少钱？',body:'「얼마」意思是“多少”，末格无收音所以接「예요?」。指着商品问「이거 얼마예요?」，全韩国商店通用！',gloss:'这个多少钱？'},
+    {word:'얼마예요?',title:'一招秒分两套数词：先看右边单位！',body:'右边是「잔（杯）/ 개（个）」→ 用固有词（한 잔 / 두 개）；右边是「원（韩元）」→ 用汉字词（삼천 원 / 사천 원）！',gloss:'多少钱？'}
+   ],
+   layers:{
+    deepDive:[{title:'买好几样想问总价怎么说？',body:'前面加一个「다」（全部）：「다 얼마예요?」（一共多少钱？）。'}],
+    traps:[{id:'s39-unit',title:'先看量词再选数词，绝不混搭',body:'点两杯咖啡花六千韩元：「커피 두 잔」用固有词，「육천 원」用汉字词。'}],
+    reference:[{kind:'faq',title:'얼마 里的 ㄹ 怎么读？',body:'舌尖轻贴上牙龈滑向 ㅁ，自然读 [얼마]。'}],
+    jaNote:'对应日语「これはいくらですか？」。'
+   },
+   vocabNew:[{word:'얼마예요?',meaning:'多少钱？',role:'productive'}],
+   exercises:[
+    {id:'s39-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'要表达“买两杯、一共四千韩元”，下面哪一组数词搭配完全正确？',options:[{label:'두 잔 / 사천 원',why:'正确！杯数用固有词 두，钱数用汉字词 사천。'},{label:'이 잔 / 네천 원',why:'两套数词正好用反啦！'}],correctIndex:0,trapId:'s39-unit'},
+    {id:'s39-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“多少钱”（只拼韩文字母，不加问号）。',answer:'얼마예요',audioWord:'얼마예요?',hints:['얼(ㅇㅓㄹ) + 마(ㅁㅏ) + 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s39-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着面包问店员“这个多少钱？”，再听示范核对语调。',cue:'问价：이거 얼마예요?',modelText:'이거 얼마예요?',meaning:'这个多少钱？'}
+   ]
+  },
+  {
+   code:'S40',unit:9,stage:0,lessonId:'s40-counter-fluency',edition:1,isFluencyOnly:true,
+   title:'便利店与面包房结账流利度（0 新词）',word:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。',add:'',
+   goal:'0 新词流利度演练：快速听懂数量与价格、确认账单并礼貌致谢。',
+   coreSteps:[
+    {word:'커피 두 잔 주세요.',title:'一气呵成完成购物结账',body:'本课不加新词，专练耳朵在“杯数（固有词）↔ 金额（汉字词）”之间瞬间切换！',gloss:'请给我两杯咖啡。'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么双数词切换最需要流利度训练？',body:'在真实收银台，店员会在同一句话里报数量和金额；反复用熟词快听，耳朵很快就能自动分流。'}],
+    traps:[{id:'s40-mix',title:'听见 천 원 就切汉字词，听见 잔/개 就切固有词',body:'抓住末尾单位词，就不容易听错数字。'}],
+    reference:[{kind:'faq',title:'零散金额（如 4,500 원、12,800 원）在哪学？',body:'第 1 级单元 1.7（第 146–147 课）会专门展开万位大数、零散金额与电话号码盲听！'}],
+    jaNote:'同理，先抓量词再反应数字。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s40-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。',audioSource:'tts',prompt:'第十单元快听（1/2）：听清商品与数量。',options:[{label:'一杯咖啡',why:'一杯是 한 잔。'},{label:'两杯咖啡',why:'正确！커피 두 잔 주세요.。'},{label:'两杯红茶',why:'红茶是 홍차。'}],correctIndex:1},
+    {id:'s40-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'이거 얼마예요?',meaning:'这个多少钱？',audioSource:'tts',prompt:'第十单元快听（2/2）：顾客正在问什么？',options:[{label:'这是什么',why:'问名称是 이거 뭐예요?。'},{label:'这个多少钱',why:'正确！이거 얼마예요?。'},{label:'在哪里',why:'哪里是 어디。'}],correctIndex:1},
+    {id:'s40-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'开口演练“点两杯咖啡 → 问多少钱 → 道谢”，再听示范核对。',cue:'커피 두 잔 주세요. → 이거 얼마예요? → 감사합니다.',modelText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S11 (S41 - S44) — Time, Opening Hours & Daily Routine
+  // =========================================================================
+  {
+   code:'S41',unit:10,stage:0,lessonId:'s41-clock-time',edition:1,
+   title:'几点几分？钟点混搭初体验',word:'두 시 삼십 분',meaning:'两点三十分',add:'',
+   goal:'掌握韩语钟点黄金规律：几点用固有词（한 시 / 두 시），几分用汉字词（삼십 분 / 반），听懂并说出整点与半点。',
+   coreSteps:[
+    {word:'두 시',title:'几点（시）用固有词：한 시 / 두 시',body:'问“几点了？”说「몇 시예요?」。说“几点”用固有词缩形：「한 시」（一点）、「두 시」（两点）！',gloss:'两点'},
+    {word:'두 시 삼십 분',title:'几分（분）用汉字词：삼십 분 / 반',body:'说“几分”切换成汉字词！「삼십 분」（30 分），也可以直接说更轻松的「반」（半）：「두 시 반」（两点半）。',gloss:'两点三十分',contrastPairs:[['한 시','一点'],['두 시','两点'],['두 시 반','两点半'],['두 시 삼십 분','两点三十分']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么几点和几分要混搭两套数字？',body:'这是韩语极固定的习惯：시（点）配固有词（한~열두 시），분（分）和 초（秒）配汉字词（일~오십구 분）。今天先练熟一点、两点与半点，1 级第 150 课扩展全 12 小时！'}],
+    traps:[{id:'s41-time',title:'绝不说成「이 시」表示两点钟',body:'两点钟永远是固有词「두 시」，30 分是汉字词「삼십 분」。',counterExample:'이 시 삼십 분（错）→ 두 시 삼십 분（对）'}],
+    reference:[{kind:'nikl',title:'正字法第 43 条',body:'「두 시」「삼십 분」数词与单位间原则空格。'}],
+    jaNote:'日语「二時三十分」全用汉数字，韩语则“时用固有词、分用汉字词”，是中/日学习者最需留意的区别！'
+   },
+   vocabNew:[
+    {word:'한 시',meaning:'一点',role:'productive'},
+    {word:'두 시',meaning:'两点',role:'productive'},
+    {word:'반',meaning:'半（半点）',role:'productive'},
+    {word:'몇 시예요?',meaning:'几点了？',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s41-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'두 시 삼십 분',meaning:'两点三十分',audioSource:'tts',prompt:'先听报时音频，选出对应的钟面时间。',options:[{label:'1:00',why:'1 点是 한 시。'},{label:'2:00',why:'2 点整是 두 시。'},{label:'2:30',why:'正确！두 시 삼십 분 = 2 点 30 分。'}],correctIndex:2,trapId:'s41-time'},
+    {id:'s41-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“两点半”（只拼韩文字母，不加空格）。',answer:'두시반',audioWord:'두 시 반',hints:['두(两) + 시(点) + 반(半)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
+    // Transfer: unexposed '한시반' (한, 시, 반 all taught, never written together as 한시반 in S41!)
+    {id:'s41-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法拼出“一点半”（只拼韩文字母，不加空格）。',answer:'한시반',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
+    {id:'s41-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看时间 2:30 先自己用韩语报时，再听示范核对。',cue:'两点半：두 시 반 / 두 시 삼십 분',modelText:'두 시 삼십 분',meaning:'两点三十分'}
+   ]
+  },
+  {
+   code:'S42',unit:10,stage:0,lessonId:'s42-days-open-hours',edition:1,
+   title:'今天、明天与看懂营业时间牌',word:'오늘',meaning:'今天',add:'',
+   goal:'掌握高频时间词「오늘 / 내일 / 오전 / 오후」，并能看懂店铺「부터 ~ 까지」营业时间牌。',
+   coreSteps:[
+    {word:'오늘',title:'今天与明天：오늘 / 내일',body:'「오늘」是今天，「내일」是明天。「오전」是上午，「오후」是下午。合起来「내일 오후 두 시」就是“明天下午两点”！',gloss:'今天'},
+    {word:'오후 두 시',title:'看懂营业牌：부터（从）~ 까지（到）',body:'韩国店门牌常写「오전 9시 ~ 오후 8시」，读作「오전 아홉 시부터 오후 여덟 시까지」（从上午 9 点到晚上 8 点）。今天先学会读懂即可！',gloss:'下午两点',contrastPairs:[['오늘','今天'],['내일','明天'],['오전','上午'],['오후','下午']]}
+   ],
+   layers:{
+    deepDive:[{title:'为什么今天不要求背完周一到周日？',body:'星期一至日（월/화/수/목/금/토/일요일）和完整日期留在第 1 级第 151 课集中系统练，先抓最高频的 오늘/내일/오전/오후 让你立刻能约时间！'}],
+    traps:[{id:'s42-day',title:'以后加时间助词 에 时：오늘 / 내일 后面绝不加 에！',body:'下午两点说「오후 두 시에」，但“今天/明天”直接说 오늘 / 내일，绝不写 오늘에。'}],
+    reference:[{kind:'faq',title:'오전 和 오후 怎么记？',body:'就是汉字词“午前（오전）”和“午后（오후）”，和中文完全一样！'}],
+    jaNote:'「오전 / 오후」与日语「午前 / 午後」同源同义。'
+   },
+   vocabNew:[
+    {word:'오늘',meaning:'今天',role:'productive'},
+    {word:'내일',meaning:'明天',role:'productive'},
+    {word:'오전',meaning:'上午',role:'productive'},
+    {word:'오후',meaning:'下午',role:'productive'}
+   ],
+   exercises:[
+    {id:'s42-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'내일',meaning:'明天',audioSource:'tts',prompt:'先听时间词，选出对应意思。',options:[{label:'今天',why:'今天是 오늘。'},{label:'明天',why:'正确！내일 是明天。'},{label:'上午',why:'上午是 오전。'}],correctIndex:1},
+    {id:'s42-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'一家咖啡店门口写着「오전 10시 ~ 오후 6시」，明天下午两点（오후 두 시）去开门吗？',options:[{label:'开门，正在营业时间内',why:'正确！上午 10 点到下午 6 点之间包含下午 2 点。'},{label:'关门了，已经超过时间',why:'오후 6시 是下午 6 点，下午 2 点还开着门。'}],correctIndex:0},
+    {id:'s42-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“今天”。',answer:'오늘',hints:['第 1 格 ㅇ + ㅗ，第 2 格 ㄴ + ㅡ + ㄹ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
+   ]
+  },
+  {
+   code:'S43',unit:10,stage:0,lessonId:'s43-daily-routine',edition:1,
+   title:'说出我的一天：去咖啡店与约时间',word:'카페에 가요.',meaning:'去咖啡店。',add:'',
+   goal:'用移动动词「가요（去）/ 와요（来）」与地点/时间标记「에」，说出日程安排并听懂朋友约见消息。',
+   coreSteps:[
+    {word:'카페에 가요.',title:'去哪儿：地点 + 에 + 가요',body:'「카페」是咖啡店，「가요」是去，「와요」是来。表示目的地时，在地点后紧贴「에」：「카페에 가요.」（去咖啡店）。',gloss:'去咖啡店。'},
+    {word:'내일 오후 두 시에 만나요.',title:'听懂约见：时间点 + 에 + 만나요',body:'「에」贴在具体钟点后也表示“在几点”！「내일 오후 두 시에 만나요.」（明天下午两点见）——先听懂跟说，1 级再展开全套动词！',gloss:'明天下午两点见。'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 에 既能贴地点又能贴时间？',body:'可以把 에 想象成地图或时钟上的“图钉”：钉在地点上是目的地（카페에 가요），钉在时钟上是时刻点（두 시에 만나요）！'}],
+    traps:[{id:'s43-e',title:'에 必须紧贴在名词后面，不空格',body:'写作「카페에 가요.」，不要写成「카페 에 가요.」；再次记住 내일 后面不加 에！',counterExample:'내일에 두 시에（错）→ 내일 두 시에（对）'}],
+    reference:[{kind:'faq',title:'在哪里见面用 에 还是 에서？',body:'在某场所“做动作（如见面/喝咖啡）”用 에서（카페에서 만나요），只是“去某地”用 에（카페에 가요）——1 级单元 1.5 会彻底讲透！'}],
+    jaNote:'地点/时间点助词「에」对应日语「に」（カフェに行きます / 二時に会います）。'
+   },
+   vocabNew:[
+    {word:'카페',meaning:'咖啡店',role:'productive'},
+    {word:'가요',meaning:'去（礼貌）',role:'productive'},
+    {word:'와요',meaning:'来（礼貌）',role:'productive'},
+    {word:'만나요',meaning:'见面（礼貌）',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s43-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'先听朋友发来的语音，选出约好的准确时间。',options:[{label:'今天上午两点见',why:'音频说的是 내일（明天）和 오후（下午）。'},{label:'明天下午两点见',why:'正确！내일 오후 두 시에 만나요.。'},{label:'明天下午两点半见',why:'音频里没有 반 或 삼십 분。'}],correctIndex:1},
+    {id:'s43-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“去咖啡店”（只拼韩文字母，不加空格标点）。',answer:'카페에가요',audioWord:'카페에 가요.',hints:['카페(咖啡店) + 에 + 가요(去)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s43-e'},
+    {id:'s43-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看日程卡“明天下午两点见”，先开口说再听示范核对。',cue:'目标句：내일 오후 두 시에 만나요.',modelText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。'}
+   ]
+  },
+  {
+   code:'S44',unit:10,stage:0,lessonId:'s44-routine-fluency',edition:1,isFluencyOnly:true,
+   title:'约时间与日程安排流利度（0 新词）',word:'오늘 오후 한 시',meaning:'今天下午一点',add:'',
+   goal:'0 新词流利度快听：盲听朋友发来的日期、上午/下午、钟点与去向并立刻核对复述。',
+   coreSteps:[
+    {word:'오늘 오후 한 시',title:'把时间、地点与动作一耳朵听清',body:'不加新词！专练从一条自然语音里同时抓出「哪天 + 上/下午 + 几点 + 干什么」。',gloss:'今天下午一点'}
+   ],
+   layers:{
+    deepDive:[{title:'抓语音细节的小窍门',body:'先抓最前面是 오늘（今天）还是 내일（明天），再抓 오전/오후，最后抓钟点 한 시 / 두 시。'}],
+    traps:[{id:'s44-time',title:'听清 오전（上午）与 오후（下午）只差末格',body:'前格都是 오，重点盯住第二格 전（前）还是 후（后）！'}],
+    reference:[{kind:'faq',title:'快完成阶段 0 啦！最后单元 S12 学什么？',body:'最后 4 课带你 5 分钟上手真实韩语键盘输入法，并完成一次完整的四维结业验收！'}],
+    jaNote:'时间由大到小排列（日 → 午别 → 点 → 分），与中文和日语完全一致。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s44-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오늘 오후 한 시',meaning:'今天下午一点',audioSource:'tts',prompt:'第十一单元快听（1/2）：选出听到的准确时间。',options:[{label:'今天下午一点',why:'正确！오늘 오후 한 시。'},{label:'明天下午一点',why:'明天是 내일。'},{label:'今天上午一点',why:'上午是 오전。'}],correctIndex:0,trapId:'s44-time'},
+    {id:'s44-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'카페에 가요.',meaning:'去咖啡店。',audioSource:'tts',prompt:'第十一单元快听（2/2）：说话人准备做什么？',options:[{label:'去咖啡店',why:'正确！카페에 가요.。'},{label:'点两杯咖啡',why:'点单会说 주세요.。'},{label:'自我介绍',why:'自我介绍是 저는 …。'}],correctIndex:0},
+    {id:'s44-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看时间“今天下午一点”开口说出韩语，再核对示范。',cue:'오늘 오후 한 시',modelText:'오늘 오후 한 시',meaning:'今天下午一点'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S12 (S45 - S48) — 2-벌식 IME Bridge & Stage 0 Capstone
+  // =========================================================================
+  {
+   code:'S45',unit:11,stage:0,lessonId:'s45-ime-layout',edition:1,
+   title:'韩语标准键盘 5 分钟上手（2-벌식）',word:'커피',meaning:'咖啡（键盘手感）',add:'',
+   goal:'看懂韩语 2-벌식 键盘“左手辅音、右手元音”直觉布局与 Shift 紧音规律，并用熟词完成拼打演练。',
+   coreSteps:[
+    {word:'커피',title:'左手全辅音，右手全元音！',body:'韩语标准 2-벌식 键盘极符合人体工学：左手区（Q–T / A–G / Z–V）全是辅音，右手区（Y–P / H–L / B–M）全是元音，左右交替敲就能自动合成整格！',gloss:'左手辅音 · 右手元音'},
+    {word:'토끼',title:'Shift 只管 7 个键：5 紧音 + ㅒ / ㅖ',body:'按住 Shift 敲 ㅂ/ㅈ/ㄷ/ㄱ/ㅅ 就是双写紧音 ㅃ/ㅉ/ㄸ/ㄲ/ㅆ；按 Shift 敲 ㅐ/ㅔ 就是 ㅒ/ㅖ。而 ㅘ/ㅝ/ㅟ 等复合元音只需依次按两个基本元音（ㅗ + ㅏ → ㅘ），系统自动合并！',gloss:'Shift 与自动合并'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么组合中的韩字下面有下划线？',body:'系统输入法还在等看你后面会不会接着敲收音；一旦你敲下一个辅音或空格，前一格就定型确认，这是正常现象。'}],
+    traps:[{id:'s45-shift',title:'打 ㅘ / ㅝ / ㅢ 不用按 Shift，连敲两键就行',body:'例如打「의자」只需依次敲 ㅇ → ㅡ → ㅣ → ㅈ → ㅏ；也可以随时点本页「拼读台 → 韩语输入法」练真键盘！'}],
+    reference:[{kind:'faq',title:'手机上怎么打韩语？',body:'iOS 和 Android 添加“韩语标准全键盘”后布局与电脑 2-벌식 完全一样，学一套全平台通用！'}],
+    jaNote:'不像日语要靠罗马字拼出再选汉字，韩语输入法按键和字形一一对应，熟练后打字飞快。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s45-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'在韩语 2-벌식 键盘上，怎么打出「ㅘ」（比如 왕 里的元音）？',options:[{label:'依次按 ㅗ 和 ㅏ，系统自动合成 ㅘ',why:'正确！复合元音由基本元音连续敲击自动合体。'},{label:'按住 Shift 同时敲 ㅗ',why:'Shift 只用于 5 个紧音和 ㅒ / ㅖ。'}],correctIndex:0,trapId:'s45-shift'},
+    {id:'s45-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'按“左手辅音、右手元音”的节奏，跟拼一次「돼지」（注意 ㅙ = ㅗ + ㅐ）。',answer:'돼지',modelWord:'돼지',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s45-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'大声读出这四个键盘高频练手词「아이 · 커피 · 토끼 · 의자」，再听示范核对「의자」。',cue:'练手四词：아이 / 커피 / 토끼 / 의자',modelText:'의자',meaning:'椅子'}
+   ]
+  },
+  {
+   code:'S46',unit:11,stage:0,lessonId:'s46-ime-coda-space',edition:1,
+   title:'打字防“收音抢跑”与基本空格规律',word:'문이',meaning:'门（作主语）',add:'',
+   goal:'掌握打字时防止收音被下一格元音“抢跑”的核心技巧（敲占位 ㅇ），并建立“助词紧贴、词间留空”的基本分写意识。',
+   coreSteps:[
+    {word:'문이',title:'为什么打「문이」一定要敲占位 ㅇ？',body:'如果敲完 ㅁ ㅜ ㄴ 直接敲 ㅣ，输入法会把 ㄴ 拆给下一格变成错字「무니」！必须多敲一下占位圆圈 ㅇ（键盘 D 键），才能稳稳打出「문이」！',gloss:'敲 ㅇ 防收音抢跑'},
+    {word:'커피 두 잔 주세요.',title:'基本分写口诀：助词紧贴，词与词空一格',body:'像「저는」「카페에」「문이」里，助词紧贴名词不空格；而独立的词之间（「커피 ␣ 두 ␣ 잔 ␣ 주세요.」）空一格！',gloss:'基本空格规范'}
+   ],
+   layers:{
+    deepDive:[{title:'发现收音被抢跑了怎么办？',body:'直接按一下退格把刚打错的元音删掉，补敲一下 ㅇ（D 键），再敲元音即可瞬间修好！'}],
+    traps:[{id:'s46-steal',title:'打连读词（문이 / 옷이 / 같이）时，手要按原字敲 ㅇ',body:'哪怕嘴巴读作 [무니]，手指必须敲 ㅁ ㅜ ㄴ ㅇ ㅣ！',counterExample:'ㅁㅜㄴㅣ → 무니（错）｜ㅁㅜㄴㅇㅣ → 문이（对）'}],
+    reference:[{kind:'nikl',title:'进阶分写专题：R16（人名/标点/日期）与 R18（双收音盲打）',body:'人名与称呼（김민수 씨）、日期数字单位分写与进阶盲打可在专题库 R16 / R18 按需深入。'}],
+    jaNote:'韩语有明确词间空格（与中文、日语不同），是从入门就养成阅读节奏的好帮手。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s46-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'用韩语键盘想打出「옷이」（衣服作主语），为什么不能只按 ㅇ ㅗ ㅅ ㅣ？',options:[{label:'那样会把 ㅅ 抢跑成「오시」，必须补敲占位 ㅇ',why:'正确！连敲 ㅇ ㅗ ㅅ ㅇ ㅣ 才能让 ㅅ 稳稳留在第一格格底。'},{label:'因为 ㅅ 不能当收音',why:'ㅅ 完全可以当收音！只是后面直接跟元音会被输入法拆走。'}],correctIndex:0,trapId:'s46-steal'},
+    {id:'s46-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“门（作主语）”（切记第二格开头必须选占位 ㅇ）。',answer:'문이',hints:['第 1 格 ㅁ + ㅜ + ㄴ，第 2 格 ㅇ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s46-steal'},
+    {id:'s46-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：按同样防抢跑原则，把“米饭”接上主语助词“이”拼成两格（注意别让收音被抢跑）。',answer:'밥이',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s46-steal'}
+   ]
+  },
+  {
+   code:'S47',unit:11,stage:0,lessonId:'s47-integrated-scenes',edition:1,
+   title:'综合情景串烧：约同学喝咖啡',word:'안녕하세요.',meaning:'完整社交串烧',add:'',
+   goal:'分小段综合复用前 11 单元全部核心技能：问候、自我介绍、点单、询价与约时间，每轮只接一个话轮。',
+   coreSteps:[
+    {word:'안녕하세요.',title:'第一幕：约时间见面',body:'朋友发来语音「내일 오후 두 시에 만나요.」（明天下午两点见）。见面时先微笑说「안녕하세요.」「저는 미나예요.」「만나서 반갑습니다.」！',gloss:'问候与约见'},
+    {word:'커피 두 잔 주세요.',title:'第二幕：点单、问价与道谢',body:'走进咖啡店：「여기요! 커피 두 잔 주세요.」→ 问总价「이거 얼마예요?」→ 听清店员报「사천 원」→ 接过说「감사합니다.」！',gloss:'点单与结账'}
+   ],
+   layers:{
+    deepDive:[{title:'你已经能独立完成韩国半天生活对话了！',body:'短短 47 节螺旋课，你不仅认全了全部 40 个韩文字母和核心音变，还真正打通了问候、介绍、点单、数词询价与约时间五大生存情景。'}],
+    traps:[{id:'s47-turn',title:'真实对话一次只专注回应当前这一句',body:'听清对方问的是“名字（뭐예요?）”“价格（얼마예요?）”还是“时间（몇 시예요?）”，一步一答最稳！'}],
+    reference:[{kind:'faq',title:'准备好结业了吗？',body:'下一课 S48 是阶段 0 四维结业验收，完成后可直接衔接阶段 1（TOPIK I · 1 级，第 117 课起）！'}],
+    jaNote:'五大场景均已完整覆盖零基础生存交际所需。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s47-l1',tier:'spaced',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'情景第 1 轮：你问完「이거 얼마예요?」，听店员报价并核对金额。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사천 원 = 4,000 韩元。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1},
+    {id:'s47-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'情景第 2 轮：新同学介绍完自己并说「만나서 반갑습니다.」，你接着该怎么回应最得体？',options:[{label:'안녕하세요. 저는 왕민이에요. 만나서 반갑습니다.',why:'正确！礼貌问候 + 报姓名 + 回应“很高兴认识你”。'},{label:'아니요, 두 잔 주세요.',why:'那是咖啡店改口点单句，不适用于初次见面介绍。'}],correctIndex:0,trapId:'s47-turn'},
+    {id:'s47-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'情景第 3 轮：看提示开口演练“叫店员 → 点两杯咖啡 → 问多少钱”，再核对示范。',cue:'여기요! 커피 두 잔 주세요. 이거 얼마예요?',modelText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。'}
+   ]
+  },
+  {
+   code:'S48',unit:11,stage:0,lessonId:'s48-stage0-capstone',edition:1,isCapstone:true,
+   title:'阶段 0 螺旋入门四维结业验收',word:'감사합니다.',meaning:'阶段 0 结业',add:'',
+   goal:'0 新词结业总检：分开检验听辨、读菜单/识别、独立拼写与口头自查；达标即可衔接阶段 1（第 117 课），随时可查专题库 R01–R18！',
+   coreSteps:[
+    {word:'감사합니다.',title:'恭喜走到阶段 0 终点线！',body:'下面 4 题分别检验你的「听辨」「阅读与语用」「独立拼写」「开口自查」。只整块听说过的句型绝不考默写；听辨与口头自查结果各自独立记录，不混充官方等级考试。',gloss:'四维分别验收'}
+   ],
+   layers:{
+    deepDive:[{title:'阶段 0 毕业后你已具备的 3 项真实能力',body:'① 听懂并回应问候、自我介绍、点单改口、询价与基础时间；② 在给出语境的前提下准确读出含核心规则的词，并知道何时查词典或翻阅专题库 R01–R18；③ 掌握 2-벌식 键盘基本输入与空格规律。'}],
+    traps:[{id:'s48-next',title:'遇到双收音或高阶音变怎么办？',body:'随时点开「语音与正字法按需专题库（R01–R18）」，18 个精炼专题覆盖全部国语院标准发音法与正字法边界！'}],
+    reference:[{kind:'topik',title:'下一步衔接路线',body:'完成本课后，你已做好进入阶段 1（TOPIK I · 1 级，第 117–206 课）的全部前置准备！'}],
+    jaNote:'四维独立存证，诚实清晰地记录每一项能力的真实进展。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s48-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'结业项 1（听辨）：盲听完整约见语音，选出准确安排。',options:[{label:'今天下午两点见',why:'音频开头是 내일（明天）。'},{label:'明天下午两点见',why:'正确！完整抓出了日期、午别与钟点。'},{label:'明天上午两点半见',why:'音频是 오후 두 시（下午两点）。'}],correctIndex:1},
+    {id:'s48-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'结业项 2（读与语用）：看到咖啡店牌写着「아이스 녹차 4,000원」，想点两杯并确认总价，哪项搭配全对？',options:[{label:'아이스 녹차 두 잔 주세요. / 사천 원',why:'正确！固有词 두 잔 配杯数，汉字词 사천 원 报单价。'},{label:'아이스 녹차 이 잔 주세요. / 네천 원',why:'两套数词用反啦。'}],correctIndex:0},
+    {id:'s48-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'结业项 3（独立拼写）：听音独立拼出“汤汁”（记住保留原词正字，别按鼻音化读音乱改收音）。',answer:'국물',hints:['汤 국 + 水 물（ㄱ 遇 ㅁ 鼻音化读 [궁물]，写作 국물）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s48-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'结业项 4（开口自查）：用自己的节奏完整说出一句问候 + 一句自我介绍 + 一句道谢，再核对示范。',cue:'结业留声：안녕하세요. → 저는 … → 감사합니다.',modelText:'감사합니다.',meaning:'谢谢。'}
+   ]
+  }
+ ]
+
+ if(root.HangulSpiralPilot){
+  const mergedUnits=[...root.HangulSpiralPilot.SPIRAL_UNITS,...EXT_UNITS]
+  const mergedLessons=[...root.HangulSpiralPilot.SPIRAL_LESSONS,...EXT_LESSONS]
+  root.HangulSpiralPilot=Object.freeze({SPIRAL_UNITS:mergedUnits,SPIRAL_LESSONS:mergedLessons})
+ }
+ if(typeof module!=='undefined'&&module.exports)module.exports={EXT_UNITS,EXT_LESSONS}
+})(typeof globalThis!=='undefined'?globalThis:this);

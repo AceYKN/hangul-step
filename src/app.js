@@ -69,7 +69,7 @@ function home(){
   <div class="today">${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}${done?'':link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back')}</div></div>${$('#art').innerHTML}</section>
   ${lessonSlot(known(),'welcome')}
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
-  ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门试读（S01–S20 样板）</h3><p>第 3 单元即开口说「안녕하세요 / 감사합니다」，配四层折叠讲解、遮字听辨门控与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','体验 S01–S20'+icon('arrow'),'primary')+'</article>':''}
+  ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门全主线（S01–S48）+ 18 节专题库</h3><p>第 3 单元开口说你好/谢谢，覆盖自我介绍、咖啡点单、两套数词询价、时间日程与韩语键盘；配四层抽屉、实时组格拼写与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','进入螺旋主线'+icon('arrow'),'primary')+'</article>':''}
   <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
@@ -773,6 +773,8 @@ function route(){
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
  if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i):HangulSpiralApp.spiralHome()
+ if(p==='clinics'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.clinicsHome()
+ if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()

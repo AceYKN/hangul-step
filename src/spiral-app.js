@@ -72,18 +72,19 @@
   }).join('')
 
   display(`<section class="narrow spiral-shell">
-   <div class="line">${link('home',icon('left')+' 返回旧版 116 课','text')}<small>v2.1 螺旋入门样板 · 独立存档，不影响原进度</small></div>
+   <div class="line">${link('home',icon('left')+' 返回旧版 116 课','text')}<small>v2.1 螺旋入门全主线 · 独立存档，不影响原进度</small></div>
    <section class="card pad spiral-banner">
-    <p class="eyebrow">Hangul Step v2.1 · 螺旋式零基础样板（S01–S20）</p>
+    <p class="eyebrow">Hangul Step v2.1 · 螺旋式零基础入门主线（S01–S48 · 12 单元）</p>
     <h1>边识字，边开口说韩语</h1>
-    <p>第 3 单元即可听懂并开口说「<span lang="ko">안녕하세요.</span> / <span lang="ko">감사합니다.</span> / <span lang="ko">죄송합니다.</span>」；每课主屏精炼易懂，深入原理与易错辨析分层折叠；内建遮字听辨门控、开口自查与柔性复习。</p>
+    <p>第 3 单元即开口说「<span lang="ko">안녕하세요. / 감사합니다.</span>」，第 6 单元自我介绍，第 9–11 单元点单询价与约时间，第 12 单元上手韩语键盘；复杂双收音与音变例外按需查阅 18 节专题库。</p>
     <div class="line actions">
-     ${link('spiral/'+resumeIdx,(doneSet.size?'继续 '+SPIRAL_LESSONS[resumeIdx].code:'从 S01 开始体验')+icon('arrow'),'primary')}
-     <button type="button" class="back" id="spiral-preview-toggle">${data.previewAll?'已开启自由预览（点此恢复逐课解锁）':'自由预览全部 S01–S20'}</button>
+     ${link('spiral/'+resumeIdx,(doneSet.size?'继续 '+SPIRAL_LESSONS[resumeIdx].code:'从 S01 开始学习')+icon('arrow'),'primary')}
+     ${typeof HangulRefClinics!=='undefined'?link('clinics','按需语音与正字专题库（R01–R18）','back'):''}
+     <button type="button" class="back" id="spiral-preview-toggle">${data.previewAll?'已开启自由预览（点此恢复逐课解锁）':'自由预览全部 48 课'}</button>
     </div>
    </section>
    ${dueHtml}
-   <div class="line"><h2>螺旋样板目录（前 5 单元 · 20 课）</h2><small>已完成 ${doneSet.size} / ${SPIRAL_LESSONS.length} 课</small></div>
+   <div class="line"><h2>螺旋主线目录（12 单元 · 48 课）</h2><small>已完成 ${doneSet.size} / ${SPIRAL_LESSONS.length} 课</small></div>
    ${unitHtml}
   </section>`)
 
@@ -448,12 +449,71 @@
     ${lessonSlot(lesson.code,'complete')}
     <div class="line actions">
      ${link('spiral','返回螺旋目录','text')}
-     ${idx+1<SPIRAL_LESSONS.length?link('spiral/'+(idx+1),'下一课 '+SPIRAL_LESSONS[idx+1].code+icon('arrow'),'primary'):link('spiral','完成前 20 课样板！','primary')}
+     ${idx+1<SPIRAL_LESSONS.length?link('spiral/'+(idx+1),'下一课 '+SPIRAL_LESSONS[idx+1].code+icon('arrow'),'primary'):link('clinics','探索按需专题库 R01–R18'+icon('arrow'),'primary')}
     </div></section>`)
   }
 
   renderStep()
  }
 
- root.HangulSpiralApp=Object.freeze({spiralHome,spiralLesson,loadSpiralSave})
+ function clinicsHome(){
+  if(typeof HangulRefClinics==='undefined')return spiralHome()
+  const {REF_GROUPS,REF_CLINICS}=HangulRefClinics
+  const groupsHtml=REF_GROUPS.map((g,gi)=>{
+   const items=REF_CLINICS.slice(g.range[0],g.range[1])
+   return `<details class="unit" open><summary><span class="chip">${g.code}</span>${g.title}<small>${items.length} 节</small>${icon('next')}</summary>
+    ${items.map((c,j)=>{
+     const idx=g.range[0]+j
+     return link('clinic/'+idx,`<span class="tile t${gi%4}">${ko(c.word[0])}</span><div><small>${c.code} · ${c.ruleRef}</small><h3>${c.title}</h3></div><span class="sample">${ko(c.word)}</span><strong>查阅${icon('next')}</strong>`,'row')
+    }).join('')}</details>`
+  }).join('')
+  display(`<section class="narrow spiral-shell">
+   <div class="line">${link('spiral',icon('left')+' 返回螺旋主线','text')}<small>随用随查 · 绝不设为开口门槛</small></div>
+   <section class="card pad spiral-banner">
+    <p class="eyebrow">语音与正字法按需专题库（R01–R18）</p>
+    <h1>遇到复杂双收音与音变例外，点开即查</h1>
+    <p>完整承接韩国国立国语院《标准发音法》与《韩文正字法》全部高阶边界（隔音、腭化反例、字母名连读、ㅎ 四路、11 复合双收音、紧/鼻/流/添音、间音 ㅅ 6 特例与头音法则），在 1–4 级遇到真实词汇时随时查阅。</p>
+   </section>
+   ${groupsHtml}
+  </section>`)
+ }
+
+ function clinicDetail(idx){
+  if(typeof HangulRefClinics==='undefined')return spiralHome()
+  const {REF_CLINICS}=HangulRefClinics
+  const c=REF_CLINICS[idx]
+  if(!c)return clinicsHome()
+  let fbHtml=''
+  function draw(){
+   const exRows=c.examples.map(e=>`<div class="row"><div><strong>${ko(e.word)}</strong> <small>${mark(e.pron)}</small><p>${mark(e.note)}</p></div>${audio(e.word)}</div>`).join('')
+   display(`<section class="narrow">
+    <div class="line">${link('clinics',icon('left')+' 专题库目录','text')}<small>${c.code} · ${c.ruleRef}</small></div>
+    <article class="card pad">
+     <p class="eyebrow">${c.code} · 触发挂钩：${c.triggerHook}</p>
+     <h1>${mark(c.title)}</h1>
+     <p class="prose">${mark(c.summary)}</p>
+     <p class="tip"><strong>易错红线：</strong>${mark(c.trap)}</p>
+     <h2 style="margin-top:20px">代表例词与示范音频</h2>
+     <div class="card" style="margin-top:10px">${exRows}</div>
+     <h2 style="margin-top:22px">一题自检</h2>
+     <p class="prose">${mark(c.check.prompt)}</p>
+     <div class="choices">${c.check.options.map((o,k)=>'<button type="button" class="choice" data-cl-opt="'+k+'">'+mark(o.label)+'</button>').join('')}</div>
+     ${fbHtml}
+    </article>
+    <div class="line actions">
+     ${idx>0?link('clinic/'+(idx-1),icon('left')+' 上一专题 '+REF_CLINICS[idx-1].code,'back'):link('clinics','返回目录','text')}
+     ${idx+1<REF_CLINICS.length?link('clinic/'+(idx+1),'下一专题 '+REF_CLINICS[idx+1].code+icon('arrow'),'primary'):link('spiral','回到螺旋主线','primary')}
+    </div></section>`,false)
+   main.querySelectorAll('[data-cl-opt]').forEach(b=>{
+    b.onclick=()=>{
+     const k=Number(b.dataset.clOpt),right=k===c.check.correctIndex
+     fbHtml='<div class="'+(right?'good':'bad')+'"><strong>'+(right?'判断准确':'再核对规则')+'</strong><p>'+mark(c.check.options[k].why)+'</p></div>'
+     draw()
+    }
+   })
+  }
+  draw()
+ }
+
+ root.HangulSpiralApp=Object.freeze({spiralHome,spiralLesson,clinicsHome,clinicDetail,loadSpiralSave})
 })(typeof globalThis!=='undefined'?globalThis:this);
