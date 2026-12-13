@@ -1,5 +1,11 @@
 # 待复核清单
 
+## 韩语输入桥：熟词跟打与课堂组合输入
+
+- [ ] **真机**：分别在 Windows / macOS 韩语双式键盘、iOS / Android 韩语全键盘核对输入切换、Shift、连续拼合与自动拆格、双收音、组合时退格、确认后删除、选词、撤销、中断失焦、触控切换、读屏与刷新。记录系统、布局、输入法、浏览器和逐步复现，不把模拟事件说成设备实测。
+- [ ] **初学者**：关闭日语，请读者从拼读台跟打第一格，确认能自行定位英文模式、未成格、末尾多输空格与组合中点击检查，切换屏幕键盘后原草稿仍在。跟打不记录任何能力成绩；课堂文字核对不证明真实击键来源或速度。
+- 依据：[Microsoft 韩语输入法](https://learn.microsoft.com/en-us/globalization/input/korean-ime)、[Unicode 韩文与组合](https://www.unicode.org/faq/korean.html)、[W3C 键盘与组合事件](https://www.w3.org/TR/uievents/#keys-IME)、[Input Events Level 2](https://www.w3.org/TR/input-events-2/)、[HTML 隐式提交](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission)。浏览器回放只作界面回归。
+
 ## 熟词遮字练习：设备合成音，不计成绩
 
 - [ ] **实机与走读**：用韩语语音、无语音和辅助读屏分别检查三档速度、播放被打断后再试、三遍限制、选词前页面是否意外读出韩语及返回原课。请母语者逐项听审发音和提示；自动化只模拟语音事件。

@@ -53,3 +53,16 @@ summary{list-style:none;padding:20px 24px;gap:15px;font-weight:700;font-size:18p
  [data-chain] .map-line .icon{animation:pass-on .65s ease-in-out .2s}
  [data-chain] .map-line+.map-line .icon{animation-delay:1s}
 }
+
+/* Keep soft keyboard drafts and the native composition field separate. */
+#ime-field{display:block;width:100%;min-height:54px;resize:vertical;font:24px/1.45 system-ui,sans-serif;color:var(--ink);padding:10px 14px;border:1px solid #849d92;border-radius:12px;margin:6px 0 14px}
+#ime-status:not(:empty){background:var(--mint);border-radius:12px;padding:12px}
+#ime-system label{display:block;margin-top:16px;font-weight:650}
+.ime-sequence{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ime-sequence>span{background:#f1f5f1;color:var(--green);padding:4px 10px;border-radius:7px;font-size:21px}
+.ime-sequence kbd{color:var(--sub);font-size:15px}
+@media(max-width:420px){
+ .ime-sequence{gap:4px;font-size:12px}
+ .ime-sequence>span{font-size:17px;padding:4px 6px}
+ .ime-sequence kbd{font-size:13px}
+}

@@ -258,14 +258,17 @@ function quiz(i,q,mode,step=0){
   const item=question(i,q),opts=item.choices?.slice()
   current.format=item.format
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+  const native=!opts&&imeLessons.has(course[i].lessonId)
+  const pad=opts?'':spellingPad(i,item.format)
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
-   spellingPad(i,item.format)
+   native?imeEntry(item.format,pad):pad
   const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':mode==='extra'?'独立练习 · 新题':'错题重练'}</p>
    <h2 id="quiz-prompt" tabindex="-1">${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
    <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
    ${button('recap','重看讲解','back',recapAttrs)}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>
    <section id="lesson-recap" class="card pad" aria-labelledby="recap-title" hidden></section>`
   display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
+  if(native)bindImeEntry()
 }
 // Only the three in-lesson prompts have authored, one-based review anchors.
 // Keep the original controls mounted: replacing them shuffles choices and loses work.
@@ -311,11 +314,11 @@ function markFeedback(text){
  return text.split(/([ㄱ-ㅣ](?: \+ [ㄱ-ㅣ]){1,2} → [가-힣])/g)
    .map((part,i)=>i%2?'<span class="assembly" lang="ko">'+part+'</span>':mark(part)).join('')
 }
-function grade(b){
+function grade(b,ime){
   const {i,q,mode}=current,item=question(i,q),id=i+':'+q
-  if(!item.choices&&!typed){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
+  if(!item.choices&&!typed&&!ime){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
   const choice=item.choices?.[+b.dataset.index]
-  const note=choice?'':writingError(item,typed)
+  const note=choice?'':ime?imeWritingError(item,ime):writingError(item,typed)
   const right=choice?choice[0]===item.answer:!note
   let feedback=choice?.[1]||item.hint||'回想本课的字母位置和发音顺序，或点下方重看讲解。'
   let position=''
@@ -460,6 +463,7 @@ function labPage(){
  const readAs=model?model[0]:s
  const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...codas.filter(([,id])=>completed.has(id)).map(([letter])=>letter)]]
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
+ ${imeExamplesFor(known()).length?link('ime','试试系统韩语输入法 · 跟打熟词','text'):''}
  <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div>${model?'<p>'+ko(model[0])+' '+mark(model[1])+' · '+model[2]+' · '+model[3]+'</p>':''}<div class="listen">${audio(readAs)}${audio(readAs,true)}</div></div>
  ${hOpen?'<p class="tip">'+mark('试试 ㄴ + ㅗ、ㅈ + ㅗ、ㄴ + ㅓ 或 ㄷ + ㅏ。选中这些组合后可以加 ㅎ，听完整的词。')+'</p>':''}
  ${samples.length?'<details class="unit"><summary>拼双收音，试试这些组合</summary><p class="prose">先点开头和元音，学过的组合才会出现相应的收音键。最后一对只点一次。朗读播放整个示范词。</p><p>'+samples.join('、')+'</p></details>':''}
@@ -561,9 +565,10 @@ function route(){
  const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
  current=null
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='lab'||p==='path'?p:['blind','review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','review','mistake','due','extra'].includes(p)?'review':'home')
  if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
- if(p==='lab'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
+ if(p==='ime'&&imeExamplesFor(known()).length)return imePractice()
+ if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='extra'&&okay&&q>=0&&q===nextExtra(state,i))return quiz(i,q,'extra')

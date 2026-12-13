@@ -1,11 +1,12 @@
 import './blind.mjs'
+import './ime.mjs'
 import './guide.mjs'
 import './review.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
-const scripts=['course','guide','engine','blind','app'].map(x=>read('src/'+x+'.js')).join('\n')
+const scripts=['course','guide','engine','blind','ime','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
@@ -675,7 +676,7 @@ await import('./spacing.mjs')
 // Exercise the full lesson sequence, a failed attempt, refresh and keyboard
 // input with a minimal document adapter. Layout is checked on the deployed page.
 const controls={},events={},store={}
-const node=()=>({innerHTML:'',textContent:'',focus(){},classList:{add(){},contains(){return false}}})
+const node=()=>({innerHTML:'',textContent:'',focus(){},addEventListener(){},classList:{add(){},contains(){return false}}})
 // Model the transient spelling message as a removable child of the feedback box.
 const position=()=>{
  const box=controls['#feedback']
