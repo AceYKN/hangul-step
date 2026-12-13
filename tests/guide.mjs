@@ -386,11 +386,11 @@ for(const [id,maps] of Object.entries(studyMaps)){
   assert.ok(rows.length>=2&&rows.every(row=>row.length===3&&row.every(v=>v.trim())))
  }
 }
-// The first unit must work without Japanese or a device voice. Keep the
+// The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,4).entries()){
+for(const [i,l] of course.slice(0,8).entries()){
  const g=guides[i]
- assert.ok(studyMaps[g.id],'missing first-unit diagram: '+g.id)
+ assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
   for(const reason of [choice[4],choice[6]])assert.ok(reason.includes('第 '+g.back[q]+' 步'),g.id+' wrong recap')
  })
