@@ -5,7 +5,8 @@ import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
 const { chromium } = createRequire(import.meta.url)('playwright')
-const clips = { 아:'a', 이:'i', 아이:'ai', 나:'na', 너:'neo', 물:'mul', 입:'ip', 시:'si' }
+const clips = { 아:'a', 이:'i', 아이:'ai', 나:'na', 너:'neo', 물:'mul', 입:'ip', 시:'si',
+  어머니:'eomeoni', 안:'an', 마음:'maeum', 몸:'mom', 여기:'yeogi', 이거:'igeo', 어디:'eodi', 이야기:'iyagi', 의자:'uija' }
 const files = new Set(['index.html','audio/credits.html',...Object.values(clips).map(id=>'audio/'+id+'.mp3')])
 const server = createServer(async (request,response)=>{
   const path = request.url === '/hangul-step/' ? 'index.html' : request.url.replace(/^\/hangul-step\//,'')
@@ -38,6 +39,8 @@ try{
     Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}})
   })
   await page.goto(base+'#learn/0')
+  assert.deepEqual(await page.evaluate(()=>[...speechClips.keys()].sort()),Object.keys(clips).sort())
+  assert.equal(new Set(Object.values(clips)).size,Object.keys(clips).length)
   // Decode, check actual samples rather than accepting a non-empty file, and
   // exercise the app's exact mapping under a GitHub Pages-style subpath.
   const decoded=await page.evaluate(async entries=>{
@@ -108,7 +111,7 @@ try{
     assert.equal(await credits.getByRole('link',{name:word,exact:true}).getAttribute('href'),'https://commons.wikimedia.org/wiki/File:Ko-'+word+'.ogg')
   assert.match(await credits.locator('body').innerText(),/HappyMidnight[\s\S]*CC BY-SA 4.0/)
   await credits.close()
-  console.log('OK · 320/390/1280px, original and slow playback ended (1×, 0.8×), cancellation, eight source links')
+  console.log('OK · 320/390/1280px, original and slow playback ended (1×, 0.8×), cancellation,',Object.keys(clips).length,'source links')
   const fail='暂时无法朗读。请检查设备音量并安装韩语语音，也可以先按口型提示练习。'
   const notice=page.locator('#notice')
   await page.evaluate(()=>{

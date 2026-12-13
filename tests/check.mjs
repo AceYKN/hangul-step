@@ -9,7 +9,7 @@ assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
-assert.equal(course.length,72)
+assert.equal(course.length,76)
 assert.deepEqual(course.slice(65,69).map(l=>l.word),['빵이 커요.','나무가 커요.','시','빛이'])
 assert.equal(course.slice(14,20).map(l=>l.word).join(' '),
  '마음이에요 왕 왕이에요 아니요 뭐예요? 우유예요?')
@@ -315,6 +315,19 @@ assert.notEqual(spell('물이에요.'),spell('무리에요.'))
 assert.ok(course[29].steps.some(([word,,body])=>word==='물이에요.'&&body.includes('[무리에요]')))
 assert.ok(course[29].steps.every(([word])=>!word.includes('무리')))
 assert.equal(spell('주세요.'),'ㅈㅜㅅㅔㅇㅛ')
+// Keep the field's underlying spelling stable across all three readings.
+assert.deepEqual(course.slice(72,76).map(l=>l.word),['밭을 봐요.','밭이 커요.','아래','밭 아래'])
+for(const [i,w,cue] of [[72,'밭을','바틀'],[73,'밭이','바치'],[75,'밭 아래','바다래']]){
+ assert.ok(course[i].steps.some(([word,,body])=>word===w&&body.includes('['+cue+']')))
+ assert.notEqual(spell(w),spell(cue))
+ assert.ok(course[i].steps.every(([word])=>!word.includes(cue)))
+ for(let q=2;q<=7;q++)assert.ok(question(i,q).answer.includes(w))
+}
+assert.ok(course[74].checks[0].slice(3).some(s=>s!=='나무 아래'&&spell(s)===spell('나무 아래')))
+for(const l of course.slice(72,76)){
+ assert.ok(l.steps.every(([word,,text,gloss])=>word===l.word||gloss||text.includes('练习音')))
+ assert.ok(!l.add)
+}
 // Fully specified answers include spacing, punctuation, word order and speaker turns.
 const counterAnswers=new Map([
  ['counter-request',['뭐예요? 물이에요. 차 주세요.','우유 주세요.','이거 주세요.','아니요, 보리차 주세요.',
@@ -367,6 +380,10 @@ const counterAnswers=new Map([
  ['link-trio',['빚이, 빛이','빛이, 빗이','빗이, 빚이','빚이, 빛','빛이, 빚이','빚이, 빗이']],
  ['watch',['아이가 봐요.','양이 봐요.','고양이가 봐요.','돼지가 봐요.','왕이 봐요.','나비가 봐요.']],
  ['object-reul',['고양이를 봐요.','모자를 봐요.','아이가 나비를 봐요.','토끼가 돼지를 봐요.','딸기를 봐요.','돼지가 의자를 봐요.']],
+ ['field-object',['토끼가 밭을 봐요.','양이 밭을 봐요.','밭을, 문을','아이가 밭을 봐요.','고양이가 밭을 봐요.','우산을, 밭을']],
+ ['field-subject',['돼지의 밭이 커요.','밭이, 밭을','문이, 밭이','토끼의 밭이 커요.','빗이, 밭이','밭이, 고양이']],
+ ['below',['의자 아래를 봐요.','나무 아래예요.','바구니 아래','아이가 아래를 봐요.','모자 아래예요.','돼지가 나무 아래를 봐요.']],
+ ['field-below',['아이가 밭 아래를 봐요.','밭 아래예요.','나무 아래, 밭 아래','밭 아래를, 밭을','돼지가 밭 아래를 봐요.','밭 아래, 밭이']],
  ['object-eul',['문을 봐요.','우산을 봐요.','돼지가 양을 봐요.','양이 돼지를 봐요.','멍을 봐요.','우엉을 봐요.']]
 ])
 for(const [id,answers] of counterAnswers){
@@ -594,9 +611,9 @@ location.hash='#learn/61';route();assert.equal(current,null)
 location.hash='#learn/62';route();assert.equal(current,null)
 location.hash='#learn/63';route();assert.equal(current,null)
 location.hash='#learn/64';route();assert.equal(current,null)
-for(const n of [65,66,67,68,69,70,71]){location.hash='#learn/'+n;route();assert.equal(current,null)}
-assert.ok(main.innerHTML.includes('72 课'))
-for(const [lesson,step,kind] of [[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5,'flow'],[16,3,'flow'],[65,5,'parts'],[66,4,'flow'],[67,5,'flow'],[68,7,'flow'],[69,5,'parts'],[70,5,'parts'],[70,7,'parts'],[71,4,'flow'],[71,6,'flow']]){
+for(const n of [65,66,67,68,69,70,71,72,73,74,75]){location.hash='#learn/'+n;route();assert.equal(current,null)}
+assert.ok(main.innerHTML.includes('76 课'))
+for(const [lesson,step,kind] of [[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5,'flow'],[16,3,'flow'],[65,5,'parts'],[66,4,'flow'],[67,5,'flow'],[68,7,'flow'],[69,5,'parts'],[70,5,'parts'],[70,7,'parts'],[71,4,'flow'],[71,6,'flow'],[72,4,'flow'],[72,5,'parts'],[73,4,'flow'],[73,5,'flow'],[74,4,'parts'],[74,5,'parts'],[75,5,'flow'],[75,6,'flow'],[75,7,'parts']]){
  const html=studyMap(course[lesson],step)
  assert.ok(html.includes('class="study-map map-'+kind+'"')&&html.includes('<figcaption>'))
  assert.ok(!html.includes('data-word='))
@@ -604,7 +621,7 @@ for(const [lesson,step,kind] of [[0,4,'flow'],[8,3,'stack'],[12,3,'parts'],[14,5
 assert.ok(studyMap(course[68],7).includes('비치'))
 assert.ok(!studyMap(course[67],5).includes('비치'))
 assert.equal(studyMap(course[0],1),'')
-assert.ok(pathPage().includes('72 课试读'))
+assert.ok(pathPage().includes('76 课试读'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
 // Opening the exact teaching step must not restart the lesson or grade an attempt.
@@ -698,6 +715,15 @@ for(let i=0;i<course.length;i++){
   assert.ok($('#feedback').innerHTML.includes('不要把读音提示的框抄进来'))
   for(const k of spell('욷'))click('undo')
  }
+ if(i>=72&&i<76){
+  const copy=['토끼가 바틀 봐요.','돼지의 바치 커요.','의자 아래을 봐요.','아이가 바다래를 봐요.'][i-72]
+  const wrong=spell(copy)
+  for(const k of wrong)click('key',{key:k})
+  click('submit');assert.ok(!solved&&state.mistakes.includes(i+':2'))
+  assert.ok($('#feedback').innerHTML.includes('第 '+(i===72?10:9)+' 个字母'))
+  checkRecap(i,2)
+  for(const k of wrong)click('undo')
+ }
  if(i===71){
   const wrong=spell('무늘 봐요.')
   for(const k of wrong)click('key',{key:k})
@@ -734,8 +760,8 @@ for(let i=0;i<course.length;i++){
  assert.equal(known(),i+1)
 }
 assert.ok(main.innerHTML.includes('查看复习'))
-assert.ok(!main.innerHTML.includes('href="#learn/72"'))
-assert.ok(home().includes('72 课'))
+assert.ok(!main.innerHTML.includes('href="#learn/76"'))
+assert.ok(home().includes('76 课'))
 for(const [word,alt] of [['야옹','小猫'],['양','羊'],['고기','肉'],['고양이','猫'],['바구니','篮子'],['바나나','香蕉'],
  ['여기','红点'],['이거','篮子'],['구두','皮鞋'],['어디','问号'],['모자','帽子'],['바지','裤'],['우산','雨伞'],
  ['차','茶杯'],['보리','大麦'],['보리차','麦穗'],['물','清水'],['주세요','递过来'],
@@ -744,7 +770,7 @@ for(const [word,alt] of [['야옹','小猫'],['양','羊'],['고기','肉'],['�
  ['얘기','图画书'],['돼지','卷尾巴'],['의자','坐垫'],['돼지의 의자','名牌'],
  ['토끼','长耳朵'],['딸기','草莓'],['빵','圆面包'],['쌀','白米'],
  ['찌개','小锅'],['치즈','奶酪'],['지우개','橡皮擦'],
- ['국','清汤'],['밥','白米饭'],['떡','米糕'],['곧','时钟'],['디귿','字母'],['옷','短袖'],['빗','梳齿'],['빚','账本'],['빛','光'],['밭','菜地'],['키읔','字母卡'],['앞','前方'],['밖','蓝圈'],['빘','拼写练习卡'],['히읗','字母名片']]){
+ ['국','清汤'],['밥','白米饭'],['떡','米糕'],['곧','时钟'],['디귿','字母'],['옷','短袖'],['빗','梳齿'],['빚','账本'],['빛','光'],['밭','菜地'],['키읔','字母卡'],['앞','前方'],['밖','蓝圈'],['빘','拼写练习卡'],['히읗','字母名片'],['밭을 봐요.','菜地'],['밭이 커요.','宽度'],['아래','钥匙'],['밭 아래','坡下']]){
  const pictureText=cards[word][0]
  assert.ok(pictureText.includes(alt)&&!/[가-힣]/.test(pictureText))
  assert.ok(picture(word).includes('aria-label="'+pictureText+'"'))
@@ -806,7 +832,7 @@ click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/55/2';route()
 for(const k of spell('웃'))click('key',{key:k})
 click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('55:2'))
-for(const i of [0,62,63,64,71]){
+for(const i of [0,62,63,64,71,72,73,74,75]){
  assert.ok(state.mistakes.includes(i+':2'))
  location.hash='#mistake/'+i+'/2';route()
  for(const k of spell(course[i].write[1]))click('key',{key:k})
@@ -956,4 +982,4 @@ assert.equal(state.records[0].due,0)
 assert.equal(known(),course.length)
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
 `,test)
-console.log('OK · 72 lessons · 432 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 76 lessons · 456 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

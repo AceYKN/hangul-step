@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul'.split(' ')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end','ㅅ':'si-link','ㅈ':'link-trio','ㅊ':'link-trio'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
@@ -83,12 +83,20 @@ function validate(book,notes){
      const line=part.trim()
      for(let j=0;j<line.length-1;j++){
       if(!'ㄱㅂㄷㅅㅈㅊㅌㅋㅍㄲㅆㅎ'.includes(parts(line[j])[2]))continue
-      const allowed=(known.has('si-link')&&'옷빗'.includes(line[j]))||
-        (known.has('link-trio')&&'빚빛'.includes(line[j]))
-      valid(allowed&&line[j+1]==='이'&&(!line[j+2]||line[j+2]===' '),'untaught stop transition in '+line)
+      const tail=line.slice(j+1)
+      const subject=/^이(?: |$)/u.test(tail)&&(
+        (known.has('si-link')&&'옷빗'.includes(line[j]))||
+        (known.has('link-trio')&&'빚빛'.includes(line[j]))||
+        (known.has('field-subject')&&line[j]==='밭'))
+      // Limit the three readings to this ordinary noun and taught contexts.
+      // Neither an arbitrary vowel nor a space is a pronunciation rule.
+      const field=line[j]==='밭'&&(
+        (known.has('field-object')&&/^을(?: |$)/u.test(tail))||
+        (known.has('field-below')&&/^ 아래(?:를|예요)?(?: |$)/u.test(tail)))
+      valid(subject||field,'untaught stop transition in '+line)
      }
     }
-    for(const cue of ['오시','비시','비지','비치','빋','옫']){
+    for(const cue of ['오시','비시','비지','비치','빋','옫','받','바틀','바치','바다래']){
      valid(!s.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
@@ -101,7 +109,7 @@ function validate(book,notes){
      ['배','ae-pear'],['키위','wi-kiwi'],['웨이퍼','we-wafer'],['참외','oe-melon'],
      ['이야기','yae-story'],['얘기','yae-story'],['돼지','wae-pig'],['의자','ui-chair'],
      ['토끼','kk-rabbit'],['딸기','tt-berry'],['빵','pp-bread'],['쌀','ss-rice'],
-     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser'],['국','k-end'],['밥','p-end'],['떡','rice-cake'],['곧','t-end'],['디귿','d-name'],['옷','s-as-t'],['빗','comb'],['빚','debt'],['빛','light'],['밭','field'],['키읔','kh-name'],['앞','front'],['밖','outside'],['빘','ss-drill'],['봐','watch'],['나비','watch'],['를','object-reul'],['을','object-eul']]){
+     ['찌개','jj-stew'],['치즈','ch-cheese'],['지우개','j-eraser'],['국','k-end'],['밥','p-end'],['떡','rice-cake'],['곧','t-end'],['디귿','d-name'],['옷','s-as-t'],['빗','comb'],['빚','debt'],['빛','light'],['밭','field'],['키읔','kh-name'],['앞','front'],['밖','outside'],['빘','ss-drill'],['봐','watch'],['나비','watch'],['를','object-reul'],['을','object-eul'],['아래','below'],['바틀','field-object'],['바치','field-subject'],['바다래','field-below']]){
      if(word.includes(form))valid(known.has(id),'untaught form '+form)
     }
     for(let j=1;j<word.length;j++){
@@ -113,6 +121,8 @@ function validate(book,notes){
      // for any ㅁ-final word or for two unrelated labels.
      if(j===1&&word.startsWith('참외')&&known.has('oe-melon'))continue
      if(known.has('object-eul')&&word[j]==='을'&&['ㄴ','ㅁ','ㅇ'].includes(last))continue
+     if(word[j-1]==='밭'&&((word[j]==='을'&&known.has('field-object'))||
+       (word[j]==='이'&&known.has('field-subject'))))continue
      valid(word[j]==='이'&&known.has(beforeI[last]),'untaught transition in '+word)
     }
    }
@@ -259,5 +269,15 @@ for(let i=65;i<course.length;i++)for(const [,answer] of guides[i].variants){
 }
 for(const [i,w] of [[68,'봐요'],[68,'나비'],[69,'를'],[70,'을'],[71,'물을']]){
  assert.throws(()=>validate(course,withHint(w,i)),/untaught/)
+}
+for(const [i,sample] of [[71,'밭을'],[72,'밭이'],[73,'아래'],[74,'밭 아래'],[75,'밭아래'],
+ [75,'밭 아래에'],[75,'밭 이'],[75,'밭 을'],[75,'밭이에요'],[75,'밭 앞'],[75,'앞 아래'],[75,'빗을'],[75,'밭을도']]){
+ assert.throws(()=>validate(course,withHint(sample,i)),/untaught/)
+}
+for(const [i,sample] of [[71,'[바틀]'],[72,'[바치]'],[74,'[바다래]']]){
+ assert.throws(()=>validate(course,withHint(sample,i)),/untaught form/)
+}
+for(const cue of ['받','바틀','바치','바다래']){
+ assert.throws(()=>validate(course,withHint('['+cue+'] 写 '+cue,75)),/unmarked sound cue/)
 }
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')

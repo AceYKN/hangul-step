@@ -42,7 +42,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,course.length,'谁在看，看什么？']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,course.length,'菜地和菜地下面']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -154,9 +154,13 @@ cards['빛이']=['窗边照进来的亮光，句子还没有说完',cards['빛']
 cards['나비']=['一只展开橘黄翅膀的蝴蝶','<path fill="#f8bd58" d="M56 36C14-19 4 24 28 38C10 61 43 72 56 44C69 72 102 61 84 38C108 24 98-19 56 36Z"/><path d="M56 28V51M56 28L46 15M56 28L66 15M29 38L46 40M83 38L66 40" stroke-width="4"/>']
 cards['토끼가 봐요.']=['一只白兔望着窗外的蝴蝶','<g transform="translate(-10 11) scale(.8)">'+cards['토끼'][1]+'</g><g transform="translate(64 1) scale(.42)">'+cards['나비'][1]+'</g>']
 const gaze='<path d="M7 37Q23 13 38 37Q23 61 7 37Z" fill="#fff"/><circle fill="#285762" cx="27" cy="37" r="6"/><path stroke="#9b4b26" d="M42 37H61L56 32M61 37L56 42"/>'
-for(const [sentence,noun] of [['나무를 봐요.','나무가 커요.'],['토끼를 봐요.','토끼'],['빵을 봐요.','빵']]){
+for(const [sentence,noun] of [['나무를 봐요.','나무가 커요.'],['토끼를 봐요.','토끼'],['빵을 봐요.','빵'],['밭을 봐요.','밭']]){
  cards[sentence]=['视线指向'+cards[noun][0],gaze+'<g transform="translate(64 20) scale(.43)">'+cards[noun][1]+'</g>']
 }
+cards['밭이 커요.']=['一片菜地从坡上一直延伸到眼前，箭头标出田的宽度',cards['밭'][1]+'<path d="M6 15H76M14 8L6 15L14 22M68 8L76 15L68 22" stroke-width="4" stroke="#9b4b26"/>']
+const belowKey='<g stroke="#8d5318" fill="#ffce66"><path d="M0 0H29V8H23V5H18V8H12V4H0Z"/><circle r="8"/><circle r="3" fill="#fff"/></g>'
+cards['아래']=['一把黄色钥匙位于横杆下方，箭头从横杆指向钥匙','<path fill="#b7deec" d="M13 8H99V17H13Z"/><path d="M56 21V38L50 32M56 38L62 32" stroke="#9b4b26" stroke-width="4"/><g transform="translate(42 54)">'+belowKey+'</g>']
+cards['밭 아래']=['坡上是菜地，顺着箭头往坡下走，能在圈里找到钥匙','<path d="M4 31H53L91 58H109V70H4Z" fill="#cde3a6"/><g transform="translate(5 1) scale(.45)">'+cards['밭'][1]+'</g><path d="M53 20L72 36L64 36M72 36V28" stroke="#9b4b26" stroke-width="3"/><ellipse cx="87" cy="53" rx="21" ry="13" stroke="#9b4b26" stroke-dasharray="4 4" fill="#fff"/><g transform="translate(80 52) scale(.58)">'+belowKey+'</g>']
 function studyMap(l,n){
  const diagram=studyMaps[l.lessonId]?.[n]
  if(!diagram)return ''
@@ -333,7 +337,8 @@ function labPage(){
 let speechToken=0,speechTimer=null,currentClip=null,waitingForVoices=null
 // A recording matches the entire spelling. Never splice clips into a phrase:
 // pronunciation can change between adjacent syllables.
-const speechClips=new Map([['아','./audio/a.mp3'],['이','./audio/i.mp3'],['아이','./audio/ai.mp3'],['나','./audio/na.mp3'],['너','./audio/neo.mp3'],['물','./audio/mul.mp3'],['입','./audio/ip.mp3'],['시','./audio/si.mp3']])
+const speechClips=new Map([['아','./audio/a.mp3'],['이','./audio/i.mp3'],['아이','./audio/ai.mp3'],['나','./audio/na.mp3'],['너','./audio/neo.mp3'],['물','./audio/mul.mp3'],['입','./audio/ip.mp3'],['시','./audio/si.mp3'],
+ ['어머니','./audio/eomeoni.mp3'],['안','./audio/an.mp3'],['마음','./audio/maeum.mp3'],['몸','./audio/mom.mp3'],['여기','./audio/yeogi.mp3'],['이거','./audio/igeo.mp3'],['어디','./audio/eodi.mp3'],['이야기','./audio/iyagi.mp3'],['의자','./audio/uija.mp3']])
 function koreanVoice(voices){
  const ko=voices.filter(v=>/^ko($|[-_])/i.test(v.lang))
  const score=v=>(/^ko[-_]kr$/i.test(v.lang)?8:0)+(/natural|neural|premium|enhanced|자연|향상/i.test(v.name)?4:0)+(v.localService?2:0)+(v.default?1:0)
