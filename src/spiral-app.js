@@ -117,6 +117,10 @@
     const pieces=!lesson.chunkOnly&&pos>0
      ?'<div class="pieces">'+writingUnits(st.word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>'
      :''
+    const contrastHtml=Array.isArray(st.contrastPairs)&&st.contrastPairs.length
+     ?'<div class="contrast" role="group" aria-label="逐个对比听">'+st.contrastPairs.map(([w,cue])=>
+       button('play',icon('sound')+ko(w)+'<small>'+cue+'</small>','','data-word="'+w+'"')).join('')+'</div>'
+     :''
     display(`<section class="narrow classroom">${topBar}
      <article class="card pad lesson-page">
       <div class="model"><p class="eyebrow">${lesson.chunkOnly?'整块听说 · 暂不考默写':pos===0?'先听示范':'拆开来看'}</p>
@@ -125,6 +129,7 @@
       <div class="explanation">
        <h2>${mark(st.title)}</h2>
        <p class="prose">${mark(st.body)}</p>
+       ${contrastHtml}
        ${pos===0?'<p class="tip">本课目标　'+mark(lesson.goal)+'</p>':''}
        ${drawers}
        <p style="margin-top:12px">${button('spiral-ja',japanese?'收起日韩对照':'展开日韩对照','text')}</p>
@@ -263,45 +268,148 @@
     return
    }
 
-   // Exercise Type 4: Scaffolded Soft-Keyboard Spelling (guided / recall / transfer)
+   // Exercise Type 4: Real-Time Composing Syllable Block-Builder (CV & CVC blocks)
+   const LETTER_CUES={
+    'ㅇ':'占位圆圈 ㅇ（在开头不发音，在格底发 ng 鼻音）。',
+    'ㄴ':'直角 ㄴ，舌尖轻碰上牙龈发 n。',
+    'ㅁ':'小方框 ㅁ，合拢双唇发 m。',
+    'ㄱ':'朝左下折的拐角 ㄱ，舌根起音 g/k。',
+    'ㅂ':'半满水杯 ㅂ，双唇轻爆不哼鼻。',
+    'ㄷ':'带盖子 ㄷ，舌尖挡气轻爆。',
+    'ㄹ':'像波浪的 ㄹ，舌尖轻弹/贴上牙龈。',
+    'ㅈ':'像小帐篷顶加横的 ㅈ。','ㅅ':'像人字撇捺的 ㅅ。','ㅊ':'ㅈ 上多一笔送气 ㅊ。','ㅎ':'小圆顶上两笔的 ㅎ。',
+    'ㅋ':'ㄱ 中间加一横送气 ㅋ。','ㅍ':'双唇送气 ㅍ。','ㅌ':'ㄷ 中间加一横送气 ㅌ。',
+    'ㄲ':'双写紧音 ㄲ。','ㄸ':'双写紧音 ㄸ。','ㅃ':'双写紧音 ㅃ。','ㅆ':'双写紧音 ㅆ。','ㅉ':'双写紧音 ㅉ。',
+    'ㅏ':'竖线右侧带一短横 ㅏ（张嘴 a）。',
+    'ㅓ':'竖线左侧带一短横 ㅓ（嘴唇放松 eo）。',
+    'ㅣ':'一条干净竖线 ㅣ（嘴角展开 i）。',
+    'ㅗ':'长横上短竖朝上 ㅗ（双唇拢圆 o）。',
+    'ㅜ':'长横下短竖朝下 ㅜ（双唇拢小 u）。',
+    'ㅡ':'一条平横线 ㅡ（嘴角平拉不拢圆 eu）。',
+    'ㅠ':'长横下两根短竖 ㅠ（y 滑音 yu）。',
+    'ㅛ':'长横上两根短竖 ㅛ（y 滑音 yo）。',
+    'ㅔ':'ㅓ 加一竖 ㅔ（e）。','ㅖ':'两短横朝左加竖 ㅖ（ye）。',
+    'ㅘ':'ㅗ + ㅏ 合体 ㅘ（wa）。','ㅝ':'ㅜ + ㅓ 合体 ㅝ（wo）。',
+    'ㅑ':'两短横朝右 ㅑ（ya）。','ㅕ':'两短横朝左 ㅕ（yeo）。',
+    'ㅐ':'ㅏ 加一竖 ㅐ（ae）。','ㅟ':'ㅜ + ㅣ 合体 ㅟ。','ㅞ':'ㅜ + ㅔ 合体 ㅞ。','ㅚ':'ㅗ + ㅣ 合体 ㅚ。',
+    'ㅒ':'ㅑ 加一竖 ㅒ。','ㅙ':'ㅗ + ㅐ 合体 ㅙ。','ㅢ':'ㅡ + ㅣ 合体 ㅢ。'
+   }
    const scaf=HangulV2UI.createScaffoldController({tier:ex.tier,hints:ex.hints||[]})
    const padChars=[...(ex.padLetters||'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ')]
-   let draft='',hintHtml='',solvedEx=false
+   const units=writingUnits(ex.answer)
+   const blocks=units.map(ch=>{
+    const p=[...parts(ch)]
+    return {expected:p,hasCoda:p.length===3}
+   })
+   const slotMeta=[]
+   blocks.forEach((b,bi)=>{
+    slotMeta.push({bi,role:0,label:'开头',expected:b.expected[0]})
+    slotMeta.push({bi,role:1,label:'元音',expected:b.expected[1]})
+    if(b.hasCoda)slotMeta.push({bi,role:2,label:'收音',expected:b.expected[2]})
+   })
+   const needsCodaRow=blocks.some(b=>b.hasCoda)
+   const onsetKeys=padChars.filter(c=>initials.includes(c))
+   const vowelKeys=padChars.filter(c=>vowels.includes(c))
+   const codaKeys=padChars.filter(c=>finals.includes(c))
+   const values=slotMeta.map(()=>'')
+   let cursor=0,hintHtml='',solvedEx=false,showTrapOnErr=null
 
-   function drawSpell(fbHtml='',openTrap=null){
-    const curDrawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap})
+   function firstEmpty(){return values.findIndex(v=>!v)}
+   function composeBlockGlyph(bi){
+    const idxs=slotMeta.map((m,idx)=>m.bi===bi?idx:-1).filter(idx=>idx>=0)
+    const a=values[idxs[0]],b=values[idxs[1]],c=idxs[2]!==undefined?values[idxs[2]]:''
+    if(a&&b){
+     try{return joinBlock(a,b,c||' ')}catch{return a}
+    }
+    return a||'·'
+   }
+
+   function drawSpell(fbHtml=''){
+    const activeSlot=slotMeta[cursor]
+    const full=values.every(Boolean)
     const modelBox=ex.tier==='guided'&&ex.modelWord
      ?'<div class="board"><div class="big">'+ko(ex.modelWord)+'</div><div class="listen">'+audio(ex.modelWord)+audio(ex.modelWord,true)+'</div></div>'
      :''
-    const canShowHintBtn=(ex.hints&&ex.hints.length>0)&&(!solvedEx)
+    const recallAudio=ex.tier==='recall'
+     ?'<div class="listen">'+button('play',icon('sound')+' 听一遍','sound-pill','data-word="'+(ex.audioWord||ex.answer)+'"')+button('play','慢速','slow','data-word="'+(ex.audioWord||ex.answer)+'"')+'</div>'
+     :''
+    const blocksHtml='<div id="blocks" aria-live="polite">'+blocks.map((b,bi)=>{
+     const idxs=slotMeta.map((m,idx)=>m.bi===bi?idx:-1).filter(idx=>idx>=0)
+     const isActiveBlock=!solvedEx&&activeSlot&&activeSlot.bi===bi
+     const cells=idxs.map(idx=>{
+      const m=slotMeta[idx],val=values[idx]
+      const canClick=idx<=cursor||Boolean(val)||idx===firstEmpty()
+      return '<button type="button" data-sp-slot="'+idx+'" aria-label="第 '+(bi+1)+' 格的'+m.label+' '+(val||'未填')+'" aria-pressed="'+(idx===cursor&&!solvedEx)+'"'+(solvedEx||!canClick?' disabled':'')+'>'+ko(val||'＿')+'</button>'
+     }).join('')
+     return '<div class="block'+(isActiveBlock?' active':'')+'"><b>'+ko(composeBlockGlyph(bi))+'</b><div>'+cells+'</div></div>'
+    }).join('')+'</div>'
+
+    const cueText=solvedEx
+     ?'拼出了 '+ex.answer
+     :full
+      ?'全部格位已填好，可点任意字母修改或点「检查拼写」'
+      :'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
+
+    const rowHtml=(title,keys,roleNum)=>{
+     const enabled=!solvedEx&&activeSlot&&activeSlot.role===roleNum
+     return '<div class="keys"><small>'+title+'</small>'+keys.map(k=>
+      '<button type="button" data-sp-key="'+k+'"'+(enabled?'':' disabled')+'>'+ko(k)+'</button>').join('')+'</div>'
+    }
+
+    const canShowHintBtn=Boolean(ex.hints&&ex.hints.length>0)&&!solvedEx&&ex.tier!=='transfer'
+    // Keep Layers 2-4 hidden while recall/transfer is unanswered so drawers never spoil or clutter!
+    const drawerHtml=(solvedEx||showTrapOnErr)
+     ?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:showTrapOnErr})
+     :''
+
     display(`<section class="narrow">${topBar}
      <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}
-     <div class="answer"><div id="sp-input" lang="ko" aria-live="polite">${draft.split('').join(' ')}</div>
-      <button type="button" class="back" id="sp-undo"${!draft||solvedEx?' disabled':''}>退格</button></div>
-     <div class="keys">${padChars.map(k=>'<button type="button" data-sp-key="'+k+'"'+(solvedEx?' disabled':'')+'>'+ko(k)+'</button>').join('')}</div>
-     <div class="line">
-      ${canShowHintBtn?'<button type="button" class="back" id="sp-hint">要一条提示</button>':'<span></span>'}
-      <button type="button" class="primary" id="sp-check"${!draft||solvedEx?' disabled':''}>检查拼写</button>
+     <div class="builder spiral-builder${solvedEx?' complete':''}">
+      ${recallAudio}
+      ${blocksHtml}
+      <div class="line"><strong id="cue">${cueText}</strong>${canShowHintBtn?'<button type="button" class="back" id="sp-hint">给点提示</button>':''}</div>
+      ${hintHtml}
+      ${rowHtml('开头',onsetKeys,0)}
+      ${rowHtml('元音',vowelKeys,1)}
+      ${needsCodaRow?rowHtml('收音',codaKeys,2):''}
+      <div class="line">
+       <button type="button" class="back" id="sp-undo"${values.every(v=>!v)||solvedEx?' disabled':''}>退格</button>
+       <button type="button" class="primary" id="sp-check"${!full||solvedEx?' disabled':''}>检查拼写</button>
+      </div>
      </div>
-     ${hintHtml}${fbHtml}${curDrawers}</article>
+     ${fbHtml}${drawerHtml}</article>
      <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
      <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
+
     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+    main.querySelectorAll('[data-sp-slot]').forEach(btn=>{
+     btn.onclick=()=>{cursor=Number(btn.dataset.spSlot);drawSpell()}
+    })
     const undoBtn=$('#sp-undo')
-    if(undoBtn)undoBtn.onclick=()=>{draft=draft.slice(0,-1);drawSpell()}
+    if(undoBtn)undoBtn.onclick=()=>{
+     const lastFilled=values.map((v,i)=>v?i:-1).filter(i=>i>=0).at(-1)
+     if(lastFilled!==undefined){values[lastFilled]='';cursor=lastFilled}
+     drawSpell()
+    }
     main.querySelectorAll('[data-sp-key]').forEach(b=>{
-     b.onclick=()=>{draft=(draft+b.dataset.spKey).slice(0,28);drawSpell()}
+     b.onclick=()=>{
+      if(solvedEx||!slotMeta[cursor])return
+      values[cursor]=b.dataset.spKey
+      const next=firstEmpty()
+      cursor=next>=0?next:slotMeta.length-1
+      drawSpell()
+     }
     })
     const hintBtn=$('#sp-hint')
     if(hintBtn)hintBtn.onclick=()=>{
      const r=scaf.requestHint()
-     hintHtml=r.allowed?'<p class="tip">提示：'+mark(r.hint)+'</p>':'<p class="bad">'+r.reason+'</p>'
-     drawSpell(fbHtml,openTrap)
+     hintHtml=r.allowed?'<p id="clue" role="status">提示：'+mark(r.hint)+'</p>':'<p class="bad">'+r.reason+'</p>'
+     drawSpell(fbHtml)
     }
     const checkBtn=$('#sp-check')
     if(checkBtn)checkBtn.onclick=()=>{
-     const err=writingError({answer:ex.answer},draft)
-     const right=!err
+     const badIdx=slotMeta.findIndex((m,idx)=>values[idx]!==m.expected)
+     const right=badIdx<0
      const attemptMeta=scaf.recordFirstAttempt()
      logRetrieval({
       skill:'write',
@@ -311,11 +419,16 @@
      })
      if(right){
       solvedEx=true
+      showTrapOnErr=null
       const tag=ex.tier==='guided'?'跟练完成！':attemptMeta.independent?'独立拼写正确！':'借助提示拼对了（已记为跟练，明天无提示再试）。'
-      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(ex.answer)+' · '+writingUnits(ex.answer).map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.answer)+'</div>')
+      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(ex.answer)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.answer)+'</div>')
       finishExercise()
      }else{
-      drawSpell('<div class="bad"><strong>再检查一下</strong><p>'+err+'</p></div>',ex.trapId||null)
+      const m=slotMeta[badIdx]
+      cursor=badIdx
+      showTrapOnErr=ex.trapId||null
+      const detail='第 '+(m.bi+1)+' 格的'+m.label+'还不对。'+(ex.tier==='transfer'?'再想一想本课规则后改这一格。':(LETTER_CUES[m.expected]||'再听一遍对照这一格。'))
+      drawSpell('<div class="bad"><strong>再检查第 '+(m.bi+1)+' 格</strong><p>'+mark(detail)+'</p></div>')
      }
     }
    }

@@ -59,11 +59,15 @@ const {clipPath}=runInNewContext(
 const audioTexts=new Set()
 for(const l of SPIRAL_LESSONS){
  audioTexts.add(l.word)
- for(const st of l.coreSteps)audioTexts.add(st.word)
+ for(const st of l.coreSteps){
+  audioTexts.add(st.word)
+  for(const [w] of st.contrastPairs||[])audioTexts.add(w)
+ }
  for(const ex of l.exercises){
   if(ex.audioText)audioTexts.add(ex.audioText)
   if(ex.modelText)audioTexts.add(ex.modelText)
   if(ex.modelWord)audioTexts.add(ex.modelWord)
+  if(ex.kind==='spell'&&(ex.tier==='recall'||ex.tier==='guided'))audioTexts.add(ex.audioWord||ex.answer)
  }
 }
 for(const text of audioTexts){

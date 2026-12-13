@@ -111,52 +111,58 @@
   {
    code:'S05',unit:1,stage:0,lessonId:'s05-vowel-eo',edition:1,
    title:'放松嘴唇：母亲',word:'어머니',meaning:'母亲',add:'ㅓ',
-   goal:'分清不圆唇的 ㅓ 与圆唇 ㅗ，听辨并拼出「어머니」（母亲）。',
+   goal:'对比 아 / 어 / 오 三种口型，听辨并分格拼出三拍词「어머니」（母亲）。',
    coreSteps:[
-    {word:'어머니',title:'听一听“母亲”',body:'「어머니」意思是“母亲”，一共三拍。前两格都带着新元音 ㅓ，第三格是熟字母 ㄴ + ㅣ。',gloss:'母亲'},
-    {word:'어',title:'短横朝左的 ㅓ',body:'把 ㅏ 的短横翻到竖线左边就是 ㅓ。发这个音时嘴唇完全放松、绝不拢圆，轻声读 eo。',gloss:'音节 eo'}
+    {word:'어머니',title:'先听三拍词“母亲”',body:'「어머니」意思是“母亲”，一共三拍。前两格都带新元音 ㅓ，第三格是熟字母 ㄴ + ㅣ。',gloss:'母亲'},
+    {word:'어',title:'短横朝左、嘴唇放松的 ㅓ',body:'把 ㅏ 的短横翻到竖线左边就是 ㅓ。点下方按钮逐个对比：아 张大嘴，어 嘴唇完全放松，오 双唇拢圆。',gloss:'音节 eo',contrastPairs:[['아','张大嘴 · 朝右'],['어','嘴放松 · 朝左'],['오','嘴拢圆 · 朝上']]},
+    {word:'머',title:'把 ㅓ 接到熟字母 ㅁ 后',body:'双唇起音 ㅁ 加上短横朝左的 ㅓ，就成了第二格「머」。元音 ㅓ 永远站在开头字母右边。',gloss:'第 2 格 meo'},
+    {word:'어머니',title:'三格连读一遍',body:'把三格逐拍听顺：어 · 머 · 니。记住前两格元音都是朝左的 ㅓ，最后一格是熟格 니。',gloss:'어 + 머 + 니',contrastPairs:[['어','第 1 格'],['머','第 2 格'],['니','第 3 格']]}
    ],
    layers:{
-    deepDive:[{title:'怎么把 ㅓ 和 ㅗ 彻底分开？',body:'发 ㅗ 时对着镜子能看到嘴唇明显往前嘟圆；发 ㅓ 时嘴唇保持自然放松，下巴微微放下。'}],
+    deepDive:[{title:'怎么把 ㅓ 和 ㅗ 彻底分开？',body:'发 ㅗ 时对着镜子能看到嘴唇明显往前嘟圆；发 ㅓ 时嘴唇保持自然放松、绝不拢圆，下巴微微放下。'}],
     traps:[{id:'s05-eo',title:'别把 ㅓ 写成 ㅗ 或 ㅏ',body:'ㅓ 短横朝左，站在辅音右边；ㅗ 是长横放下面。',counterExample:'오머니（错）→ 어머니（对）'}],
     reference:[{kind:'faq',title:'어머니 和 엄마 有什么区别？',body:'어머니 更庄重礼貌，엄마 是亲切口语“妈妈”。'}],
     jaNote:'日语没有独立对应 ㅓ 的单音，避免用日语「お」圆唇替代。'
    },
    vocabNew:[{word:'어머니',meaning:'母亲',role:'productive'}],
    exercises:[
-    {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'盲听分辨：刚才播放的是不圆唇的 ㅓ 还是圆唇的 ㅗ？',options:[{label:'어',why:'어 嘴唇放松不拢圆，短横朝左。'},{label:'오',why:'오 嘴唇明显拢圆，短竖朝上。'}],correctIndex:0,trapId:'s05-eo'},
-    {id:'s05-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「어머니」，跟着拼一遍“母亲”。',answer:'어머니',modelWord:'어머니',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ'},
-    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，独立拼出“母亲”。',answer:'어머니',hints:['前两格元音都是短横朝左的 ㅓ','三格依次是 ㅇㅓ · ㅁㅓ · ㄴㅣ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'}
+    {id:'s05-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「어머니」，按格跟拼一遍“母亲”。',answer:'어머니',modelWord:'어머니',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ'},
+    {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是放松的 ㅓ、张嘴的 ㅏ 还是拢圆的 ㅗ？',options:[{label:'아',why:'아 开口更大，短横朝右。'},{label:'어',why:'正确！어 嘴唇放松不拢圆，短横朝左。'},{label:'오',why:'오 双唇明显拢圆，短竖朝上。'}],correctIndex:1,trapId:'s05-eo'},
+    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音按三格独立拼出“母亲”。',answer:'어머니',hints:['第 1 格 ㅇ + ㅓ，第 2 格 ㅁ + ㅓ','第 3 格是 ㄴ + ㅣ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'},
+    {id:'s05-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口念出“母亲”，再听示范确认前两格不拢圆。',cue:'中文意思：母亲',modelText:'어머니',meaning:'母亲'}
    ]
   },
   {
    code:'S06',unit:1,stage:0,lessonId:'s06-vowel-eu',edition:1,
    title:'不圆唇的横线：ㅡ',word:'으',meaning:'练习音 eu',add:'ㅡ',
-   goal:'听辨圆唇 ㅜ 与展平 ㅡ，通过清晰直给替换学会用 ㅡ 拼格。',
+   goal:'听辨圆唇 ㅜ 与展平 ㅡ，先跟拼「으」，再通过直给单步替换拼出新音节。',
    coreSteps:[
-    {word:'으',title:'一条水平横线 ㅡ',body:'ㅡ 是一条平横线，写在开头字母的正下方。发这个音时嘴角自然向两边拉开，绝不嘟嘴。',gloss:'练习音 eu'},
-    {word:'우',title:'对比听：우 vs 으',body:'先听圆唇的 우，再听嘴唇展平的 으。唯一区别就是嘴唇有没有向前拢圆。',gloss:'音节 u'}
+    {word:'으',title:'嘴角平拉的一条横线 ㅡ',body:'ㅡ 是一条干干净净的水平横线，写在开头字母正下方。发这个音时嘴角自然向两边拉开，绝不嘟嘴。',gloss:'练习音 eu'},
+    {word:'우',title:'逐个对比：우 vs 으 vs 어',body:'点下方按钮连续听：우 双唇拢圆，으 嘴唇展平且开口很小，어 嘴放松略微张开。',gloss:'音节对比',contrastPairs:[['우','双唇拢圆 · u'],['으','嘴角平拉 · eu'],['어','自然微张 · eo']]},
+    {word:'으',title:'放进方块的位置规律',body:'因为 ㅡ 是横线，它和 ㅗ、ㅜ 一样，永远躺在开头辅音的正下方。换掉下面的元音，开头辅音保持不动。',gloss:'上下结构'}
    ],
    layers:{
-    deepDive:[{title:'为什么单独用一课练 ㅡ？',body:'中文普通话里没有完全一样的独立高展唇元音，先通过 우/으 最小对立把耳朵和口型校准。'}],
+    deepDive:[{title:'为什么单独用一课练 ㅡ？',body:'中文普通话里没有完全一样的独立高展唇元音，先通过 우/으 最小对立把耳朵和口型校准，后面学 마음、크다 都会用到它。'}],
     traps:[{id:'s06-eu',title:'不要把 ㅡ 读成“呜”或“额”',body:'保持牙齿轻靠、嘴角平拉，既不嘟嘴（不是 u），也不张大嘴（不是 eo）。',counterExample:'把 으 听写成 우（错）'}],
-    reference:[{kind:'faq',title:'新版为什么直接给「누 → ?」做替换？',body:'v2.1 取消了绕口令式中文谜语，直白标出只换哪一处零件，让你专注练音形规则。'}],
+    reference:[{kind:'faq',title:'新版为什么直接给「누 → ?」做替换？',body:'直白标出只换哪一处零件，不靠绕口令猜谜，让你专注把 ㅡ 的位置和音值练熟。'}],
     jaNote:'近似日语「う」的不圆唇发法，但舌位更平直。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s06-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'으',meaning:'练习音 eu',audioSource:'tts',prompt:'盲听辨音：嘴唇是拢圆的还是展平的？选出对应音节。',options:[{label:'우',why:'우 双唇明显拢圆。'},{label:'으',why:'으 嘴唇展平不拢圆。'}],correctIndex:1,trapId:'s06-eu'},
-    {id:'s06-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'直给规则替换：把「누」下面的元音换成「ㅡ」，拼出新音节。',answer:'느',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ',trapId:'s06-eu'},
+    {id:'s06-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「으」，跟拼一次展唇横线音。',answer:'으',modelWord:'으',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ'},
+    {id:'s06-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'으',meaning:'练习音 eu',audioSource:'tts',prompt:'盲听辨音：嘴唇是拢圆的还是展平的？选出听到的那一格。',options:[{label:'우',why:'우 双唇明显拢圆。'},{label:'으',why:'正确！으 嘴唇展平不拢圆。'}],correctIndex:1,trapId:'s06-eu'},
+    {id:'s06-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单步替换：把「누」下面的元音换成「ㅡ」，开头 ㄴ 不变，拼出新音节。',answer:'느',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ',trapId:'s06-eu'},
     {id:'s06-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'交替朗读「우」和「으」，感受双唇从圆到平。',cue:'重点：发 으 时嘴唇绝不往前凸',modelText:'으',meaning:'展唇横线音'}
    ]
   },
   {
    code:'S07',unit:1,stage:0,lessonId:'s07-glide-yu',edition:1,
    title:'滑音起步：牛奶',word:'우유',meaning:'牛奶',add:'ㅠ',
-   goal:'认识双短竖滑音 ㅠ，听音选图并独立拼出「우유」（牛奶）。',
+   goal:'对比 1 笔 ㅜ 与 2 笔 ㅠ，听辨 우 / 유，看图并独立拼出「우유」（牛奶）。',
    coreSteps:[
-    {word:'우유',title:'听一听“牛奶”',body:'「우유」意思是“牛奶”。第一格是熟格 우，第二格在 ㅜ 上多添一根短竖，轻轻带出 y 滑音读 유。',gloss:'牛奶'},
-    {word:'유',title:'多一笔就是 y 滑音',body:'ㅜ 有一根朝下的短竖，ㅠ 有两根朝下的短竖。韩语里给基本元音多加一笔短划，就会变成带 y 的滑音。',gloss:'音节 yu'}
+    {word:'우유',title:'先听“牛奶”',body:'「우유」意思是“牛奶”，两格都很轻快。第一格是熟格 우，第二格在 ㅜ 上多添了一根短竖。',gloss:'牛奶'},
+    {word:'유',title:'多加一笔就是 y 滑音',body:'点下方对比听：ㅜ 有 1 根朝下短竖（우），ㅠ 有 2 根朝下短竖（유），轻轻带出 y 滑音连成一拍。',gloss:'音节 yu',contrastPairs:[['우','1 根朝下 · u'],['유','2 根朝下 · yu']]},
+    {word:'우유',title:'两格节奏一起听',body:'第一格 1 笔，第二格 2 笔：우 · 유。看清两格短竖数量不同，拼写就不容易漏笔。',gloss:'우 + 유',contrastPairs:[['우','第 1 格（1 笔）'],['유','第 2 格（2 笔）']]}
    ],
    layers:{
     deepDive:[{title:'滑音是怎么连起来的？',body:'嘴型先轻轻经过 i，再迅速滑向 u，连成完整的一拍 유，不要拆成两拍念。'}],
@@ -166,30 +172,35 @@
    },
    vocabNew:[{word:'우유',meaning:'牛奶',role:'productive'}],
    exercises:[
-    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'先听音频，再选出对应的物品。',options:[{label:'牛奶',why:'우유 就是牛奶。'},{label:'黄瓜',why:'오이 才是黄瓜。'},{label:'母亲',why:'어머니 才是母亲。'}],correctIndex:0},
-    {id:'s07-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「우유」，跟拼一遍“牛奶”。',answer:'우유',modelWord:'우유',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ'},
-    {id:'s07-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给牛奶盒贴上韩文标签。',answer:'우유',hints:['第一格 1 根向下短竖：우','第二格 2 根向下短竖：유'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'}
+    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'유',meaning:'音节 yu',audioSource:'tts',prompt:'盲听辨音：刚才听到的是带 y 滑音的两笔 ㅠ 还是单笔 ㅜ？',options:[{label:'우',why:'우 是单笔 ㅜ，没有 y 滑音。'},{label:'유',why:'正确！유 是两根短竖朝下的 ㅠ，带 y 滑音。'}],correctIndex:1,trapId:'s07-yu'},
+    {id:'s07-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「우유」，按两格跟拼一遍“牛奶”。',answer:'우유',modelWord:'우유',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ'},
+    {id:'s07-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“牛奶”，给牛奶盒贴上标签。',answer:'우유',hints:['两格都以 ㅇ 开头','第 1 格 1 笔 ㅜ，第 2 格 2 笔 ㅠ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'},
+    {id:'s07-l2',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'听词选义：刚才听到的词对应哪一项？',options:[{label:'牛奶',why:'正确！우유 就是牛奶。'},{label:'黄瓜',why:'오이 才是黄瓜。'},{label:'母亲',why:'어머니 才是母亲。'}],correctIndex:0},
+    {id:'s07-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“牛奶”，再听示范对照两格区别。',cue:'中文意思：牛奶',modelText:'우유',meaning:'牛奶'}
    ]
   },
   {
    code:'S08',unit:1,stage:0,lessonId:'s08-glide-yo',edition:1,
    title:'向上滑音与单元流利度：悠悠球',word:'요요',meaning:'悠悠球',add:'ㅛ',
-   goal:'认识朝上的双短竖滑音 ㅛ，独立拼出「요요」（悠悠球），并用熟词完成第二单元流利度快听。',
+   goal:'对比 ㅗ / ㅛ / ㅠ，跟拼并独立回忆「요요」（悠悠球），完成第二单元多词流利度快听。',
    coreSteps:[
-    {word:'요요',title:'两拍一样的“悠悠球”',body:'「요요」意思是“悠悠球”。在 ㅗ 上多加一根朝上的短竖就是 ㅛ，读作 yo。',gloss:'悠悠球'},
-    {word:'요',title:'对比朝上 ㅛ 与朝下 ㅠ',body:'两根短竖朝上是 ㅛ（yo），两根短竖朝下是 ㅠ（yu）。记准方向就能一眼分清。',gloss:'音节 yo'}
+    {word:'요요',title:'两拍一样的“悠悠球”',body:'「요요」意思是“悠悠球”。在 ㅗ 上多加一根朝上的短竖就是 ㅛ，带 y 滑音读作 yo。',gloss:'悠悠球'},
+    {word:'요',title:'逐个对比：오 vs 요 vs 유',body:'点下方按钮连听三音：오 1 根朝上，요 2 根朝上，유 2 根朝下。数清方向和笔数就不会混。',gloss:'滑音对比',contrastPairs:[['오','1 根朝上 · o'],['요','2 根朝上 · yo'],['유','2 根朝下 · yu']]},
+    {word:'요요',title:'两拍连读记词形',body:'悠悠球两格完全相同：요 · 요。等会儿先看着跟拼一遍，再遮住文字独立拼出它。',gloss:'요 + 요'}
    ],
    layers:{
     deepDive:[{title:'为什么这一课直接拼真实词「요요」？',body:'学会新字母后先独立回忆刚学过的真实熟词，比强行拼无意义组合更能帮你记住词形和词义。'}],
-    traps:[{id:'s08-yo',title:'不要把 ㅛ 和 ㅠ 方向写反',body:'ㅛ 向上（yo），ㅠ 向下（yu）。',counterExample:'把悠悠球写成 유유（错）→ 요요（对）'}],
+    traps:[{id:'s08-yo',title:'不要把 ㅛ 和 ㅠ 方向写反',body:'ㅛ 两根短竖向上（yo），ㅠ 两根短竖向下（yu）。',counterExample:'把悠悠球写成 유유（错）→ 요요（对）'}],
     reference:[{kind:'faq',title:'以后还会经常看到 요 吗？',body:'会！韩语最常用的礼貌句尾 -요 就是它，几乎每句日常对话结尾都会出现。'}],
     jaNote:'近似日语「よ」，保持圆唇即可。'
    },
    vocabNew:[{word:'요요',meaning:'悠悠球',role:'productive'}],
    exercises:[
-    {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'盲听选字：刚才听到的是朝上的 ㅛ 还是朝下的 ㅠ？',options:[{label:'요',why:'요 两根短竖朝上。'},{label:'유',why:'유 两根短竖朝下。'}],correctIndex:0,trapId:'s08-yo'},
-    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同','用 ㅇ + 两根朝上短竖的 ㅛ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
-    {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-reviewed',prompt:'第二单元熟词快听：听完立刻选出词义。',options:[{label:'母亲',why:'어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
+    {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是 ㅛ（朝上两笔）、ㅠ（朝下两笔）还是 ㅗ？',options:[{label:'오',why:'오 只有 1 根朝上短竖，不带 y 滑音。'},{label:'요',why:'正确！요 两根短竖朝上，带 y 滑音。'},{label:'유',why:'유 两根短竖朝下。'}],correctIndex:1,trapId:'s08-yo'},
+    {id:'s08-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「요요」，先跟拼一遍“悠悠球”。',answer:'요요',modelWord:'요요',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ'},
+    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音独立给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同','每格都是 ㅇ + 两根朝上短竖的 ㅛ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
+    {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-reviewed',prompt:'第二单元熟词快听（1/2）：听完立刻选出词义。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
+    {id:'s08-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'第二单元熟词快听（2/2）：听完立刻选出词义。',options:[{label:'黄瓜',why:'오이 是黄瓜。'},{label:'牛奶',why:'正确！우유 是牛奶。'},{label:'树',why:'나무 是树。'}],correctIndex:1},
     {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“悠悠球”，再听示范检查圆唇。',cue:'中文意思：悠悠球',modelText:'요요',meaning:'悠悠球'}
    ]
   },
@@ -411,7 +422,7 @@
    },
    vocabNew:[],
    exercises:[
-    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”（不含标点只拼韩文字母）。',answer:'우유예요',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”（不含标点只拼韩文字母）。',answer:'우유예요',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
     {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”（只拼韩文字母，不加标点）。',answer:'나무예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着牛奶先开口说出“是牛奶”，再听示范核对。',cue:'目标句：우유예요.',modelText:'우유예요.',meaning:'是牛奶。'}
@@ -464,7 +475,7 @@
    exercises:[
     {id:'s19-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'뭐예요?',meaning:'是什么？',audioSource:'tts',prompt:'音频门控辨意：听清问句，判断对方是在“问名称”还是“猜牛奶”？',options:[{label:'在问“这是什么？”（要报名称）',why:'正确！听到 뭐예요? 就是在问名称。'},{label:'在猜“这是牛奶吗？”（答是或不是）',why:'猜牛奶会说 우유예요?，不会出现 뭐。'}],correctIndex:0,trapId:'s19-q'},
     {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格 ㅇ + ㅕ，第二格 ㄱ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”（只拼韩文字母，不加问号）。',answer:'뭐예요',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
+    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”（只拼韩文字母，不加问号）。',answer:'뭐예요',audioWord:'뭐예요?',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
    ]
   },
   {
