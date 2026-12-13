@@ -95,3 +95,9 @@
 - [ ] 111 另录三组同字不同意图的自然问答及三句 3–5 音节新短句。核对节奏、口气和文字标点；测试合成音无法表达的语调，不能把合成语音事件当成通过证据。
 - [ ] 逐项取得真人常速、自然慢速录音与再发布许可，再由另一位母语者复听。未录制，不继承旧跟读音频许可。当前纸笔自核不计分、不保存，不能充当未见材料证据。
 - [ ] 零基础中文读者关闭日语走读，实测听不清、无语音、读屏、手机切页与错后迁移。记录混淆的是词义、音变、语调、分写还是标点；缺实测前只标试读。
+
+## 单元 31（第 112–116 课）· 试读，以下均待实测或人工复核
+
+- [ ] 第 112–114 课：在真实 Windows、macOS、iOS 和 Android 双式韩文键盘上，从添加输入源开始试打。逐个检查 Shift、组合态退格、确认后退格、换焦点和输入框切换；手机全键盘、笔画式键盘不可混作同一布局。对照 [Microsoft 韩语 IME](https://learn.microsoft.com/en-us/globalization/input/korean-ime)、[Apple 韩语输入法](https://support.apple.com/en-bh/guide/korean-input-method/welcome/mac)、[iPhone 添加键盘](https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios)、[Gboard 添加语言](https://support.google.com/gboard/answer/2842292)。
+- [ ] 第 114–116 课：请母语教师逐题核对选物、缺货、位置及童话场景的自然度，尤其主语标记前保留双收音、ㄶ 与 ㅎ 后接元音、所属读法和标点。参见国立国语院[닭이 等](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=307741)、[좋아](https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=312381)、[많다 活用](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=69295)、[한-](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=88477)、[꽃이](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=315024)、[밭 아래](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=27&pageIndex=1&qna_seq=336209)、[콧날](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=319192)。词典长音仅作注释，不要求学习者靠长短辨词。
+- [ ] 第 115–116 课：请两名零基础中文读者（至少一名无日语基础）关闭日语走读，验证提示、六分钟计时、无音频跳过、手机回看与四项反馈。补录有书面许可的母语音频并逐条核对盲听与听写；真人发音、真实输入、整体阶段能力均未验收。自动化只查数据、交互和模拟事件。

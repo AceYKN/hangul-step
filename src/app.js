@@ -34,15 +34,15 @@ const target=()=>Math.min(known(),course.length-1)
 const dates=r=>r.repair===null?'待独立练习':Number.isInteger(r.repair)?'待纠正':r.round===3?'三轮复习已通过':new Date(r.dueDate+'T00:00:00').toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' 复习'
 const extraCount=()=>state.records.filter((_,i)=>nextExtra(state,i)>=0).length
 const stages=[
- ['起步','认字与拼读',course.length+' 课试读 · 从拼读到简短问答，分清读音和写法'],
- ['入门','发音与听写','补齐其余音变、分写、听辨与输入'],
+ ['起步','认字与拼读','第 1–76 课 · 从拼读到简短问答，分清读音和写法'],
+ ['入门','发音与听写','第 77–116 课 · 练音变、分写、听写与打字'],
  ['1 级','打招呼与购物','敬语、两套数词、助词与提问'],
  ['2 级','独立安排生活','听懂改约，读公告，说明原因'],
  ['3 级','复述与转述','听访谈，转述观点，补写短文'],
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,97,'鼻音和舌侧音怎样相接？'],[97,102,'听到的音，哪些要写？'],[102,107,'从词的接缝到整句书写'],[107,course.length,'从声音到短句听写']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,97,'鼻音和舌侧音怎样相接？'],[97,102,'听到的音，哪些要写？'],[102,107,'从词的接缝到整句书写'],[107,111,'从声音到短句听写'],[111,course.length,'从打字到四项自查']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -69,8 +69,8 @@ function home(){
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
- return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>当前开放起步单元。后续阶段是课程规划，进度只计算已上线的课。</p>
- <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?'规划中':(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>前两段共 116 课试读。后续阶段是课程规划，进度只计算已上线的课。</p>
+ <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?(known()>=76?link('learn/76','从第 77 课看起','text'):'第 76 课后开放'):(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>带“录音来源”的词用录音示范，慢速按原速的 0.8 倍播放。其余词句用设备的韩语合成音。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  <a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
@@ -207,6 +207,9 @@ cards['벌']=['花边飞着一只蜜蜂，身上有两条深色花纹','<ellipse
 cards['문이']=['门上方的小箭头指明说话人正在谈哪件物品','<path d="M32 68V20h48v48M28 68h56" stroke-width="4"/><path d="M38 67V25h37v42Z" fill="#f7bd6e"/><circle cx="67" cy="48" r="3" fill="#fffdf7"/><path d="M56 3v11l-6-6m6 6 6-6" stroke="#9b4b26" stroke-width="3"/>']
 cards['물이에요?']=['水杯旁边的箭头往上抬，表示在向对方确认','<path d="M14 12h45l-5 50H19Z" fill="#e7f4fb"/><path d="M17 34q8-4 20 0t19 0l-3 26H21Z" fill="#80cae8"/><path d="M67 52Q87 49 97 16m-13 8 13-8 4 15" stroke="#b45232" stroke-width="4"/>']
 cards['물이에요.']=['水杯旁边的箭头落下，表示在告诉对方这是什么','<path d="M14 12h45l-5 50H19Z" fill="#e7f4fb"/><path d="M17 34q8-4 20 0t19 0l-3 26H21Z" fill="#80cae8"/><path d="M67 16Q87 19 97 52m-13-8 13 8 4-15" stroke="#b45232" stroke-width="4"/>']
+cards['나무가 바지를 봐요.']=['童话里的大树睁着眼睛，望向晾在绳子上的裤子','<path d="M5 64H107M64 11H106M68 9V62M104 9V62"/><path fill="#b08a63" d="M23 38H37V64H23Z"/><path fill="#b7ddba" d="M12 42C0 40 4 20 14 19C11 1 44 1 45 17C63 14 63 44 44 42Z"/><ellipse cx="29" cy="26" rx="6" ry="8" fill="white"/><ellipse cx="43" cy="26" rx="6" ry="8" fill="white"/><path stroke-width="4" d="M32 27h.2M46 27h.2"/><path d="M51 26H75" stroke-dasharray="3 5"/><path fill="#9ec7e6" d="M76 11H96L99 49H89L86 29L83 49H73Z"/><path d="M76 17H96"/>']
+cards['나무가 바지를 봐요?']=cards['나무가 바지를 봐요.']
+cards['꽃이 커요.']=['一朵比旁边花盆还宽的大花，旁边有一朵小花作比较','<path fill="#eeb485" d="M23 53H52L48 68H27ZM72 53H96L92 68H76Z"/><path d="M38 39V53M84 40V53"/><path fill="#f7bdc7" d="M21 24C-3 6 39 0 38 16C50 -5 77 13 55 24C82 27 57 56 44 36C40 61 10 43 26 34C3 45 3 18 21 24Z"/><circle fill="#ffc551" cx="38" cy="26" r="9"/><path fill="#f7bdc7" d="M80 34C74 22 92 22 88 34C102 33 92 48 84 39C75 48 67 33 80 34Z"/><circle fill="#ffc551" cx="84" cy="35" r="3"/>']
 function studyMap(l,n){
  const diagram=studyMaps[l.lessonId]?.[n]
  if(!diagram)return ''
@@ -238,6 +241,7 @@ function renderLesson(i,step){
   ${!compare&&step?'<div class="pieces">'+writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>':''}
   <div class="listen">${audio(word)}${audio(word,true)}</div></div>
   <h2>${compare&&!japanese?'回忆一下':title}</h2><p class="prose">${compare&&!japanese?'试着不看前面的步骤，自己读一遍，再回忆本课目标。'+mark(l.goal):mark(body)}</p>${compare?toggle():studyMap(l,step+1)}
+  ${!compare&&typingModels[i+1]?'<p>'+link('typing/'+(i+1),'跟打 · 第 '+(i+1)+' 课','text')+'</p>':''}
   ${compare?recapGuide(i):''}
   ${!step?'<p class="tip">本课目标　'+mark(l.goal)+'</p>':''}
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
@@ -371,6 +375,7 @@ function completed(i){
  finish(state,i,Date.now());save();header('home')
  display(`<section class="narrow card pad"><p class="eyebrow">第 ${num(i+1)} 课 · 已完成</p><h1>${ko(course[i].word)} · ${course[i].meaning}</h1>
  <p>合上讲解，试着用自己的话解释每个字母在哪里、为什么这样读。</p><p class="tip">${dates(state.records[i])}　·　复习进度 ${state.records[i].round} / 3</p>
+ ${i===114?link('four','四句计时练习','text'):i===115?link('zero','四项自查','text'):''}
  <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
 }
 function review(){
@@ -379,6 +384,8 @@ function review(){
  const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
  return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错后先改对原题，再独立答对一道新题，次日从第一轮开始。错题需在这里一次答对才会移出。</p>
  ${earLinks()}
+ ${known()>=115?link('four','四句计时练习','text'):''}
+ ${known()>=116?link('zero','四项自查','text'):''}
  ${blindPool(known()).length?link('blind',icon('sound')+' 熟词听辨 · 遮住韩文再听','text'):''}
  <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
  ${retry.length?'<h2>改对之后 · 独立练习</h2><div class="card">'+retry.map(i=>{
@@ -574,6 +581,10 @@ function route(){
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
  header(p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
  if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
+ if(p==='typing'&&Number.isInteger(i)&&typingModels[i]&&i<=known()+1)return copyWorkshop(i)
+ if(p==='four'&&known()>=115)return timedWorkshop()
+ if(p==='zero'&&known()>=116)return zeroWorkshop()
+ if(p==='letters'&&known()>=116)return letterWorkshop()
  if(p==='ime'&&imeExamplesFor(known()).length)return imePractice()
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())

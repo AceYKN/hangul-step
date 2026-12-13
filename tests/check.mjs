@@ -1,5 +1,6 @@
 import './blind.mjs'
 import './ime.mjs'
+import './stage-zero.mjs'
 import './ear.mjs'
 import './guide.mjs'
 import './review.mjs'
@@ -7,12 +8,14 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
-const scripts=['course','guide','engine','blind','ime','app'].map(x=>read('src/'+x+'.js')).join('\n')
+const scripts=['course','guide','engine','blind','ime','stage-zero','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
 // Stored routes, mistakes and review records use the original zero-based order.
-assert.equal(course.length,111)
+assert.equal(course.length,116)
+assert.deepEqual(course.slice(111,116).map(l=>l.word),['배','토끼','문이','나무가 바지를 봐요.','꽃이 커요.'])
+for(let i=111;i<116;i++)for(let q=2;q<8;q++)assert.equal(question(i,q).format,'punctuation')
 assert.deepEqual(course.slice(107,111).map(l=>l.word),['불','벌','문이','물이에요.'])
 assert.equal(course.slice(107,111).map(l=>l.add).join(''),'')
 for(const [i,cues] of [[107,'탈ː g b'],[108,'벌ː 검ː 줘ː요'],[109,'무니 국빱 궁물 가치 업ː써요 조ː아요 빋'],[110,'무리에요 다를 푸리']]){
@@ -403,6 +406,11 @@ for(const l of course.slice(72,76)){
 }
 // Fully specified answers include spacing, punctuation, word order and speaker turns.
 const counterAnswers=new Map([
+ ['ime-layout-basics',['배, 치즈','커피, 차','차, 배','홍차, 치즈','배, 홍차','치즈, 커피']],
+ ['ime-shift-and-diphthongs',['토끼, 웨이퍼','얘기, 돼지','의자, 토끼','돼지, 딸기','얘기, 웨이퍼','의자, 찌개']],
+ ['ime-double-codas-backspace',['옷이 없어요.','닭이 좋아요.','문이 없어요.','옷이 좋아요.','닭이 없어요.','문이 좋아요.']],
+ ['ime-sentence-speed',['아이가 토끼를 봐요.','우산 아래를 봐요?','토끼의 바지가 많아요.','돼지가 빵을 봐요?','의사가 토끼를 봐요.','아이의 모자가 없어요?']],
+ ['stage0-capstone',['아이가 쌀을 봐요.','토끼가 나비를 봐요.','나비가 와요.','고양이가 바지를 봐요.','아이가 배를 봐요?','빵이 의자 아래예요.']],
  ['blind-listen-triads',['뿔, 달','풀, 딸','탈, 불','키, 찌다','짜다, 배다','패다, 끼']],
  ['blind-listen-vowels',['곰, 들','글, 볼','검, 둘','굴, 벌','왕, 줘요','원, 와요']],
  ['blind-listen-codas-changes',['없어요, 국밥','문이, 같이','좋아요, 국물','국밥, 문이','같이, 없어요','국물, 문이']],
@@ -724,8 +732,8 @@ location.hash='#learn/61';route();assert.equal(current,null)
 location.hash='#learn/62';route();assert.equal(current,null)
 location.hash='#learn/63';route();assert.equal(current,null)
 location.hash='#learn/64';route();assert.equal(current,null)
-for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110]){location.hash='#learn/'+n;route();assert.equal(current,null)}
-assert.ok(main.innerHTML.includes('111 课'))
+for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115]){location.hash='#learn/'+n;route();assert.equal(current,null)}
+assert.ok(main.innerHTML.includes('116 课'))
 for(const step of [3,4])assert.ok(studyMap(course[94],step).includes('data-chain'))
 assert.ok(!studyMap(course[94],7).includes('data-chain'))
 for(const step of [4,6])assert.ok(studyMap(course[97],step).includes('data-chain'))
@@ -749,7 +757,7 @@ for(const [lesson,step,kind] of [[107,1,'parts'],[107,3,'parts'],[107,5,'flow'],
 assert.ok(studyMap(course[68],7).includes('비치'))
 assert.ok(!studyMap(course[67],5).includes('비치'))
 assert.equal(studyMap(course[0],1),'')
-assert.ok(pathPage().includes('111 课试读'))
+assert.ok(pathPage().includes('116 课试读'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
 // Opening the exact teaching step must not restart the lesson or grade an attempt.
@@ -862,6 +870,16 @@ for(let i=0;i<course.length;i++){
   checkRecap(i,2)
   for(const k of wrong)click('undo')
  }
+ if(i>=111&&i<116){
+  assert.ok(main.innerHTML.includes('id="ime-field"'))
+  const wrong=[...question(i,2).answer.replace(' ','')].map(parts).join('')
+  for(const k of wrong)click('key',{key:k})
+  click('submit')
+  assert.ok(!solved&&state.mistakes.includes(i+':2'))
+  assert.ok($('#feedback').innerHTML.includes('漏了空格'))
+  checkRecap(i,2)
+  for(const k of wrong)click('undo')
+ }
  if(i>=107&&i<111){
   const wrong=i===110?[...'달이 커요?'].map(parts).join(''):spell(['풀, 달','검, 들','업써요, 국밥'][i-107])
   for(const k of wrong)click('key',{key:k})
@@ -958,12 +976,15 @@ assert.ok(!main.innerHTML.includes('href="#learn/76"'))
 assert.ok(!main.innerHTML.includes('href="#learn/82"'))
 assert.ok(!main.innerHTML.includes('href="#learn/88"'))
 assert.ok(!main.innerHTML.includes('href="#learn/92"'))
-assert.ok(home().includes('111 课'))
+assert.ok(home().includes('116 课'))
 assert.ok(!main.innerHTML.includes('href="#learn/97"'))
 assert.ok(!main.innerHTML.includes('href="#learn/102"'))
 assert.ok(!main.innerHTML.includes('href="#learn/107"'))
 assert.ok(!main.innerHTML.includes('href="#learn/111"'))
-assert.equal(groups.length,30)
+assert.ok(!main.innerHTML.includes('href="#learn/116"'))
+assert.ok(main.innerHTML.includes('href="#zero"'))
+assert.equal(groups.length,31)
+assert.equal(groups[30].slice(0,2).join(','),'111,116')
 assert.equal(groups[29].slice(0,2).join(','),'107,111')
 for(const [w,detail] of [['불','火焰'],['벌','蜜蜂'],['문이','门'],['물이에요.','水杯'],['물이에요?','水杯']]){
  assert.ok(cards[w][0].includes(detail)&&!/[가-힣]/u.test(cards[w][0]))
@@ -1076,7 +1097,7 @@ click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('14:2'))
 location.hash='#mistake/55/2';route()
 for(const k of spell('웃'))click('key',{key:k})
 click('submit');assert.ok(solved);assert.ok(!state.mistakes.includes('55:2'))
-for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110]){
+for(const i of [0,62,63,64,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115]){
  assert.ok(state.mistakes.includes(i+':2'))
  location.hash='#mistake/'+i+'/2';route()
  for(const k of writingForms(question(i,2))[0])click('key',{key:k})
@@ -1363,4 +1384,4 @@ for(const mode of ['learn','mistake']){
  assert.deepEqual(state.records.slice(0,i),JSON.parse(stored).records.slice(0,i))
 }
 `,test)
-console.log('OK · 111 lessons · 666 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')
+console.log('OK · 116 lessons · 696 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

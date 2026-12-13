@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
-const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
-const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions n-insertion saisiot-sound saisiot-spelling ui-four-ways modern-spoken-vowels spacing-fundamentals spacing-punctuation initial-sound-law vowel-contraction-preview orthography-sound-gap blind-listen-triads blind-listen-vowels blind-listen-codas-changes intonation-dictation'.split(' ')
+const source=['course','guide','engine','stage-zero'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
+const {course,guides,parts,letters,studyMaps,typingModels,readingEdges,stageListening,stageDictation,timedPractice,stageKeyboard}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps,typingModels,readingEdges,stageListening,stageDictation,timedPractice,stageKeyboard})')
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary tensify-stops tensify-stem-nm tensify-sino-l tensify-adnominal-clinic nasalize-basic nasalize-r nasalize-double liquidize-lr liquidize-exceptions n-insertion saisiot-sound saisiot-spelling ui-four-ways modern-spoken-vowels spacing-fundamentals spacing-punctuation initial-sound-law vowel-contraction-preview orthography-sound-gap blind-listen-triads blind-listen-vowels blind-listen-codas-changes intonation-dictation ime-layout-basics ime-shift-and-diphthongs ime-double-codas-backspace ime-sentence-speed stage0-capstone'.split(' ')
 const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill',
  'ㅄ':'double-coda-left-1','ㄵ':'double-coda-left-1','ㄳ':'double-coda-left-1',
  'ㄼ':'double-coda-left-2','ㄽ':'double-coda-left-2','ㄾ':'double-coda-left-2',
@@ -55,7 +55,12 @@ const contexts={
  'blind-listen-triads':[],
  'blind-listen-vowels':[],
  'blind-listen-codas-changes':['문이','국밥','국빱','국물','같이','없어요','좋아요'],
- 'intonation-dictation':['물이에요','왕이 와요','달을 봐요','풀이 커요','달이 커요','풀이에요','뿔이 커요','차가 좋아요','좋아요','굴을 봐요','글을 봐요','굴을','글을','왕이','달을']
+ 'intonation-dictation':['물이에요','왕이 와요','달을 봐요','풀이 커요','달이 커요','풀이에요','뿔이 커요','차가 좋아요','좋아요','굴을 봐요','글을 봐요','굴을','글을','왕이','달을'],
+ 'ime-layout-basics':[],
+ 'ime-shift-and-diphthongs':['참외'],
+ 'ime-double-codas-backspace':['문이','옷이','닭이','없어요','좋아요','옷이 없어요','닭이 좋아요','문이 없어요','옷이 좋아요','닭이 없어요','문이 좋아요'],
+ 'ime-sentence-speed':['바지가 많아요','토끼의 바지가 많아요','돼지가 빵을 봐요','많아요','없어요','아이의 모자가 없어요'],
+ 'stage0-capstone':['꽃이 커요','꽃이','닭이','밭 아래','놓고','국밥','국빱','국물','독립','꽃잎','콧날','아이가 쌀을 봐요','고양이가 바지를 봐요','고양이','빵이 의자 아래예요']
 }
 const cues={
  'letter-name-link':'디그시 지으시 치으시 키으기 티으시 피으비 히으시 디그슬 디그세 키으글 피으블 키으게 피으베 어키 어기',
@@ -223,6 +228,31 @@ const listenTokens={
 }
 for(const [id,pair] of Object.entries(listenTokens))listenTokens[id]=pair.map(row=>new Set(row.split('|')))
 
+// Unit 31: terms and the sounds used in derivation are separate allowlists.
+// Strict orthography cannot be replaced by a phonetic transcription.
+const typingTokens={
+ 'ime-layout-basics':[
+  '배|가|차|치즈|커피|홍차',
+  ''
+ ],
+ 'ime-shift-and-diphthongs':[
+  '토끼|찌개|딸기|쌀|얘기|돼지|참외|웨이퍼|의자',
+  'ㅞ|의'
+ ],
+ 'ime-double-codas-backspace':[
+  '문이|문|이|옷이|닭|닭이|없어요|없|어요|좋아요|좋|아요|옷이 없어요|닭이 좋아요|문이 없어요|옷이 좋아요|옷|닭이 없어요|문이 좋아요',
+  '무니|오시|닥|달기|업ː써요|조ː아요|달|기'
+ ],
+ 'ime-sentence-speed':[
+  '나무가 바지를 봐요|나무가|가|바지를|를|을|봐요|보|아|돼지의 바지|의|나무 아래|바지가 많아요|아이가 토끼를 봐요|우산 아래를 봐요|토끼의 바지가 많아요|돼지가 빵을 봐요|토끼|의사|돼지|빵|우산|아이|모자|많아요|바지|아래|없어요|의사가 토끼를 봐요|아이의 모자가 없어요',
+  '의|에|마ː나요'
+ ],
+ 'stage0-capstone':[
+  '꽃이 커요|꽃이|닭이|밭 아래|놓고|국밥|국물|독립|신라|꽃잎|콧날|의사|와요|아이가 쌀을 봐요|토끼가 나비를 봐요|나비가 와요|고양이가 바지를 봐요|나비|아래|의자|아이|빵|배|고양이|쌀|토끼|바지|예요|봐요|아이가 배를 봐요|빵이 의자 아래예요',
+  '꼬치|달기|바다래|바치|노코|국빱|궁물|동닙|실라|꼰닙|콘날|의'
+ ]
+}
+for(const [id,pair] of Object.entries(typingTokens))typingTokens[id]=pair.map(row=>new Set(row.split('|')))
 function validate(book,notes){
  assert.equal(notes.length,book.length,'One guide for every lesson')
  const previous=new Map(),responses=new Set(),prompts=new Set(),exposed=new Set()
@@ -325,8 +355,8 @@ function validate(book,notes){
      valid(!example.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
-   if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]){
-    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]
+   if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]||typingTokens[g.id]){
+    const [written,cues]=tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]||typingTokens[g.id]
     const bare=s.replace(/\[([^\]]*)\]/gu,(_,cue)=>{
      valid(cues.has(cue),'untaught reading '+cue)
      return '/'
@@ -368,7 +398,7 @@ function validate(book,notes){
     }
    }
   }
-  if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]){
+  if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]||typingTokens[g.id]){
    // Only exclude hidden answer slots, never a prompt/hint of equal value.
    const {write,revisit,...shown}=l
    const tasks=[write,...revisit,...g.variants]
@@ -474,6 +504,24 @@ for(const [i,g] of guides.entries()){
   for(let k=0;k<3;k++)panel(rows.map(row=>row[k]))
  }
 }
+// The off-route copy and check panels are displayed one item at a time.
+// Do not join different screens or count post-submission answer reveals.
+for(const pieces of [
+ ...Object.values(typingModels).flat().map(([word,meaning])=>[word,meaning]),
+ ...readingEdges.flatMap(([,prompt,yes,no,why])=>[[prompt,yes,no],[yes,why]]),
+ ...stageListening.map(([,gloss,,reason])=>[gloss,reason]),
+ ...stageDictation.map(([prompt,,,reason])=>[prompt,reason]),
+ ...timedPractice.map(([prompt])=>[prompt]),[stageKeyboard[0]]
+]){
+ for(const panel of [pieces,withoutReadings(pieces)]){
+  checkLegacy(panel,116)
+  samePanel.push(panelLine(panel))
+ }
+}
+for(const [,answer] of [...stageDictation,...timedPractice,stageKeyboard,...stageListening.map(([s])=>['',s])]){
+ const clean=keys(answer)
+ assert.ok(!samePanel.some(t=>t.includes(clean)),'showed a workshop answer: '+answer)
+}
 // Lesson 10's old explanation supplied its D4 spelling before the learner tried.
 assert.throws(()=>checkLegacy(['안','암'],10),/exposes lesson 10 answer: 암/)
 // Regression: these two adjacent glossary entries revealed lesson 65's D4.
@@ -482,7 +530,7 @@ assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
 assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
 assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
- if(i<76||i>=111)continue
+ if(i<76||i>=116)continue
  const g=guides[i]
  const coverage=[l.word,g.listen,...l.steps.map(([word])=>word),...g.glossary.map(([word])=>word)]
  const tasks=[l.write,...l.revisit,...g.variants]
@@ -818,5 +866,10 @@ for(const [i,prereqs,back,count] of [
   assert.ok(l.steps[n-1]&&hint.length>20)
   assert.throws(()=>validate(course,withHint(key,i)),/repeated or exposed answer/)
  }
+}
+// A pronunciation is not a valid spelling, nor is a written letter a
+// license to preview an unrelated word on a keyboard diagram.
+for(const [i,value] of [[111,'외국인'],[112,'[왜]'],[113,'무니'],[114,'[만하요]'],[115,'[꼬시]']]){
+ assert.throws(()=>validate(course,withHint(value,i)),/untaught|unmarked|unlicensed|exposed/)
 }
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')
