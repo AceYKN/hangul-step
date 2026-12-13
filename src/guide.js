@@ -1,6 +1,21 @@
 // 跟课本采用同一顺序。requires 和 back 从 1 起算；程序里的 course[i] 从 0 起算。
 // back 依次指两道判断、一道拼写该回看的步骤。listen 仅供示范，不是听力成绩。
 // 词卡是讲解；变式不把未说明的词当先决条件。hints 仅在交卷后用于纠错。
+// 两个错项可能需要重看不同步骤。外层按判断题排，内层按原始错项次序排，
+// 均为从 1 起算的教学步骤。未另设的题仍用 back，不依赖选项显示顺序或文案。
+const wrongStepByChoice={
+ 'letter-name-link':[[2,5]],
+ 'palatalization-jeoleum-ext':[[4,1],[7,9]],
+ 'stem-ending-intro':[[2,1],[4,5]],
+ 'h-aspiration':[[2,1]],
+ 'h-elision':[[6,7]],
+ 'h-before-s-n':[[1,6],[4,6]],
+ 'double-coda-left-1':[[4,1]],
+ 'double-coda-left-2':[[1,6],[7,2]],
+ 'double-coda-right':[[4,7],[3,4]],
+ 'double-coda-h':[[1,5]],
+ 'double-coda-summary':[[5,3]]
+}
 const guides=[]
 function guide(id,word,requires,back,check,explain,listen,glossary,...tasks){
  const variants=tasks.map(([prompt,answer])=>[prompt,answer])

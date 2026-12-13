@@ -1151,5 +1151,37 @@ click('choose',{index:1});reviewRecovery()
 click('recap');click('choose',{index:0})
 assert.ok(solved&&$('#lesson-recap').hidden&&state.mistakes.includes('1:0'))
 speak('아',false);assert.ok($('#notice').textContent.includes('无法朗读'))
+// Check authored one-based destinations, not the order after shuffling.
+// The UI never parses explanatory text to decide where a learner lands.
+for(const [id,rows] of Object.entries(wrongStepByChoice)){
+ const l=course.find(x=>x.lessonId===id)
+ assert.ok(l&&rows.length>0&&rows.length<=l.checks.length)
+ for(const pair of rows)assert.ok(pair.length===2&&pair.every(n=>Number.isInteger(n)&&l.steps[n-1]))
+}
+for(const [i,l] of course.entries())for(const [q,choices] of l.checks.entries()){
+ for(const index of [1,2]){
+  const note=choices[2*index+2].match(/第 ([0-9]+) 步/u)
+  assert.equal(wrongStep(i,q,index),note?Number(note[1]):guides[i].back[q],l.lessonId+' wrong step')
+ }
+}
+// The two distractors in lesson 80 point to 2 and 1; 7 is the shared fallback.
+for(const mode of ['learn','mistake']){
+ const i=course.findIndex(l=>l.lessonId==='h-aspiration')
+ const l=course[i],panel=$('#lesson-recap'),control=$('[data-act="recap"]')
+ const starts=n=>assert.ok(panel.innerHTML.startsWith('<h3 id="recap-title" tabindex="-1">第 '+n+' 步 · '+mark(l.steps[n-1][1])))
+ quiz(i,0,mode,l.steps.length+1)
+ if(mode==='learn'){click('recap');starts(7);click('resume')}
+ click('choose',{index:1})
+ const stored=JSON.stringify(state)
+ click('recap');starts(2)
+ assert.ok(panel.innerHTML.includes('本题通用讲解：第 7 步'))
+ assert.equal(JSON.stringify(state),stored)
+ click('choose',{index:2});starts(1)
+ assert.equal(control.ariaExpanded,'true')
+ assert.equal(JSON.stringify(state),stored)
+ click('resume');click('recap');starts(1)
+ click('choose',{index:0})
+ assert.ok(solved&&panel.hidden&&control.hidden)
+}
 `,test)
 console.log('OK · 97 lessons · 582 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

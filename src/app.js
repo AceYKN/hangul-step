@@ -251,21 +251,26 @@ function recapStep(l,n){
     <div class="listen">${audio(word)}${audio(word,true)}</div></div>
     <p class="prose">${mark(body)}</p>${studyMap(l,n)}`
 }
-function showRecap(i,q){
-  const l=course[i],n=guides[i].back[q]
+function wrongStep(i,q,index){
+  // data-index follows question().choices, where 0 is correct and 1/2 are distractors.
+  return wrongStepByChoice[course[i].lessonId]?.[q]?.[index-1]??guides[i].back[q]
+}
+function showRecap(i,q,focus=true){
+  const l=course[i],base=guides[i].back[q],n=current.wrongStep??base
   const label=k=>'第 '+k+' 步 · '+mark(l.steps[k-1][1])
   const panel=$('#lesson-recap'),control=$('[data-act="recap"]')
   stopSound()
   // Reviews can combine several skills. Let the reader choose a step
   // instead of guessing an anchor or navigating away from their attempt.
-  const body=n?recapStep(l,n):l.steps.map((_,j)=>
+  const general=n!==base?'<details class="unit"><summary>本题通用讲解：'+label(base)+icon('next')+'</summary>'+recapStep(l,base)+'</details>':''
+  const body=n?recapStep(l,n)+general:l.steps.map((_,j)=>
     '<details class="unit" name="recap-step"><summary>'+label(j+1)+icon('next')+'</summary>'+recapStep(l,j+1)+'</details>').join('')
   panel.innerHTML=`<h3 id="recap-title" tabindex="-1">${n?label(n):'第 '+num(i+1)+' 课 · 选一步回看'}</h3>
     ${body}${button('resume','返回本题','back')}`
   panel.hidden=false
   control.ariaExpanded='true'
   control.textContent='收起讲解'
-  $('#recap-title').focus()
+  if(focus)$('#recap-title').focus()
 }
 function closeRecap(resume){
   const control=$('[data-act="recap"]')
@@ -294,7 +299,11 @@ function grade(b){
       while(k<typed.length&&typed[k]===wanted[k])k++
       const note=typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。'
       position='<span data-position>'+note+'</span>'
-    }else b.classList.add('wrong')
+    }else{
+      b.classList.add('wrong')
+      current.wrongStep=wrongStep(i,q,+b.dataset.index)
+      if($('[data-act="recap"]').ariaExpanded==='true')showRecap(i,q,false)
+    }
     missed=true
     if(!state.mistakes.includes(id))state.mistakes.push(id)
     if(mode==='due')recordReview(state,i,false,Date.now())
