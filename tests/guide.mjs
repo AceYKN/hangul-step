@@ -14,10 +14,16 @@ const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end','ㅅ':'si-link','ㅈ':'link-trio','ㅊ':'link-trio'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
 const keys=text=>text.normalize('NFC').replace(/[.,?\s]/g,'')
+// Keep Object.values order without allocating a temporary array for
+// every string at each level of a nested diagram, explanation or hint.
 function strings(value){
- if(typeof value==='string')return [value]
- if(value&&typeof value==='object')return Object.values(value).flatMap(strings)
- return []
+ const out=[]
+ function visit(node){
+  if(typeof node==='string')out.push(node)
+  else if(node&&typeof node==='object')for(const item of Object.values(node))visit(item)
+ }
+ visit(value)
+ return out
 }
 
 // Keep contextual spellings and their pronunciation cues separate. Entries are
@@ -253,6 +259,21 @@ const typingTokens={
  ]
 }
 for(const [id,pair] of Object.entries(typingTokens))typingTokens[id]=pair.map(row=>new Set(row.split('|')))
+// One mutation changes one string, but its spelling can expose a different
+// lesson's answer. Always rebuild the full exposure set and prerequisite graph.
+// Reuse only string-local results, never a whole lesson or a failed check.
+const exposedWords=new Map(),checkedText=new Map()
+function exposedIn(text){
+ if(!exposedWords.has(text))exposedWords.set(text,words(keys(text)))
+ return exposedWords.get(text)
+}
+function checkedIn(i,known,taught,allowed,l){
+ // Rule tables are constant in this run. The closed-copula exception also
+ // depends on whether the exact text occurs in that lesson's distractors.
+ const scope=JSON.stringify([[...known],[...taught],[...allowed],l.checks[0].slice(3)])
+ if(checkedText.get(i)?.scope!==scope)checkedText.set(i,{scope,passed:new Set()})
+ return checkedText.get(i).passed
+}
 function validate(book,notes){
  assert.equal(notes.length,book.length,'One guide for every lesson')
  const previous=new Map(),responses=new Set(),prompts=new Set(),exposed=new Set()
@@ -260,7 +281,7 @@ function validate(book,notes){
  // including distractors and the review queue; punctuation is not a typed skill.
  for(const [i,g] of notes.entries()){
   const visible=[book[i],studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,g.variants.map(v=>v[0])]
-  for(const text of strings(visible))for(const word of words(keys(text)))exposed.add(word)
+  for(const text of strings(visible))for(const word of exposedIn(text))exposed.add(word)
  }
  for(const [i,g] of notes.entries()){
   const l=book[i],where='Lesson '+(i+1)+' ('+g.id+')'
@@ -301,7 +322,9 @@ function validate(book,notes){
      (first+w.length===line.length||line[first+w.length]===' '))
   }
   // Includes options, answer keys, all feedback, hints, Japanese comparisons and glosses.
+  const passed=checkedIn(i,known,taught,allowed,l)
   for(const text of strings([l,g,studyMaps[g.id]])){
+   if(passed.has(text))continue
    const s=text.normalize('NFC')
    valid(!/[\u1100-\u11ff]/u.test(s),'standalone decomposed jamo')
    for(const c of s.match(/[가-힣ㄱ-ㅣ]/gu)||[]){
@@ -397,6 +420,7 @@ function validate(book,notes){
      valid(links.has(word)||(word[j]==='이'&&known.has(beforeI[last])),'untaught transition in '+word)
     }
    }
+   passed.add(text)
   }
   if(tensifyTokens[g.id]||contactTokens[g.id]||bridgeTokens[g.id]||orthoTokens[g.id]||listenTokens[g.id]||typingTokens[g.id]){
    // Only exclude hidden answer slots, never a prompt/hint of equal value.
@@ -404,7 +428,10 @@ function validate(book,notes){
    const tasks=[write,...revisit,...g.variants]
    const visible=strings([shown,studyMaps[g.id],g.check,g.explain,g.listen,g.glossary,g.hints,
      tasks.map(([prompt,,hint])=>[prompt,hint])]).map(keys)
-   for(const [,answer] of tasks)valid(!visible.some(t=>t.includes(keys(answer))),'repeated or exposed answer '+answer)
+   for(const [,answer] of tasks){
+    const needle=keys(answer)
+    valid(!visible.some(t=>t.includes(needle)),'repeated or exposed answer '+answer)
+   }
   }
   for(const [j,[prompt,answer]] of g.variants.entries()){
    const body=keys(answer)
