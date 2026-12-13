@@ -428,7 +428,7 @@ for(const [id,maps] of Object.entries(studyMaps)){
 }
 // The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,36).entries()){
+for(const [i,l] of course.slice(0,40).entries()){
  const g=guides[i]
  assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
@@ -452,6 +452,9 @@ for(const [lesson,earlier] of [[course[33],course[32].revisit[1]],[course[34],co
  assert.ok(!strings(lesson.steps).some(text=>keys(text).includes(keys(earlier[1]))),
   'a later role-play exposes an earlier practice answer: '+earlier[1])
 }
+// A later role-play must not model the milk correction used on day 11 of lesson 20.
+assert.ok(!strings(course[38].steps).some(text=>keys(text).includes(keys(course[19].revisit[2][1]))),
+ 'a later role-play exposes the milk correction')
 // The confirmation with cucumber belongs to lesson 20's D4, not lesson 18's model.
 assert.ok(!strings([course.slice(0,19),guides.slice(0,19),studyMaps.negative]).some(t=>
  keys(t).includes(keys(course[19].revisit[1][1]))),'early example reveals the full confirmation')
