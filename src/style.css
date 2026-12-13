@@ -220,3 +220,26 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
  .model svg[role=img]~strong{display:block}
  .classroom:has(.builder) .actions{margin-top:0}
 }
+
+/* v2.1 Four-layer disclosure, scaffolding badges, audio gate, and speak self-check */
+.layer-stack{margin-top:18px;display:grid;gap:10px}
+.layer-drawer{background:#f8fbf9;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.layer-drawer summary{padding:13px 16px;font-size:15px;font-weight:650;color:var(--ink)}
+.layer-drawer summary small{color:var(--sub);font-weight:450;font-size:13px}
+.layer-body{padding:0 16px 14px;display:grid;gap:12px}
+.layer-item h4{margin:0 0 4px;font-size:15px;color:var(--green)}
+.layer-item .prose{font-size:15px;line-height:1.8}
+.layer-item.trap-focus{background:#fff5e6;border:1px solid #e3b27e;border-radius:10px;padding:10px 12px}
+.scaffold-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.scaffold-head .tier-transfer{background:#fcead0;color:#80400f}
+.scaffold-head .tier-spaced{background:#e8e3fa;color:#513489}
+.audio-gate .gate-lock{padding:14px;border:1px dashed #99afa2;border-radius:12px;color:var(--sub);text-align:center}
+.audio-gate .gate-status{color:var(--sub);font-size:14px}
+.speak-card{display:grid;gap:12px}
+.speak-steps{display:flex;gap:10px;flex-wrap:wrap}
+.speak-checklist{display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.speak-check{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.rubric-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rubric-pts{display:flex;gap:6px}
+.rubric-pts button{min-width:34px;min-height:34px;border:1px solid #b9c6be;border-radius:8px;font-weight:650}
+.rubric-pts button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}

@@ -482,6 +482,7 @@ function completed(i){
  display(`<section class="narrow card pad"><p class="eyebrow">第 ${num(i+1)} 课 · 已完成</p><h1>${ko(course[i].word)} · ${course[i].meaning}</h1>
  <p>试着不看屏幕，把刚学的内容说一遍。</p><p class="tip">${dates(state.records[i])}　·　复习进度 ${state.records[i].round} / 3</p>
  ${i===114?link('four','四句计时练习','text'):i===115?link('zero','四项自查','text'):''}
+ ${typeof HangulV2UI!=='undefined'?link('speak/'+i,icon('sound')+' 开口跟读自查','text'):''}
  <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
 }
 function mistakeLabel(i,q){
@@ -500,6 +501,8 @@ function review(){
  ${known()>=115?link('four','四句计时练习','text'):''}
  ${known()>=116?link('zero','四项自查','text'):''}
  ${blindPool(known()).length?link('blind',icon('sound')+' 熟词听辨 · 遮住韩文再听','text'):''}
+ ${typeof HangulV2UI!=='undefined'&&known()>=2?link('gate',icon('sound')+' 入门听音选义 · 遮字即练','text'):''}
+ ${typeof HangulV2UI!=='undefined'&&known()>=1?link('speak/'+(known()-1),icon('sound')+' 开口跟读自查','text'):''}
  <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
  ${retry.length?'<h2>改对之后 · 独立练习</h2><div class="card">'+retry.map(i=>{
    const q=nextExtra(state,i)
@@ -725,7 +728,7 @@ function route(){
  }
  const [p,a,b]=hash.slice(1).split('/'),i=Number(a),q=Number(b)
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','gate','speak','review','mistake','due','extra'].includes(p)?'review':'home')
  if(book&&okay&&(p==='learn'||
     p==='mistake'&&state.mistakes.includes(i+':'+q)||
     p==='due'&&due(state,Date.now()).includes(i)||
@@ -757,6 +760,8 @@ function route(){
  if(p==='path')return display(pathPage())
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
+ if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()
+ if(p==='speak'&&typeof HangulV2UI!=='undefined'&&Number.isInteger(i)&&i>=0&&i<known())return speakCheckPage(i)
  if(p==='extra'&&okay&&q>=0&&q===nextExtra(state,i))return quiz(i,q,'extra')
  if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
  if(p==='due'&&okay&&due(state,Date.now()).includes(i))return quiz(i,state.records[i].round+3,'due')
@@ -811,6 +816,89 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#lesson-recap:not([hidden])'))closeRecap(true)
 })
+// v2.1 Early Audio-Gated Listening (available from Lesson 2+) & Speak Self-Check (Lesson 1+)
+function gatePractice(){
+ const pool=course.slice(0,known()).filter(l=>l.word&&l.meaning&&l.word.length<=8)
+ if(pool.length<2)return display(review())
+ const picks=[],used=new Set()
+ while(picks.length<Math.min(3,pool.length)){
+  const candidate=pool[Math.floor(Math.random()*pool.length)]
+  if(!used.has(candidate.word)){used.add(candidate.word);picks.push(candidate)}
+ }
+ const correctIndex=Math.floor(Math.random()*picks.length)
+ const target=picks[correctIndex]
+ const audioSource=speechClips.has(target.word)?'licensed-reviewed':'tts'
+ const gate=HangulV2UI.createAudioGateController({
+  kind:'listen_pick_meaning',
+  prompt:'先听完音频，再从下方选出对应的中文意思。',
+  audioText:target.word,
+  meaning:target.meaning,
+  audioSource,
+  maxPlays:3,
+  correctIndex,
+  options:picks.map(p=>({label:p.meaning,why:p.word===target.word?target.word+' 的意思是「'+target.meaning+'」。':p.word+' 才是「'+p.meaning+'」，这次播的是 '+target.word+'（'+target.meaning+'）。'}))
+ },(text,rate,done)=>playClip(text,rate,done))
+ function draw(feedbackHtml=''){
+  display(`<section class="narrow"><p class="eyebrow">入门听音选义 · 遮字门控</p><h1>先听声音，再选意思</h1>
+   <article class="card pad">${gate.renderHtml()}${feedbackHtml}</article>
+   <div class="line actions">${link('review','返回复习','text')}<button type="button" class="back" id="gate-next">换一题</button></div></section>`,false)
+  main.querySelectorAll('[data-gate-rate]').forEach(btn=>{
+   btn.onclick=()=>{if(gate.setRate(Number(btn.dataset.gateRate)))draw()}
+  })
+  const playBtn=main.querySelector('[data-gate-play]')
+  if(playBtn)playBtn.onclick=()=>{
+   gate.play(snap=>{
+    const note=snap.invalidReason==='audio_error'?'<p class="bad">没能完整播放，不扣次数。请检查网络再试。</p>':''
+    draw(note)
+   })
+  }
+  main.querySelectorAll('[data-gate-choice]').forEach(btn=>{
+   btn.onclick=()=>{
+    const res=gate.choose(Number(btn.dataset.gateChoice))
+    if(!res.accepted)return
+    const fb='<div class="'+(res.correct?'good':'bad')+'"><strong>'+(res.correct?'听辨正确':'再对照一遍')+'</strong><p>刚才播的是 '+ko(res.reveal.word)+'（'+res.reveal.meaning+'）。'+mark(res.reveal.why)+'</p></div>'
+    draw(fb)
+   }
+  })
+  const nextBtn=$('#gate-next')
+  if(nextBtn)nextBtn.onclick=()=>gatePractice()
+ }
+ draw()
+}
+function speakCheckPage(i){
+ const l=course[i]
+ const ctrl=HangulV2UI.createSpeakSelfCheck({
+  prompt:'不看提示，先自己开口说出第 '+num(i+1)+' 课的核心表达。',
+  cue:'中文意思：'+l.meaning,
+  modelText:l.word,
+  meaning:l.meaning
+ })
+ function draw(statusHtml=''){
+  display(`<section class="narrow"><p class="eyebrow">第 ${num(i+1)} 课 · 开口跟读与自查</p><h1>先开口说，再对照示范</h1>
+   <article class="card pad">${ctrl.renderHtml()}${statusHtml}</article>
+   <div class="line actions">${link('learn/'+i,'回到第 '+num(i+1)+' 课','text')}${link('review','返回复习','text')}</div></section>`,false)
+  const spokeBtn=main.querySelector('[data-speak-step="spoke"]')
+  if(spokeBtn)spokeBtn.onclick=()=>{ctrl.markSpokeFirst();draw()}
+  const modelBtn=main.querySelector('[data-speak-step="model"]')
+  if(modelBtn)modelBtn.onclick=()=>{
+   ctrl.markListenedModel()
+   speak(l.word,false,modelBtn)
+   draw()
+  }
+  main.querySelectorAll('[data-speak-check]').forEach(box=>{
+   box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}
+  })
+  const submitBtn=main.querySelector('[data-speak-submit]')
+  if(submitBtn)submitBtn.onclick=()=>{
+   const res=ctrl.submit()
+   const html=res.ok
+    ?'<div class="good"><strong>已完成本次本地口语自查</strong><p>已勾选 '+res.passedCount+' / '+res.total+' 项。本记录仅作自我跟读对照，不计入考试认证成绩。</p></div>'
+    :'<div class="bad"><strong>还差一步</strong><p>'+res.reason+'</p></div>'
+   draw(html)
+  }
+ }
+ draw()
+}
 if(book)window.addEventListener('beforeunload',event=>{
  if(progressBridge?.pending){event.preventDefault();event.returnValue=true}
 })

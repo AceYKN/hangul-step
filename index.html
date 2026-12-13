@@ -227,6 +227,29 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
  .model svg[role=img]~strong{display:block}
  .classroom:has(.builder) .actions{margin-top:0}
 }
+
+/* v2.1 Four-layer disclosure, scaffolding badges, audio gate, and speak self-check */
+.layer-stack{margin-top:18px;display:grid;gap:10px}
+.layer-drawer{background:#f8fbf9;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.layer-drawer summary{padding:13px 16px;font-size:15px;font-weight:650;color:var(--ink)}
+.layer-drawer summary small{color:var(--sub);font-weight:450;font-size:13px}
+.layer-body{padding:0 16px 14px;display:grid;gap:12px}
+.layer-item h4{margin:0 0 4px;font-size:15px;color:var(--green)}
+.layer-item .prose{font-size:15px;line-height:1.8}
+.layer-item.trap-focus{background:#fff5e6;border:1px solid #e3b27e;border-radius:10px;padding:10px 12px}
+.scaffold-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.scaffold-head .tier-transfer{background:#fcead0;color:#80400f}
+.scaffold-head .tier-spaced{background:#e8e3fa;color:#513489}
+.audio-gate .gate-lock{padding:14px;border:1px dashed #99afa2;border-radius:12px;color:var(--sub);text-align:center}
+.audio-gate .gate-status{color:var(--sub);font-size:14px}
+.speak-card{display:grid;gap:12px}
+.speak-steps{display:flex;gap:10px;flex-wrap:wrap}
+.speak-checklist{display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.speak-check{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.rubric-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rubric-pts{display:flex;gap:6px}
+.rubric-pts button{min-width:34px;min-height:34px;border:1px solid #b9c6be;border-radius:8px;font-weight:650}
+.rubric-pts button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -553,6 +576,888 @@ function question(i,q){
   const dateNote=format==='date'?'阿拉伯数字和年、月、日单位之间原则上空一格，也允许紧贴。　':''
   return {prompt,answer,hint,format,why:sentence+dateNote+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
 }
+
+// v2.1 Retrieval, Evidence Classification, and Soft-Lapse Scheduling Engine.
+// Implements spec/retrieval.md independently of legacy v1 engine.js so existing
+// v1 saves/tests remain intact while providing per-target soft-lapse SRS,
+// 30/60-day maintenance, never-dead-end pool exhaustion, and v1 migration.
+;(function(root){
+ const RETRIEVAL_SCHEMA=1
+ const ACTIVE_GAPS=[1,3,7]
+ const MAINTENANCE_GAPS=[30,60]
+ const MECHANICAL_CHANGES=new Set(['number_swap','color_swap','option_shuffle','punctuation_only','mechanical_onset_swap'])
+ const INVALID_REASONS=new Set(['audio_error','playback_incomplete','skipped','unlicensed','unreviewed','corrupt'])
+ const SKILLS=new Set(['read','listen','write','speak','spell','ime'])
+
+ function clone(value){return JSON.parse(JSON.stringify(value))}
+
+ function isValidDay(s){
+  if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false
+  const ms=Date.parse(s+'T00:00:00Z')
+  return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===s
+ }
+
+ // Pure calendar date arithmetic in local YYYY-MM-DD (immune to DST drift).
+ function addDays(day,delta){
+  if(!isValidDay(day)||!Number.isInteger(delta))throw Error('无效的本地日期或间隔')
+  const d=new Date(day+'T00:00:00Z')
+  d.setUTCDate(d.getUTCDate()+delta)
+  return d.toISOString().slice(0,10)
+ }
+
+ function localDayFromNow(now,delta=0){
+  const d=new Date(now)
+  if(!Number.isFinite(d.getTime()))throw Error('无效的时间戳')
+  const utc=new Date(0)
+  utc.setUTCFullYear(d.getFullYear(),d.getMonth(),d.getDate()+delta)
+  return utc.toISOString().slice(0,10)
+ }
+
+ function targetKey({lessonId,pointId='core',skill='write',edition=1}){
+  if(typeof lessonId!=='string'||!lessonId)throw Error('缺少 lessonId')
+  if(typeof pointId!=='string'||!pointId)throw Error('缺少 pointId')
+  if(!SKILLS.has(skill))throw Error('不支持的技能类型: '+skill)
+  if(!Number.isInteger(edition)||edition<1)throw Error('无效的版次')
+  return [lessonId,pointId,skill,edition].join(':')
+ }
+
+ // Classify an attempt into an honest evidence category per spec/retrieval.md.
+ // Never equates assisted practice, mechanical swaps, or TTS with transfer/listening.
+ function classifyAttempt(attempt){
+  const {
+   correct,
+   assisted=false,
+   invalidReason=null,
+   exposedBefore=false,
+   sameDay=true,
+   changeType='none',
+   audioSource=null,
+   skill='write'
+  }=attempt||{}
+
+  if(invalidReason){
+   if(!INVALID_REASONS.has(invalidReason))throw Error('未知的无效原因: '+invalidReason)
+   return {
+    valid:false,
+    category:'invalid',
+    reason:invalidReason,
+    countsForRetention:false,
+    countsForTransfer:false,
+    consumesFresh:false,
+    label:'未取得有效作答'
+   }
+  }
+
+  if(skill==='listen'&&audioSource&&audioSource!=='licensed-reviewed'){
+   // TTS / unreviewed audio can support practice but never counts as licensed blind listening evidence.
+   if(assisted){
+    return {
+     valid:true,
+     category:'guided',
+     countsForRetention:false,
+     countsForTransfer:false,
+     consumesFresh:false,
+     listeningEvidence:false,
+     label:'跟练（合成音）'
+    }
+   }
+   return {
+    valid:true,
+    category:sameDay?'recall':'retention',
+    countsForRetention:Boolean(correct),
+    countsForTransfer:false,
+    consumesFresh:false,
+    listeningEvidence:false,
+    label:'合成音练习（不计真人听力证据）'
+   }
+  }
+
+  if(assisted){
+   return {
+    valid:true,
+    category:'guided',
+    countsForRetention:false,
+    countsForTransfer:false,
+    consumesFresh:false,
+    label:'借助提示（跟练）'
+   }
+  }
+
+  if(!correct){
+   return {
+    valid:true,
+    category:'miss',
+    countsForRetention:false,
+    countsForTransfer:false,
+    consumesFresh:Boolean(!exposedBefore),
+    label:'独立作答有误'
+   }
+  }
+
+  if(changeType==='speaker_only'){
+   return {
+    valid:true,
+    category:'speaker_recognition',
+    countsForRetention:!sameDay,
+    countsForTransfer:false,
+    consumesFresh:false,
+    label:'换说话人辨认'
+   }
+  }
+
+  if(!exposedBefore&&(changeType==='condition'||changeType==='context')){
+   return {
+    valid:true,
+    category:changeType==='context'?'context_transfer':'condition_transfer',
+    countsForRetention:true,
+    countsForTransfer:true,
+    consumesFresh:true,
+    label:changeType==='context'?'情境迁移':'条件迁移'
+   }
+  }
+
+  // Mechanical swaps (number/color/option shuffle/punctuation/onset swap) or exposed items
+  // can still demonstrate recall or delayed retention, never context transfer.
+  if(MECHANICAL_CHANGES.has(changeType)||exposedBefore||changeType==='none'){
+   return {
+    valid:true,
+    category:sameDay?'recall':'retention',
+    countsForRetention:true,
+    countsForTransfer:false,
+    consumesFresh:false,
+    label:sameDay?'独立回忆':'延时保持'
+   }
+  }
+
+  return {
+   valid:true,
+   category:sameDay?'recall':'retention',
+   countsForRetention:true,
+   countsForTransfer:false,
+   consumesFresh:false,
+   label:sameDay?'独立回忆':'延时保持'
+  }
+ }
+
+ function createRetrievalState(){
+  return {
+   schema:RETRIEVAL_SCHEMA,
+   targets:{},
+   seenSubmissions:[],
+   clockWarning:false,
+   latestDay:null,
+   legacyMigrated:false
+  }
+ }
+
+ function emptyTarget(desc){
+  return {
+   lessonId:desc.lessonId,
+   pointId:desc.pointId||'core',
+   skill:desc.skill||'write',
+   edition:desc.edition||1,
+   phase:'active',           // 'active' (rounds 0..3) | 'maintenance' (30d -> 60d)
+   round:0,                  // active: 0,1,2,3 (3 = entered maintenance); maintenanceStep tracks 30/60
+   maintenanceStep:0,        // 0 = next check is +30d, 1 = next check is +60d
+   lastIndependentDay:null,
+   dueDate:null,
+   consecutiveMisses:0,
+   pendingTransfer:false,
+   transferPassed:false,
+   recheckPending:false,     // true after 1st miss or assisted completion -> next-day check
+   exposed:[],               // array of exposed task/item IDs
+   lastDecidedDay:null,      // first valid due-day decision locks that calendar day
+   lastZone:null,
+   clockWarning:false,
+   legacyWrittenOnly:false,
+   history:[]                // compact audit entries {day,zone,taskId,category,result,assisted}
+  }
+ }
+
+ function ensureTarget(state,desc){
+  const key=targetKey(desc)
+  if(!state.targets[key])state.targets[key]=emptyTarget(desc)
+  return state.targets[key]
+ }
+
+ function markExposed(target,itemId){
+  if(typeof itemId==='string'&&itemId&&!target.exposed.includes(itemId)){
+   target.exposed.push(itemId)
+  }
+ }
+
+ // Check whether a target is currently due on `day` (local YYYY-MM-DD).
+ function isTargetDue(target,day){
+  if(!isValidDay(day))throw Error('无效的日期')
+  return Boolean(target.dueDate&&target.dueDate<=day)
+ }
+
+ function dueTargets(state,day){
+  if(!isValidDay(day))throw Error('无效的日期')
+  return Object.entries(state.targets)
+   .filter(([,t])=>isTargetDue(t,day))
+   .map(([key,t])=>({
+    key,
+    lessonId:t.lessonId,
+    pointId:t.pointId,
+    skill:t.skill,
+    edition:t.edition,
+    phase:t.phase,
+    round:t.round,
+    dueDate:t.dueDate,
+    recheckPending:t.recheckPending,
+    pendingTransfer:t.pendingTransfer
+   }))
+ }
+
+ // Pick next task for a target without EVER dead-ending when fresh transfer items run out.
+ function selectNextTask(state,desc,{familiarPool=[],transferPool=[]}={}){
+  const target=ensureTarget(state,desc)
+  const exposedSet=new Set(target.exposed)
+  const unseenTransfer=transferPool.filter(id=>!exposedSet.has(id))
+
+  if(target.pendingTransfer&&unseenTransfer.length>0){
+   return {
+    taskId:unseenTransfer[0],
+    mode:'transfer',
+    exhausted:false,
+    statusLabel:'新情境迁移检验'
+   }
+  }
+
+  if(unseenTransfer.length===0&&transferPool.length>0&&(target.pendingTransfer||!target.transferPassed)){
+   const fallback=familiarPool[0]||transferPool[0]||null
+   return {
+    taskId:fallback,
+    mode:'familiar_consolidation',
+    exhausted:true,
+    statusLabel:'旧题巩固，迁移待测'
+   }
+  }
+
+  const familiar=familiarPool[0]||transferPool[0]||null
+  return {
+   taskId:familiar,
+   mode:target.recheckPending?'recheck':'retention',
+   exhausted:false,
+   statusLabel:target.recheckPending?'次日复查原目标':target.phase==='maintenance'?'长期抽查':'间隔回忆'
+  }
+ }
+
+ // Core state transition implementing every row of spec/retrieval.md.
+ // Returns {state, target, outcome, duplicate, clockWarning}.
+ function recordAttempt(prevState,action){
+  const state=clone(prevState)
+  const {
+   lessonId,
+   pointId='core',
+   skill='write',
+   edition=1,
+   taskId=null,
+   day,
+   zone=null,
+   correct=false,
+   assisted=false,
+   invalidReason=null,
+   answerShown=false,
+   changeType='none',
+   audioSource=null,
+   transferPoolSize=null,
+   submissionId=null,
+   isCorrection=false
+  }=action||{}
+
+  if(!isValidDay(day))throw Error('必须提供有效的本地日期 YYYY-MM-DD')
+
+  // Cross-tab / refresh / export-import idempotency guard.
+  if(submissionId){
+   if(state.seenSubmissions.includes(submissionId)){
+    const t=ensureTarget(state,{lessonId,pointId,skill,edition})
+    return {state,target:t,outcome:{duplicate:true,category:'duplicate'},duplicate:true,clockWarning:state.clockWarning}
+   }
+   state.seenSubmissions.push(submissionId)
+   if(state.seenSubmissions.length>2048)state.seenSubmissions.splice(0,state.seenSubmissions.length-2048)
+  }
+
+  const target=ensureTarget(state,{lessonId,pointId,skill,edition})
+
+  // Device clock rollback detection: never wipe history, raise warning flag.
+  let clockWarning=false
+  if(state.latestDay&&day<state.latestDay){
+   state.clockWarning=true
+   target.clockWarning=true
+   clockWarning=true
+  }else if(!state.latestDay||day>state.latestDay){
+   state.latestDay=day
+  }
+  if(zone)target.lastZone=zone
+
+  const exposedBefore=Boolean(taskId&&target.exposed.includes(taskId))
+  const sameDay=!target.lastIndependentDay||target.lastIndependentDay===day
+  const outcome=classifyAttempt({
+   correct,assisted,invalidReason,exposedBefore,sameDay,changeType,audioSource,skill
+  })
+
+  // Any revealed answer always marks the item exposed, even on invalid/failed playback!
+  if(taskId&&(answerShown||(!invalidReason&&(correct||!correct)))){
+   if(!invalidReason||answerShown)markExposed(target,taskId)
+  }
+
+  if(!outcome.valid){
+   // Invalid attempt (audio_error, skipped, etc.): keep pending dueDate, no score, no penalty.
+   target.history.push({day,zone,taskId,category:'invalid',reason:invalidReason,assisted:false})
+   return {state,target,outcome,duplicate:false,clockWarning}
+  }
+
+  // Same-day correction after a miss: record correction audit, never overwrite first miss or advance round.
+  if(isCorrection){
+   target.history.push({day,zone,taskId,category:'correction',result:correct?'correct':'retry',assisted})
+   return {state,target,outcome:{...outcome,isCorrection:true},duplicate:false,clockWarning}
+  }
+
+  // Track transfer completion or pending status independently of review schedule.
+  if(outcome.countsForTransfer&&correct){
+   target.transferPassed=true
+   target.pendingTransfer=false
+  }
+
+  const firstCompletion=target.dueDate===null
+  const isDue=!firstCompletion&&target.dueDate<=day
+  const alreadyDecidedToday=target.lastDecidedDay===day
+
+  // Case 1: Assisted completion (with hint / transcript / model) -> guided practice.
+  // Does not advance round; does not add miss if no independent error; next-day retry if due/first.
+  if(assisted){
+   if((firstCompletion||isDue)&&!alreadyDecidedToday){
+    target.recheckPending=true
+    target.dueDate=addDays(day,1)
+    // Do NOT set lastDecidedDay if learner didn't fail independently; wait, spec says:
+    // "只靠提示完成：记为跟练，不升轮。次日无提示再试，未发生独立错答时不累计失误"
+    target.lastDecidedDay=day
+   }
+   target.history.push({day,zone,taskId,category:outcome.category,result:correct?'assisted_ok':'assisted_retry',assisted:true})
+   return {state,target,outcome,duplicate:false,clockWarning}
+  }
+
+  // Case 2: First-ever completion of this target.
+  if(firstCompletion){
+   if(correct){
+    target.round=0
+    target.phase='active'
+    target.consecutiveMisses=0
+    target.recheckPending=false
+    target.lastIndependentDay=day
+    target.dueDate=addDays(day,ACTIVE_GAPS[0]) // +1 day
+    target.lastDecidedDay=day
+   }else{
+    target.round=0
+    target.phase='active'
+    target.consecutiveMisses=1
+    target.recheckPending=true
+    target.dueDate=addDays(day,1)
+    target.lastDecidedDay=day
+   }
+   target.history.push({day,zone,taskId,category:outcome.category,result:correct?'correct':'miss',assisted:false})
+   return {state,target,outcome,duplicate:false,clockWarning}
+  }
+
+  // Case 3: Early practice (before dueDate) OR second+ attempt on same already-decided day.
+  // Never shifts dueDate, never double-promotes or double-demotes!
+  if(!isDue||alreadyDecidedToday){
+   target.history.push({day,zone,taskId,category:outcome.category,result:correct?'practice_ok':'practice_miss',assisted:false})
+   return {state,target,outcome:{...outcome,earlyOrSameDay:true},duplicate:false,clockWarning}
+  }
+
+  // Case 4: Due-day first independent decision!
+  target.lastDecidedDay=day
+
+  if(correct){
+   target.consecutiveMisses=0
+   target.lastIndependentDay=day
+   const wasMaintenanceMiss=target.phase==='maintenance'&&target.recheckPending
+   target.recheckPending=false
+
+   if(target.phase==='maintenance'){
+    if(wasMaintenanceMiss){
+     // Spec: "长期抽查第一次失误且次日通过时，恢复到 30 天抽查。"
+     target.maintenanceStep=0
+     target.dueDate=addDays(day,MAINTENANCE_GAPS[0])
+    }else{
+     // Successful 30d -> 60d; subsequent maintenance stays at 60d.
+     const gap=MAINTENANCE_GAPS[Math.min(target.maintenanceStep+1,MAINTENANCE_GAPS.length-1)]
+     target.maintenanceStep=Math.min(target.maintenanceStep+1,MAINTENANCE_GAPS.length-1)
+     target.dueDate=addDays(day,gap)
+    }
+   }else{
+    // Active rounds: 0 -> 1 (+3d), 1 -> 2 (+7d), 2 -> 3 (enter maintenance +30d).
+    target.round=Math.min(target.round+1,ACTIVE_GAPS.length)
+    if(target.round>=ACTIVE_GAPS.length){
+     target.phase='maintenance'
+     target.maintenanceStep=0
+     target.dueDate=addDays(day,MAINTENANCE_GAPS[0]) // +30d
+    }else{
+     target.dueDate=addDays(day,ACTIVE_GAPS[target.round])
+    }
+   }
+
+   // If transfer pool was exhausted during this review, retention still advances while transfer stays pending.
+   if(transferPoolSize!==null&&target.exposed.length>=transferPoolSize&&!target.transferPassed){
+    target.pendingTransfer=true
+   }
+
+   target.history.push({day,zone,taskId,category:outcome.category,result:'correct',assisted:false})
+   return {state,target,outcome,duplicate:false,clockWarning}
+  }
+
+  // Due-day independent MISS -> Soft-Lapse Rule!
+  target.consecutiveMisses+=1
+  target.recheckPending=true
+  target.pendingTransfer=true
+
+  if(target.consecutiveMisses>=2){
+   // Two consecutive due-day misses -> step back 1 round (floor 0), never reset blindly from round 2->0.
+   if(target.phase==='maintenance'){
+    target.phase='active'
+    target.round=ACTIVE_GAPS.length-1 // 3 -> 2
+    target.maintenanceStep=0
+   }else{
+    target.round=Math.max(0,target.round-1)
+   }
+   // After demotion, schedule next-day check of the stepped-back round.
+   target.dueDate=addDays(day,1)
+  }else{
+   // First miss on due day: KEEP current round/phase, schedule next-day recheck!
+   target.dueDate=addDays(day,1)
+  }
+
+  target.history.push({day,zone,taskId,category:'miss',result:'miss',assisted:false})
+  return {state,target,outcome,duplicate:false,clockWarning}
+ }
+
+ // Migrate legacy v1 records (0..116) cleanly without fabricating unseen skills
+ // and RESCUE exhausted legacy records that had no dueDate!
+ function migrateLegacyState(legacyState,catalogue,today){
+  if(!isValidDay(today))throw Error('迁移需要有效的本地日期')
+  const state=createRetrievalState()
+  state.legacyMigrated=true
+  state.latestDay=today
+  const records=Array.isArray(legacyState?.records)?legacyState.records:[]
+
+  for(let i=0;i<records.length;i++){
+   const r=records[i],meta=catalogue[i]
+   if(!r||!meta?.lessonId)continue
+   const desc={lessonId:meta.lessonId,pointId:'core',skill:'write',edition:meta.edition||1}
+   const t=ensureTarget(state,desc)
+   t.legacyWrittenOnly=true
+
+   if(Array.isArray(r.attempted)){
+    for(const key of r.attempted)markExposed(t,'legacy:'+key)
+   }
+
+   const exhaustedLegacy=r.repair===null&&typeof meta.extraCount==='number'&&
+    Array.isArray(r.attempted)&&r.attempted.length>=meta.extraCount
+
+   if(r.repair!==undefined){
+    // Old v1 repair state (including exhausted pool with no dueDate!) -> rescue into active due review!
+    t.round=Math.max(0,Math.min(ACTIVE_GAPS.length-1,Number.isInteger(r.round)?r.round:0))
+    t.phase='active'
+    t.recheckPending=true
+    t.pendingTransfer=true
+    t.dueDate=today
+    if(exhaustedLegacy){
+     t.history.push({day:today,zone:null,taskId:null,category:'migrated_rescued',result:'pending_transfer',assisted:false})
+    }
+   }else if(r.round>=ACTIVE_GAPS.length){
+    t.round=ACTIVE_GAPS.length
+    t.phase='maintenance'
+    t.maintenanceStep=0
+    t.dueDate=addDays(today,MAINTENANCE_GAPS[0])
+   }else{
+    t.round=Math.max(0,Number.isInteger(r.round)?r.round:0)
+    t.phase='active'
+    t.dueDate=isValidDay(r.dueDate)?r.dueDate:today
+   }
+  }
+  return state
+ }
+
+ // Deterministic status label for UI rendering (honest & transparent).
+ function formatTargetStatus(target,{transferExhausted=false}={}){
+  if(!target)return '尚未开始'
+  const parts=[]
+  if(target.clockWarning)parts.push('请核对设备时钟')
+  if(transferExhausted||(target.pendingTransfer&&target.recheckPending&&transferExhausted)){
+   parts.push('旧题巩固，迁移待测')
+  }else if(target.recheckPending){
+   parts.push('保留第 '+target.round+' 轮 · '+target.dueDate+' 复查')
+  }else if(target.phase==='maintenance'){
+   const days=MAINTENANCE_GAPS[Math.min(target.maintenanceStep,MAINTENANCE_GAPS.length-1)]
+   parts.push('长期维持（'+days+' 天抽查） · 下次 '+target.dueDate)
+  }else if(target.dueDate){
+   parts.push('第 '+target.round+' / 3 轮 · 下次 '+target.dueDate)
+  }
+  if(target.pendingTransfer&&!transferExhausted){
+   parts.push('迁移待测')
+  }
+  return parts.join('　·　')
+ }
+
+ // Safe export/import roundtrip helper preserving full history across year/timezone boundaries.
+ function exportRetrieval(state){
+  return JSON.stringify(state)
+ }
+
+ function importRetrieval(raw){
+  const parsed=typeof raw==='string'?JSON.parse(raw):clone(raw)
+  if(!parsed||parsed.schema!==RETRIEVAL_SCHEMA||typeof parsed.targets!=='object'||Array.isArray(parsed.targets)){
+   throw Error('复习记录格式不符')
+  }
+  if(!Array.isArray(parsed.seenSubmissions))parsed.seenSubmissions=[]
+  return parsed
+ }
+
+ const api=Object.freeze({
+  RETRIEVAL_SCHEMA,
+  ACTIVE_GAPS,
+  MAINTENANCE_GAPS,
+  isValidDay,
+  addDays,
+  localDayFromNow,
+  targetKey,
+  classifyAttempt,
+  createRetrievalState,
+  ensureTarget,
+  isTargetDue,
+  dueTargets,
+  selectNextTask,
+  recordAttempt,
+  migrateLegacyState,
+  formatTargetStatus,
+  exportRetrieval,
+  importRetrieval
+ })
+
+ if(typeof module!=='undefined'&&module.exports)module.exports=api
+ root.HangulRetrieval=api
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+// v2.1 Interactive Pedagogical UI Components:
+// 1. Four-Layer Progressive Disclosure (Layer 1 core + Layers 2-4 collapsible drawers)
+// 2. Audio-Gated Listening (listen_pick_form / listen_pick_meaning, mute-proof, zero leak)
+// 3. Speak Self-Check (speak-first -> listen model -> local checklist/rubric + optional local recording)
+// 4. Four-Tier Exercise Scaffolding (guided / recall / spaced / transfer)
+;(function(root){
+ function esc(text){
+  return String(text??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
+ }
+ function markKo(text){
+  return esc(text).replace(/[가-힣ㄱ-ㅣ]+/g,s=>'<span lang="ko">'+s+'</span>')
+ }
+
+ // ---------------------------------------------------------------------------
+ // 1. Four-Layer Progressive Disclosure
+ // ---------------------------------------------------------------------------
+ function renderDisclosureDrawers(layers={},opts={}){
+  const {japanese=true,openTrapId=null}=opts
+  const {deepDive=[],traps=[],reference=[],jaNote=''}=layers||{}
+  const blocks=[]
+
+  if(Array.isArray(deepDive)&&deepDive.length){
+   const items=deepDive.map(item=>{
+    const heading=item.title?'<h4>'+markKo(item.title)+'</h4>':''
+    const body=item.body?'<p class="prose">'+markKo(item.body)+'</p>':''
+    const map=item.mapHtml||''
+    return '<div class="layer-item">'+heading+body+map+'</div>'
+   }).join('')
+   blocks.push('<details class="layer-drawer layer-deep" data-layer="2"><summary>为什么会这样<small>深入理解</small></summary><div class="layer-body">'+items+'</div></details>')
+  }
+
+  const hasTraps=(Array.isArray(traps)&&traps.length)||(japanese&&jaNote)
+  if(hasTraps){
+   const trapOpen=Boolean(openTrapId)
+   const items=(traps||[]).map(t=>{
+    const id=t.id?esc(t.id):''
+    const active=openTrapId&&t.id===openTrapId?' trap-focus':''
+    return '<div class="layer-item'+active+'"'+(id?' data-trap-id="'+id+'"':'')+'>'+
+     (t.title?'<h4>'+markKo(t.title)+'</h4>':'')+
+     '<p class="prose">'+markKo(t.body||'')+'</p>'+
+     (t.counterExample?'<p class="tip">反例：'+markKo(t.counterExample)+'</p>':'')+
+     '</div>'
+   }).join('')
+   const jaBlock=japanese&&jaNote?'<div class="layer-item layer-ja" data-ja-note="1"><h4>日韩对照（可选）</h4><p class="prose">'+markKo(jaNote)+'</p></div>':''
+   blocks.push('<details class="layer-drawer layer-traps" data-layer="3"'+(trapOpen?' open':'')+'><summary>易错辨析与反例<small>避雷指南</small></summary><div class="layer-body">'+items+jaBlock+'</div></details>')
+  }
+
+  if(Array.isArray(reference)&&reference.length){
+   const items=reference.map(r=>{
+    const tag=r.kind==='faq'?'常见疑问':r.kind==='nikl'?'规范依据':r.kind==='topik'?'考法提示':'拓展'
+    return '<div class="layer-item"><span class="chip">'+esc(tag)+'</span>'+
+     (r.title?'<h4>'+markKo(r.title)+'</h4>':'')+
+     '<p class="prose">'+markKo(r.body||'')+'</p></div>'
+   }).join('')
+   blocks.push('<details class="layer-drawer layer-ref" data-layer="4"><summary>拓展、FAQ 与规范<small>按需查阅</small></summary><div class="layer-body">'+items+'</div></details>')
+  }
+
+  return blocks.length?'<section class="layer-stack" aria-label="分层拓展讲解">'+blocks.join('')+'</section>':''
+ }
+
+ function revealTrapDrawer(container,trapId){
+  if(!container)return false
+  const drawer=container.querySelector('.layer-traps')
+  if(!drawer)return false
+  drawer.open=true
+  container.querySelectorAll('.trap-focus').forEach(el=>el.classList.remove('trap-focus'))
+  if(trapId){
+   const node=drawer.querySelector('[data-trap-id="'+CSS.escape(trapId)+'"]')
+   if(node){node.classList.add('trap-focus');return true}
+  }
+  return true
+ }
+
+ // ---------------------------------------------------------------------------
+ // 2. Four-Tier Exercise Scaffolding
+ // ---------------------------------------------------------------------------
+ const TIER_META={
+  guided:{badge:'Tier 1 · 示范跟练',desc:'看着示范听音跟拼，不计独立成绩。',allowHintBeforeFirst:true,allowRepeatTarget:true},
+  recall:{badge:'Tier 2 · 当堂回忆',desc:'先不看示范自己回想；需要时可点提示，系统分开记录独立与借助提示。',allowHintBeforeFirst:true,allowRepeatTarget:true},
+  spaced:{badge:'Tier 3 · 延时回忆',desc:'隔日换提示方式提取熟词；无提示答对推进保持轮次。',allowHintBeforeFirst:true,allowRepeatTarget:true},
+  transfer:{badge:'Tier 4 · 情境迁移',desc:'全新情境或未见组合，首次作答前不提供提示。',allowHintBeforeFirst:false,allowRepeatTarget:false}
+ }
+
+ function renderScaffoldBadge(tier){
+  const meta=TIER_META[tier]
+  if(!meta)throw Error('未知的练习层级: '+tier)
+  return '<div class="scaffold-head" data-tier="'+esc(tier)+'"><span class="chip tier-'+esc(tier)+'">'+esc(meta.badge)+'</span><small>'+esc(meta.desc)+'</small></div>'
+ }
+
+ function createScaffoldController({tier,hints=[]}){
+  const meta=TIER_META[tier]
+  if(!meta)throw Error('未知的练习层级: '+tier)
+  let firstAttempted=false,hintsUsed=0
+  return {
+   get tier(){return tier},
+   get hintsUsed(){return hintsUsed},
+   get firstAttempted(){return firstAttempted},
+   get independent(){return tier!=='guided'&&hintsUsed===0},
+   requestHint(){
+    if(!meta.allowHintBeforeFirst&&!firstAttempted){
+     return {allowed:false,hint:null,reason:'迁移题首次作答前不提供提示，先独立试一次。'}
+    }
+    if(hintsUsed>=hints.length){
+     return {allowed:false,hint:null,reason:'本课提示已全部展示。'}
+    }
+    const hint=hints[hintsUsed++]
+    return {allowed:true,hint,hintsUsed,remaining:hints.length-hintsUsed}
+   },
+   recordFirstAttempt(){
+    firstAttempted=true
+    return {independent:tier!=='guided'&&hintsUsed===0,assisted:tier==='guided'||hintsUsed>0}
+   }
+  }
+ }
+
+ // ---------------------------------------------------------------------------
+ // 3. Audio-Gated Listening Component (listen_pick_form / listen_pick_meaning)
+ // ---------------------------------------------------------------------------
+ // Zero-leak guarantee: before submission, DOM never contains `data-answer`,
+ // `data-correct`, or the target Korean string (for meaning tasks).
+ function createAudioGateController(task,playFn){
+  if(!task||!['listen_pick_form','listen_pick_meaning'].includes(task.kind)){
+   throw Error('不支持的听辨题型')
+  }
+  const maxPlays=Number.isInteger(task.maxPlays)&&task.maxPlays>0?task.maxPlays:3
+  const audioSource=task.audioSource||'tts'
+  const options=task.options.map((opt,idx)=>({idx,label:opt.label,why:opt.why||''}))
+  let rate=1,plays=0,busy=false,answered=false,selectedIdx=null
+
+  function getSnapshot(){
+   const sourceTag=audioSource==='licensed-reviewed'
+    ?'授权母语录音（可计入听力证据）'
+    :'预制合成音 · 仅作练习，不计真人听力证据'
+   return {
+    kind:task.kind,
+    prompt:task.prompt,
+    audioSource,
+    sourceTag,
+    rate,
+    plays,
+    remaining:Math.max(0,maxPlays-plays),
+    unlocked:plays>0,
+    busy,
+    answered,
+    selectedIdx,
+    // Expose only opaque option labels once unlocked; never leak targetKorean or correctIndex before answered!
+    options:plays>0?options.map(({idx,label})=>({idx,label})):[]
+   }
+  }
+
+  function renderHtml(){
+   const s=getSnapshot()
+   const speeds=[0.8,1,1.15].map(r=>
+    '<button type="button" data-gate-rate="'+r+'" aria-pressed="'+(r===s.rate)+'"'+(s.busy||s.answered||!s.remaining?' disabled':'')+'>'+r.toFixed(r===1.15?2:1)+'×</button>'
+   ).join('')
+   const optsHtml=s.unlocked
+    ?s.options.map(o=>'<button type="button" class="choice" data-gate-choice="'+o.idx+'"'+(s.busy||s.answered?' disabled':'')+'>'+(task.kind==='listen_pick_form'?markKo(o.label):esc(o.label))+'</button>').join('')
+    :'<p class="gate-lock">请先点击「播放音频」听完至少一遍，选项随后解锁。</p>'
+   return '<div class="audio-gate" data-gate-kind="'+esc(s.kind)+'">'+
+    '<p class="eyebrow">'+esc(s.sourceTag)+'</p>'+
+    '<h3>'+esc(s.prompt)+'</h3>'+
+    '<div class="keys" role="group" aria-label="播放速度">'+speeds+'</div>'+
+    '<div class="listen"><button type="button" class="primary" data-gate-play="1"'+(s.busy||s.answered||!s.remaining?' disabled':'')+'>'+(s.plays?'再听一遍':'播放音频')+'</button>'+
+    '<small role="status" class="gate-status">已播 '+s.plays+' / '+maxPlays+' 遍</small></div>'+
+    '<div class="choices" data-gate-options="1">'+optsHtml+'</div>'+
+    '</div>'
+  }
+
+  function setRate(nextRate){
+   if(busy||answered||![0.8,1,1.15].includes(nextRate))return false
+   rate=nextRate
+   return true
+  }
+
+  function play(onUpdate){
+   if(busy||answered||plays>=maxPlays)return false
+   busy=true
+   onUpdate?.(getSnapshot())
+   playFn(task.audioText,rate,ok=>{
+    busy=false
+    if(ok)plays++
+    onUpdate?.({...getSnapshot(),lastPlayOk:Boolean(ok),invalidReason:ok?null:'audio_error'})
+   })
+   return true
+  }
+
+  function choose(idx){
+   if(busy||answered||plays<1)return {accepted:false,reason:'请先听完至少一遍音频再作答。'}
+   if(!Number.isInteger(idx)||idx<0||idx>=task.options.length)return {accepted:false,reason:'无效选项'}
+   answered=true
+   selectedIdx=idx
+   const correct=idx===task.correctIndex
+   return {
+    accepted:true,
+    correct,
+    audioSource,
+    countsAsBlindListeningEvidence:audioSource==='licensed-reviewed'&&plays<=maxPlays,
+    plays,
+    reveal:{
+     word:task.audioText,
+     meaning:task.meaning||'',
+     why:task.options[idx].why||task.modelWhy||''
+    }
+   }
+  }
+
+  return {getSnapshot,renderHtml,setRate,play,choose}
+ }
+
+ // ---------------------------------------------------------------------------
+ // 4. Speak Self-Check Component (Starter 3-item checklist & 6-dim Rubric)
+ // ---------------------------------------------------------------------------
+ const STARTER_CHECKS=[
+  '不看提示先自己开口说出了目标词或句子',
+  '听完示范后核对了起音/收音或连读',
+  '语调或礼貌句尾与场景相符'
+ ]
+ const RUBRIC_6_DIMS=[
+  '任务达成（回应了问题或场景要求）',
+  '流利度（停顿自然，不明显卡壳）',
+  '发音与语调（元辅音/音变/升降调清晰）',
+  '语法准确与多样',
+  '词汇精准得体',
+  '语域恰当（敬语/对象关系正确）'
+ ]
+
+ function createSpeakSelfCheck(task){
+  const mode=task.rubricMode==='rubric6'?'rubric6':'starter'
+  const items=mode==='rubric6'?RUBRIC_6_DIMS:(task.checklist||STARTER_CHECKS)
+  let spokeFirst=false,listenedModel=false,recordedLocally=false,replayedLocally=false
+  const scores=mode==='rubric6'?items.map(()=>null):items.map(()=>false)
+
+  function renderHtml(){
+   const rows=mode==='rubric6'
+    ?items.map((label,i)=>'<div class="rubric-row"><span>'+esc(label)+'</span><div class="rubric-pts" role="group" aria-label="'+esc(label)+'">'+
+      [0,1,2].map(v=>'<button type="button" data-rubric-dim="'+i+'" data-rubric-val="'+v+'" aria-pressed="'+(scores[i]===v)+'">'+v+'</button>').join('')+
+      '</div></div>').join('')
+    :items.map((label,i)=>'<label class="speak-check"><input type="checkbox" data-speak-check="'+i+'"'+(scores[i]?' checked':'')+'> '+esc(label)+'</label>').join('')
+
+   return '<div class="speak-card" data-speak-mode="'+esc(mode)+'">'+
+    '<p class="eyebrow">开口跟读与本地自查 · 录音绝不上传</p>'+
+    '<h3>'+esc(task.prompt)+'</h3>'+
+    (task.cue?'<p class="tip">'+markKo(task.cue)+'</p>':'')+
+    '<div class="speak-steps">'+
+    '<button type="button" class="back" data-speak-step="spoke" aria-pressed="'+spokeFirst+'">1. 我已先开口说了一遍</button>'+
+    '<button type="button" class="slow" data-speak-step="model">2. 听示范音频对照</button>'+
+    '</div>'+
+    '<div class="speak-checklist"'+(listenedModel?'':' hidden')+'>'+
+    '<p class="tip">示范原文：'+markKo(task.modelText)+(task.meaning?' · '+esc(task.meaning):'')+'</p>'+
+    rows+
+    '<button type="button" class="primary" data-speak-submit="1">保存本地自查记录</button>'+
+    '</div>'+
+    '</div>'
+  }
+
+  return {
+   markSpokeFirst(){spokeFirst=true;return spokeFirst},
+   markListenedModel(){listenedModel=true;return listenedModel},
+   markLocalRecording({recorded=false,replayed=false}={}){
+    recordedLocally=Boolean(recorded)
+    replayedLocally=Boolean(replayed)
+   },
+   setCheck(i,val){
+    if(i<0||i>=scores.length)return false
+    if(mode==='rubric6'){
+     if(![0,1,2].includes(val))return false
+     scores[i]=val
+     return true
+    }
+    scores[i]=Boolean(val)
+    return true
+   },
+   submit(){
+    if(!listenedModel)return {ok:false,reason:'请先听一遍示范音频再对照自查。'}
+    if(mode==='rubric6'){
+     if(scores.some(v=>v===null))return {ok:false,reason:'请为 6 个维度都选择 0–2 自评分。'}
+     return {
+      ok:true,
+      mode,
+      spokeFirst,
+      recordedLocally,
+      replayedLocally,
+      rubric:scores.slice(),
+      // Only local self-check; meets docs/progress-v2.md observe() contract only when recorded+replayed!
+      eligibleForRubricEvidence:recordedLocally&&replayedLocally
+     }
+    }
+    const passedCount=scores.filter(Boolean).length
+    return {
+     ok:true,
+     mode,
+     spokeFirst,
+     passedCount,
+     total:scores.length,
+     allChecked:passedCount===scores.length,
+     eligibleForRubricEvidence:false
+    }
+   },
+   renderHtml
+  }
+ }
+
+ const api=Object.freeze({
+  TIER_META,
+  STARTER_CHECKS,
+  RUBRIC_6_DIMS,
+  renderDisclosureDrawers,
+  revealTrapDrawer,
+  renderScaffoldBadge,
+  createScaffoldController,
+  createAudioGateController,
+  createSpeakSelfCheck
+ })
+
+ if(typeof module!=='undefined'&&module.exports)module.exports=api
+ root.HangulV2UI=api
+})(typeof globalThis!=='undefined'?globalThis:this);
 
 // Familiar-word practice, not an assessment. The two numbers are the 1-based
 // lesson and a step that explains the cue. Only *completed* lessons qualify.
@@ -2465,6 +3370,7 @@ function completed(i){
  display(`<section class="narrow card pad"><p class="eyebrow">第 ${num(i+1)} 课 · 已完成</p><h1>${ko(course[i].word)} · ${course[i].meaning}</h1>
  <p>试着不看屏幕，把刚学的内容说一遍。</p><p class="tip">${dates(state.records[i])}　·　复习进度 ${state.records[i].round} / 3</p>
  ${i===114?link('four','四句计时练习','text'):i===115?link('zero','四项自查','text'):''}
+ ${typeof HangulV2UI!=='undefined'?link('speak/'+i,icon('sound')+' 开口跟读自查','text'):''}
  <div class="line actions">${link('home','返回课表','text')}${i+1<course.length?link('learn/'+(i+1),'下一课'+icon('arrow'),'primary'):link('review','查看复习','primary')}</div></section>`)
 }
 function mistakeLabel(i,q){
@@ -2483,6 +3389,8 @@ function review(){
  ${known()>=115?link('four','四句计时练习','text'):''}
  ${known()>=116?link('zero','四项自查','text'):''}
  ${blindPool(known()).length?link('blind',icon('sound')+' 熟词听辨 · 遮住韩文再听','text'):''}
+ ${typeof HangulV2UI!=='undefined'&&known()>=2?link('gate',icon('sound')+' 入门听音选义 · 遮字即练','text'):''}
+ ${typeof HangulV2UI!=='undefined'&&known()>=1?link('speak/'+(known()-1),icon('sound')+' 开口跟读自查','text'):''}
  <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
  ${retry.length?'<h2>改对之后 · 独立练习</h2><div class="card">'+retry.map(i=>{
    const q=nextExtra(state,i)
@@ -2708,7 +3616,7 @@ function route(){
  }
  const [p,a,b]=hash.slice(1).split('/'),i=Number(a),q=Number(b)
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','gate','speak','review','mistake','due','extra'].includes(p)?'review':'home')
  if(book&&okay&&(p==='learn'||
     p==='mistake'&&state.mistakes.includes(i+':'+q)||
     p==='due'&&due(state,Date.now()).includes(i)||
@@ -2740,6 +3648,8 @@ function route(){
  if(p==='path')return display(pathPage())
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
+ if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()
+ if(p==='speak'&&typeof HangulV2UI!=='undefined'&&Number.isInteger(i)&&i>=0&&i<known())return speakCheckPage(i)
  if(p==='extra'&&okay&&q>=0&&q===nextExtra(state,i))return quiz(i,q,'extra')
  if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
  if(p==='due'&&okay&&due(state,Date.now()).includes(i))return quiz(i,state.records[i].round+3,'due')
@@ -2794,6 +3704,89 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#lesson-recap:not([hidden])'))closeRecap(true)
 })
+// v2.1 Early Audio-Gated Listening (available from Lesson 2+) & Speak Self-Check (Lesson 1+)
+function gatePractice(){
+ const pool=course.slice(0,known()).filter(l=>l.word&&l.meaning&&l.word.length<=8)
+ if(pool.length<2)return display(review())
+ const picks=[],used=new Set()
+ while(picks.length<Math.min(3,pool.length)){
+  const candidate=pool[Math.floor(Math.random()*pool.length)]
+  if(!used.has(candidate.word)){used.add(candidate.word);picks.push(candidate)}
+ }
+ const correctIndex=Math.floor(Math.random()*picks.length)
+ const target=picks[correctIndex]
+ const audioSource=speechClips.has(target.word)?'licensed-reviewed':'tts'
+ const gate=HangulV2UI.createAudioGateController({
+  kind:'listen_pick_meaning',
+  prompt:'先听完音频，再从下方选出对应的中文意思。',
+  audioText:target.word,
+  meaning:target.meaning,
+  audioSource,
+  maxPlays:3,
+  correctIndex,
+  options:picks.map(p=>({label:p.meaning,why:p.word===target.word?target.word+' 的意思是「'+target.meaning+'」。':p.word+' 才是「'+p.meaning+'」，这次播的是 '+target.word+'（'+target.meaning+'）。'}))
+ },(text,rate,done)=>playClip(text,rate,done))
+ function draw(feedbackHtml=''){
+  display(`<section class="narrow"><p class="eyebrow">入门听音选义 · 遮字门控</p><h1>先听声音，再选意思</h1>
+   <article class="card pad">${gate.renderHtml()}${feedbackHtml}</article>
+   <div class="line actions">${link('review','返回复习','text')}<button type="button" class="back" id="gate-next">换一题</button></div></section>`,false)
+  main.querySelectorAll('[data-gate-rate]').forEach(btn=>{
+   btn.onclick=()=>{if(gate.setRate(Number(btn.dataset.gateRate)))draw()}
+  })
+  const playBtn=main.querySelector('[data-gate-play]')
+  if(playBtn)playBtn.onclick=()=>{
+   gate.play(snap=>{
+    const note=snap.invalidReason==='audio_error'?'<p class="bad">没能完整播放，不扣次数。请检查网络再试。</p>':''
+    draw(note)
+   })
+  }
+  main.querySelectorAll('[data-gate-choice]').forEach(btn=>{
+   btn.onclick=()=>{
+    const res=gate.choose(Number(btn.dataset.gateChoice))
+    if(!res.accepted)return
+    const fb='<div class="'+(res.correct?'good':'bad')+'"><strong>'+(res.correct?'听辨正确':'再对照一遍')+'</strong><p>刚才播的是 '+ko(res.reveal.word)+'（'+res.reveal.meaning+'）。'+mark(res.reveal.why)+'</p></div>'
+    draw(fb)
+   }
+  })
+  const nextBtn=$('#gate-next')
+  if(nextBtn)nextBtn.onclick=()=>gatePractice()
+ }
+ draw()
+}
+function speakCheckPage(i){
+ const l=course[i]
+ const ctrl=HangulV2UI.createSpeakSelfCheck({
+  prompt:'不看提示，先自己开口说出第 '+num(i+1)+' 课的核心表达。',
+  cue:'中文意思：'+l.meaning,
+  modelText:l.word,
+  meaning:l.meaning
+ })
+ function draw(statusHtml=''){
+  display(`<section class="narrow"><p class="eyebrow">第 ${num(i+1)} 课 · 开口跟读与自查</p><h1>先开口说，再对照示范</h1>
+   <article class="card pad">${ctrl.renderHtml()}${statusHtml}</article>
+   <div class="line actions">${link('learn/'+i,'回到第 '+num(i+1)+' 课','text')}${link('review','返回复习','text')}</div></section>`,false)
+  const spokeBtn=main.querySelector('[data-speak-step="spoke"]')
+  if(spokeBtn)spokeBtn.onclick=()=>{ctrl.markSpokeFirst();draw()}
+  const modelBtn=main.querySelector('[data-speak-step="model"]')
+  if(modelBtn)modelBtn.onclick=()=>{
+   ctrl.markListenedModel()
+   speak(l.word,false,modelBtn)
+   draw()
+  }
+  main.querySelectorAll('[data-speak-check]').forEach(box=>{
+   box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}
+  })
+  const submitBtn=main.querySelector('[data-speak-submit]')
+  if(submitBtn)submitBtn.onclick=()=>{
+   const res=ctrl.submit()
+   const html=res.ok
+    ?'<div class="good"><strong>已完成本次本地口语自查</strong><p>已勾选 '+res.passedCount+' / '+res.total+' 项。本记录仅作自我跟读对照，不计入考试认证成绩。</p></div>'
+    :'<div class="bad"><strong>还差一步</strong><p>'+res.reason+'</p></div>'
+   draw(html)
+  }
+ }
+ draw()
+}
 if(book)window.addEventListener('beforeunload',event=>{
  if(progressBridge?.pending){event.preventDefault();event.returnValue=true}
 })
