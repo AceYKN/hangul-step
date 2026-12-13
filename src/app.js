@@ -363,6 +363,7 @@ function review(){
  const retry=state.records.flatMap((r,i)=>r.repair===null?[i]:[])
  const row=(url,i,desc)=>link(url,'<div><small>第 '+num(i+1)+' 课</small><h3>'+desc+'</h3></div>'+icon('next'),'row')
  return `<section class="narrow"><p class="eyebrow">主动回忆</p><h1>我的复习</h1><p>每课完成后，隔 1 天、3 天、7 天再写一次。答错后先改对原题，再独立答对一道新题，次日从第一轮开始。错题需在这里一次答对才会移出。</p>
+ ${blindPool(known()).length?link('blind',icon('sound')+' 熟词听辨 · 遮住韩文再听','text'):''}
  <h2>今天到期 · ${ready.length}</h2><div class="card">${ready.map(i=>row('due/'+i,i,'第 '+(state.records[i].round+1)+' 轮回忆')).join('')||'<p class="empty">暂时没有到期的任务。'+link('home','去学习 →','text')+'</p>'}</div>
  ${retry.length?'<h2>改对之后 · 独立练习</h2><div class="card">'+retry.map(i=>{
    const q=nextExtra(state,i)
@@ -478,6 +479,7 @@ function clearSpeechWait(){
  }
 }
 function stopSound(){
+ cancelBlind?.()
  speechToken++
  clearSpeechWait()
  if(currentClip){currentClip.pause();currentClip=null}
@@ -553,10 +555,11 @@ function route(){
  const [p,a,b]=location.hash.slice(1).split('/'),i=Number(a),q=Number(b)
  current=null
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='lab'||p==='path'?p:['review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='lab'||p==='path'?p:['blind','review','mistake','due','extra'].includes(p)?'review':'home')
  if(p==='learn'&&okay)return renderLesson(i,i===known()?state.step:0)
  if(p==='lab'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
+ if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='extra'&&okay&&q>=0&&q===nextExtra(state,i))return quiz(i,q,'extra')
  if(p==='mistake'&&okay&&state.mistakes.includes(i+':'+q))return quiz(i,q,'mistake')
  if(p==='due'&&okay&&due(state,Date.now()).includes(i))return quiz(i,state.records[i].round+3,'due')

@@ -1,10 +1,11 @@
+import './blind.mjs'
 import './guide.mjs'
 import './review.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
-const scripts=['course','guide','engine','app'].map(x=>read('src/'+x+'.js')).join('\n')
+const scripts=['course','guide','engine','blind','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
 runInNewContext(scripts.slice(0,scripts.indexOf('const $='))+`
