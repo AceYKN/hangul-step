@@ -388,7 +388,7 @@ for(const [id,maps] of Object.entries(studyMaps)){
 }
 // The first lessons must work without Japanese or a device voice. Keep the
 // unfamiliar combination out of the example that teaches how to build it.
-for(const [i,l] of course.slice(0,16).entries()){
+for(const [i,l] of course.slice(0,20).entries()){
  const g=guides[i]
  assert.ok(studyMaps[g.id],'missing beginner diagram: '+g.id)
  l.checks.forEach((choice,q)=>{
@@ -399,6 +399,9 @@ for(const [i,l] of course.slice(0,16).entries()){
   assert.ok(l.steps[step-1]&&!hint.includes(answer),g.id+' missing or revealing review hint')
  }
 }
+// The confirmation with cucumber belongs to lesson 20's D4, not lesson 18's model.
+assert.ok(!strings([course.slice(0,19),guides.slice(0,19),studyMaps.negative]).some(t=>
+ keys(t).includes(keys(course[19].revisit[1][1]))),'early example reveals the full confirmation')
 assert.ok(course[0].steps[0][2].includes('没声音'))
 assert.ok(course[1].steps[1][2].includes('叫它主笔'))
 assert.ok(!strings([course[2].steps,course[2].checks,course[2].write[0],course[2].write[2],
