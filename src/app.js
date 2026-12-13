@@ -70,6 +70,7 @@ function home(){
   ${lessonSlot(known(),'welcome')}
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
   ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门全主线（S01–S48）+ 18 节专题库</h3><p>第 3 单元开口说你好/谢谢，覆盖自我介绍、咖啡点单、两套数词询价、时间日程与韩语键盘；配四层抽屉、实时组格拼写与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','进入螺旋主线'+icon('arrow'),'primary')+'</article>':''}
+  ${typeof HangulCurriculumApp!=='undefined'?'<article class="spiral-callout cur-home-callout"><div><h3>📚 阶段 1–6 进阶全课程（第 117–666 课 · 直通 TOPIK 6 级）</h3><p>覆盖 1 级基础交际、2 级不规则与生活表达、3–4 级转述/辨析/图表写作，直到 5–6 级新闻社评、600–700 字大作文与学术表达。</p></div>'+link('curriculum','进入阶段 1–6'+icon('arrow'),'primary')+'</article>':''}
   <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
@@ -87,8 +88,8 @@ function home(){
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
- return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>前两段共 116 课试读。后续阶段是课程规划，进度只计算已上线的课。</p>
- <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?(known()>=76?link('learn/76','从第 77 课看起','text'):'第 76 课后开放'):(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>原版前两段共 116 课试读；新版同步提供螺旋入门（S01–S48）、18 节按需专题库（R01–R18）及阶段 1–6 全程进阶课（第 117–666 课）。</p>
+ <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('spiral','新版螺旋入门 →','text'):j===1?link('clinics','18 节专题库 →','text'):link('stage/'+(j-1),'进入阶段 '+(j-1)+' →','text')}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>点喇叭听原速，点“慢速”听 0.8 倍速。真人录音和预制合成音都随教材提供，无需安装语音包。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  ${link('backup','进度与备份 →','text')}　<a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
@@ -775,6 +776,9 @@ function route(){
  if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i):HangulSpiralApp.spiralHome()
  if(p==='clinics'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.clinicsHome()
  if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()
+ if(p==='curriculum'&&typeof HangulCurriculumApp!=='undefined')return HangulCurriculumApp.curriculumHome()
+ if(p==='stage'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.stagePage(i):HangulCurriculumApp.curriculumHome()
+ if(p==='lesson'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.lessonPage(i):HangulCurriculumApp.curriculumHome()
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()

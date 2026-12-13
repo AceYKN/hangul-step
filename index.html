@@ -262,6 +262,49 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .spiral-builder .sound-pill{display:inline-flex;align-items:center;gap:6px;height:42px;border-radius:30px;padding:0 16px;font-size:15px;font-weight:600;color:var(--green);background:#eef6f0;border:1px solid #c7e3d4}
 .spiral-builder .sound-pill:hover{background:var(--mint)}
 .reading-link.card{margin:16px 0 0;background:#f1f7ed}.reading-link h3{font-size:17px}.reading-link small{display:block;line-height:1.5}
+.cur-home-callout{background:linear-gradient(135deg,#f6f4ff 0%,#eef7f3 100%);border-color:#c9d6e8}
+.cur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:18px 0}
+.cur-stage-card{padding:20px;display:flex;flex-direction:column;gap:10px}
+.cur-stage-card h3{margin:0;font-size:18px}
+.cur-bar{height:6px;border-radius:99px;background:#e4ebe8;overflow:hidden}
+.cur-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s}
+.cur-search input,.cur-input,.cur-textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid #c5d6cf;border-radius:12px;background:#fff;color:var(--ink)}
+.cur-search input:focus,.cur-input:focus,.cur-textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(34,97,81,.12)}
+.cur-results{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.cur-due-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cur-tile{font-size:14px;font-weight:700;min-width:42px}
+.cur-done{background:#e3f3ea;color:#1d6b4d}
+.cur-unit-goal{margin:8px 16px 12px}
+.cur-stage-cta{margin:14px 0 20px;align-items:center}
+.cur-summary{font-size:16px;color:var(--soft);margin-bottom:14px}
+.cur-pattern-card{background:#f3f9f5;border-color:#c4e2d3;margin-bottom:16px}
+.cur-pattern{font-size:21px;font-weight:700;margin-top:4px;color:var(--green)}
+.cur-core{margin-bottom:16px}
+.cur-lead{font-size:16px;line-height:1.8}
+.cur-point{margin-top:14px;padding-top:12px;border-top:1px dashed #d7e4de}
+.cur-point h4{margin:0 0 6px;font-size:15px;color:var(--green)}
+.cur-examples{margin-top:16px;padding-top:14px;border-top:1px solid #dce7e2}
+.cur-examples h4{margin:0;font-size:15px}
+.cur-ex-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 14px;margin-top:10px;border-radius:12px;background:#f8fbf9;border:1px solid #e1ece6}
+.cur-ex-ko{font-size:18px;font-weight:600;color:var(--ink)}
+.cur-ex-zh{font-size:14px;color:var(--soft);margin-top:3px}
+.cur-ex-note{display:block;font-size:13px;color:#3d6b5e;margin-top:4px}
+.cur-tts{flex:0 0 auto;min-width:38px;height:38px;border-radius:99px;font-size:16px}
+.cur-takeaway{margin-top:16px;padding:12px 15px;border-radius:12px;background:#fff9eb;border:1px solid #f0d799;font-size:15px;line-height:1.7}
+.cur-vocab{margin-bottom:14px}
+.cur-vgroup{margin-top:10px}
+.cur-vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cur-vchip{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;border-radius:99px;background:#eef6f1;border:1px solid #cce3d6;font-size:14px}
+.cur-vchip.rec{background:#f5f6f7;border-color:#dde2e5;color:var(--soft)}
+.cur-clinic-bar{margin:12px 0 16px;display:flex;flex-direction:column;gap:6px}
+.cur-clinic-bar>div{display:flex;flex-wrap:wrap;gap:8px}
+.cur-clinic-pill{text-decoration:none;background:#edf3fa;color:#22507c;border:1px solid #c6daf0}
+.cur-practice{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.cur-ex-card{display:flex;flex-direction:column;gap:10px}
+.cur-ex-passed{border-color:#9dd0b6;background:#fbfefc}
+.cur-compose,.cur-writing{display:flex;flex-direction:column;gap:10px}
+.cur-checklist{display:flex;flex-direction:column;gap:6px}
+.cur-complete{margin-top:18px;background:#eff9f3;border-color:#a5d6bc}
 </style>
 </head>
 <body>
@@ -4433,6 +4476,637 @@ function question(i,q){
  root.HangulSpiralApp=Object.freeze({spiralHome,spiralLesson,clinicsHome,clinicDetail,loadSpiralSave})
 })(typeof globalThis!=='undefined'?globalThis:this);
 
+// Interactive Stage 1-6 (Lessons 117-666) Classroom & Progress Hub
+// Lazy-loads ./curriculum/level-N.json on demand
+// Keeps index.html lightweight and preserves 100% of v1 116-lesson & Stage 0 Spiral data.
+;(function(root){
+ const STORAGE_KEY='hangul-step.curriculum.v1'
+ const STAGE_META=[
+  {stage:1,code:'stage-1',badge:'TOPIK I · 1 级',title:'阶段 1 · 基础生活交际',first:117,last:206,desc:'寒暄、自我介绍、地点方位、点餐购物、两套数词、时间日程与高频动词骨架'},
+  {stage:2,code:'stage-2',badge:'TOPIK I · 2 级',title:'阶段 2 · 独立安排生活',first:207,last:302,desc:'7 大不规则活用全通关、连接词尾、间接引语入门、请求建议与 TOPIK I 模考'},
+  {stage:3,code:'stage-3',badge:'TOPIK II · 3 级',title:'阶段 3 · 复述、转述与中级连接',first:303,last:402,desc:'完整间接引语与缩略、被动使动、推测定语、实用说明文与 TOPIK 51–52 写作起步'},
+  {stage:4,code:'stage-4',badge:'TOPIK II · 4 级',title:'阶段 4 · 读图说明与社会议题',first:403,last:498,desc:'正式书面语、高频近义辨析诊所、新闻广播精听、53 题图表作文与 54 题起承转合'},
+  {stage:5,code:'stage-5',badge:'TOPIK II · 5 级',title:'阶段 5 · 新闻评述与深度议论',first:499,last:590,desc:'高级书面连接与语气、社评立论与反驳、汉字词构词矩阵、600–700 字大作文与口语 6 维'},
+  {stage:6,code:'stage-6',badge:'TOPIK II · 6 级',title:'阶段 6 · 学术综合与母语级语感',first:591,last:666,desc:'高阶文体转换、典故惯用语、学术论文与演讲、全真 PBT/iBT 模考与综合结业'}
+ ]
+ const KIND_LABELS={
+  core:'核心主线',
+  clinic:'易混诊所',
+  writing:'写作工坊',
+  speaking:'口语自查',
+  mock:'真题模考',
+  capstone:'阶段结业'
+ }
+
+ const stageCache=new Map()
+ let manifestCache=null
+
+ function esc(s){
+  return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
+ }
+ function markKo(text){
+  return esc(text).replace(/[가-힣ㄱ-ㅣ]+/g,s=>'<span lang="ko">'+s+'</span>')
+ }
+ function normKo(s){
+  return String(s??'').normalize('NFC').replace(/[.?!,~。？！，、\s]+/g,'').trim()
+ }
+ function normKoWithSpace(s){
+  return String(s??'').normalize('NFC').replace(/[.?!,~。？！，、]+/g,'').replace(/\s+/g,' ').trim()
+ }
+
+ function emptyStore(){
+  return {version:1,completed:{},srs:{},speakLogs:{},writingDrafts:{}}
+ }
+ function loadStore(){
+  try{
+   const raw=localStorage.getItem(STORAGE_KEY)
+   if(!raw)return emptyStore()
+   const parsed=JSON.parse(raw)
+   if(!parsed||typeof parsed!=='object')return emptyStore()
+   return {
+    version:1,
+    completed:parsed.completed&&typeof parsed.completed==='object'?parsed.completed:{},
+    srs:parsed.srs&&typeof parsed.srs==='object'?parsed.srs:{},
+    speakLogs:parsed.speakLogs&&typeof parsed.speakLogs==='object'?parsed.speakLogs:{},
+    writingDrafts:parsed.writingDrafts&&typeof parsed.writingDrafts==='object'?parsed.writingDrafts:{}
+   }
+  }catch{return emptyStore()}
+ }
+ function saveStore(st){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(st))}catch{}
+ }
+
+ function stageForLesson(no){
+  return STAGE_META.find(s=>no>=s.first&&no<=s.last)||null
+ }
+
+ async function fetchManifest(){
+  if(manifestCache)return manifestCache
+  const res=await fetch('./curriculum/manifest.json')
+  if(!res.ok)throw Error('无法加载课程总目（HTTP '+res.status+'）')
+  manifestCache=await res.json()
+  return manifestCache
+ }
+
+ async function fetchStage(stageNo){
+  const n=Number(stageNo)
+  if(stageCache.has(n))return stageCache.get(n)
+  const res=await fetch('./curriculum/level-'+n+'.json')
+  if(!res.ok)throw Error('阶段 '+n+' 课程暂未加载成功（HTTP '+res.status+'）')
+  const data=await res.json()
+  stageCache.set(n,data)
+  return data
+ }
+
+ function copyKo(text,btn){
+  try{
+   if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+    if(btn){const old=btn.textContent;btn.textContent='已复制';setTimeout(()=>{btn.textContent=old},1200)}
+   }
+  }catch{}
+ }
+ function playIfBundled(text,btn){
+  try{
+   if(typeof speechClips!=='undefined'&&typeof speak==='function'&&speechClips.has(text)){
+    speak(text,false,btn)
+    return true
+   }
+  }catch{}
+  return false
+ }
+
+ function clinicIndexByCode(code){
+  if(typeof HangulRefClinics==='undefined')return -1
+  return HangulRefClinics.REF_CLINICS.findIndex(c=>c.code===code)
+ }
+
+ function dueLessons(store){
+  const R=root.HangulRetrieval
+  if(!R)return []
+  const today=R.localDay(Date.now())
+  const out=[]
+  for(const [noStr,rec] of Object.entries(store.srs||{})){
+   if(rec&&rec.dueDate&&rec.dueDate<=today){
+    out.push({no:Number(noStr),dueDate:rec.dueDate,round:rec.round||0,title:rec.title||('第 '+noStr+' 课')})
+   }
+  }
+  return out.sort((a,b)=>a.no-b.no)
+ }
+
+ function recordLessonSrs(store,lesson,allIndependent,hadMiss){
+  const R=root.HangulRetrieval
+  const k=String(lesson.no)
+  store.completed[k]={
+   lessonId:lesson.lessonId,
+   stage:lesson.stage,
+   doneAt:Date.now(),
+   independent:Boolean(allIndependent)
+  }
+  if(R){
+   const now=Date.now()
+   let rec=store.srs[k]
+   if(!rec){
+    rec=R.createRecord(lesson.lessonId,'core',now)
+   }
+   const outcome=hadMiss?'miss':(allIndependent?'pass_independent':'pass_assisted')
+   const next=R.applyReview(rec,{
+    outcome,
+    nowMs:now,
+    submissionId:lesson.lessonId+'-'+now,
+    hasUnseenVariant:true
+   })
+   next.title=lesson.title
+   store.srs[k]=next
+  }
+  saveStore(store)
+ }
+
+ // ---------------------------------------------------------------------------
+ // Route 1: #curriculum (Full Stage 1-6 Overview & Search Hub)
+ // ---------------------------------------------------------------------------
+ async function curriculumHome(){
+  const store=loadStore()
+  const dueList=dueLessons(store)
+  display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,false)
+  let manifest=null
+  try{manifest=await fetchManifest()}catch{}
+  const publishedSet=new Set((manifest&&manifest.stages||[]).map(s=>s.stage))
+  const totalDone=Object.keys(store.completed).length
+
+  const cardsHtml=STAGE_META.map(m=>{
+   const avail=publishedSet.has(m.stage)
+   const count=m.last-m.first+1
+   let doneInStage=0
+   for(let no=m.first;no<=m.last;no++)if(store.completed[String(no)])doneInStage++
+   const pct=Math.round(doneInStage/count*100)
+   return `<article class="card cur-stage-card">
+    <div class="line"><span class="chip">${esc(m.badge)}</span><small>第 ${m.first}–${m.last} 课 · 共 ${count} 课</small></div>
+    <h3>${esc(m.title)}</h3>
+    <p class="prose">${esc(m.desc)}</p>
+    <div class="cur-bar"><i style="width:${pct}%"></i></div>
+    <div class="line">
+     <small>${avail?('已完成 '+doneInStage+' / '+count+' 课'):'正在编写中'}</small>
+     ${avail?`<a class="primary" href="#stage/${m.stage}">进入阶段 ${m.stage} →</a>`:'<span class="chip">即将上线</span>'}
+    </div>
+   </article>`
+  }).join('')
+
+  const dueHtml=dueList.length?`<article class="card pad cur-due">
+   <div class="line"><h3>今日到期柔性复习（${dueList.length} 课）</h3><small>1/3/7 → 30/60 天保持</small></div>
+   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" href="#lesson/${d.no}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
+  </article>`:''
+
+  display(`<section class="narrow cur-hub">
+   <div class="line"><a class="text" href="#home">← 返回首页</a><a class="text" href="#spiral">螺旋入门 S01–S48</a><a class="text" href="#clinics">专题库 R01–R18</a></div>
+   <p class="eyebrow">从 1 级到 TOPIK 6 级 · 全程 550 课系统精讲</p>
+   <h1>阶段 1–6 完整进阶课程</h1>
+   <p class="prose">全部 550 节正式进阶课（第 117–666 课）均按 v2.1 四层渐进讲解编写：先用自然流畅的中文讲透核心用法与真实韩国语境，再按需展开「为什么会这样」「中韩易错反例」「FAQ 与 TOPIK 考法」，并配互动练习与柔性间隔复习。已完成 <strong>${totalDone} / 550</strong> 课。</p>
+   ${dueHtml}
+   <div class="cur-search card pad">
+    <label for="cur-q"><strong>快速查找课程（输入课号 117–666 或语法/场景关键词）：</strong></label>
+    <input id="cur-q" type="search" placeholder="例如：117、敬语、不规则、间接引语、53 题、반말、에/에서…" autocomplete="off">
+    <div id="cur-results" class="cur-results"></div>
+   </div>
+   <div class="cur-grid">${cardsHtml}</div>
+  </section>`,false)
+
+  const input=document.getElementById('cur-q')
+  const resBox=document.getElementById('cur-results')
+  if(input&&resBox&&manifest&&Array.isArray(manifest.index)){
+   input.oninput=()=>{
+    const q=input.value.trim().toLowerCase()
+    if(!q){resBox.innerHTML='';return}
+    const hits=manifest.index.filter(item=>
+     String(item.no)===q||
+     item.title.toLowerCase().includes(q)||
+     (item.pattern&&item.pattern.toLowerCase().includes(q))||
+     (item.unit&&item.unit.toLowerCase().includes(q))
+    ).slice(0,18)
+    if(!hits.length){
+     resBox.innerHTML='<p class="tip">没有找到匹配课程，试试输入更短的关键词（如“助词”“敬语”“图表”“207”）。</p>'
+     return
+    }
+    resBox.innerHTML=hits.map(h=>`<a class="row" href="#lesson/${h.no}"><span class="chip">第 ${h.no} 课</span><div><h3>${esc(h.title)}</h3><small>阶段 ${h.stage} · 单元 ${esc(h.unit)}${h.pattern?' · '+esc(h.pattern):''}</small></div><strong>进入 →</strong></a>`).join('')
+   }
+  }
+ }
+
+ // ---------------------------------------------------------------------------
+ // Route 2: #stage/:n (Stage Roadmap & Collapsible Units)
+ // ---------------------------------------------------------------------------
+ async function stagePage(stageNo){
+  const n=Number(stageNo)
+  const meta=STAGE_META.find(s=>s.stage===n)
+  if(!meta)return curriculumHome()
+  display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,false)
+  let data
+  try{data=await fetchStage(n)}catch(err){
+   display(`<section class="narrow"><p class="eyebrow">阶段 ${n}</p><h1>暂未加载成功</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
+   return
+  }
+  const store=loadStore()
+  const total=data.lessons.length
+  const doneCount=data.lessons.filter(l=>store.completed[String(l.no)]).length
+  const nextUndone=data.lessons.find(l=>!store.completed[String(l.no)])||data.lessons[0]
+
+  const unitsHtml=data.units.map((u,idx)=>{
+   const unitLessons=data.lessons.filter(l=>l.unit===u.code)
+   const uDone=unitLessons.filter(l=>store.completed[String(l.no)]).length
+   const openAttr=(nextUndone&&nextUndone.unit===u.code)||idx===0?' open':''
+   const rows=unitLessons.map(l=>{
+    const done=Boolean(store.completed[String(l.no)])
+    const kindLabel=KIND_LABELS[l.kind]||'课程'
+    const isNext=nextUndone&&nextUndone.no===l.no
+    return `<a class="row ${done?'passed':isNext?'now':''}" href="#lesson/${l.no}">
+     <span class="tile cur-tile">${l.no}</span>
+     <div>
+      <small>第 ${l.no} 课 · ${esc(kindLabel)}${l.pattern?' · '+markKo(l.pattern):''}</small>
+      <h3>${esc(l.title)}</h3>
+     </div>
+     ${done?'<span class="chip cur-done">已学</span>':'<strong>进入 →</strong>'}
+    </a>`
+   }).join('')
+   return `<details class="unit cur-unit"${openAttr}>
+    <summary><span class="chip">单元 ${esc(u.code)}</span>${esc(u.title)}<small>${uDone} / ${unitLessons.length}</small></summary>
+    ${u.goal?'<p class="tip cur-unit-goal">'+esc(u.goal)+'</p>':''}
+    ${rows}
+   </details>`
+  }).join('')
+
+  display(`<section class="narrow cur-stage-page">
+   <div class="line"><a class="text" href="#curriculum">← 全部 6 个阶段</a><a class="text" href="#home">返回首页</a></div>
+   <p class="eyebrow">${esc(meta.badge)} · 第 ${data.first}–${data.last} 课</p>
+   <h1>${esc(data.title)}</h1>
+   <p class="prose">${esc(data.subtitle||meta.desc)}</p>
+   <div class="line cur-stage-cta">
+    <a class="primary" href="#lesson/${nextUndone.no}">${doneCount?'继续第 '+nextUndone.no+' 课':'开始第 '+data.first+' 课'} →</a>
+    <small>本阶段进度：${doneCount} / ${total} 课</small>
+   </div>
+   <div class="cur-units">${unitsHtml}</div>
+   <div class="line actions">
+    ${n>1?`<a class="back" href="#stage/${n-1}">← 上一阶段（阶段 ${n-1}）</a>`:'<a class="back" href="#spiral">← 回看螺旋入门 S01–S48</a>'}
+    ${n<6?`<a class="primary" href="#stage/${n+1}">下一阶段（阶段 ${n+1}）→</a>`:'<a class="primary" href="#curriculum">查看全程总览 →</a>'}
+   </div>
+  </section>`,false)
+ }
+
+ // ---------------------------------------------------------------------------
+ // Route 3: #lesson/:no (Interactive Lesson Classroom for Lessons 117-666)
+ // ---------------------------------------------------------------------------
+ async function lessonPage(lessonNo){
+  const no=Number(lessonNo)
+  const meta=stageForLesson(no)
+  if(!meta)return curriculumHome()
+  display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,false)
+  let stageData
+  try{stageData=await fetchStage(meta.stage)}catch(err){
+   display(`<section class="narrow"><h1>加载失败</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
+   return
+  }
+  const lesson=stageData.lessons.find(l=>l.no===no)
+  if(!lesson)return stagePage(meta.stage)
+
+  const store=loadStore()
+  const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
+  const exercises=lesson.exercises||[]
+  const exState=exercises.map(ex=>({
+   done:false,
+   missed:false,
+   hintsUsed:0,
+   independent:true,
+   feedbackHtml:'',
+   value:ex.kind==='writing_workshop'?(store.writingDrafts[lesson.lessonId]||''):'',
+   speakCtrl:ex.kind==='speak_selfcheck'&&root.HangulV2UI?root.HangulV2UI.createSpeakSelfCheck({
+    prompt:ex.prompt,
+    cue:ex.cue||'',
+    modelText:ex.modelText||'',
+    meaning:ex.meaning||'',
+    rubricMode:ex.rubricMode||(lesson.stage>=3?'rubric6':'starter')
+   }):null
+  }))
+  let savedDone=Boolean(store.completed[String(no)])
+  let justFinished=false
+  let activeTrapId=null
+
+  function renderExamples(){
+   return (lesson.core.examples||[]).map((ex,idx)=>{
+    const hasBundled=typeof speechClips!=='undefined'&&speechClips.has(ex.ko)
+    return `<div class="cur-ex-row">
+    <div class="cur-ex-main">
+     <div class="cur-ex-ko">${markKo(ex.ko)}</div>
+     <div class="cur-ex-zh">${esc(ex.zh)}</div>
+     ${ex.note?'<small class="cur-ex-note">'+markKo(ex.note)+'</small>':''}
+    </div>
+    ${hasBundled?`<button type="button" class="sound cur-tts" data-cur-say="${idx}" title="播放随课音频" aria-label="播放例句">🔊</button>`:`<button type="button" class="text cur-copy" data-cur-copy="${idx}" title="复制韩语例句">复制</button>`}
+   </div>`
+   }).join('')
+  }
+
+  function renderVocab(){
+   const list=lesson.vocabNew||[]
+   if(!list.length)return ''
+   const prod=list.filter(v=>v.role==='productive')
+   const rec=list.filter(v=>v.role!=='productive')
+   return `<article class="card pad cur-vocab">
+    <h3>本课词卡（双轨负担控制）</h3>
+    ${prod.length?'<div class="cur-vgroup"><span class="chip tier-recall">核心必会 · '+prod.length+' 词</span><div class="cur-vchips">'+prod.map(v=>'<span class="cur-vchip"><strong>'+markKo(v.word)+'</strong> '+esc(v.meaning)+'</span>').join('')+'</div></div>':''}
+    ${rec.length?'<div class="cur-vgroup"><span class="chip">识读了解 · '+rec.length+' 词</span><div class="cur-vchips">'+rec.map(v=>'<span class="cur-vchip rec"><strong>'+markKo(v.word)+'</strong> '+esc(v.meaning)+'</span>').join('')+'</div></div>':''}
+   </article>`
+  }
+
+  function renderClinicLinks(){
+   const refs=lesson.layers&&lesson.layers.clinicRefs
+   if(!Array.isArray(refs)||!refs.length)return ''
+   const links=refs.map(code=>{
+    const idx=clinicIndexByCode(code)
+    if(idx<0)return ''
+    const c=HangulRefClinics.REF_CLINICS[idx]
+    return `<a class="chip cur-clinic-pill" href="#clinic/${idx}">🔗 专题 ${esc(c.code)}：${esc(c.title)}</a>`
+   }).filter(Boolean).join('')
+   return links?`<div class="cur-clinic-bar"><small>相关语音 / 正字法专题（按需查阅）：</small><div>${links}</div></div>`:''
+  }
+
+  function renderExerciseCard(ex,idx){
+   const st=exState[idx]
+   const badge=root.HangulV2UI?root.HangulV2UI.renderScaffoldBadge(ex.tier||'recall'):''
+   let body=''
+
+   if(ex.kind==='choice'){
+    body=`<div class="choices">${ex.options.map((opt,oi)=>`<button type="button" class="choice" data-cur-choice="${idx}:${oi}"${st.done?' disabled':''}>${markKo(opt.label)}</button>`).join('')}</div>`
+   }else if(ex.kind==='compose'){
+    const canHint=(ex.tier!=='transfer'||st.missed)&&Array.isArray(ex.hints)&&st.hintsUsed<ex.hints.length&&!st.done
+    const shownHints=Array.isArray(ex.hints)?ex.hints.slice(0,st.hintsUsed):[]
+    body=`<div class="cur-compose">
+     <input type="text" lang="ko" class="cur-input" data-cur-input="${idx}" value="${esc(st.value)}" placeholder="请用韩语键盘输入答案…" autocomplete="off" spellcheck="false"${st.done?' disabled':''}>
+     <div class="line">
+      ${canHint?`<button type="button" class="text" data-cur-hint="${idx}">看一条提示（${st.hintsUsed}/${ex.hints.length}）</button>`:'<small>'+(ex.tier==='transfer'&&!st.missed&&!st.done?'迁移题首次作答前不提供提示，先独立试写一次。':'')+'</small>'}
+      <button type="button" class="primary" data-cur-submit="${idx}"${st.done?' disabled':''}>检查答案</button>
+     </div>
+     ${shownHints.length?'<div class="tip">'+shownHints.map(h=>'💡 '+markKo(h)).join('<br>')+'</div>':''}
+    </div>`
+   }else if(ex.kind==='writing_workshop'){
+    const charCount=st.value.replace(/\s+/g,'').length
+    const checklist=(ex.checklist||['准确回应题目要求','句子连接自然、无明显语法硬伤','敬语/书面语语域前后一致'])
+    body=`<div class="cur-writing">
+     ${ex.targetChars?'<p class="tip">建议字数：'+esc(ex.targetChars)+'（当前非空字数：<strong>'+charCount+'</strong> 字）</p>':''}
+     <textarea class="cur-textarea" lang="ko" rows="6" data-cur-writing="${idx}" placeholder="请在此用韩语起草你的段落或短文（草稿自动保存在本机）…">${esc(st.value)}</textarea>
+     <div class="cur-checklist">${checklist.map(c=>'<label class="speak-check"><input type="checkbox"> '+esc(c)+'</label>').join('')}</div>
+     <div class="line">
+      <button type="button" class="primary" data-cur-writing-done="${idx}">${st.done?'已保存并展开范文对照':'提交自检并查看高分范文'}</button>
+     </div>
+     ${st.done?`<div class="good">
+      <strong>参考范文与修改对照</strong>
+      ${ex.modelAnswer?'<p class="prose"><strong>范文：</strong>'+markKo(ex.modelAnswer)+'</p>':''}
+      ${ex.revisionNote?'<p class="prose"><strong>升格要点：</strong>'+markKo(ex.revisionNote)+'</p>':''}
+      ${ex.explanation?'<p class="prose">'+markKo(ex.explanation)+'</p>':''}
+     </div>`:''}
+    </div>`
+   }else if(ex.kind==='speak_selfcheck'&&st.speakCtrl){
+    body=st.speakCtrl.renderHtml()
+   }
+
+   return `<article class="card pad cur-ex-card ${st.done?'cur-ex-passed':''}" data-ex-idx="${idx}">
+    <div class="line"><small>练习 ${idx+1} / ${exercises.length}</small>${st.done?'<span class="chip cur-done">已完成</span>':''}</div>
+    ${badge}
+    <h3>${markKo(ex.prompt)}</h3>
+    ${body}
+    ${st.feedbackHtml}
+   </article>`
+  }
+
+  function checkAllDone(){
+   if(exercises.length>0&&exState.every(s=>s.done)&&!justFinished){
+    justFinished=true
+    savedDone=true
+    const allIndependent=exState.every(s=>s.independent&&!s.missed)
+    const hadMiss=exState.some(s=>s.missed)
+    recordLessonSrs(store,lesson,allIndependent,hadMiss)
+   }
+  }
+
+  function draw(){
+   const doneEx=exState.filter(s=>s.done).length
+   const nextNo=no<666?no+1:null
+   const prevNo=no>117?no-1:null
+   const drawersHtml=root.HangulV2UI?root.HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese:typeof japanese==='undefined'?true:japanese,openTrapId:activeTrapId}):''
+   const nextMeta=nextNo?stageForLesson(nextNo):null
+
+   display(`<section class="narrow cur-classroom">
+    <div class="line">
+     <a class="text" href="#stage/${lesson.stage}">← 阶段 ${lesson.stage} 课表</a>
+     <small>单元 ${esc(lesson.unit)}${unitInfo?' · '+esc(unitInfo.title):''}</small>
+     <small>第 ${no} / 666 课</small>
+    </div>
+    <p class="eyebrow">${esc(meta.badge)} · ${esc(KIND_LABELS[lesson.kind]||'核心课程')}${savedDone?' · ✓ 已完成':''}</p>
+    <h1>${esc(lesson.title)}</h1>
+    <p class="prose cur-summary">${markKo(lesson.summary)}</p>
+
+    ${lesson.pattern?`<div class="card pad cur-pattern-card"><small>本课核心句型 / 焦点</small><div class="cur-pattern">${markKo(lesson.pattern)}</div></div>`:''}
+
+    <article class="card pad cur-core">
+     <p class="eyebrow">第一层 · 核心精讲</p>
+     <p class="prose cur-lead">${markKo(lesson.core.lead)}</p>
+     ${(lesson.core.points||[]).map(pt=>`<div class="cur-point"><h4>${markKo(pt.heading)}</h4><p class="prose">${markKo(pt.body)}</p></div>`).join('')}
+     <div class="cur-examples">
+      <div class="line"><h4>地道例句与情景示范</h4><small>点击「复制」可粘到笔记或输入法跟打</small></div>
+      ${renderExamples()}
+     </div>
+     ${lesson.core.takeaway?`<div class="cur-takeaway"><strong>一句话记住：</strong>${markKo(lesson.core.takeaway)}</div>`:''}
+    </article>
+
+    ${renderVocab()}
+    ${renderClinicLinks()}
+    ${drawersHtml}
+
+    <section class="cur-practice">
+     <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
+     ${exercises.map(renderExerciseCard).join('')}
+    </section>
+
+    ${justFinished||savedDone?`<article class="card pad cur-complete">
+     <h3>🎉 第 ${no} 课已记录进柔性复习本！</h3>
+     <p class="prose">系统已按 1 → 3 → 7 天（后转 30 / 60 天长期保持）安排延时回忆；偶发答错绝不清零。</p>
+     <div class="line actions">
+      ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 上一课（第 ${prevNo} 课）</a>`:'<a class="back" href="#spiral">← 螺旋入门</a>'}
+      ${nextNo?`<a class="primary" href="#lesson/${nextNo}">下一课：第 ${nextNo} 课${nextMeta&&nextMeta.stage!==lesson.stage?'（进入阶段 '+nextMeta.stage+'）':''} →</a>`:'<a class="primary" href="#curriculum">🎓 全程 666 课总览</a>'}
+     </div>
+    </article>`:`<div class="line actions">
+     ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 第 ${prevNo} 课</a>`:`<a class="back" href="#stage/${lesson.stage}">← 返回课表</a>`}
+     ${nextNo?`<a class="text" href="#lesson/${nextNo}">跳过看第 ${nextNo} 课 →</a>`:`<a class="text" href="#curriculum">课程总览</a>`}
+    </div>`}
+   </section>`,false)
+
+   // Bind example audio / copy buttons
+   main.querySelectorAll('[data-cur-say]').forEach(btn=>{
+    btn.onclick=()=>{
+     const ex=lesson.core.examples[Number(btn.dataset.curSay)]
+     if(ex)playIfBundled(ex.ko,btn)
+    }
+   })
+   main.querySelectorAll('[data-cur-copy]').forEach(btn=>{
+    btn.onclick=()=>{
+     const ex=lesson.core.examples[Number(btn.dataset.curCopy)]
+     if(ex)copyKo(ex.ko,btn)
+    }
+   })
+
+   // Bind choice exercises
+   main.querySelectorAll('[data-cur-choice]').forEach(btn=>{
+    btn.onclick=()=>{
+     const [ei,oi]=btn.dataset.curChoice.split(':').map(Number)
+     const ex=exercises[ei],st=exState[ei]
+     if(st.done)return
+     const opt=ex.options[oi]
+     if(oi===ex.correctIndex){
+      st.done=true
+      st.feedbackHtml=`<div class="good"><strong>回答正确！</strong><p>${markKo(opt.why||ex.explanation||'很棒，继续下一题！')}</p></div>`
+      checkAllDone()
+     }else{
+      st.missed=true
+      st.independent=false
+      activeTrapId=ex.trapId||activeTrapId
+      st.feedbackHtml=`<div class="bad"><strong>先别急，再看一眼：</strong><p>${markKo(opt.why||'这个选项有细微陷阱，参考上方避雷抽屉再选一次！')}</p></div>`
+     }
+     draw()
+     if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)
+    }
+   })
+
+   // Bind compose exercises
+   main.querySelectorAll('[data-cur-input]').forEach(inp=>{
+    const ei=Number(inp.dataset.curInput)
+    inp.oninput=()=>{exState[ei].value=inp.value}
+    inp.onkeydown=e=>{
+     if(e.key==='Enter'){
+      e.preventDefault()
+      const btn=main.querySelector('[data-cur-submit="'+ei+'"]')
+      if(btn)btn.click()
+     }
+    }
+   })
+   main.querySelectorAll('[data-cur-hint]').forEach(btn=>{
+    btn.onclick=()=>{
+     const ei=Number(btn.dataset.curHint)
+     const st=exState[ei]
+     st.hintsUsed++
+     st.independent=false
+     draw()
+    }
+   })
+   main.querySelectorAll('[data-cur-submit]').forEach(btn=>{
+    btn.onclick=()=>{
+     const ei=Number(btn.dataset.curSubmit)
+     const ex=exercises[ei],st=exState[ei]
+     if(st.done)return
+     const raw=st.value.trim()
+     if(!raw){
+      st.feedbackHtml='<div class="bad"><strong>请先输入韩语答案再检查。</strong></div>'
+      draw()
+      return
+     }
+     const accepted=(ex.accepted&&ex.accepted.length?ex.accepted:[ex.modelAnswer]).filter(Boolean)
+     const uStrict=normKoWithSpace(raw)
+     const uLoose=normKo(raw)
+     const matched=accepted.some(a=>normKoWithSpace(a)===uStrict||normKo(a)===uLoose)
+     if(matched){
+      st.done=true
+      st.feedbackHtml=`<div class="good"><strong>拼写正确！</strong><p>参考写法：${markKo(ex.modelAnswer||accepted[0])}${ex.explanation?'<br>'+markKo(ex.explanation):''}</p></div>`
+      checkAllDone()
+     }else{
+      st.missed=true
+      st.independent=false
+      activeTrapId=ex.trapId||activeTrapId
+      st.feedbackHtml=`<div class="bad"><strong>还差一点点</strong><p>你写了「${esc(raw)}」。再核对一下助词、词尾形态或收音；需要的话可点提示或查看下方避雷抽屉！</p></div>`
+     }
+     draw()
+     if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)
+    }
+   })
+
+   // Bind writing workshop
+   main.querySelectorAll('[data-cur-writing]').forEach(ta=>{
+    const ei=Number(ta.dataset.curWriting)
+    ta.oninput=()=>{
+     exState[ei].value=ta.value
+     store.writingDrafts[lesson.lessonId]=ta.value
+     saveStore(store)
+     const card=ta.closest('.cur-ex-card')
+     const strong=card&&card.querySelector('.tip strong')
+     if(strong)strong.textContent=String(ta.value.replace(/\s+/g,'').length)
+    }
+   })
+   main.querySelectorAll('[data-cur-writing-done]').forEach(btn=>{
+    btn.onclick=()=>{
+     const ei=Number(btn.dataset.curWritingDone)
+     const st=exState[ei]
+     if(st.value.trim().length<5){
+      st.feedbackHtml='<div class="bad"><strong>先写几句韩语草稿，再对照范文收获更大！</strong></div>'
+      draw()
+      return
+     }
+     st.done=true
+     st.feedbackHtml=''
+     checkAllDone()
+     draw()
+    }
+   })
+
+   // Bind speak self-check
+   exercises.forEach((ex,ei)=>{
+    if(ex.kind!=='speak_selfcheck'||!exState[ei].speakCtrl)return
+    const card=main.querySelector('[data-ex-idx="'+ei+'"]')
+    if(!card)return
+    const ctrl=exState[ei].speakCtrl
+    const spokeBtn=card.querySelector('[data-speak-step="spoke"]')
+    if(spokeBtn)spokeBtn.onclick=()=>{ctrl.markSpokeFirst();draw()}
+    const modelBtn=card.querySelector('[data-speak-step="model"]')
+    if(modelBtn)modelBtn.onclick=()=>{
+     ctrl.markListenedModel()
+     playIfBundled(ex.modelText||'',modelBtn)
+     draw()
+    }
+    card.querySelectorAll('[data-speak-check]').forEach(box=>{
+     box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}
+    })
+    card.querySelectorAll('[data-rubric-dim]').forEach(rb=>{
+     rb.onclick=()=>{
+      ctrl.setCheck(Number(rb.dataset.rubricDim),Number(rb.dataset.rubricVal))
+      draw()
+     }
+    })
+    const subBtn=card.querySelector('[data-speak-submit]')
+    if(subBtn)subBtn.onclick=()=>{
+     const r=ctrl.submit()
+     if(!r.ok){
+      exState[ei].feedbackHtml='<div class="bad"><strong>'+esc(r.reason)+'</strong></div>'
+     }else{
+      exState[ei].done=true
+      exState[ei].feedbackHtml='<div class="good"><strong>已完成本地口语自查</strong><p>本自查仅作跟读与表达自省，不替代真人考官评分。</p></div>'
+      store.speakLogs[lesson.lessonId]={at:Date.now(),mode:r.mode,rubric:r.rubric||null}
+      saveStore(store)
+      checkAllDone()
+     }
+     draw()
+    }
+   })
+  }
+
+  draw()
+ }
+
+ const api=Object.freeze({
+  STAGE_META,
+  curriculumHome,
+  stagePage,
+  lessonPage,
+  stageForLesson,
+  normKo
+ })
+ if(typeof module!=='undefined'&&module.exports)module.exports=api
+ root.HangulCurriculumApp=api
+})(typeof globalThis!=='undefined'?globalThis:this);
+
 // Familiar-word practice, not an assessment. The two numbers are the 1-based
 // lesson and a step that explains the cue. Only *completed* lessons qualify.
 const blindGroups=[
@@ -5932,6 +6606,7 @@ function home(){
   ${lessonSlot(known(),'welcome')}
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
   ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门全主线（S01–S48）+ 18 节专题库</h3><p>第 3 单元开口说你好/谢谢，覆盖自我介绍、咖啡点单、两套数词询价、时间日程与韩语键盘；配四层抽屉、实时组格拼写与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','进入螺旋主线'+icon('arrow'),'primary')+'</article>':''}
+  ${typeof HangulCurriculumApp!=='undefined'?'<article class="spiral-callout cur-home-callout"><div><h3>📚 阶段 1–6 进阶全课程（第 117–666 课 · 直通 TOPIK 6 级）</h3><p>覆盖 1 级基础交际、2 级不规则与生活表达、3–4 级转述/辨析/图表写作，直到 5–6 级新闻社评、600–700 字大作文与学术表达。</p></div>'+link('curriculum','进入阶段 1–6'+icon('arrow'),'primary')+'</article>':''}
   <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
@@ -5949,8 +6624,8 @@ function home(){
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
- return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>前两段共 116 课试读。后续阶段是课程规划，进度只计算已上线的课。</p>
- <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('home','去学习 →','text'):j===1?(known()>=76?link('learn/76','从第 77 课看起','text'):'第 76 课后开放'):(j<4?'TOPIK I':'TOPIK II')+' · 规划'}</small></div>`).join('')}</div>
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>原版前两段共 116 课试读；新版同步提供螺旋入门（S01–S48）、18 节按需专题库（R01–R18）及阶段 1–6 全程进阶课（第 117–666 课）。</p>
+ <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('spiral','新版螺旋入门 →','text'):j===1?link('clinics','18 节专题库 →','text'):link('stage/'+(j-1),'进入阶段 '+(j-1)+' →','text')}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>点喇叭听原速，点“慢速”听 0.8 倍速。真人录音和预制合成音都随教材提供，无需安装语音包。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  ${link('backup','进度与备份 →','text')}　<a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
@@ -6637,6 +7312,9 @@ function route(){
  if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i):HangulSpiralApp.spiralHome()
  if(p==='clinics'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.clinicsHome()
  if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()
+ if(p==='curriculum'&&typeof HangulCurriculumApp!=='undefined')return HangulCurriculumApp.curriculumHome()
+ if(p==='stage'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.stagePage(i):HangulCurriculumApp.curriculumHome()
+ if(p==='lesson'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.lessonPage(i):HangulCurriculumApp.curriculumHome()
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()

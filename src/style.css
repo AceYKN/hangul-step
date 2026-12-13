@@ -255,3 +255,46 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .spiral-builder .sound-pill{display:inline-flex;align-items:center;gap:6px;height:42px;border-radius:30px;padding:0 16px;font-size:15px;font-weight:600;color:var(--green);background:#eef6f0;border:1px solid #c7e3d4}
 .spiral-builder .sound-pill:hover{background:var(--mint)}
 .reading-link.card{margin:16px 0 0;background:#f1f7ed}.reading-link h3{font-size:17px}.reading-link small{display:block;line-height:1.5}
+.cur-home-callout{background:linear-gradient(135deg,#f6f4ff 0%,#eef7f3 100%);border-color:#c9d6e8}
+.cur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:18px 0}
+.cur-stage-card{padding:20px;display:flex;flex-direction:column;gap:10px}
+.cur-stage-card h3{margin:0;font-size:18px}
+.cur-bar{height:6px;border-radius:99px;background:#e4ebe8;overflow:hidden}
+.cur-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s}
+.cur-search input,.cur-input,.cur-textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid #c5d6cf;border-radius:12px;background:#fff;color:var(--ink)}
+.cur-search input:focus,.cur-input:focus,.cur-textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(34,97,81,.12)}
+.cur-results{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.cur-due-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cur-tile{font-size:14px;font-weight:700;min-width:42px}
+.cur-done{background:#e3f3ea;color:#1d6b4d}
+.cur-unit-goal{margin:8px 16px 12px}
+.cur-stage-cta{margin:14px 0 20px;align-items:center}
+.cur-summary{font-size:16px;color:var(--soft);margin-bottom:14px}
+.cur-pattern-card{background:#f3f9f5;border-color:#c4e2d3;margin-bottom:16px}
+.cur-pattern{font-size:21px;font-weight:700;margin-top:4px;color:var(--green)}
+.cur-core{margin-bottom:16px}
+.cur-lead{font-size:16px;line-height:1.8}
+.cur-point{margin-top:14px;padding-top:12px;border-top:1px dashed #d7e4de}
+.cur-point h4{margin:0 0 6px;font-size:15px;color:var(--green)}
+.cur-examples{margin-top:16px;padding-top:14px;border-top:1px solid #dce7e2}
+.cur-examples h4{margin:0;font-size:15px}
+.cur-ex-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 14px;margin-top:10px;border-radius:12px;background:#f8fbf9;border:1px solid #e1ece6}
+.cur-ex-ko{font-size:18px;font-weight:600;color:var(--ink)}
+.cur-ex-zh{font-size:14px;color:var(--soft);margin-top:3px}
+.cur-ex-note{display:block;font-size:13px;color:#3d6b5e;margin-top:4px}
+.cur-tts{flex:0 0 auto;min-width:38px;height:38px;border-radius:99px;font-size:16px}
+.cur-takeaway{margin-top:16px;padding:12px 15px;border-radius:12px;background:#fff9eb;border:1px solid #f0d799;font-size:15px;line-height:1.7}
+.cur-vocab{margin-bottom:14px}
+.cur-vgroup{margin-top:10px}
+.cur-vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cur-vchip{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;border-radius:99px;background:#eef6f1;border:1px solid #cce3d6;font-size:14px}
+.cur-vchip.rec{background:#f5f6f7;border-color:#dde2e5;color:var(--soft)}
+.cur-clinic-bar{margin:12px 0 16px;display:flex;flex-direction:column;gap:6px}
+.cur-clinic-bar>div{display:flex;flex-wrap:wrap;gap:8px}
+.cur-clinic-pill{text-decoration:none;background:#edf3fa;color:#22507c;border:1px solid #c6daf0}
+.cur-practice{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.cur-ex-card{display:flex;flex-direction:column;gap:10px}
+.cur-ex-passed{border-color:#9dd0b6;background:#fbfefc}
+.cur-compose,.cur-writing{display:flex;flex-direction:column;gap:10px}
+.cur-checklist{display:flex;flex-direction:column;gap:6px}
+.cur-complete{margin-top:18px;background:#eff9f3;border-color:#a5d6bc}
