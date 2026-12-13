@@ -250,6 +250,11 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .rubric-pts{display:flex;gap:6px}
 .rubric-pts button{min-width:34px;min-height:34px;border:1px solid #b9c6be;border-radius:8px;font-weight:650}
 .rubric-pts button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.spiral-banner{background:linear-gradient(135deg,#e3f4ec,#f7fbf4);border-color:#b8d9c9}
+.spiral-callout{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 0;padding:16px 22px;background:linear-gradient(135deg,#ebf7f1,#fff9eb);border:1px solid #c5dfd1;border-radius:18px}
+.spiral-callout h3{margin:0 0 4px;font-size:17px;color:var(--green)}
+.spiral-callout p{margin:0;font-size:14px;color:#435f59}
+@media(max-width:760px){.spiral-callout{flex-direction:column;align-items:flex-start}}
 .reading-link.card{margin:16px 0 0;background:#f1f7ed}.reading-link h3{font-size:17px}.reading-link small{display:block;line-height:1.5}
 </style>
 </head>
@@ -1458,6 +1463,850 @@ function question(i,q){
 
  if(typeof module!=='undefined'&&module.exports)module.exports=api
  root.HangulV2UI=api
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+// Spiral Foundation Pilot (S01-S20, 5 Units) strictly aligned with:
+// - SPEC.md v2.1, spec/00-phonology-orthography.md, spec/foundation-plan.md
+// - spec/ai-authoring-guide.md v2.0 (Layer 1 <=350 chars, 4-tier scaffolding,
+//   mute-proof audio gates, speak self-check, Four Strands, zero nonsense riddles).
+;(function(root){
+ const SPIRAL_UNITS=[
+  {id:'u-s01',code:'单元 S01',title:'第一批元音与辅音：孩子、黄瓜、我、树',range:[0,4]},
+  {id:'u-s02',code:'单元 S02',title:'更多基础元音与滑音：母亲、牛奶、悠悠球',range:[4,8]},
+  {id:'u-s03',code:'单元 S03',title:'高频辅音与第一句打招呼：肉、香蕉、你好、谢谢',range:[8,12]},
+  {id:'u-s04',code:'单元 S04',title:'四大基础收音与礼貌应答：门、心意、水、是的',range:[12,16]},
+  {id:'u-s05',code:'单元 S05',title:'判断句、问名称与礼貌纠正：前 20 课实战收官',range:[16,20]}
+ ]
+
+ const SPIRAL_LESSONS=[
+  // =========================================================================
+  // UNIT S01 (S01 - S04)
+  // =========================================================================
+  {
+   code:'S01',unit:0,stage:0,lessonId:'s01-block-ai',edition:1,
+   title:'第一格韩文：孩子',word:'아이',meaning:'孩子',add:'ㅇㅏㅣ',
+   goal:'认出韩文方块结构，听懂、说出并拼出「아이」（孩子）。',
+   coreSteps:[
+    {word:'아이',title:'先听第一个韩语词',body:'韩文把声音装进小方块里，一格就是一拍。先听一遍「아이」，它有两拍，意思是“孩子”。',gloss:'孩子'},
+    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'左边的 ㅇ 在开头不发音，只占位置；右边的 ㅏ 张嘴读 a。两笔合在一起，就是第一格。',gloss:'音节 a'},
+    {word:'이',title:'第二格：占位圆圈 + ㅣ',body:'同样用 ㅇ 占开头，右边一条竖线 ㅣ 嘴角展开读 i。把两格连起来，就是“孩子”。',gloss:'音节 i'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么元音不能单独写？',body:'韩文字块要求“先有开头位置，再放元音”。没有辅音开头时，必须补一个不发音的 ㅇ 让方块工整。'}],
+    traps:[{id:'s01-zero',title:'千万别漏掉开头的 ㅇ',body:'手写或按键拼元音音节时，必须先点 ㅇ 再点元音。',counterExample:'只写 ㅏ（错）→ 아（对）'}],
+    reference:[{kind:'faq',title:'ㅇ 永远都不发音吗？',body:'只在音节开头静音；放到格底作收音时，它会发鼻音 ng（单元 S04 会专门学）。'}],
+    jaNote:'ㅏ、ㅣ 的口型与日语「あ」「い」接近，先听示范模仿即可。'
+   },
+   vocabNew:[{word:'아이',meaning:'孩子',role:'productive'}],
+   exercises:[
+    {id:'s01-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「아이」，听音跟着拼一遍“孩子”。',answer:'아이',modelWord:'아이',padLetters:'ㅇㅏㅣ'},
+    {id:'s01-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，给“孩子”图写上韩文。',answer:'아이',hints:['共两格，每格都以 ㅇ 开头','第一格元音是 ㅏ，第二格是 ㅣ'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
+    {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-reviewed',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'嘴角展开的 i 写作 이。'}],correctIndex:0},
+    {id:'s01-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看图先自己大声说出“孩子”，再听示范核对。',cue:'中文意思：孩子',modelText:'아이',meaning:'孩子'}
+   ]
+  },
+  {
+   code:'S02',unit:0,stage:0,lessonId:'s02-vowels-ou',edition:1,
+   title:'上下结构与圆唇：黄瓜',word:'오이',meaning:'黄瓜',add:'ㅗㅜ',
+   goal:'分清圆唇元音 ㅗ 与 ㅜ 的短竖朝向，听辨并拼出「오이」（黄瓜）。',
+   coreSteps:[
+    {word:'오이',title:'听一听“黄瓜”',body:'这次听到的两拍是「오이」（黄瓜）。第二格你刚学过，新面孔在第一格。',gloss:'黄瓜'},
+    {word:'오',title:'横着放下面的 ㅗ',body:'ㅗ 有一条长横和朝上的短竖，所以它写在 ㅇ 的正下方。嘴唇拢圆读 o。',gloss:'音节 o'},
+    {word:'우',title:'短竖朝下的 ㅜ',body:'把短竖翻到横线下方就是 ㅜ，嘴唇拢得更小更前凸，读 u。上下两格正好相反。',gloss:'音节 u'}
+   ],
+   layers:{
+    deepDive:[{title:'元音放右边还是放下面？',body:'以竖线为主的元音（ㅏ、ㅣ）站在开头右边；以横线为主的元音（ㅗ、ㅜ）躺在开头下面。'}],
+    traps:[{id:'s02-dir',title:'分清短竖朝上还是朝下',body:'ㅗ 像太阳升在横线上（o），ㅜ 像水流在横线下（u）。',counterExample:'把黄瓜写成 우이（错）→ 오이（对）'}],
+    reference:[{kind:'faq',title:'ㅗ 和中文的 o 一样吗？',body:'韩语 ㅗ 嘴唇更圆且始终保持不动，不要像汉语拼音 o 那样滑成 uo。'}],
+    jaNote:'ㅜ 比日语「う」嘴唇更向前突出并拢圆。'
+   },
+   vocabNew:[{word:'오이',meaning:'黄瓜',role:'productive'}],
+   exercises:[
+    {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先听音频（遮住文字），选出你听到的圆唇音节。',options:[{label:'오',why:'ㅗ 短竖朝上，开口略大读 o。'},{label:'우',why:'ㅜ 短竖朝下，双唇拢得更小读 u。'}],correctIndex:1,trapId:'s02-dir'},
+    {id:'s02-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「오이」，跟着拼出“黄瓜”。',answer:'오이',modelWord:'오이',padLetters:'ㅇㅏㅣㅗㅜ'},
+    {id:'s02-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'隐去示范，看“黄瓜”词义独立拼写。',answer:'오이',hints:['第一格圆唇音短竖朝上：ㅇ + ㅗ','第二格是熟格：ㅇ + ㅣ'],padLetters:'ㅇㅏㅣㅗㅜ',trapId:'s02-dir'},
+    {id:'s02-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“黄瓜”，再听示范对比圆唇口型。',cue:'中文意思：黄瓜',modelText:'오이',meaning:'黄瓜'}
+   ]
+  },
+  {
+   code:'S03',unit:0,stage:0,lessonId:'s03-onset-n',edition:1,
+   title:'舌尖起音：我（熟人间）',word:'나',meaning:'我（熟人间）',add:'ㄴ',
+   goal:'学会第一个发声辅音 ㄴ，分清 아 与 나，拼出「나」并迁移拼出「노」。',
+   coreSteps:[
+    {word:'나',title:'舌尖轻碰的 ㄴ',body:'ㄴ 像一个直角，形状很像舌尖抵住上牙龈的样子。用它代替占位圆圈，读作「나」，意思是熟人之间的“我”。',gloss:'我（熟人间）'},
+    {word:'아',title:'对比听：아 vs 나',body:'听一遍没有辅音的 아，再听一遍带舌尖起音的 나。开头的圆圈换成 ㄴ，声音就有了起点。',gloss:'音节 a'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么只教“熟人间的我”？',body:'对长辈或初次见面要说谦称 저（单元 S06 会学）。先记住 나 用在平辈熟人或自言自语。'}],
+    traps:[{id:'s03-n',title:'有辅音时不再写 ㅇ',body:'一旦用 ㄴ 开头，它就坐进了开头位置，不需要再多写一个 ㅇ。',counterExample:'ㅇㄴㅏ（错）→ 나（对）'}],
+    reference:[{kind:'faq',title:'ㄴ 放在不同元音前面形状会变吗？',body:'不会，只是遇到 ㅗ、ㅜ 等横元音时，ㄴ 写在正上方。'}],
+    jaNote:'类似日语「な行」辅音，舌尖轻触上齿龈即可。'
+   },
+   vocabNew:[{word:'나',meaning:'我（熟人间）',role:'productive'}],
+   exercises:[
+    {id:'s03-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'나',meaning:'我（熟人间）',audioSource:'licensed-reviewed',prompt:'听音频，分辨有没有舌尖起音。',options:[{label:'아',why:'아 开头无声，直接发元音。'},{label:'나',why:'나 开头有舌尖鼻音 ㄴ。'}],correctIndex:1},
+    {id:'s03-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着自己，写出熟人间说的“我”。',answer:'나',hints:['开头是舌尖字母 ㄴ，不再写 ㅇ','元音是张嘴的 ㅏ'],padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'},
+    {id:'s03-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则小迁移：把「오」的开头换成 ㄴ，拼出新音节。',answer:'노',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'}
+   ]
+  },
+  {
+   code:'S04',unit:0,stage:0,lessonId:'s04-onset-m',edition:1,
+   title:'双唇起音与首轮流利度：树',word:'나무',meaning:'树',add:'ㅁ',
+   goal:'学会双唇辅音 ㅁ，拼出「나무」（树），并完成第一单元 4 词流利度快听快说。',
+   coreSteps:[
+    {word:'나무',title:'听一听“树”',body:'「나무」意思是“树”。第一格 나 你已经会了，第二格闭上双唇再放开，读作 무。',gloss:'树'},
+    {word:'무',title:'像嘴巴的小方框 ㅁ',body:'ㅁ 是闭唇起音 m，字形正好就像一张合拢的嘴。下面放 ㅜ，合起来就是 무。',gloss:'音节 mu'}
+   ],
+   layers:{
+    deepDive:[{title:'对比 누 与 무',body:'两格元音都是 ㅜ：舌尖轻碰发 누，双唇合拢发 무。'}],
+    traps:[{id:'s04-m',title:'别把 ㅁ 和 ㅇ 混成同一种圆',body:'ㅇ 是无声占位圆圈，ㅁ 是有四条直边的方框，发闭唇鼻音 m。',counterExample:'把树写成 나우（错）→ 나무（对）'}],
+    reference:[{kind:'faq',title:'本课为什么不加新字母就练 4 个词？',body:'这是第一单元的流利度巩固：用刚学过的 4 个熟词提速，让耳朵和嘴巴形成直觉。'}],
+    jaNote:'ㅁ 对应日语「ま行」的闭唇辅音。'
+   },
+   vocabNew:[{word:'나무',meaning:'树',role:'productive'}],
+   exercises:[
+    {id:'s04-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'무',meaning:'音节 mu',audioSource:'tts',prompt:'听音频，找出“树”的第二格。',options:[{label:'누',why:'누 是舌尖起音 ㄴ。'},{label:'무',why:'무 是双唇合拢的 ㅁ。'}],correctIndex:1,trapId:'s04-m'},
+    {id:'s04-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“树”图写上韩文标签。',answer:'나무',hints:['第一格是熟词 나','第二格是双唇方框 ㅁ + 短竖朝下的 ㅜ'],padLetters:'ㅇㄴㅁㅏㅣㅗㅜ',trapId:'s04-m'},
+    {id:'s04-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오이',meaning:'黄瓜',audioSource:'tts',prompt:'第一单元熟词快听：听完立刻选出对应中文。',options:[{label:'孩子',why:'아이 才是孩子。'},{label:'黄瓜',why:'正确！오이 是黄瓜。'},{label:'树',why:'나무 才是树。'}],correctIndex:1},
+    {id:'s04-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看图依次说出“孩子、黄瓜、我、树”并核对「나무」。',cue:'重点核对：나무（树）',modelText:'나무',meaning:'树'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S02 (S05 - S08)
+  // =========================================================================
+  {
+   code:'S05',unit:1,stage:0,lessonId:'s05-vowel-eo',edition:1,
+   title:'放松嘴唇：母亲',word:'어머니',meaning:'母亲',add:'ㅓ',
+   goal:'分清不圆唇的 ㅓ 与圆唇 ㅗ，听辨并拼出「어머니」（母亲）。',
+   coreSteps:[
+    {word:'어머니',title:'听一听“母亲”',body:'「어머니」意思是“母亲”，一共三拍。前两格都带着新元音 ㅓ，第三格是熟字母 ㄴ + ㅣ。',gloss:'母亲'},
+    {word:'어',title:'短横朝左的 ㅓ',body:'把 ㅏ 的短横翻到竖线左边就是 ㅓ。发这个音时嘴唇完全放松、绝不拢圆，轻声读 eo。',gloss:'音节 eo'}
+   ],
+   layers:{
+    deepDive:[{title:'怎么把 ㅓ 和 ㅗ 彻底分开？',body:'发 ㅗ 时对着镜子能看到嘴唇明显往前嘟圆；发 ㅓ 时嘴唇保持自然放松，下巴微微放下。'}],
+    traps:[{id:'s05-eo',title:'别把 ㅓ 写成 ㅗ 或 ㅏ',body:'ㅓ 短横朝左，站在辅音右边；ㅗ 是长横放下面。',counterExample:'오머니（错）→ 어머니（对）'}],
+    reference:[{kind:'faq',title:'어머니 和 엄마 有什么区别？',body:'어머니 更庄重礼貌，엄마 是亲切口语“妈妈”。'}],
+    jaNote:'日语没有独立对应 ㅓ 的单音，避免用日语「お」圆唇替代。'
+   },
+   vocabNew:[{word:'어머니',meaning:'母亲',role:'productive'}],
+   exercises:[
+    {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'盲听分辨：刚才播放的是不圆唇的 ㅓ 还是圆唇的 ㅗ？',options:[{label:'어',why:'어 嘴唇放松不拢圆，短横朝左。'},{label:'오',why:'오 嘴唇明显拢圆，短竖朝上。'}],correctIndex:0,trapId:'s05-eo'},
+    {id:'s05-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「어머니」，跟着拼一遍“母亲”。',answer:'어머니',modelWord:'어머니',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ'},
+    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，独立拼出“母亲”。',answer:'어머니',hints:['前两格元音都是短横朝左的 ㅓ','三格依次是 ㅇㅓ · ㅁㅓ · ㄴㅣ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'}
+   ]
+  },
+  {
+   code:'S06',unit:1,stage:0,lessonId:'s06-vowel-eu',edition:1,
+   title:'不圆唇的横线：ㅡ',word:'으',meaning:'练习音 eu',add:'ㅡ',
+   goal:'听辨圆唇 ㅜ 与展平 ㅡ，通过清晰直给替换学会用 ㅡ 拼格。',
+   coreSteps:[
+    {word:'으',title:'一条水平横线 ㅡ',body:'ㅡ 是一条平横线，写在开头字母的正下方。发这个音时嘴角自然向两边拉开，绝不嘟嘴。',gloss:'练习音 eu'},
+    {word:'우',title:'对比听：우 vs 으',body:'先听圆唇的 우，再听嘴唇展平的 으。唯一区别就是嘴唇有没有向前拢圆。',gloss:'音节 u'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么单独用一课练 ㅡ？',body:'中文普通话里没有完全一样的独立高展唇元音，先通过 우/으 最小对立把耳朵和口型校准。'}],
+    traps:[{id:'s06-eu',title:'不要把 ㅡ 读成“呜”或“额”',body:'保持牙齿轻靠、嘴角平拉，既不嘟嘴（不是 u），也不张大嘴（不是 eo）。',counterExample:'把 으 听写成 우（错）'}],
+    reference:[{kind:'faq',title:'新版为什么直接给「누 → ?」做替换？',body:'v2.1 取消了绕口令式中文谜语，直白标出只换哪一处零件，让你专注练音形规则。'}],
+    jaNote:'近似日语「う」的不圆唇发法，但舌位更平直。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s06-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'으',meaning:'练习音 eu',audioSource:'tts',prompt:'盲听辨音：嘴唇是拢圆的还是展平的？选出对应音节。',options:[{label:'우',why:'우 双唇明显拢圆。'},{label:'으',why:'으 嘴唇展平不拢圆。'}],correctIndex:1,trapId:'s06-eu'},
+    {id:'s06-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'直给规则替换：把「누」下面的元音换成「ㅡ」，拼出新音节。',answer:'느',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ',trapId:'s06-eu'},
+    {id:'s06-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'交替朗读「우」和「으」，感受双唇从圆到平。',cue:'重点：发 으 时嘴唇绝不往前凸',modelText:'으',meaning:'展唇横线音'}
+   ]
+  },
+  {
+   code:'S07',unit:1,stage:0,lessonId:'s07-glide-yu',edition:1,
+   title:'滑音起步：牛奶',word:'우유',meaning:'牛奶',add:'ㅠ',
+   goal:'认识双短竖滑音 ㅠ，听音选图并独立拼出「우유」（牛奶）。',
+   coreSteps:[
+    {word:'우유',title:'听一听“牛奶”',body:'「우유」意思是“牛奶”。第一格是熟格 우，第二格在 ㅜ 上多添一根短竖，轻轻带出 y 滑音读 유。',gloss:'牛奶'},
+    {word:'유',title:'多一笔就是 y 滑音',body:'ㅜ 有一根朝下的短竖，ㅠ 有两根朝下的短竖。韩语里给基本元音多加一笔短划，就会变成带 y 的滑音。',gloss:'音节 yu'}
+   ],
+   layers:{
+    deepDive:[{title:'滑音是怎么连起来的？',body:'嘴型先轻轻经过 i，再迅速滑向 u，连成完整的一拍 유，不要拆成两拍念。'}],
+    traps:[{id:'s07-yu',title:'数清第二格有两根短竖',body:'牛奶第一格 1 根短竖（우），第二格 2 根短竖（유）。',counterExample:'우우（错）→ 우유（对）'}],
+    reference:[{kind:'faq',title:'所有元音都能加一笔吗？',body:'ㅏ→ㅑ、ㅓ→ㅕ、ㅗ→ㅛ、ㅜ→ㅠ 这四组都遵循“加一短笔添 y 滑音”规律。'}],
+    jaNote:'近似日语「ゆ」，但收尾双唇更圆。'
+   },
+   vocabNew:[{word:'우유',meaning:'牛奶',role:'productive'}],
+   exercises:[
+    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'先听音频，再选出对应的物品。',options:[{label:'牛奶',why:'우유 就是牛奶。'},{label:'黄瓜',why:'오이 才是黄瓜。'},{label:'母亲',why:'어머니 才是母亲。'}],correctIndex:0},
+    {id:'s07-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「우유」，跟拼一遍“牛奶”。',answer:'우유',modelWord:'우유',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ'},
+    {id:'s07-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给牛奶盒贴上韩文标签。',answer:'우유',hints:['第一格 1 根向下短竖：우','第二格 2 根向下短竖：유'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'}
+   ]
+  },
+  {
+   code:'S08',unit:1,stage:0,lessonId:'s08-glide-yo',edition:1,
+   title:'向上滑音与单元流利度：悠悠球',word:'요요',meaning:'悠悠球',add:'ㅛ',
+   goal:'认识朝上的双短竖滑音 ㅛ，独立拼出「요요」（悠悠球），并用熟词完成第二单元流利度快听。',
+   coreSteps:[
+    {word:'요요',title:'两拍一样的“悠悠球”',body:'「요요」意思是“悠悠球”。在 ㅗ 上多加一根朝上的短竖就是 ㅛ，读作 yo。',gloss:'悠悠球'},
+    {word:'요',title:'对比朝上 ㅛ 与朝下 ㅠ',body:'两根短竖朝上是 ㅛ（yo），两根短竖朝下是 ㅠ（yu）。记准方向就能一眼分清。',gloss:'音节 yo'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么这一课直接拼真实词「요요」？',body:'学会新字母后先独立回忆刚学过的真实熟词，比强行拼无意义组合更能帮你记住词形和词义。'}],
+    traps:[{id:'s08-yo',title:'不要把 ㅛ 和 ㅠ 方向写反',body:'ㅛ 向上（yo），ㅠ 向下（yu）。',counterExample:'把悠悠球写成 유유（错）→ 요요（对）'}],
+    reference:[{kind:'faq',title:'以后还会经常看到 요 吗？',body:'会！韩语最常用的礼貌句尾 -요 就是它，几乎每句日常对话结尾都会出现。'}],
+    jaNote:'近似日语「よ」，保持圆唇即可。'
+   },
+   vocabNew:[{word:'요요',meaning:'悠悠球',role:'productive'}],
+   exercises:[
+    {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'盲听选字：刚才听到的是朝上的 ㅛ 还是朝下的 ㅠ？',options:[{label:'요',why:'요 两根短竖朝上。'},{label:'유',why:'유 两根短竖朝下。'}],correctIndex:0,trapId:'s08-yo'},
+    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同','用 ㅇ + 两根朝上短竖的 ㅛ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
+    {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-reviewed',prompt:'第二单元熟词快听：听完立刻选出词义。',options:[{label:'母亲',why:'어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
+    {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“悠悠球”，再听示范检查圆唇。',cue:'中文意思：悠悠球',modelText:'요요',meaning:'悠悠球'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S03 (S09 - S12) — Early Real Communication!
+  // =========================================================================
+  {
+   code:'S09',unit:2,stage:0,lessonId:'s09-onset-g',edition:1,
+   title:'舌后起音：肉',word:'고기',meaning:'肉',add:'ㄱ',
+   goal:'学会松音辅音 ㄱ，听辨词首与词中微差，并拼出「고기」（肉）。',
+   coreSteps:[
+    {word:'고기',title:'听一听“肉”',body:'「고기」意思是“肉”，两格都用同一个新辅音 ㄱ 开头。ㄱ 像舌根抬起挡住气流的拐角。',gloss:'肉'},
+    {word:'고',title:'听听词首与词中的小变化',body:'第一格 ㄱ 在词首，听起来清爽略轻；第二格夹在元音中间，听起来柔和圆润。但写下来都是同一个 ㄱ！',gloss:'音节 go'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么同一个 ㄱ 两格听着不太一样？',body:'韩语松音（ㄱ/ㄷ/ㅂ/ㅈ）在词首不浊化、略带微弱气流；夹在元音中间时自动变柔和（浊化）。这是自然规律，书写始终不变。'}],
+    traps:[{id:'s09-g',title:'别把 ㄱ 的拐角方向画反',body:'ㄱ 先横后竖向下折，开口朝左下；ㄴ 先竖后横向右折，开口朝右上。',counterExample:'노니（错）→ 고기（对）'}],
+    reference:[{kind:'faq',title:'고기 听起来像 k 还是 g？',body:'词首偏清音（不重送气），词中偏浊音 g。不要死套英文 k/g 字母，直接听原音模仿最准。'}],
+    jaNote:'词中接近日语「ぎ」，词首接近不送气的「か行」。'
+   },
+   vocabNew:[{word:'고기',meaning:'肉',role:'productive'}],
+   exercises:[
+    {id:'s09-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'고',meaning:'音节 go',audioSource:'tts',prompt:'盲听辨音：选出舌根起音的那一格。',options:[{label:'고',why:'고 是舌根起音 ㄱ。'},{label:'노',why:'노 是舌尖鼻音 ㄴ。'},{label:'모',why:'모 是双唇鼻音 ㅁ。'}],correctIndex:0,trapId:'s09-g'},
+    {id:'s09-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给盘子里的“肉”写上韩文标签。',answer:'고기',hints:['两格都用拐角 ㄱ 开头','元音依次是 ㅗ 和 ㅣ'],padLetters:'ㅇㄴㅁㄱㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s09-g'},
+    {id:'s09-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看词义先自己说出“肉”，再听示范核对两格柔和衔接。',cue:'中文意思：肉',modelText:'고기',meaning:'肉'}
+   ]
+  },
+  {
+   code:'S10',unit:2,stage:0,lessonId:'s10-onset-bd',edition:1,
+   title:'双唇与舌尖爆破：香蕉与皮鞋',word:'바나나',meaning:'香蕉',add:'ㅂㄷ',
+   goal:'学会松音 ㅂ 与 ㄷ，听音分辨「바나나」（香蕉）与「구두」（皮鞋）并独立拼写。',
+   coreSteps:[
+    {word:'바나나',title:'双唇轻爆的 ㅂ：香蕉',body:'「바나나」就是“香蕉”。开头 ㅂ 像装了水的半满杯子，双唇轻轻合拢再放开（不哼鼻音）。',gloss:'香蕉'},
+    {word:'구두',title:'舌尖挡气的 ㄷ：皮鞋',body:'「구두」意思是“皮鞋”。第二格 ㄷ 像在 ㄴ 顶上加了盖子，舌尖挡住气流再放开。',gloss:'皮鞋'}
+   ],
+   layers:{
+    deepDive:[{title:'ㅂ vs ㅁ、ㄷ vs ㄴ 一眼分清',body:'ㅁ、ㄴ 是鼻音，发声时鼻子微震；ㅂ、ㄷ 是清脆的口部爆破，气流从嘴里放出来，不走鼻腔。'}],
+    traps:[{id:'s10-bd',title:'别把 ㅂ 和 ㅁ、ㄷ 和 ㄴ 混写',body:'香蕉开头是爆破 ㅂ（不是鼻音 ㅁ）；皮鞋第二格是爆破 ㄷ（不是鼻音 ㄴ）。',counterExample:'마나나（错）→ 바나나（对）'}],
+    reference:[{kind:'faq',title:'구두 第一格是 ㄱ 还是 ㄷ？',body:'第一格是舌根 ㄱ + ㅜ（구），第二格是舌尖 ㄷ + ㅜ（두）。'}],
+    jaNote:'ㅂ、ㄷ 同样在词中自然柔和化，不必刻意用力。'
+   },
+   vocabNew:[
+    {word:'바나나',meaning:'香蕉',role:'productive'},
+    {word:'구두',meaning:'皮鞋',role:'productive'}
+   ],
+   exercises:[
+    {id:'s10-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'구두',meaning:'皮鞋',audioSource:'tts',prompt:'先听音频，再选出对应的物品。',options:[{label:'香蕉',why:'바나나 才是香蕉。'},{label:'皮鞋',why:'正确！구두 是皮鞋。'},{label:'肉',why:'고기 才是肉。'}],correctIndex:1},
+    {id:'s10-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“皮鞋”。',answer:'구두',hints:['两格元音都是 ㅜ','开头依次是 ㄱ 和 ㄷ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s10-bd'},
+    {id:'s10-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“香蕉”。',answer:'바나나',hints:['三格元音都是 ㅏ','开头依次是 ㅂ · ㄴ · ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s10-bd'}
+   ]
+  },
+  {
+   code:'S11',unit:2,stage:0,lessonId:'s11-greet-annyeong',edition:1,chunkOnly:true,
+   title:'开口第一句问候：你好',word:'안녕하세요.',meaning:'你好',add:'',
+   goal:'先听懂、会开口说最常用的韩语问候「안녕하세요.」，暂不考未学字母拼写！',
+   coreSteps:[
+    {word:'안녕하세요.',title:'见面先说一句“你好”',body:'不必等到学完所有字母才开口！「안녕하세요.」是韩国日常最通用的礼貌问候，早晨、下午、晚上见人都能用。',gloss:'你好'},
+    {word:'안녕하세요.',title:'跟着五拍节奏念自然',body:'先听 3 遍，跟着五拍轻轻读：an-nyeong-ha-se-yo，尾音自然微微上扬或平稳收住即可。',gloss:'你好（礼貌通用）'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么现在先整块学，以后再拆？',body:'这句话原意是“您安宁吗？”，里面包含还未学到的 ㅎ、ㅅ、收音与敬语词尾。先会听会说，第 1 级（第 130 课）再完整拆解结构。'}],
+    traps:[{id:'s11-tone',title:'对陌生人和长辈一定要说完整五拍',body:'只说前两拍“안녕”是半语，只能对亲近好友或小孩用；在商店、课堂、初次见面都用「안녕하세요.」。'}],
+    reference:[{kind:'faq',title:'进商店、见老师、打招呼都用这一句吗？',body:'是的！无论早中晚，见人第一句说「안녕하세요.」永远安全得体。'}],
+    jaNote:'不像日语分早上/白天/晚上三句，韩语一句「안녕하세요.」全天候通用。'
+   },
+   vocabNew:[{word:'안녕하세요.',meaning:'你好',role:'productive'}],
+   exercises:[
+    {id:'s11-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'先听音频，判断对方现在在表达什么意思。',options:[{label:'礼貌打招呼（你好）',why:'안녕하세요. 是最常用的礼貌问候。'},{label:'说“这是牛奶”',why:'우유 才是牛奶。'},{label:'说“这是香蕉”',why:'바나나 才是香蕉。'}],correctIndex:0},
+    {id:'s11-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'场景：走进面包店见到店员。先自己开口打招呼，再听示范核对。',cue:'目标场景：向店员礼貌问好',modelText:'안녕하세요.',meaning:'你好'}
+   ]
+  },
+  {
+   code:'S12',unit:2,stage:0,lessonId:'s12-greet-thanks',edition:1,chunkOnly:true,
+   title:'说“谢谢”与“抱歉”及流利度串演',word:'감사합니다.',meaning:'谢谢',add:'',
+   goal:'听辨并开口回应「감사합니다.」（谢谢）与「죄송합니다.」（抱歉），完成第三单元听说流利度串演。',
+   coreSteps:[
+    {word:'감사합니다.',title:'礼貌道谢：谢谢',body:'接过店员递来的东西或得到帮助时说「감사합니다.」。注意听最后两拍：虽然写 ㅂ+ㄴ，实际自然连读成 [함니다]。',gloss:'谢谢'},
+    {word:'죄송합니다.',title:'礼貌致歉：对不起',body:'不小心碰到别人或想客气打扰时说「죄송합니다.」。和道谢一样，先抓开头一拍：감사（谢）vs 죄송（歉）。',gloss:'对不起 / 抱歉'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么 합니다 听起来像 [함니다]？',body:'这是韩语高频的鼻音化现象（ㅂ 遇 ㄴ 读成 ㅁ）。现在先跟着耳朵念顺，单元 S08（S31）和第 127 课会彻底讲透原理！'}],
+    traps:[{id:'s12-mix',title:'用开头第一拍秒分三句高频寒暄',body:'안…（你好）、감…（谢谢）、죄…（抱歉）。先听准首拍就不会慌。'}],
+    reference:[{kind:'faq',title:'고마워요 和 감사합니다 有区别吗？',body:'两者都表感谢，감사합니다 更正式万能，对陌生人、店员、长辈、职场都绝不失礼。'}],
+    jaNote:'功能相当于日语「ありがとうございます」与「すみません／申し訳ありません」。'
+   },
+   vocabNew:[
+    {word:'감사합니다.',meaning:'谢谢',role:'productive'},
+    {word:'죄송합니다.',meaning:'对不起 / 抱歉',role:'productive'}
+   ],
+   exercises:[
+    {id:'s12-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'죄송합니다.',meaning:'对不起',audioSource:'tts',prompt:'先听音频，判断这句话该用在哪个场景。',options:[{label:'进店打招呼（你好）',why:'打招呼是 안녕하세요.。'},{label:'接过物品道谢（谢谢）',why:'道谢是 감사합니다.。'},{label:'不小心撞到人道歉（抱歉）',why:'正确！죄송합니다. 是礼貌道歉。'}],correctIndex:2,trapId:'s12-mix'},
+    {id:'s12-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'감사합니다.',meaning:'谢谢',audioSource:'tts',prompt:'第三单元快速听辨：听到声音后立刻选出对应意图。',options:[{label:'你好',why:'你好是 안녕하세요.。'},{label:'谢谢',why:'正确！감사합니다. 是谢谢。'},{label:'抱歉',why:'抱歉是 죄송합니다.。'}],correctIndex:1},
+    {id:'s12-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'情景串演：进店打招呼 → 接过商品说谢谢 → 碰掉商品说抱歉。先自己说一遍，再核对道谢示范。',cue:'三连回应：你好 → 谢谢 → 抱歉',modelText:'감사합니다.',meaning:'谢谢'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S04 (S13 - S16) — Four Basic Codas + Polite Yes/No
+  // =========================================================================
+  {
+   code:'S13',unit:3,stage:0,lessonId:'s13-coda-n',edition:1,
+   title:'舌尖收尾：门',word:'문',meaning:'门',add:'',
+   goal:'认识第一个收音（格底辅音 ㄴ），听辨有无收音，独立拼出「문」（门）。',
+   coreSteps:[
+    {word:'문',title:'格底多出一个字母：收音',body:'以前每格只有 2 个字母，现在给「무」最底下加上 ㄴ，就成了「문」（门）。底下的辅音叫“收音”。',gloss:'门'},
+    {word:'안',title:'收音 ㄴ 怎么收住？',body:'念完元音后，舌尖轻轻抵住上牙龈，让鼻音收住再停。对比听「무 / 문」和「아 / 안」。',gloss:'里面'}
+   ],
+   layers:{
+    deepDive:[{title:'收音写在什么位置？',body:'不管上面是左右结构（안）还是上下结构（문），收音永远稳稳托在整格最下方，绝不另起新格。'}],
+    traps:[{id:'s13-split',title:'不要把收音拆成第二格',body:'「문」是一拍三字母（ㅁ + ㅜ + ㄴ），不要写成两格。',counterExample:'무느（错）→ 문（对）'}],
+    reference:[{kind:'faq',title:'收音 ㄴ 末尾要补元音吗？',body:'不要！舌尖抵住上牙龈收住鼻音就结束，不要顺嘴滑出“呢”。'}],
+    jaNote:'类似日语拨音「ん」在齿龈前的收尾感，但位置更稳定在舌尖。'
+   },
+   vocabNew:[
+    {word:'문',meaning:'门',role:'productive'},
+    {word:'안',meaning:'里面',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s13-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문',meaning:'门',audioSource:'tts',prompt:'盲听分辨：这个音节末尾有没有舌尖收音？',options:[{label:'무',why:'무 没有收音，以元音结尾。'},{label:'문',why:'문 末尾有舌尖鼻音收尾 ㄴ。'}],correctIndex:1,trapId:'s13-split'},
+    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只有一格，包含三个字母','从上到下依次是 ㅁ · ㅜ · ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
+    {id:'s13-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口念出“门”，再听示范确认舌尖收尾。',cue:'中文意思：门',modelText:'문',meaning:'门'}
+   ]
+  },
+  {
+   code:'S14',unit:3,stage:0,lessonId:'s14-coda-m',edition:1,
+   title:'闭唇收尾：心意与身体',word:'마음',meaning:'心意',add:'',
+   goal:'学会闭唇收音 ㅁ，区分 ㄴ 与 ㅁ 收尾，独立拼出「마음」（心意）和「몸」（身体）。',
+   coreSteps:[
+    {word:'마음',title:'念完把嘴唇合上：心意',body:'「마음」意思是“心意”。第二格底下的 ㅁ 也是收音：念完 ㅡ 立刻把双唇轻轻合上，让鼻音收住。',gloss:'心意'},
+    {word:'몸',title:'对比听：문 vs 몸',body:'「몸」意思是“身体”，开头和收尾都是闭唇 ㅁ。对比「문」（舌尖收）与「몸」（闭唇收）。',gloss:'身体'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么中文母语者容易混 ㄴ 和 ㅁ 收音？',body:'普通话只有前鼻音 -n 和后鼻音 -ng，没有闭唇鼻音 -m。发韩语 ㅁ 收音时，养成“念完立刻闭紧双唇”的肌肉动作即可彻底分清。'}],
+    traps:[{id:'s14-m',title:'闭唇收尾写 ㅁ，不写 ㄴ',body:'念完嘴唇合拢的是 ㅁ（마음 / 몸），舌尖顶牙龈的是 ㄴ（문 / 안）。',counterExample:'마은（错）→ 마음（对）'}],
+    reference:[{kind:'faq',title:'마음 为什么听起来像两拍？',body:'마 一拍、음 一拍，合起来就是两拍；不要把 ㅁ 单独拉成第三拍。'}],
+    jaNote:'粤语/闽南语中的 -m 韵尾（如“心”）与韩语 ㅁ 收音完全同源！'
+   },
+   vocabNew:[
+    {word:'마음',meaning:'心意',role:'productive'},
+    {word:'몸',meaning:'身体',role:'productive'}
+   ],
+   exercises:[
+    {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-reviewed',prompt:'先听音频，听清是舌尖收尾还是闭唇收尾，再选中文意思。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
+    {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“心意”。',answer:'마음',hints:['第一格 마，第二格 ㅇ + ㅡ + 闭唇收音 ㅁ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
+    {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格三字母：ㅁ + ㅗ + ㅁ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
+   ]
+  },
+  {
+   code:'S15',unit:3,stage:0,lessonId:'s15-coda-ng-l',edition:1,
+   title:'舌后鼻音与边音收尾：水与大麦',word:'물',meaning:'水',add:'ㄹ',
+   goal:'分清格底 ㅇ（ng）与开头 ㅇ（静音），掌握 ㄹ 在词中与格底的读法，拼出「물」（水）与「응」（嗯）。',
+   coreSteps:[
+    {word:'응',title:'两个圆圈分工不同',body:'「응」（嗯，熟人间答应）上下各有一个 ㅇ：顶上的 ㅇ 不发音，底下的 ㅇ 发舌后鼻音 ng！',gloss:'嗯（熟人间）'},
+    {word:'물',title:'舌尖贴牙龈的 ㄹ：水',body:'「물」意思是“水”。格底 ㄹ 发声时舌尖轻贴上牙龈，让气从舌头两侧流过，不要卷舌成儿化音。',gloss:'水'},
+    {word:'보리',title:'元音间的 ㄹ：大麦',body:'「보리」（大麦）里 ㄹ 站在开头夹在两个元音中间，舌尖快速轻弹一下上牙龈即可。',gloss:'大麦'}
+   ],
+   layers:{
+    deepDive:[{title:'一个 ㄹ 为什么有两种手感？',body:'站在音节开头（如 보리 的 리）舌尖轻弹一下；落在格底收尾（如 물）舌尖贴住上牙龈不动，类似轻柔的 l。'}],
+    traps:[{id:'s15-rl',title:'格底 ㄹ 绝不要读成中文儿化音“er”',body:'发 물 时舌尖贴住上牙龈即可，不要把舌尖向后卷起。',counterExample:'把 물 写成 무（漏收音，错）'}],
+    reference:[{kind:'faq',title:'以后遇到 ㄹ 收音在连读时怎么读？',body:'后面紧接元音助词（如 물이에요）时，格底 ㄹ 顺势滑到下一格开头，变成轻弹音！'}],
+    jaNote:'元音间的 ㄹ 接近日语「ら行」，格底 ㄹ 则类似英语 dark/clear l 的收尾。'
+   },
+   vocabNew:[
+    {word:'물',meaning:'水',role:'productive'},
+    {word:'응',meaning:'嗯（熟人间）',role:'productive'},
+    {word:'보리',meaning:'大麦',role:'receptive'}
+   ],
+   exercises:[
+    {id:'s15-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'응',meaning:'嗯',audioSource:'tts',prompt:'盲听分辨：末尾有没有舌后鼻音收尾？',options:[{label:'으',why:'으 没有收音。'},{label:'응',why:'응 底部圆圈发舌后鼻音 ng。'}],correctIndex:1},
+    {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['一格三字母：ㅁ + ㅜ + ㄹ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
+    {id:'s15-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口依次念「물」（水）和「보리」（大麦），再听示范对照。',cue:'重点：물 舌尖贴住收尾，不卷舌',modelText:'물',meaning:'水'}
+   ]
+  },
+  {
+   code:'S16',unit:3,stage:0,lessonId:'s16-polite-yes-no',edition:1,
+   title:'礼貌答应与说“不”：是的 / 不是',word:'네',meaning:'是的（礼貌）',add:'ㅔㅖ',
+   goal:'认识 ㅔ 与 ㅖ，分清熟人「응」与礼貌「네 / 예 / 아니요」，完成第四单元流利度快听。',
+   coreSteps:[
+    {word:'네',title:'日常礼貌答应：네 / 예',body:'对老师、店员或陌生人答应“是的”，不能说 응，要用「네」或「예」（两者都礼貌，네 更柔和常用）。',gloss:'是的（礼貌）'},
+    {word:'예',title:'带滑音的 ㅖ：예',body:'ㅔ 是 ㅓ + ㅣ 组成的单元音；多加一笔短横变成 ㅖ，加上 ㅇ 就是礼貌应答「예」。',gloss:'是的（偏正式）'},
+    {word:'아니요',title:'礼貌说“不”：아니요',body:'礼貌回答“不是/不用”说「아니요」，三格都是熟字母。注意末尾写 요，不写 유。',gloss:'不 / 不是（礼貌）'}
+   ],
+   layers:{
+    deepDive:[{title:'네 为什么听着有时像 [데]？',body:'韩国人在句首快速发 ㄴ 时鼻音偏弱，有时听起来略像轻柔的 d，属于自然语音现象，书写永远是 네。'}],
+    traps:[{id:'s16-reg',title:'绝对不要对老师或长辈回「응」',body:'응 是半语答应；对长辈、老师、店员一律用 네 或 예，说“不是”用 아니요。'}],
+    reference:[{kind:'faq',title:'아니요 和 아니에요 是一回事吗？',body:'아니요 是单独回应“不/不是”（相当于 No）；아니에요 是句尾“不是某某”（S20 会清晰对比）。'}],
+    jaNote:'네/예 类似日语「はい」，응 类似「うん」。'
+   },
+   vocabNew:[
+    {word:'네',meaning:'是的（礼貌）',role:'productive'},
+    {word:'예',meaning:'是的（偏正式）',role:'productive'},
+    {word:'아니요',meaning:'不 / 不是（礼貌）',role:'productive'}
+   ],
+   exercises:[
+    {id:'s16-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'老师点名问你到了没有，下面哪种回应最得体？',options:[{label:'응',why:'응 只能对亲近好友或晚辈用，对老师不礼貌。'},{label:'네（或 예）',why:'正确！对老师应使用礼貌应答 네 或 예。'}],correctIndex:1,trapId:'s16-reg'},
+    {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['三格分别是 아 · 니 · 요','末尾是朝上双短竖的 ㅛ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
+    {id:'s16-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-reviewed',prompt:'第四单元熟词快听：听清收音后立刻选出中文意思。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
+    {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'模拟老师点名：先开口礼貌答「네」，再核对示范。',cue:'礼貌应答：네',modelText:'네',meaning:'是的（礼貌）'}
+   ]
+  },
+
+  // =========================================================================
+  // UNIT S05 (S17 - S20) — Copula, Q&A, Polite Correction
+  // =========================================================================
+  {
+   code:'S17',unit:4,stage:0,lessonId:'s17-copula-open',edition:1,
+   title:'说出“是牛奶”：无收音判断句',word:'우유예요.',meaning:'是牛奶。',add:'',
+   goal:'掌握无收音名词后紧贴「예요」，能独立迁移造出新的判断句！',
+   coreSteps:[
+    {word:'우유예요.',title:'名词紧贴 예요：是……',body:'想说“是牛奶”，只要把名词「우유」和句尾「예요」紧贴在一起，写成「우유예요.」。',gloss:'是牛奶。'},
+    {word:'우유예요.',title:'什么时候选 예요？',body:'只看名词最后一格有没有收音：유 底部光溜溜的没有收音，所以接两格的「예요」。',gloss:'无收音 + 예요'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么名词和 예요 之间不空格？',body:'예요 是附着在名词上的判断词尾（源自 이다），韩文正字法规定必须紧贴名词书写，不留空格。'}],
+    traps:[{id:'s17-space',title:'不要空格，也不要把 예요 写成 에요',body:'无收音名词后必须是带滑音的 예요（우유예요.），且与名词紧贴。',counterExample:'우유 예요.（多空格，错）→ 우유예요.（对）'}],
+    reference:[{kind:'faq',title:'有收音的名词后面也接 예요 吗？',body:'不是！有收音的名词要接三格的 이에요，下一课 S18 立刻揭晓。'}],
+    jaNote:'功能对应日语「〜です」，但韩语根据前词有无收音分化为 예요 / 이에요 两形。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”（不含标点只拼韩文字母）。',answer:'우유예요',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
+    {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”（只拼韩文字母，不加标点）。',answer:'나무예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着牛奶先开口说出“是牛奶”，再听示范核对。',cue:'目标句：우유예요.',modelText:'우유예요.',meaning:'是牛奶。'}
+   ]
+  },
+  {
+   code:'S18',unit:4,stage:0,lessonId:'s18-copula-closed',edition:1,
+   title:'说出“是门”与初步连读：문이에요 / 왕',word:'문이에요.',meaning:'是门。',add:'ㅘ',
+   goal:'掌握有收音名词后接「이에요」与初步连读，学会复合元音 ㅘ 并回忆熟词「왕」（国王），迁移选择判断句尾。',
+   coreSteps:[
+    {word:'문이에요.',title:'有收音接 이에요，声音顺势连读',body:'「문」底部有收音 ㄴ，所以接三格的「이에요」。念的时候 ㄴ 顺势滑进下一格读 [무니에요]，但写仍保持原词「문이에요.」。',gloss:'是门。'},
+    {word:'왕',title:'合体元音 ㅘ：国王',body:'ㅗ 和 ㅏ 快速连成一拍就是 ㅘ（wa），底部加 ㅇ 鼻音就是「왕」（国王）。',gloss:'国王'},
+    {word:'왕이에요.',title:'圆圈收音 ㅇ 不连读',body:'「왕이에요.」里收音 ㅇ 留在原格发鼻音，绝不跑去下一格。写法同样是原词紧贴 이에요。',gloss:'是国王。'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么连读不改写法？',body:'韩文是表意兼表音的文字：保持原词「문」不动，读者一眼就能认出这是“门”。连读只是说话时的自然省力。'}],
+    traps:[{id:'s18-link',title:'绝不要照读音写成 무니에요',body:'听见 [무니에요] 时，先把原词 문 写完，再接 이에요。',counterExample:'무니에요（错）→ 문이에요（对）'}],
+    reference:[{kind:'faq',title:'为什么这一课直接练「왕」和「문이에요」？',body:'先稳稳掌握真实词「왕」和「문이에요」，再把判断句尾规则迁移到你学过的真实词，不考无意义生造音节。'}],
+    jaNote:'ㅘ 近似日语快速连读的「わ」，ㅇ 收音留在前格不移动。'
+   },
+   vocabNew:[{word:'왕',meaning:'国王',role:'productive'}],
+   exercises:[
+    {id:'s18-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문이에요.',meaning:'是门。',audioSource:'tts',prompt:'先听音频，选出符合规范正字法的写法（不要按读音拆字）。',options:[{label:'문이에요.',why:'正确！原词 문 保持完整，紧贴 이에요。'},{label:'무니에요.',why:'那是连读时的听感，不是规范写法。'}],correctIndex:0,trapId:'s18-link'},
+    {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['开头占位圆圈 ㅇ + 合体元音 ㅘ + 鼻音收音 ㅇ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
+    // TRUE RULE TRANSFER: 물 is taught in S15 and NEVER appears in S18 coreSteps/layers!
+    {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”（只拼韩文字母，不加标点）。',answer:'물이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
+   ]
+  },
+  {
+   code:'S19',unit:4,stage:0,lessonId:'s19-what-where',edition:1,
+   title:'问名称与指地方：这是什么 / 这里 / 哪里',word:'이거 뭐예요?',meaning:'这是什么？',add:'ㅝㅑㅕ',
+   goal:'认识 ㅝ、ㅑ、ㅕ，靠纯听辨区分“问名称”与“猜物品”，并拼出「뭐예요?」与「여기」。',
+   coreSteps:[
+    {word:'이거 뭐예요?',title:'指着物品问：这是什么？',body:'「이거」是“这个”，「뭐」是“什么”（ㅜ + ㅓ 合体成 ㅝ）。合起来「이거 뭐예요?」就是最实用的“这是什么？”。',gloss:'这是什么？'},
+    {word:'여기',title:'加一笔的 ㅕ：这里',body:'ㅓ 多加一笔短横变成 ㅕ（yeo）。「여기」意思是“这里”，「어디」意思是“哪里”。',gloss:'这里'},
+    {word:'야옹',title:'顺带认一笔 ㅑ：喵',body:'ㅏ 多加一笔短横变成 ㅑ（ya），小猫叫声「야옹」的第一格就是它。',gloss:'喵（拟声）'}
+   ],
+   layers:{
+    deepDive:[{title:'怎么用耳朵秒分“问名称”和“猜物品”？',body:'问名称一定带着疑问词「뭐」（뭐예요?，你得报出物品名）；猜物品没有 뭐（如 우유예요?，你先答 네 或 아니요）。'}],
+    traps:[{id:'s19-q',title:'不要只看问号，要听开头有没有 뭐',body:'句尾都是 예요? 升调，决定怎么回答的关键在前面有没有「뭐」。'}],
+    reference:[{kind:'faq',title:'이거 和 이것 有什么区别？',body:'이것 是书面完整形，日常口语几乎都说 이거，更自然。'}],
+    jaNote:'이거 뭐예요? 对应日语「これは何ですか？」。'
+   },
+   vocabNew:[
+    {word:'이거',meaning:'这个',role:'productive'},
+    {word:'뭐예요?',meaning:'是什么？',role:'productive'},
+    {word:'여기',meaning:'这里',role:'productive'},
+    {word:'어디',meaning:'哪里',role:'productive'}
+   ],
+   exercises:[
+    {id:'s19-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'뭐예요?',meaning:'是什么？',audioSource:'tts',prompt:'音频门控辨意：听清问句，判断对方是在“问名称”还是“猜牛奶”？',options:[{label:'在问“这是什么？”（要报名称）',why:'正确！听到 뭐예요? 就是在问名称。'},{label:'在猜“这是牛奶吗？”（答是或不是）',why:'猜牛奶会说 우유예요?，不会出现 뭐。'}],correctIndex:0,trapId:'s19-q'},
+    {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格 ㅇ + ㅕ，第二格 ㄱ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
+    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”（只拼韩文字母，不加问号）。',answer:'뭐예요',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
+   ]
+  },
+  {
+   code:'S20',unit:4,stage:0,lessonId:'s20-deny-correct',edition:1,
+   title:'礼貌纠正猜测与前 20 课情景收官',word:'아니요, 오이예요.',meaning:'不是，是黄瓜。',add:'',
+   goal:'听懂同伴猜错，礼貌用「아니요, ~예요/이에요.」纠正，并完成前 20 课综合流利度检验。',
+   coreSteps:[
+    {word:'아니요, 오이예요.',title:'同伴猜错了，分两步礼貌纠正',body:'对方指着黄瓜猜「우유예요?」（是牛奶吗？）。先用「아니요」礼貌否定，再补上正确的「오이예요.」（是黄瓜）。',gloss:'不是，是黄瓜。'},
+    {word:'아니요, 오이예요.',title:'记住两个小词的区别',body:'句首单独说“不/不是”写「아니요」；以后 1 级学句尾“不是某某”才写「아니에요」。今天先稳稳练熟单回合礼貌纠正！',gloss:'单回合纠正模板'}
+   ],
+   layers:{
+    deepDive:[{title:'为什么把纠正拆成单回合？',body:'一次只让你听对方的一句猜测，再交出你自己的纠正句，贴近真实交际，不增加无关记忆负担。'}],
+    traps:[{id:'s20-no',title:'分清 아니요（不）和 아니에요（不是某某）',body:'单独放在句首回应“不是”时，永远写三格的「아니요」。',counterExample:'아니에요, 오이예요.（不自然）→ 아니요, 오이예요.（地道）'}],
+    reference:[{kind:'faq',title:'学完 S01–S20 我已经能做什么了？',body:'你已经能听懂并说出日常问候与致谢道歉，能拼读核心基础元辅音与四大收音，还能问名称、做判断并礼貌纠正猜测！'}],
+    jaNote:'结构与日语「いいえ、きゅうりです。」高度平行。'
+   },
+   vocabNew:[],
+   exercises:[
+    {id:'s20-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유예요?',meaning:'是牛奶吗？',audioSource:'tts',prompt:'同伴指着桌上物品向你提问，先听音频判断他猜的是什么。',options:[{label:'他在猜“这是牛奶吗？”',why:'正确！우유예요? 是“这是牛奶吗？”。'},{label:'他在问“这是什么？”',why:'问“是什么”会说 뭐예요?。'},{label:'他在向你道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
+    // TRUE CONTEXT TRANSFER: Companion guessed wrong about a DOOR (문), never shown in S20 text!
+    {id:'s20-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单回合情景迁移：同伴指着“门”却猜成了牛奶。请用“不是，是门”礼貌纠正（只拼韩文字母，不加逗号句号）。',answer:'아니요문이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s20-no'},
+    {id:'s20-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'前 20 课综合流利度快听：立刻识别这句话的含义。',options:[{label:'你好',why:'正确！안녕하세요. 是礼貌问候。'},{label:'谢谢',why:'谢谢是 감사합니다.。'},{label:'这里',why:'这里是 여기。'}],correctIndex:0},
+    {id:'s20-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'前 20 课情景收官：先开口说「아니요, 오이예요.」，再听示范核对节奏。',cue:'场景：朋友把黄瓜认成了牛奶',modelText:'아니요, 오이예요.',meaning:'不是，是黄瓜。'}
+   ]
+  }
+ ]
+
+ const api=Object.freeze({SPIRAL_UNITS,SPIRAL_LESSONS})
+ if(typeof module!=='undefined'&&module.exports)module.exports=api
+ root.HangulSpiralPilot=api
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+// Interactive Spiral Foundation Pilot UI (#spiral and #spiral/:idx)
+// Powered by src/spiral-pilot.js, src/retrieval.js (soft-lapse SRS), and src/v2-ui.js.
+// Persisted in its own key `hangul-step.spiral.v1` so v1/v2 saves are never touched.
+;(function(root){
+ const SPIRAL_KEY='hangul-step.spiral.v1'
+
+ function loadSpiralSave(){
+  const fallback=()=>({
+   completed:[],
+   previewAll:false,
+   retrieval:typeof HangulRetrieval!=='undefined'?HangulRetrieval.createRetrievalState():null
+  })
+  try{
+   const raw=localStorage.getItem(SPIRAL_KEY)
+   if(!raw)return fallback()
+   const parsed=JSON.parse(raw)
+   if(!parsed||!Array.isArray(parsed.completed))return fallback()
+   if(typeof HangulRetrieval!=='undefined'&&parsed.retrieval){
+    parsed.retrieval=HangulRetrieval.importRetrieval(parsed.retrieval)
+   }else if(typeof HangulRetrieval!=='undefined'){
+    parsed.retrieval=HangulRetrieval.createRetrievalState()
+   }
+   return parsed
+  }catch{return fallback()}
+ }
+
+ function saveSpiral(data){
+  try{localStorage.setItem(SPIRAL_KEY,JSON.stringify(data))}catch{}
+ }
+
+ function spiralToday(){
+  return typeof HangulRetrieval!=='undefined'
+   ?HangulRetrieval.localDayFromNow(Date.now())
+   :new Date().toISOString().slice(0,10)
+ }
+
+ function spiralHome(){
+  const {SPIRAL_UNITS,SPIRAL_LESSONS}=HangulSpiralPilot
+  const data=loadSpiralSave()
+  const doneSet=new Set(data.completed)
+  const today=spiralToday()
+  const dueList=data.retrieval?HangulRetrieval.dueTargets(data.retrieval,today):[]
+  const nextIdx=SPIRAL_LESSONS.findIndex(l=>!doneSet.has(l.lessonId))
+  const resumeIdx=nextIdx<0?0:nextIdx
+
+  const dueHtml=dueList.length
+   ?`<section class="card pad"><h2>今日柔和复习 · ${dueList.length} 项到期</h2>
+     <p class="tip">采用 v2.1 软退级机制：单次失误保留已有轮次并排次日复查，绝不一口气清零。</p>
+     ${dueList.map(item=>{
+      const idx=SPIRAL_LESSONS.findIndex(l=>l.lessonId===item.lessonId)
+      const l=SPIRAL_LESSONS[idx]
+      if(!l)return ''
+      const target=data.retrieval.targets[item.key]
+      const status=HangulRetrieval.formatTargetStatus(target)
+      return link('spiral/'+idx,'<div><small>'+l.code+' · '+item.skill+'</small><h3>'+l.title+'</h3><small>'+status+'</small></div>'+icon('next'),'row')
+     }).join('')}</section>`
+   :''
+
+  const unitHtml=SPIRAL_UNITS.map((u,ui)=>{
+   const slice=SPIRAL_LESSONS.slice(u.range[0],u.range[1])
+   const unitDone=slice.filter(l=>doneSet.has(l.lessonId)).length
+   const openAttr=resumeIdx>=u.range[0]&&resumeIdx<u.range[1]?' open':''
+   return `<details class="unit"${openAttr}><summary><span class="chip">${u.code}</span>${u.title}<small>${unitDone} / ${slice.length}</small>${icon('next')}</summary>
+    ${slice.map((lesson,j)=>{
+     const idx=u.range[0]+j
+     const passed=doneSet.has(lesson.lessonId)
+     const unlocked=data.previewAll||idx===0||passed||doneSet.has(SPIRAL_LESSONS[idx-1].lessonId)
+     const badge=lesson.chunkOnly?'<span class="chip">听说整块</span>':''
+     const content=`<span class="tile t${ui%4}">${ko(lesson.word[0])}</span><div><small>${lesson.code}${lesson.add?' · 新字母 '+lesson.add:''}</small><h3>${lesson.title} ${badge}</h3></div><span class="sample">${ko(lesson.word)}</span>${!unlocked?icon('lock'):passed?icon('check'):'<strong>学习'+icon('next')+'</strong>'}`
+     return unlocked?link('spiral/'+idx,content,'row '+(passed?'passed':'now')):'<div class="row locked" aria-label="完成前课或开启自由预览后开放">'+content+'</div>'
+    }).join('')}</details>`
+  }).join('')
+
+  display(`<section class="narrow spiral-shell">
+   <div class="line">${link('home',icon('left')+' 返回旧版 116 课','text')}<small>v2.1 螺旋入门样板 · 独立存档，不影响原进度</small></div>
+   <section class="card pad spiral-banner">
+    <p class="eyebrow">Hangul Step v2.1 · 螺旋式零基础样板（S01–S20）</p>
+    <h1>边识字，边开口说韩语</h1>
+    <p>第 3 单元即可听懂并开口说「<span lang="ko">안녕하세요.</span> / <span lang="ko">감사합니다.</span> / <span lang="ko">죄송합니다.</span>」；每课主屏精炼易懂，深入原理与易错辨析分层折叠；内建遮字听辨门控、开口自查与柔性复习。</p>
+    <div class="line actions">
+     ${link('spiral/'+resumeIdx,(doneSet.size?'继续 '+SPIRAL_LESSONS[resumeIdx].code:'从 S01 开始体验')+icon('arrow'),'primary')}
+     <button type="button" class="back" id="spiral-preview-toggle">${data.previewAll?'已开启自由预览（点此恢复逐课解锁）':'自由预览全部 S01–S20'}</button>
+    </div>
+   </section>
+   ${dueHtml}
+   <div class="line"><h2>螺旋样板目录（前 5 单元 · 20 课）</h2><small>已完成 ${doneSet.size} / ${SPIRAL_LESSONS.length} 课</small></div>
+   ${unitHtml}
+  </section>`)
+
+  const previewBtn=$('#spiral-preview-toggle')
+  if(previewBtn)previewBtn.onclick=()=>{
+   data.previewAll=!data.previewAll
+   saveSpiral(data)
+   spiralHome()
+  }
+ }
+
+ function spiralLesson(idx){
+  const {SPIRAL_LESSONS}=HangulSpiralPilot
+  const lesson=SPIRAL_LESSONS[idx]
+  if(!lesson)return spiralHome()
+  const data=loadSpiralSave()
+  const totalSteps=lesson.coreSteps.length+lesson.exercises.length
+  let pos=0
+
+  function renderStep(){
+   const isExplain=pos<lesson.coreSteps.length
+   const meter=Array.from({length:totalSteps},(_,n)=>'<i class="'+(n<=pos?'filled':'')+'"></i>').join('')
+   const topBar=`<div class="line">${link('spiral',icon('left')+' 螺旋目录','text')}<small>${lesson.code}　${lesson.title}</small><small>${pos+1} / ${totalSteps}</small></div>
+    <div class="meter" aria-label="本课进度">${meter}</div>
+    <div class="lesson-track"><span${isExplain?' aria-current="step"':''}>1. 听示范学核心</span><span${!isExplain?' aria-current="step"':''}>2. 分层互动练习</span></div>`
+
+   if(isExplain){
+    const st=lesson.coreSteps[pos]
+    const drawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese})
+    const pic=typeof picture==='function'?picture(st.word):''
+    const pieces=!lesson.chunkOnly&&pos>0
+     ?'<div class="pieces">'+writingUnits(st.word).map(x=>ko(parts(x).split('').join(' + '))).join('　')+'</div>'
+     :''
+    display(`<section class="narrow classroom">${topBar}
+     <article class="card pad lesson-page">
+      <div class="model"><p class="eyebrow">${lesson.chunkOnly?'整块听说 · 暂不考默写':pos===0?'先听示范':'拆开来看'}</p>
+       <div class="board">${pic}<div class="big">${ko(st.word)}</div><strong>${st.gloss||lesson.meaning}</strong>${pieces}
+       <div class="listen">${audio(st.word)}${audio(st.word,true)}</div></div></div>
+      <div class="explanation">
+       <h2>${mark(st.title)}</h2>
+       <p class="prose">${mark(st.body)}</p>
+       ${pos===0?'<p class="tip">本课目标　'+mark(lesson.goal)+'</p>':''}
+       ${drawers}
+       <p style="margin-top:12px">${button('spiral-ja',japanese?'收起日韩对照':'展开日韩对照','text')}</p>
+      </div>
+     </article>
+     <div class="line actions">
+      ${pos>0?'<button type="button" class="back" id="sp-prev">'+icon('left')+' 上一步</button>':link('spiral','返回目录','text')}
+      <button type="button" class="primary" id="sp-next">${pos===lesson.coreSteps.length-1?'进入练习':'下一步'}${icon('arrow')}</button>
+     </div></section>`)
+    const prevBtn=$('#sp-prev')
+    if(prevBtn)prevBtn.onclick=()=>{pos--;renderStep()}
+    const nextBtn=$('#sp-next')
+    if(nextBtn)nextBtn.onclick=()=>{pos++;renderStep()}
+    const jaBtn=main.querySelector('[data-act="spiral-ja"]')
+    if(jaBtn)jaBtn.onclick=()=>{
+     japanese=!japanese
+     try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
+     renderStep()
+    }
+    return
+   }
+
+   const exIdx=pos-lesson.coreSteps.length
+   const ex=lesson.exercises[exIdx]
+   const badge=HangulV2UI.renderScaffoldBadge(ex.tier)
+   const drawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese})
+
+   function finishExercise(nextLabel){
+    const adv=$('#sp-next')
+    if(adv){
+     adv.hidden=false
+     adv.textContent=nextLabel||(pos===totalSteps-1?'完成本课':'下一题')
+     adv.onclick=()=>{
+      if(pos===totalSteps-1)renderComplete()
+      else{pos++;renderStep()}
+     }
+    }
+   }
+
+   function logRetrieval({skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null}){
+    if(!data.retrieval||ex.tier==='guided')return
+    const res=HangulRetrieval.recordAttempt(data.retrieval,{
+     lessonId:lesson.lessonId,pointId:'core',skill,edition:lesson.edition,
+     taskId:ex.id,day:spiralToday(),correct,assisted,invalidReason,changeType,audioSource
+    })
+    data.retrieval=res.state
+    saveSpiral(data)
+   }
+
+   // Exercise Type 1: Audio-Gated Listening
+   if(ex.kind==='listen_pick_form'||ex.kind==='listen_pick_meaning'){
+    const gate=HangulV2UI.createAudioGateController(ex,(text,rate,done)=>playClip(text,rate,done))
+    function drawGate(fbHtml='',openTrap=null){
+     const curDrawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap})
+     display(`<section class="narrow">${topBar}
+      <article class="card pad">${badge}${gate.renderHtml()}${fbHtml}${curDrawers}</article>
+      <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
+      <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
+     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+     main.querySelectorAll('[data-gate-rate]').forEach(b=>{b.onclick=()=>{if(gate.setRate(Number(b.dataset.gateRate)))drawGate()}})
+     const playBtn=main.querySelector('[data-gate-play]')
+     if(playBtn)playBtn.onclick=()=>{
+      gate.play(snap=>{
+       if(snap.invalidReason==='audio_error'){
+        logRetrieval({skill:'listen',correct:false,invalidReason:'audio_error',audioSource:ex.audioSource})
+        drawGate('<div class="bad"><strong>播放未完成</strong><p>本次不扣次数、不记错，请检查网络后再点播放。</p></div>')
+       }else drawGate()
+      })
+     }
+     main.querySelectorAll('[data-gate-choice]').forEach(b=>{
+      b.onclick=()=>{
+       const res=gate.choose(Number(b.dataset.gateChoice))
+       if(!res.accepted)return
+       logRetrieval({skill:'listen',correct:res.correct,audioSource:res.audioSource})
+       const fb='<div class="'+(res.correct?'good':'bad')+'"><strong>'+(res.correct?'听辨正确':'再对照一遍')+'</strong><p>刚才播的是 '+ko(res.reveal.word)+(res.reveal.meaning?'（'+res.reveal.meaning+'）':'')+'。'+mark(res.reveal.why)+'</p></div>'
+       drawGate(fb,!res.correct?ex.trapId:null)
+       finishExercise()
+      }
+     })
+    }
+    drawGate()
+    return
+   }
+
+   // Exercise Type 2: Speak Self-Check
+   if(ex.kind==='speak_selfcheck'){
+    const ctrl=HangulV2UI.createSpeakSelfCheck(ex)
+    function drawSpeak(statusHtml=''){
+     display(`<section class="narrow">${topBar}
+      <article class="card pad">${badge}${ctrl.renderHtml()}${statusHtml}</article>
+      <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
+      <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
+     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+     const sBtn=main.querySelector('[data-speak-step="spoke"]')
+     if(sBtn)sBtn.onclick=()=>{ctrl.markSpokeFirst();drawSpeak()}
+     const mBtn=main.querySelector('[data-speak-step="model"]')
+     if(mBtn)mBtn.onclick=()=>{ctrl.markListenedModel();speak(ex.modelText,false,mBtn);drawSpeak()}
+     main.querySelectorAll('[data-speak-check]').forEach(box=>{box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}})
+     const sub=main.querySelector('[data-speak-submit]')
+     if(sub)sub.onclick=()=>{
+      const res=ctrl.submit()
+      if(!res.ok)return drawSpeak('<div class="bad"><strong>还差一步</strong><p>'+res.reason+'</p></div>')
+      drawSpeak('<div class="good"><strong>已完成本次本地口语自查</strong><p>已勾选 '+res.passedCount+' / '+res.total+' 项。可点击继续。</p></div>')
+      finishExercise()
+     }
+    }
+    drawSpeak()
+    return
+   }
+
+   // Exercise Type 3: Pragmatic / Knowledge Multiple Choice
+   if(ex.kind==='choice'){
+    let done=false
+    function drawChoice(fbHtml='',openTrap=null){
+     const curDrawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap})
+     display(`<section class="narrow">${topBar}
+      <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>
+      <div class="choices">${ex.options.map((o,k)=>'<button type="button" class="choice" data-sp-choice="'+k+'"'+(done?' disabled':'')+'>'+mark(o.label)+'</button>').join('')}</div>
+      ${fbHtml}${curDrawers}</article>
+      <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
+      <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
+     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+     main.querySelectorAll('[data-sp-choice]').forEach(b=>{
+      b.onclick=()=>{
+       const k=Number(b.dataset.spChoice),right=k===ex.correctIndex
+       logRetrieval({skill:'read',correct:right})
+       if(right)done=true
+       const fb='<div class="'+(right?'good':'bad')+'"><strong>'+(right?'判断准确':'再想想')+'</strong><p>'+mark(ex.options[k].why)+'</p></div>'
+       drawChoice(fb,!right?ex.trapId:null)
+       if(right)finishExercise()
+      }
+     })
+    }
+    drawChoice()
+    return
+   }
+
+   // Exercise Type 4: Scaffolded Soft-Keyboard Spelling (guided / recall / transfer)
+   const scaf=HangulV2UI.createScaffoldController({tier:ex.tier,hints:ex.hints||[]})
+   const padChars=[...(ex.padLetters||'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ')]
+   let draft='',hintHtml='',solvedEx=false
+
+   function drawSpell(fbHtml='',openTrap=null){
+    const curDrawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap})
+    const modelBox=ex.tier==='guided'&&ex.modelWord
+     ?'<div class="board"><div class="big">'+ko(ex.modelWord)+'</div><div class="listen">'+audio(ex.modelWord)+audio(ex.modelWord,true)+'</div></div>'
+     :''
+    const canShowHintBtn=(ex.hints&&ex.hints.length>0)&&(!solvedEx)
+    display(`<section class="narrow">${topBar}
+     <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}
+     <div class="answer"><div id="sp-input" lang="ko" aria-live="polite">${draft.split('').join(' ')}</div>
+      <button type="button" class="back" id="sp-undo"${!draft||solvedEx?' disabled':''}>退格</button></div>
+     <div class="keys">${padChars.map(k=>'<button type="button" data-sp-key="'+k+'"'+(solvedEx?' disabled':'')+'>'+ko(k)+'</button>').join('')}</div>
+     <div class="line">
+      ${canShowHintBtn?'<button type="button" class="back" id="sp-hint">要一条提示</button>':'<span></span>'}
+      <button type="button" class="primary" id="sp-check"${!draft||solvedEx?' disabled':''}>检查拼写</button>
+     </div>
+     ${hintHtml}${fbHtml}${curDrawers}</article>
+     <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
+     <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
+    $('#sp-prev').onclick=()=>{pos--;renderStep()}
+    const undoBtn=$('#sp-undo')
+    if(undoBtn)undoBtn.onclick=()=>{draft=draft.slice(0,-1);drawSpell()}
+    main.querySelectorAll('[data-sp-key]').forEach(b=>{
+     b.onclick=()=>{draft=(draft+b.dataset.spKey).slice(0,28);drawSpell()}
+    })
+    const hintBtn=$('#sp-hint')
+    if(hintBtn)hintBtn.onclick=()=>{
+     const r=scaf.requestHint()
+     hintHtml=r.allowed?'<p class="tip">提示：'+mark(r.hint)+'</p>':'<p class="bad">'+r.reason+'</p>'
+     drawSpell(fbHtml,openTrap)
+    }
+    const checkBtn=$('#sp-check')
+    if(checkBtn)checkBtn.onclick=()=>{
+     const err=writingError({answer:ex.answer},draft)
+     const right=!err
+     const attemptMeta=scaf.recordFirstAttempt()
+     logRetrieval({
+      skill:'write',
+      correct:right,
+      assisted:attemptMeta.assisted,
+      changeType:ex.tier==='transfer'?'condition':'none'
+     })
+     if(right){
+      solvedEx=true
+      const tag=ex.tier==='guided'?'跟练完成！':attemptMeta.independent?'独立拼写正确！':'借助提示拼对了（已记为跟练，明天无提示再试）。'
+      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(ex.answer)+' · '+writingUnits(ex.answer).map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.answer)+'</div>')
+      finishExercise()
+     }else{
+      drawSpell('<div class="bad"><strong>再检查一下</strong><p>'+err+'</p></div>',ex.trapId||null)
+     }
+    }
+   }
+   drawSpell()
+  }
+
+  function renderComplete(){
+   if(!data.completed.includes(lesson.lessonId))data.completed.push(lesson.lessonId)
+   saveSpiral(data)
+   const target=data.retrieval?.targets[lesson.lessonId+':core:write:1']||data.retrieval?.targets[lesson.lessonId+':core:listen:1']
+   const status=target?HangulRetrieval.formatTargetStatus(target):'本课已完成，可随时回看或跟读。'
+   display(`<section class="narrow card pad">
+    <p class="eyebrow">${lesson.code} · 已完成</p>
+    <h1>${ko(lesson.word)} · ${lesson.meaning}</h1>
+    <p>试着不看屏幕，把刚才学到的词或句子大声说一遍。</p>
+    <p class="tip">${status}</p>
+    <div class="line actions">
+     ${link('spiral','返回螺旋目录','text')}
+     ${idx+1<SPIRAL_LESSONS.length?link('spiral/'+(idx+1),'下一课 '+SPIRAL_LESSONS[idx+1].code+icon('arrow'),'primary'):link('spiral','完成前 20 课样板！','primary')}
+    </div></section>`)
+  }
+
+  renderStep()
+ }
+
+ root.HangulSpiralApp=Object.freeze({spiralHome,spiralLesson,loadSpiralSave})
 })(typeof globalThis!=='undefined'?globalThis:this);
 
 // Familiar-word practice, not an assessment. The two numbers are the 1-based
@@ -2954,6 +3803,7 @@ function home(){
   <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
   <div class="today">${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}${done?'':link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back')}</div></div>${$('#art').innerHTML}</section>
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
+  ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门试读（S01–S20 样板）</h3><p>第 3 单元即开口说「안녕하세요 / 감사합니다」，配四层折叠讲解、遮字听辨门控与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','体验 S01–S20'+icon('arrow'),'primary')+'</article>':''}
   <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
@@ -3649,6 +4499,7 @@ function route(){
  if(p==='ime'&&imeExamplesFor(known()).length)return imePractice()
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
+ if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i):HangulSpiralApp.spiralHome()
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()
