@@ -42,7 +42,7 @@ const stages=[
  ['4 级','读图与说明','比较趋势，把事实与推断分开'],
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
-const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,course.length,'字母名、词尾和四种读法']]
+const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,course.length,'格底的两个字母怎么读？']]
 function header(page){
   const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
   $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
@@ -169,6 +169,15 @@ cards['놓다']=['把一张卡片放在桌面上',placementCard+'<path d="M53 4v
 cards['놓고']=['卡片已经放下，箭头指向下一步',placementCard+'<path d="M35 18h48m-9-9 9 9-9 9" stroke-width="4"/>']
 cards['좋아요']=['一把椅子旁，举起拇指表示满意','<path fill="#e9bf89" d="M13 59V15q0-6 6-6h10v30h23v20h-8V47H21v12Z"/><path fill="#ffd4a1" d="M63 36q13-5 17-20 9 0 6 15h11q8 0 5 7l-5 15H63Z"/><path fill="#b2dcd7" d="M55 33h10v23H55Z"/>']
 cards['놓는']=['相框里的动作：一张卡片正向桌面落下','<rect x="4" y="3" width="104" height="66" rx="6" fill="#fff2d3"/><path d="M11 57h90M25 21l7 7m-8-1 8 1-1-8m51 2-7 7m1-8-1 8 8-1"/><path fill="#a8d9d2" d="M31 35l44-10 5 17-44 10Z"/>']
+const priceTag='<path d="M6 22Q2 1 33 9L73 7Q94 7 99 18" stroke="#88724f"/><path fill="#ffdf9c" d="M8 16H71L101 36Q105 39 101 43L71 62H8Z"/><circle cx="86" cy="39" r="4" fill="#fffefa"/><path d="M18 29h44m-42 9h30" stroke="#b07445"/><path d="M36 54V43m5 11V43m8 11V43m4 11V43m9 11V43"/>'
+cards['값']=['一张有条码的橙色价签，绳子从小孔穿过',priceTag]
+cards['값이']=['放大镜圈出价签上的价钱，把它当作要谈的主角','<g transform="translate(24 12) scale(.84)">'+priceTag+'</g><circle cx="45" cy="30" r="20" fill="#d4f1fb" fill-opacity=".48"/><path d="M31 46 13 64" stroke-width="7"/><path d="M33 28h22" stroke="#b07445" stroke-width="4"/>']
+cards['넓다']=['门的两侧相距很远，横向的双箭头表示宽度','<path d="M7 63V6H105V63M2 63h108" stroke-width="4"/><path fill="#f6cc93" d="M9 8 23 16V59L9 62ZM103 8 89 16V59L103 62Z"/><path d="M33 36h46m-8-8 8 8-8 8M41 28l-8 8 8 8" stroke="#ae5d44" stroke-width="4"/>']
+const chicken='<path d="M58 50v13h-8m22-13v13h-8" stroke="#aa713e" stroke-width="3"/><path fill="#e98365" d="M34 21C21 4 40 5 39 11Q49-5 51 12C62 7 63 22 50 23Z"/><path fill="#ffcf75" d="M35 23 17 30 34 35"/><path fill="#fffef7" d="M30 30C30 11 54 10 56 30Q74 40 89 20Q94 31 85 40Q81 58 56 58Q28 58 30 30Z"/><path d="M40 25v1" stroke-width="4"/><path d="M50 41Q61 59 74 39Q58 44 50 41Z" fill="#fed097"/>'
+cards['닭']=['一只有红鸡冠、尖嘴朝左的鸡',chicken]
+cards['많다']=['七个橙子堆满篮子，几乎要滚出来','<g fill="#f5ad49">'+[[56,15],[43,26],[69,26],[27,37],[47,37],[67,37],[87,37]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10"/>').join('')+'</g><path d="M46 12Q31-3 55 8Z" fill="#7fa768"/><path d="M11 40H101L88 65H24Z" fill="#ffdc9a"/><path d="M20 49h72M26 57h60M37 40l5 25m33-25-5 25M56 40v25"/>']
+cards['닭 앞에']=['鸡面朝左，白兔坐在它前面。箭头从鸡指向白兔','<g transform="translate(49 21) scale(.68)">'+chicken+'</g><g transform="translate(0 25) scale(.57)">'+cards['토끼'][1]+'</g><path stroke="#ae5d44" stroke-width="4" d="M80 15H31m8-8-8 8 8 8"/>']
+
 function studyMap(l,n){
  const diagram=studyMaps[l.lessonId]?.[n]
  if(!diagram)return ''
@@ -344,6 +353,34 @@ function recapGuide(i){
  const g=guides[i]
  return '<details class="unit"><summary>合上讲解，试着说一说'+icon('next')+'</summary><p class="prose">'+mark(g.check)+'</p><details class="pad"><summary>核对想法和词卡</summary><p class="prose">'+mark(g.explain)+'</p><div class="listen">'+ko(g.listen)+audio(g.listen)+'</div><dl>'+g.glossary.map(([word,meaning])=>'<dt>'+ko(word)+'</dt><dd>'+mark(meaning)+'</dd>').join('')+'</dl></details></details>'
 }
+// Only offer attested blocks. Play the whole example, not a bare stem
+// or an invented block: 읽다 and 닭고기 do not license the same inference.
+const clusterLab={
+ '값':['값','[갑]','价钱','左边闭唇'],
+ '앉':['앉다','[안따]','坐下','鼻音后收紧'],
+ '넋':['넋','[넉]','魂','舌后挡气'],
+ '없':['없다','[업따]','没有','闭唇后收紧'],
+ '넓':['넓다','[널따]','宽','左边舌侧音'],
+ '밟':['밟다','[밥따]','踩','例外，右边闭唇'],
+ '짧':['짧다','[짤따]','短','左边舌侧音'],
+ '덟':['여덟','[여덜]','八','末格只读左边'],
+ '곬':['외곬','[외골]','单一方向','末格只读左边'],
+ '핥':['핥다','[할따]','舔','左边舌侧音'],
+ '닭':['닭','[닥]','鸡','右边舌后挡气'],
+ '읽':['읽다','[익따]','读','此处右边舌后挡气'],
+ '맑':['맑다','[막따]','晴朗','此处右边舌后挡气'],
+ '삶':['삶','[삼]','生活','右边鼻音'],
+ '젊':['젊다','[점따]','年轻','鼻音后收紧'],
+ '굶':['굶다','[굼따]','挨饿','鼻音后收紧'],
+ '읊':['읊다','[읍따]','吟诵','右边闭唇不放气'],
+ '많':['많다','[만타]','多','鼻音后送气'],
+ '않':['않다','[안타]','不……','鼻音后送气'],
+ '싫':['싫다','[실타]','不喜欢','舌侧音后送气'],
+ '잃':['잃다','[일타]','丢失','舌侧音后送气'],
+ '뚫':['뚫는','[뚤른]','打孔的……','两拍相接都用舌侧音']
+}
+const clusterKeys=['double-coda-left-1','double-coda-left-2','double-coda-right','double-coda-h']
+ .flatMap(id=>[...course.find(l=>l.lessonId===id).add].map(letter=>[letter,id]))
 function labPage(){
  const i=Math.max(0,known()-1),available=[...letters(i)]
  // A new onset need not be taught as a final on the same day.
@@ -353,12 +390,23 @@ function labPage(){
  const example=hOpen&&hLab[joinBlock(lab[0],lab[1],'ㅎ')]
  if(example)codas.push(['ㅎ','h-before-s-n'])
  else if(lab[2]==='ㅎ')lab[2]=' '
- const s=joinBlock(...lab),activeH=lab[2]==='ㅎ'
- const readAs=activeH?example[0]:s
+ const samples=[]
+ for(const [key,id] of clusterKeys){
+  const match=completed.has(id)&&clusterLab[joinBlock(lab[0],lab[1],key)]
+  if(match)codas.push([key,id])
+  else if(lab[2]===key)lab[2]=' '
+  if(completed.has(id)){
+   const block=Object.keys(clusterLab).find(c=>parts(c)[2]===key)
+   samples.push(ko([...parts(block)].join(' + ')))
+  }
+ }
+ const s=joinBlock(...lab),model=lab[2]==='ㅎ'?example:clusterLab[s]
+ const readAs=model?model[0]:s
  const sets=[available.filter(x=>initials.includes(x)),available.filter(x=>vowels.includes(x)),[' ',...codas.filter(([,id])=>completed.has(id)).map(([letter])=>letter)]]
  return `<section class="narrow"><p class="eyebrow">拼读台</p><h1>把字母拼成一格</h1><p>${known()?'已开放前 '+known()+' 课学过的字母。':'先用第一课的三个字母试试。'} 选一个开头，再选元音。这里只练单个音节，不是每种组合都有独立词义。</p>
- <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div>${activeH?'<p>'+ko(example[0])+' '+mark(example[1])+' · '+example[2]+' · '+example[3]+'</p>':''}<div class="listen">${audio(readAs)}${audio(readAs,true)}</div></div>
+ <div class="card pad"><div class="board"><div class="big">${ko(s)}</div><div class="pieces">${ko(parts(s).split('').join(' + '))}</div>${model?'<p>'+ko(model[0])+' '+mark(model[1])+' · '+model[2]+' · '+model[3]+'</p>':''}<div class="listen">${audio(readAs)}${audio(readAs,true)}</div></div>
  ${hOpen?'<p class="tip">'+mark('试试 ㄴ + ㅗ、ㅈ + ㅗ、ㄴ + ㅓ 或 ㄷ + ㅏ。选中这些组合后可以加 ㅎ，听完整的词。')+'</p>':''}
+ ${samples.length?'<details class="unit"><summary>拼双收音，试试这些组合</summary><p class="prose">先点开头和元音，学过的组合才会出现相应的收音键。最后一对只点一次。朗读播放整个示范词。</p><p>'+samples.join('、')+'</p></details>':''}
  ${sets.map((set,k)=>`<h3>${['开头','元音','收音'][k]}${k===2&&set.length===1?' · 学完第 9 课后开放':''}</h3><div class="keys">${set.map(x=>button('part',x===' '?'无':ko(x),'','data-slot="'+k+'" data-key="'+x+'" aria-pressed="'+(x===lab[k])+'"')).join('')}</div>`).join('')}
  <p class="tip">${onsetTips[lab[0]]||''}${'ㅘㅝㅟㅞㅚㅙㅢ'.includes(lab[1])?'一个元音同时占下方和右边，键盘上只点一次。':'ㅗㅜㅡㅛㅠ'.includes(lab[1])?'元音在开头字母下方。':'元音在开头字母右侧。'}${lab[1]==='ㅢ'&&lab[0]!=='ㅇ'?'这一格以发音的辅音开头，写 <span lang="ko">ㅢ</span>，读作 [<span lang="ko">ㅣ</span>]。':''}${({'ㄴ':'最后舌尖抵住上牙龈，鼻子里仍能哼出声。','ㅁ':'最后闭唇，鼻子里仍能哼出声。','ㅇ':'最后用舌头后部挡住口腔通道，鼻子里仍能哼出声。','ㄱ':'最后用舌头后部挡住气就停，不哼，不补元音。','ㅂ':'最后双唇合上就停，不哼，不补元音。','ㄹ':'最后舌尖贴上牙龈，让气从舌头两侧过。','ㄷ':'最后舌尖抵住上牙龈，挡住就停，不哼，不补元音。','ㅅ':stopTip('ㅅ','不再摩擦'),'ㅈ':stopTip('ㅈ','不放开摩擦'),'ㅊ':stopTip('ㅊ','不再送气'),'ㅌ':stopTip('ㅌ','不再送气，也不补元音'),'ㅋ':stopTip('ㅋ','不再送气，也不补元音','ㄱ','舌头后部挡住'),'ㅍ':stopTip('ㅍ','不再送气，也不补元音','ㅂ','双唇合上'),'ㄲ':stopTip('ㄲ','两个拐角不分开读，也不补元音','ㄱ','舌头后部挡住一次'),'ㅆ':stopTip('ㅆ','不再摩擦，也不补元音','ㄷ','舌尖挡住一次')})[lab[2]]||''}</p></div>${link('home','返回课表','text')}</section>`
 }

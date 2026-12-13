@@ -5,8 +5,12 @@ import {runInNewContext} from 'node:vm'
 
 const source=['course','guide','engine'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const {course,guides,parts,letters,studyMaps}=runInNewContext(source+'\n;({course,guides,parts,letters,studyMaps})')
-const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n'.split(' ')
-const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill'}
+const ids='block horizontal n-start m-start eo eu yu yo n-end m-end ng-end polite-yes copula-open copula-closed link-m wa hold-ng negative what dialogue ya g-start b-start yeo d-start j-start s-start ch-start r-between l-end counter-request k-aspirated p-aspirated t-aspirated h-start ae-pear wi-kiwi we-wafer oe-melon yae-story wae-pig ui-chair ui-owner kk-rabbit tt-berry pp-bread ss-rice jj-stew ch-cheese j-eraser k-end p-end rice-cake t-end d-name s-as-t comb debt light field kh-name front outside ss-drill h-name subject-i subject-ga si-link link-trio watch object-reul object-eul field-object field-subject below field-below letter-name-link palatalization-jeoleum-ext stem-ending-intro h-aspiration h-elision h-before-s-n double-coda-left-1 double-coda-link double-coda-left-2 double-coda-right double-coda-h double-coda-summary'.split(' ')
+const finales={'ㄴ':'n-end','ㅁ':'m-end','ㅇ':'ng-end','ㄹ':'l-end','ㄱ':'k-end','ㅂ':'p-end','ㄷ':'t-end','ㅅ':'s-as-t','ㅈ':'debt','ㅊ':'light','ㅌ':'field','ㅋ':'kh-name','ㅍ':'front','ㄲ':'outside','ㅆ':'ss-drill',
+ 'ㅄ':'double-coda-left-1','ㄵ':'double-coda-left-1','ㄳ':'double-coda-left-1',
+ 'ㄼ':'double-coda-left-2','ㄽ':'double-coda-left-2','ㄾ':'double-coda-left-2',
+ 'ㄺ':'double-coda-right','ㄻ':'double-coda-right','ㄿ':'double-coda-right',
+ 'ㄶ':'double-coda-h','ㅀ':'double-coda-h'}
 const beforeI={'ㄴ':'copula-closed','ㅁ':'link-m','ㅇ':'link-m','ㄹ':'l-end','ㅅ':'si-link','ㅈ':'link-trio','ㅊ':'link-trio'}
 const words=text=>text.normalize('NFC').match(/[가-힣]+/gu)||[]
 const keys=text=>text.normalize('NFC').replace(/[.,?\s]/g,'')
@@ -24,7 +28,13 @@ const contexts={
  'stem-ending-intro':['놓다'],
  'h-aspiration':['좋다','좋고','좋지','놓고','놓지','축하'],
  'h-elision':['놓아','놓아요','좋아요','넣어','넣어요'],
- 'h-before-s-n':['닿소','놓소','좋소','놓는','좋네','놓네','닿네']
+ 'h-before-s-n':['닿소','놓소','좋소','놓는','좋네','놓네','닿네'],
+ 'double-coda-left-1':['앉다','없다','업따'],
+ 'double-coda-link':['값이','값을','넋이','넋을','앉아요','없어요','갑씨','갑쓸','넉씨','넉쓸','업써요','우산이'],
+ 'double-coda-left-2':['넓다','여덟이','짧다','외곬이','핥다','핥아','밟다','밟아','밟아요','넓죽하다','넓적하다','넓둥글다','넓어요','짧아요','밥따','넙쭈카다','넙쩌카다','넙뚱','넙뚱글다'],
+ 'double-coda-right':['닭이','닭을','읽다','읽어요','읽고','읽게','맑다','맑고','맑아요','닭고기','삶이','젊다','굶다','읊다','읊어','익따','막따','닥꼬기','읍따'],
+ 'double-coda-h':['많다','않다','많지','싫다','잃다','많고','싫지','많아요','싫어요','많소','싫네','많네','뚫는'],
+ 'double-coda-summary':['닭 앞','닭 앞에','앞에','값없다','가법따']
 }
 const cues={
  'letter-name-link':'디그시 지으시 치으시 키으기 티으시 피으비 히으시 디그슬 디그세 키으글 피으블 키으게 피으베 어키 어기',
@@ -32,7 +42,13 @@ const cues={
  'stem-ending-intro':'노타',
  'h-aspiration':'노코 노치 조타 추카 조코 조치',
  'h-elision':'조아요 노아 너어요 노아요',
- 'h-before-s-n':'논는 존네 노쏘 다쏘 단네 조쏘 논네'
+ 'h-before-s-n':'논는 존네 노쏘 다쏘 단네 조쏘 논네',
+ 'double-coda-left-1':'갑 업따 안따 넉',
+ 'double-coda-link':'갑씨 넉씨 넉쓸 갑쓸 안자요 업써요',
+ 'double-coda-left-2':'널따 여덜 여덜비 짤따 외골 외골씨 할따 할타 밥따 발바 발바요 넙쭈카다 넙쩌카다 넙뚱 넙뚱글다 널버요 짤바요',
+ 'double-coda-right':'닥 달기 달글 익따 일거요 일꼬 일께 막따 말꼬 말가요 닥꼬기 삼 살미 점따 굼따 읍따 을퍼',
+ 'double-coda-h':'만타 안타 만치 실타 일타 만코 실치 마나요 시러요 만쏘 만네 실레 뚤른',
+ 'double-coda-summary':'다가페 압 아페 다갑 가법따'
 }
 // Exact lexical scope, including fragments used while taking words apart.
 const newForms={
@@ -41,7 +57,13 @@ const newForms={
  'stem-ending-intro':'놓 다 보다 보 아요 봐 요 크다 크 어요',
  'h-aspiration':'고 지',
  'h-elision':'아 어 좋 넣 옷이 놔 놔요 빵 빵이 토스트 토스트를 딸기 딸기를 를',
- 'h-before-s-n':'는 토끼 네 소 닿'
+ 'h-before-s-n':'는 토끼 네 소 닿',
+ 'double-coda-left-1':'값 밥 넋',
+ 'double-coda-link':'우유가 가 고양이가 아이가 커피가 토끼가',
+ 'double-coda-left-2':'여덟 외곬 바지가 밭이 의자가',
+ 'double-coda-right':'닭 게 삶 물이',
+ 'double-coda-h':'뚫 딸기가',
+ 'double-coda-summary':'앞 의자 나무'
 }
 const hStems={'놓':'stem-ending-intro','좋':'h-aspiration','넣':'h-elision','닿':'h-before-s-n'}
 const scoped=(table,known)=>new Set(Object.entries(table).flatMap(([id,values])=>
@@ -123,7 +145,7 @@ function validate(book,notes){
     for(const part of s.match(/[가-힣][가-힣\s]*/gu)||[]){
      const line=part.trim()
      for(let j=0;j<line.length-1;j++){
-      if(!'ㄱㅂㄷㅅㅈㅊㅌㅋㅍㄲㅆㅎ'.includes(parts(line[j])[2]))continue
+      if(!'ㄱㅂㄷㅅㅈㅊㅌㅋㅍㄲㅆㅎㅄㄵㄳㄼㄽㄾㄺㄻㄿㄶㅀ'.includes(parts(line[j])[2]))continue
       const tail=line.slice(j+1)
       const subject=/^이(?: |$)/u.test(tail)&&(
         (known.has('si-link')&&'옷빗'.includes(line[j]))||
@@ -141,7 +163,7 @@ function validate(book,notes){
      valid(!s.replaceAll('['+cue+']','').includes(cue),'unmarked sound cue in '+s)
     }
    }
-   if(i>=76&&i<82){
+   if(i>=76&&i<88){
     const bare=s.replace(/\[[^\]]*\]/gu,'')
     for(const word of words(bare))valid(!cueWords.has(word)&&word!=='히읃','unmarked sound cue in '+s)
     const inCue=words(s.match(/\[[^\]]*\]/gu)?.join(' ')||'')
@@ -262,7 +284,7 @@ assert.throws(()=>checkLegacy(['우오'],77),/exposes lesson 2 answer: 우오/)
 assert.throws(()=>checkLegacy(['이오'],77),/exposes lesson 2 answer: 이오/)
 assert.doesNotThrow(()=>checkLegacy(['옷이','[오시]'],81))
 for(const [i,l] of course.entries()){
- if(i<76||i>=82)continue
+ if(i<76||i>=88)continue
  const g=guides[i]
  const coverage=[l.word,g.listen,...l.steps.map(([word])=>word),...g.glossary.map(([word])=>word)]
  const tasks=[l.write,...l.revisit,...g.variants]
@@ -414,4 +436,16 @@ for(const [i,cue] of [[76,'디그시'],[76,'키으기'],[77,'구치다'],[77,'�
  [79,'노치'],[80,'조아요'],[81,'논는']]){
  assert.throws(()=>validate(course,withHint('['+cue+'] 还写成 '+cue,i)),/unmarked sound cue/)
 }
+// All eleven cluster keys are gated. Knowing a cluster is not a licence
+// for every vowel, every following word or a phonetic spelling.
+for(const [i,word] of [[81,'값'],[81,'앉다'],[81,'넋'],[82,'값이'],[82,'앉아요'],[82,'없어요'],
+ [83,'넓다'],[83,'외곬'],[83,'핥다'],[84,'읽다'],[84,'삶'],[84,'읊다'],[85,'많다'],[85,'싫다'],
+ [85,'닭 앞에'],[86,'값없다'],[87,'닭앞에'],[87,'값 을'],[87,'읽으면'],[87,'앉고'],[87,'닭 옷이']]){
+ assert.throws(()=>validate(course,withHint(word,i)),/untaught/)
+}
+for(const [i,cue] of [[82,'안따'],[83,'갑씨'],[84,'밥따'],[85,'일꼬'],[86,'실레'],[87,'가법따']]){
+ assert.throws(()=>validate(course,withHint('['+cue+'] 写 '+cue,i)),/unmarked sound cue/)
+}
+assert.throws(()=>validate(course,withHint('[업서요]',83)),/untaught/)
+assert.throws(()=>validate(course,withHint('[만하요]',86)),/untaught/)
 console.log('OK · '+course.length+' guides · '+total+' transfer tasks · prerequisites, anchors, letters, finals, liaison and answer reuse')
