@@ -2784,7 +2784,7 @@ function renderLesson(i,step){
 function quiz(i,q,mode,step=0){
   current={i,q,mode,step}
   typed='';solved=false;missed=false
-  const recapAttrs=mode==='learn'?'aria-controls="lesson-recap" aria-expanded="false"':mode==='extra'?'hidden':''
+  const recapAttrs='aria-controls="lesson-recap" aria-expanded="false"'+(mode==='learn'?'':' hidden')
   const item=question(i,q),opts=item.choices?.slice()
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
@@ -2795,21 +2795,30 @@ function quiz(i,q,mode,step=0){
    <h2 id="quiz-prompt" tabindex="-1">${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
    <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
    ${button('recap','重看讲解','back',recapAttrs)}${button('advance',(mode!=='learn'?'返回复习':q===2?'完成本课':'下一题')+icon('arrow'),'primary','hidden')}</div>
-   ${mode==='learn'?'<section id="lesson-recap" class="card pad" aria-labelledby="recap-title" hidden></section>':''}`
+   <section id="lesson-recap" class="card pad" aria-labelledby="recap-title" hidden></section>`
   display(mode==='learn'?frame(i,step,body):'<section class="narrow">'+body+'</section>')
 }
 // Only the three in-lesson prompts have authored, one-based review anchors.
 // Keep the original controls mounted: replacing them shuffles choices and loses work.
-function showRecap(i,q){
-  const n=guides[i].back[q],l=course[i],[word,title,body,gloss]=l.steps[n-1]
+function recapStep(l,n){
+  const [word,,body,gloss]=l.steps[n-1]
   const meaning=word===l.word?l.meaning:gloss||'练习音 · 不用记词义'
-  const panel=$('#lesson-recap'),control=$('[data-act="recap"]')
-  stopSound()
-  panel.innerHTML=`<h3 id="recap-title" tabindex="-1">第 ${n} 步 · ${mark(title)}</h3>
-    <div class="board">${picture(word)}<div class="pieces">${ko(word)} · ${mark(meaning)}</div>
+  return `<div class="board">${picture(word)}<div class="pieces">${ko(word)} · ${mark(meaning)}</div>
     ${writingUnits(word).map(x=>ko(parts(x).split('').join(' + '))).join('　')}
     <div class="listen">${audio(word)}${audio(word,true)}</div></div>
-    <p class="prose">${mark(body)}</p>${studyMap(l,n)}${button('resume','返回本题','back')}`
+    <p class="prose">${mark(body)}</p>${studyMap(l,n)}`
+}
+function showRecap(i,q){
+  const l=course[i],n=guides[i].back[q]
+  const label=k=>'第 '+k+' 步 · '+mark(l.steps[k-1][1])
+  const panel=$('#lesson-recap'),control=$('[data-act="recap"]')
+  stopSound()
+  // Reviews can combine several skills. Let the reader choose a step
+  // instead of guessing an anchor or navigating away from their attempt.
+  const body=n?recapStep(l,n):l.steps.map((_,j)=>
+    '<details class="unit" name="recap-step"><summary>'+label(j+1)+icon('next')+'</summary>'+recapStep(l,j+1)+'</details>').join('')
+  panel.innerHTML=`<h3 id="recap-title" tabindex="-1">${n?label(n):'第 '+num(i+1)+' 课 · 选一步回看'}</h3>
+    ${body}${button('resume','返回本题','back')}`
   panel.hidden=false
   control.ariaExpanded='true'
   control.textContent='收起讲解'
@@ -2846,13 +2855,11 @@ function grade(b){
     missed=true
     if(!state.mistakes.includes(id))state.mistakes.push(id)
     if(mode==='due')recordReview(state,i,false,Date.now())
-    if(mode==='extra'){
-      recordExtra(state,i,q,false,Date.now())
-      $('[data-act="recap"]').hidden=false
-    }
+    if(mode==='extra')recordExtra(state,i,q,false,Date.now())
+    $('[data-act="recap"]').hidden=false
   }else{
     solved=true
-    if(mode==='learn'&&$('[data-act="recap"]').ariaExpanded==='true')closeRecap(false)
+    if($('[data-act="recap"]').ariaExpanded==='true')closeRecap(false)
     if(mode==='due'&&!missed)recordReview(state,i,true,Date.now())
     if(mode==='extra'&&!missed)recordExtra(state,i,q,true,Date.now())
     if(mode==='mistake'&&!missed)state.mistakes=state.mistakes.filter(v=>v!==id)
@@ -3102,8 +3109,8 @@ document.addEventListener('click',e=>{
  if(act==='next')return enter(i,step+1)
  if(act==='resume')return closeRecap(true)
  if(act==='recap'){
-   if(mode==='learn')return b.ariaExpanded==='true'?closeRecap(true):showRecap(i,q)
-   location.hash='learn/'+i;return
+   if(solved||(mode!=='learn'&&!missed))return
+   return b.ariaExpanded==='true'?closeRecap(true):showRecap(i,q)
  }
  if(act==='advance'&&solved){
    if(mode!=='learn'){location.hash=current.extra===undefined?'review':'extra/'+i+'/'+current.extra;return}
