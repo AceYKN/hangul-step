@@ -637,6 +637,7 @@ for(const d of [7,10,17])recordReview(s,0,true,day(d))
 assert.equal(s.records[0].round,3)
 assert.ok(!due(s,day(30)).includes(0))
 `,env)
+await import('./spacing.mjs')
 // Exercise the full lesson sequence, a failed attempt, refresh and keyboard
 // input with a minimal document adapter. Layout is checked on the deployed page.
 const controls={},events={},store={}
@@ -1218,6 +1219,60 @@ for(const mode of ['learn','mistake']){
  click('resume');click('recap');starts(1)
  click('choose',{index:0})
  assert.ok(solved&&panel.hidden&&control.hidden)
+}
+// Isolated fixtures never enter the book. The same question must keep its
+// format after a wrong answer, a reload, a corrected review and an unseen task.
+{
+ const i=course.findIndex(l=>l.lessonId==='modern-spoken-vowels'),l=course[i],g=guides[i],id='test-format'
+ const task=answer=>['测试输入',answer,'只检查按键顺序。']
+ const press=s=>{for(const c of s)for(const k of parts(c))click('key',{key:k})}
+ const keyPresent=k=>main.innerHTML.includes('data-key="'+k+'"')
+ quiz(i,2,'learn')
+ assert.ok(!keyPresent(' ')&&!keyPresent('.')&&!keyPresent('1'))
+ press('아'.repeat(16));assert.equal(typed.length,24)
+ const stored=JSON.stringify(state)
+ course[i]={...l,lessonId:id,write:task('집이 커요.'),revisit:[task('네, 좋아요.'),task('김민수 씨'),task('2026년 봄')]}
+ guides[i]={...g,id,variants:[['测试日期','2024년 여름'],['测试词组','우리 집']]}
+ writingFormats[id]={write:'spacing',revisit:['punctuation','spacing','date'],variants:['date','spacing']}
+ assert.deepEqual([0,1,2,3,4,5,6,7].map(q=>question(i,q).format),
+  [undefined,undefined,'spacing','punctuation','spacing','date','date','spacing'])
+ quiz(i,2,'learn')
+ assert.ok(keyPresent(' ')&&!keyPresent('.')&&!keyPresent('1'))
+ assert.ok(!main.innerHTML.includes('只检查韩文字母'))
+ press('집이 커요');assert.ok($('#input').textContent.includes('␣'))
+ click('submit');assert.ok(solved)
+ assert.ok($('#feedback').innerHTML.includes('data-word="집이 커요."'))
+ const r=state.records[i]
+ r.round=0;schedule(r,new Date(2000,0,1).getTime())
+ go('due/'+i)
+ assert.ok(keyPresent(' ')&&keyPresent('.')&&keyPresent(',')&&keyPresent('?')&&!keyPresent('1'))
+ press('네,좋아요.');click('submit')
+ assert.ok(!solved&&missed&&$('#feedback').innerHTML.includes('漏了空格'))
+ assert.ok(!$('#feedback').innerHTML.includes('data-word='))
+ reviewRecovery()
+ click('undo');assert.ok(!$('#feedback').innerHTML.includes('漏了空格'))
+ go('mistake/'+i+'/3');reload()
+ assert.equal(current.format,'punctuation')
+ press('네, 좋아요.');click('submit')
+ assert.ok(solved&&state.records[i].repair===null&&state.records[i].due===0)
+ go('extra/'+i+'/6');reload()
+ assert.ok(keyPresent(' ')&&keyPresent('?')&&[...'0123456789'].every(keyPresent))
+ press('아'.repeat(18));assert.equal(typed.length,32)
+ for(let j=0;j<32;j++)click('undo')
+ press('2025년 여름');click('submit')
+ assert.ok(!solved&&$('#feedback').innerHTML.includes('数字'))
+ go('mistake/'+i+'/6');reload()
+ assert.equal(current.format,'date')
+ assert.equal(state.records[i].attempted.at(-1),spell('년 여름'))
+ press('2024 년 여름');click('submit')
+ assert.ok(solved&&$('#feedback').innerHTML.includes('允许紧贴'))
+ assert.ok(!$('#feedback').innerHTML.includes('2 → 2'))
+ assert.equal(nextExtra(state,i),7)
+ go('extra/'+i+'/7');reload()
+ assert.ok(keyPresent(' ')&&!keyPresent('?')&&!keyPresent('1'))
+ press('우리 집');click('submit')
+ assert.ok(solved&&state.records[i].dueDate===localDay(Date.now(),1))
+ assert.deepEqual(state.records.slice(0,i),JSON.parse(stored).records.slice(0,i))
 }
 `,test)
 console.log('OK · 102 lessons · 612 exercises · 11,172 Hangul syllables · progression, storage, review and audio fallback')

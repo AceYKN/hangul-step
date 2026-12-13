@@ -5,10 +5,44 @@ function parts(s) {
   const n=s.charCodeAt(0)-0xac00
   return n<0||n>=11172 ? s : (initials[Math.floor(n/588)]+vowels[Math.floor(n/28)%21]+finals[n%28]).trim()
 }
-// The screen keyboard checks letters, not spaces or punctuation. Keep the
-// complete written sentence for display and for speech.
+// Legacy spelling exercises check only letters; display and speech keep the full answer.
 const writingUnits=word=>[...word].filter(ch=>!/[.,? ]/.test(ch))
 const spell=word=>writingUnits(word).map(parts).join('')
+// New punctuation or calendar digits alone cannot make a familiar answer a new task.
+// Keep the v1 attempted field strictly in Hangul letters.
+const attemptKey=answer=>spell(answer).replace(/[0-9]/g,'')
+const layoutKeys={spacing:' ',punctuation:' ,.?',date:' ,.?0123456789'}
+const keyLimit=format=>format?32:24
+function writingForms({answer,format}){
+  if(format===undefined)return [spell(answer)]
+  const keys=text=>[...text].map(parts).join('')
+  if(format==='spacing')return [keys(answer.replace(/[.,?]/g,''))]
+  if(format==='punctuation')return [keys(answer)]
+  if(format!=='date')throw Error('未知的拼写格式')
+  // 한글 맞춤법 제43항: expand only the gap between an Arabic number and its date unit.
+  const [head,...rest]=answer.replace(/(\d+) ?(?=[년월일](?:[ .,?]|$))/g,'$1|').split('|')
+  if(!rest.length||rest.length>3)throw Error('日期题应提供一至三个年月日单位')
+  let forms=[keys(head)]
+  for(const part of rest)forms=forms.flatMap(s=>[s+keys(part),s+' '+keys(part)])
+  return forms
+}
+function writingError(item,typed){
+  let k=-1,goal
+  for(const candidate of writingForms(item)){
+    if(typed===candidate)return ''
+    let n=0
+    while(n<typed.length&&typed[n]===candidate[n])n++
+    if(n>k){k=n;goal=candidate}
+  }
+  if(!item.format)return typed.length===k?'还少了字母。':goal.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。'
+  const at='第 '+(k+1)+' 键：'
+  if(typed[k]===' ')return at+'这里多了空格。'
+  if(goal[k]===' ')return at+'检查这里是否漏了空格。'
+  const pair=typed.charAt(k)+goal.charAt(k)
+  if(/[.,?]/.test(pair))return at+'检查标点的种类或位置。'
+  if(/\d/.test(pair))return at+'检查数字及其顺序。'
+  return at+(typed.length===k?'还少了字母。':goal.length===k?'末尾多了字母。':'检查这一格的字母。')
+}
 const letters=i=>course.slice(0,i+1).map(l=>l.add).join('')
 function joinBlock(a,b,c=' '){
   const f=initials.indexOf(a),m=vowels.indexOf(b),e=finals.indexOf(c)
@@ -64,7 +98,7 @@ function restore(raw){
       if(typeof k!=='string'||!/^(0|[1-9]\d*):(0|[1-9]\d*)$/.test(k))return false
       const [i,q]=k.split(':').map(Number),l=course[i]
       if(!l||i>s.records.length||q>=firstExtra(i)+extras(i).length)return false
-      return q<firstExtra(i)||s.records[i]?.attempted?.includes(spell(question(i,q).answer))
+      return q<firstExtra(i)||s.records[i]?.attempted?.includes(attemptKey(question(i,q).answer))
     }))]
     s.records.forEach((r,i)=>{
       if(!Number.isInteger(r.repair))return
@@ -109,17 +143,17 @@ function correctReview(s,i,q){
 function nextExtra(s,i){
   const r=s.records[i]
   if(r?.repair!==null)return -1
-  // Deduplicate by what the learner must actually type, not punctuation or label.
+  // A different date, space, mark or label is not independent evidence.
   const l=course[i],seen=new Set(r.attempted||[])
-  for(const [,answer] of [l.write,...l.revisit])seen.add(spell(answer))
-  const n=extras(i).findIndex(([,answer])=>!seen.has(spell(answer)))
+  for(const [,answer] of [l.write,...l.revisit])seen.add(attemptKey(answer))
+  const n=extras(i).findIndex(([,answer])=>!seen.has(attemptKey(answer)))
   return n<0?-1:firstExtra(i)+n
 }
 function recordExtra(s,i,q,correct,now){
   if(q<0||q!==nextExtra(s,i))return
   const r=s.records[i]
   r.attempted??=[]
-  r.attempted.push(spell(question(i,q).answer))
+  r.attempted.push(attemptKey(question(i,q).answer))
   if(!correct)return beginRepair(r,q)
   delete r.repair
   schedule(r,now)
@@ -134,7 +168,10 @@ function question(i,q){
   const [prompt,answer,hint]=extra>=0
     ?[...extras(i)[extra],guides[i].hints[extra]]
     :q===2?l.write:l.revisit[q-3]
-  const units=writingUnits(answer)
+  const formats=writingFormats[l.lessonId]
+  const format=extra>=0?formats?.variants[extra]:q===2?formats?.write:formats?.revisit[q-3]
+  const units=writingUnits(answer).filter(ch=>!/\d/.test(ch))
   const sentence=units.length===answer.length?'':'完整写法：'+answer+'　'
-  return {prompt,answer,hint,why:sentence+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
+  const dateNote=format==='date'?'阿拉伯数字和年、月、日单位之间原则上空一格，也允许紧贴。　':''
+  return {prompt,answer,hint,format,why:sentence+dateNote+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
 }

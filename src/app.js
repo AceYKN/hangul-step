@@ -231,16 +231,29 @@ function renderLesson(i,step){
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
   ${button('next',(compare?'开始练习':step===n-1?(japanese?'看看日语对照':'回忆一下'):'下一步')+icon('arrow'),'primary')}</div>`))
 }
+function spellingPad(i,format){
+  const symbols={' ':'空格 ␣',',':'逗号 ,','.':'句号 .','?':'问号 ?'}
+  const formatHelp={
+    spacing:'这题检查字母和空格，不用输入标点。',
+    punctuation:'这题检查字母、空格和标点。',
+    date:'这题检查字母、空格、标点和数字。'
+  }
+  const help=format?formatHelp[format]+' 点一次「空格」会出现一个 ␣。退格一次撤回一个按键。'
+   :'字母可以重复选，只检查韩文字母，不用输入标点或空格。'
+  const pads=keys=>'<div class="keys">'+[...keys].map(k=>button('key',symbols[k]||ko(k),'','data-key="'+k+'"')).join('')+'</div>'
+  return `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。${help}</p>
+   <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
+   ${format?pads(layoutKeys[format]):''}${pads(letters(i))}${button('submit','检查拼写','primary')}`
+}
 function quiz(i,q,mode,step=0){
   current={i,q,mode,step}
   typed='';solved=false;missed=false
   const recapAttrs='aria-controls="lesson-recap" aria-expanded="false"'+(mode==='learn'?'':' hidden')
   const item=question(i,q),opts=item.choices?.slice()
+  current.format=item.format
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
-   `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。字母可以重复选，只检查韩文字母，不用输入标点或空格。</p>
-   <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
-   <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
+   spellingPad(i,item.format)
   const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':mode==='extra'?'独立练习 · 新题':'错题重练'}</p>
    <h2 id="quiz-prompt" tabindex="-1">${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
    <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
@@ -296,15 +309,12 @@ function grade(b){
   const {i,q,mode}=current,item=question(i,q),id=i+':'+q
   if(!item.choices&&!typed){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
   const choice=item.choices?.[+b.dataset.index]
-  const right=choice?choice[0]===item.answer:typed===spell(item.answer)
+  const note=choice?'':writingError(item,typed)
+  const right=choice?choice[0]===item.answer:!note
   let feedback=choice?.[1]||item.hint||'回想本课的字母位置和发音顺序，或点下方重看讲解。'
   let position=''
   if(!right){
     if(!choice){
-      const wanted=spell(item.answer)
-      let k=0
-      while(k<typed.length&&typed[k]===wanted[k])k++
-      const note=typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。'
       position='<span data-position>'+note+'</span>'
     }else{
       b.classList.add('wrong')
@@ -582,12 +592,12 @@ document.addEventListener('click',e=>{
  if(solved)return
  if(act==='choose'||act==='submit')return grade(b)
  if(act==='key'||act==='undo'){
-   const next=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,24)
+   const next=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,keyLimit(current.format))
    if(next===typed)return
    typed=next
    // Only the positional note belongs to the previous spelling, not the lesson hint.
    $('#feedback [data-position]')?.remove()
-   $('#input').textContent=typed.split('').join(' ')
+   $('#input').textContent=typed.replaceAll(' ','␣').split('').join(' ')
  }
 })
 document.addEventListener('keydown',e=>{

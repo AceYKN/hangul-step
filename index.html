@@ -1871,6 +1871,9 @@ const wrongStepByChoice={
  'double-coda-h':[[1,5]],
  'double-coda-summary':[[5,3]]
 }
+// 仅显式登记的整课改用分写键盘。按 lessonId：{write, revisit:[…], variants:[…]}。
+// 取值 spacing / punctuation / date。未登记的课继续只核对字母。
+const writingFormats={}
 const guides=[]
 function guide(id,word,requires,back,check,explain,listen,glossary,...tasks){
  const variants=tasks.map(([prompt,answer])=>[prompt,answer])
@@ -2871,10 +2874,44 @@ function parts(s) {
   const n=s.charCodeAt(0)-0xac00
   return n<0||n>=11172 ? s : (initials[Math.floor(n/588)]+vowels[Math.floor(n/28)%21]+finals[n%28]).trim()
 }
-// The screen keyboard checks letters, not spaces or punctuation. Keep the
-// complete written sentence for display and for speech.
+// Legacy spelling exercises check only letters; display and speech keep the full answer.
 const writingUnits=word=>[...word].filter(ch=>!/[.,? ]/.test(ch))
 const spell=word=>writingUnits(word).map(parts).join('')
+// New punctuation or calendar digits alone cannot make a familiar answer a new task.
+// Keep the v1 attempted field strictly in Hangul letters.
+const attemptKey=answer=>spell(answer).replace(/[0-9]/g,'')
+const layoutKeys={spacing:' ',punctuation:' ,.?',date:' ,.?0123456789'}
+const keyLimit=format=>format?32:24
+function writingForms({answer,format}){
+  if(format===undefined)return [spell(answer)]
+  const keys=text=>[...text].map(parts).join('')
+  if(format==='spacing')return [keys(answer.replace(/[.,?]/g,''))]
+  if(format==='punctuation')return [keys(answer)]
+  if(format!=='date')throw Error('未知的拼写格式')
+  // 한글 맞춤법 제43항: expand only the gap between an Arabic number and its date unit.
+  const [head,...rest]=answer.replace(/(\d+) ?(?=[년월일](?:[ .,?]|$))/g,'$1|').split('|')
+  if(!rest.length||rest.length>3)throw Error('日期题应提供一至三个年月日单位')
+  let forms=[keys(head)]
+  for(const part of rest)forms=forms.flatMap(s=>[s+keys(part),s+' '+keys(part)])
+  return forms
+}
+function writingError(item,typed){
+  let k=-1,goal
+  for(const candidate of writingForms(item)){
+    if(typed===candidate)return ''
+    let n=0
+    while(n<typed.length&&typed[n]===candidate[n])n++
+    if(n>k){k=n;goal=candidate}
+  }
+  if(!item.format)return typed.length===k?'还少了字母。':goal.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。'
+  const at='第 '+(k+1)+' 键：'
+  if(typed[k]===' ')return at+'这里多了空格。'
+  if(goal[k]===' ')return at+'检查这里是否漏了空格。'
+  const pair=typed.charAt(k)+goal.charAt(k)
+  if(/[.,?]/.test(pair))return at+'检查标点的种类或位置。'
+  if(/\d/.test(pair))return at+'检查数字及其顺序。'
+  return at+(typed.length===k?'还少了字母。':goal.length===k?'末尾多了字母。':'检查这一格的字母。')
+}
 const letters=i=>course.slice(0,i+1).map(l=>l.add).join('')
 function joinBlock(a,b,c=' '){
   const f=initials.indexOf(a),m=vowels.indexOf(b),e=finals.indexOf(c)
@@ -2930,7 +2967,7 @@ function restore(raw){
       if(typeof k!=='string'||!/^(0|[1-9]\d*):(0|[1-9]\d*)$/.test(k))return false
       const [i,q]=k.split(':').map(Number),l=course[i]
       if(!l||i>s.records.length||q>=firstExtra(i)+extras(i).length)return false
-      return q<firstExtra(i)||s.records[i]?.attempted?.includes(spell(question(i,q).answer))
+      return q<firstExtra(i)||s.records[i]?.attempted?.includes(attemptKey(question(i,q).answer))
     }))]
     s.records.forEach((r,i)=>{
       if(!Number.isInteger(r.repair))return
@@ -2975,17 +3012,17 @@ function correctReview(s,i,q){
 function nextExtra(s,i){
   const r=s.records[i]
   if(r?.repair!==null)return -1
-  // Deduplicate by what the learner must actually type, not punctuation or label.
+  // A different date, space, mark or label is not independent evidence.
   const l=course[i],seen=new Set(r.attempted||[])
-  for(const [,answer] of [l.write,...l.revisit])seen.add(spell(answer))
-  const n=extras(i).findIndex(([,answer])=>!seen.has(spell(answer)))
+  for(const [,answer] of [l.write,...l.revisit])seen.add(attemptKey(answer))
+  const n=extras(i).findIndex(([,answer])=>!seen.has(attemptKey(answer)))
   return n<0?-1:firstExtra(i)+n
 }
 function recordExtra(s,i,q,correct,now){
   if(q<0||q!==nextExtra(s,i))return
   const r=s.records[i]
   r.attempted??=[]
-  r.attempted.push(spell(question(i,q).answer))
+  r.attempted.push(attemptKey(question(i,q).answer))
   if(!correct)return beginRepair(r,q)
   delete r.repair
   schedule(r,now)
@@ -3000,9 +3037,12 @@ function question(i,q){
   const [prompt,answer,hint]=extra>=0
     ?[...extras(i)[extra],guides[i].hints[extra]]
     :q===2?l.write:l.revisit[q-3]
-  const units=writingUnits(answer)
+  const formats=writingFormats[l.lessonId]
+  const format=extra>=0?formats?.variants[extra]:q===2?formats?.write:formats?.revisit[q-3]
+  const units=writingUnits(answer).filter(ch=>!/\d/.test(ch))
   const sentence=units.length===answer.length?'':'完整写法：'+answer+'　'
-  return {prompt,answer,hint,why:sentence+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
+  const dateNote=format==='date'?'阿拉伯数字和年、月、日单位之间原则上空一格，也允许紧贴。　':''
+  return {prompt,answer,hint,format,why:sentence+dateNote+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')}
 }
 
 const $=s=>document.querySelector(s),main=$('main'),key='hangul-step.v1'
@@ -3238,16 +3278,29 @@ function renderLesson(i,step){
   </article><div class="line actions">${step?button('prev',icon('left')+' 上一步','back'):link('home','返回课表','text')}
   ${button('next',(compare?'开始练习':step===n-1?(japanese?'看看日语对照':'回忆一下'):'下一步')+icon('arrow'),'primary')}</div>`))
 }
+function spellingPad(i,format){
+  const symbols={' ':'空格 ␣',',':'逗号 ,','.':'句号 .','?':'问号 ?'}
+  const formatHelp={
+    spacing:'这题检查字母和空格，不用输入标点。',
+    punctuation:'这题检查字母、空格和标点。',
+    date:'这题检查字母、空格、标点和数字。'
+  }
+  const help=format?formatHelp[format]+' 点一次「空格」会出现一个 ␣。退格一次撤回一个按键。'
+   :'字母可以重复选，只检查韩文字母，不用输入标点或空格。'
+  const pads=keys=>'<div class="keys">'+[...keys].map(k=>button('key',symbols[k]||ko(k),'','data-key="'+k+'"')).join('')+'</div>'
+  return `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。${help}</p>
+   <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
+   ${format?pads(layoutKeys[format]):''}${pads(letters(i))}${button('submit','检查拼写','primary')}`
+}
 function quiz(i,q,mode,step=0){
   current={i,q,mode,step}
   typed='';solved=false;missed=false
   const recapAttrs='aria-controls="lesson-recap" aria-expanded="false"'+(mode==='learn'?'':' hidden')
   const item=question(i,q),opts=item.choices?.slice()
+  current.format=item.format
   if(opts)for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
   const choices=opts?opts.map(([a])=>button('choose',mark(a),'choice','data-index="'+item.choices.findIndex(x=>x[0]===a)+'"')).join(''):
-   `<p>按写法逐格选字母。先选开头和元音，${i>=8?'有收音再选收音。':'再拼下一格。'}开头无声也要写圆圈。字母可以重复选，只检查韩文字母，不用输入标点或空格。</p>
-   <div class="answer"><div id="input" lang="ko" aria-live="polite"></div>${button('undo','退格','back')}</div>
-   <div class="keys">${[...letters(i)].map(k=>button('key',ko(k),'','data-key="'+k+'"')).join('')}</div>${button('submit','检查拼写','primary')}`
+   spellingPad(i,item.format)
   const body=`<article class="card pad"><p class="eyebrow">${mode==='learn'?'随课练习 '+(q+1)+' / 3':mode==='due'?'间隔复习 · 第 '+(q-2)+' 轮':mode==='extra'?'独立练习 · 新题':'错题重练'}</p>
    <h2 id="quiz-prompt" tabindex="-1">${mark(item.prompt)}</h2><div class="choices">${choices}</div><div role="status" id="feedback"></div></article>
    <div class="line actions">${mode==='learn'?button('prev',icon('left')+' 上一步','back'):link('review','返回复习','text')}
@@ -3303,15 +3356,12 @@ function grade(b){
   const {i,q,mode}=current,item=question(i,q),id=i+':'+q
   if(!item.choices&&!typed){$('#feedback').className='bad';$('#feedback').textContent='先选字母，拼好后再检查。';return}
   const choice=item.choices?.[+b.dataset.index]
-  const right=choice?choice[0]===item.answer:typed===spell(item.answer)
+  const note=choice?'':writingError(item,typed)
+  const right=choice?choice[0]===item.answer:!note
   let feedback=choice?.[1]||item.hint||'回想本课的字母位置和发音顺序，或点下方重看讲解。'
   let position=''
   if(!right){
     if(!choice){
-      const wanted=spell(item.answer)
-      let k=0
-      while(k<typed.length&&typed[k]===wanted[k])k++
-      const note=typed.length===k?'还少了字母。':wanted.length===k?'末尾多了字母。':'从第 '+(k+1)+' 个字母开始再检查一次。'
       position='<span data-position>'+note+'</span>'
     }else{
       b.classList.add('wrong')
@@ -3589,12 +3639,12 @@ document.addEventListener('click',e=>{
  if(solved)return
  if(act==='choose'||act==='submit')return grade(b)
  if(act==='key'||act==='undo'){
-   const next=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,24)
+   const next=act==='undo'?typed.slice(0,-1):(typed+k).slice(0,keyLimit(current.format))
    if(next===typed)return
    typed=next
    // Only the positional note belongs to the previous spelling, not the lesson hint.
    $('#feedback [data-position]')?.remove()
-   $('#input').textContent=typed.split('').join(' ')
+   $('#input').textContent=typed.replaceAll(' ','␣').split('').join(' ')
  }
 })
 document.addEventListener('keydown',e=>{

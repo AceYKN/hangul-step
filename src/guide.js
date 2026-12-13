@@ -16,6 +16,9 @@ const wrongStepByChoice={
  'double-coda-h':[[1,5]],
  'double-coda-summary':[[5,3]]
 }
+// 仅显式登记的整课改用分写键盘。按 lessonId：{write, revisit:[…], variants:[…]}。
+// 取值 spacing / punctuation / date。未登记的课继续只核对字母。
+const writingFormats={}
 const guides=[]
 function guide(id,word,requires,back,check,explain,listen,glossary,...tasks){
  const variants=tasks.map(([prompt,answer])=>[prompt,answer])
