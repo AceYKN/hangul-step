@@ -4584,7 +4584,7 @@ function question(i,q){
  function dueLessons(store){
   const R=root.HangulRetrieval
   if(!R)return []
-  const today=R.localDay(Date.now())
+  const today=R.localDayFromNow(Date.now())
   const out=[]
   for(const [noStr,rec] of Object.entries(store.srs||{})){
    if(rec&&rec.dueDate&&rec.dueDate<=today){
@@ -4627,27 +4627,30 @@ function question(i,q){
  // ---------------------------------------------------------------------------
  async function curriculumHome(){
   const store=loadStore()
-  const dueList=dueLessons(store)
   display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,false)
   let manifest=null
   try{manifest=await fetchManifest()}catch{}
   const publishedSet=new Set((manifest&&manifest.stages||[]).map(s=>s.stage))
-  const totalDone=Object.keys(store.completed).length
+  const index=Array.isArray(manifest?.index)?manifest.index:[]
+  const openIndex=index.filter(item=>publishedSet.has(item.stage))
+  const openNos=new Set(openIndex.map(item=>item.no))
+  const totalDone=[...openNos].filter(no=>store.completed[String(no)]).length
+  const dueList=dueLessons(store).filter(d=>openNos.has(d.no))
 
   const cardsHtml=STAGE_META.map(m=>{
-   const avail=publishedSet.has(m.stage)
+   const avail=openIndex.some(item=>item.stage===m.stage)
    const count=m.last-m.first+1
-   let doneInStage=0
-   for(let no=m.first;no<=m.last;no++)if(store.completed[String(no)])doneInStage++
-   const pct=Math.round(doneInStage/count*100)
+   const open=openIndex.filter(item=>item.stage===m.stage)
+   const doneInStage=open.filter(item=>store.completed[String(item.no)]).length
+   const pct=open.length?Math.round(doneInStage/open.length*100):0
    return `<article class="card cur-stage-card">
-    <div class="line"><span class="chip">${esc(m.badge)}</span><small>第 ${m.first}–${m.last} 课 · 共 ${count} 课</small></div>
+    <div class="line"><span class="chip">${esc(m.badge)}</span><small>第 ${m.first}–${m.last} 课 · 计划 ${count} 课</small></div>
     <h3>${esc(m.title)}</h3>
     <p class="prose">${esc(m.desc)}</p>
     <div class="cur-bar"><i style="width:${pct}%"></i></div>
     <div class="line">
-     <small>${avail?('已完成 '+doneInStage+' / '+count+' 课'):'正在编写中'}</small>
-     ${avail?`<a class="primary" href="#stage/${m.stage}">进入阶段 ${m.stage} →</a>`:'<span class="chip">即将上线</span>'}
+     <small>${avail?('已完成 '+doneInStage+' / '+open.length+' 节已开放课'):'未开放'}</small>
+     ${avail?`<a class="primary" href="#stage/${m.stage}">进入阶段 ${m.stage} →</a>`:'<span class="chip">未开放</span>'}
     </div>
    </article>`
   }).join('')
@@ -4659,15 +4662,16 @@ function question(i,q){
 
   display(`<section class="narrow cur-hub">
    <div class="line"><a class="text" href="#home">← 返回首页</a><a class="text" href="#spiral">螺旋入门 S01–S48</a><a class="text" href="#clinics">专题库 R01–R18</a></div>
-   <p class="eyebrow">从 1 级到 TOPIK 6 级 · 全程 550 课系统精讲</p>
-   <h1>阶段 1–6 完整进阶课程</h1>
-   <p class="prose">全部 550 节正式进阶课（第 117–666 课）均按 v2.1 四层渐进讲解编写：先用自然流畅的中文讲透核心用法与真实韩国语境，再按需展开「为什么会这样」「中韩易错反例」「FAQ 与 TOPIK 考法」，并配互动练习与柔性间隔复习。已完成 <strong>${totalDone} / 550</strong> 课。</p>
+   <p class="eyebrow">从 1 级到 TOPIK 6 级 · 规划 550 节进阶课</p>
+   <h1>阶段 1–6 进阶课程路线</h1>
+   <p class="prose">第 117–666 课按阶段开放。当前开放 <strong>${openNos.size} / 550</strong> 课，你已完成其中 ${totalDone} 课。</p>
+   ${openNos.size?'':'<p class="tip">进阶课尚未开放试读。可以先学原版第 1–116 课。</p>'}
    ${dueHtml}
-   <div class="cur-search card pad">
-    <label for="cur-q"><strong>快速查找课程（输入课号 117–666 或语法/场景关键词）：</strong></label>
-    <input id="cur-q" type="search" placeholder="例如：117、敬语、不规则、间接引语、53 题、반말、에/에서…" autocomplete="off">
+   ${openNos.size?`<div class="cur-search card pad">
+    <label for="cur-q"><strong>查找已开放课程：</strong></label>
+    <input id="cur-q" type="search" placeholder="输入课号或语法、场景关键词" autocomplete="off">
     <div id="cur-results" class="cur-results"></div>
-   </div>
+   </div>`:''}
    <div class="cur-grid">${cardsHtml}</div>
   </section>`,false)
 
@@ -4677,7 +4681,7 @@ function question(i,q){
    input.oninput=()=>{
     const q=input.value.trim().toLowerCase()
     if(!q){resBox.innerHTML='';return}
-    const hits=manifest.index.filter(item=>
+    const hits=openIndex.filter(item=>
      String(item.no)===q||
      item.title.toLowerCase().includes(q)||
      (item.pattern&&item.pattern.toLowerCase().includes(q))||
@@ -6606,7 +6610,7 @@ function home(){
   ${lessonSlot(known(),'welcome')}
   ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
   ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门全主线（S01–S48）+ 18 节专题库</h3><p>第 3 单元开口说你好/谢谢，覆盖自我介绍、咖啡点单、两套数词询价、时间日程与韩语键盘；配四层抽屉、实时组格拼写与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','进入螺旋主线'+icon('arrow'),'primary')+'</article>':''}
-  ${typeof HangulCurriculumApp!=='undefined'?'<article class="spiral-callout cur-home-callout"><div><h3>📚 阶段 1–6 进阶全课程（第 117–666 课 · 直通 TOPIK 6 级）</h3><p>覆盖 1 级基础交际、2 级不规则与生活表达、3–4 级转述/辨析/图表写作，直到 5–6 级新闻社评、600–700 字大作文与学术表达。</p></div>'+link('curriculum','进入阶段 1–6'+icon('arrow'),'primary')+'</article>':''}
+  ${typeof HangulCurriculumApp!=='undefined'?'<article class="spiral-callout cur-home-callout"><div><h3>阶段 1–6 进阶路线（第 117–666 课）</h3><p>查看各阶段计划、已开放的进阶课程和学习进度。</p></div>'+link('curriculum','查看进阶路线'+icon('arrow'),'primary')+'</article>':''}
   <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
   <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
@@ -6624,8 +6628,8 @@ function home(){
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
- return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>原版前两段共 116 课试读；新版同步提供螺旋入门（S01–S48）、18 节按需专题库（R01–R18）及阶段 1–6 全程进阶课（第 117–666 课）。</p>
- <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('spiral','新版螺旋入门 →','text'):j===1?link('clinics','18 节专题库 →','text'):link('stage/'+(j-1),'进入阶段 '+(j-1)+' →','text')}</small></div>`).join('')}</div>
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>原版前两段共 116 课试读，另有螺旋入门和按需专题。第 117–666 课按阶段规划，实际开放的课程请看进阶路线。</p>
+ <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('spiral','新版螺旋入门 →','text'):j===1?link('clinics','18 节专题库 →','text'):link('curriculum','查看开放情况 →','text')}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>点喇叭听原速，点“慢速”听 0.8 倍速。真人录音和预制合成音都随教材提供，无需安装语音包。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
  ${link('backup','进度与备份 →','text')}　<a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`

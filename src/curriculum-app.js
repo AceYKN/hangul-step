@@ -106,7 +106,7 @@
  function dueLessons(store){
   const R=root.HangulRetrieval
   if(!R)return []
-  const today=R.localDay(Date.now())
+  const today=R.localDayFromNow(Date.now())
   const out=[]
   for(const [noStr,rec] of Object.entries(store.srs||{})){
    if(rec&&rec.dueDate&&rec.dueDate<=today){
@@ -149,27 +149,30 @@
  // ---------------------------------------------------------------------------
  async function curriculumHome(){
   const store=loadStore()
-  const dueList=dueLessons(store)
   display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,false)
   let manifest=null
   try{manifest=await fetchManifest()}catch{}
   const publishedSet=new Set((manifest&&manifest.stages||[]).map(s=>s.stage))
-  const totalDone=Object.keys(store.completed).length
+  const index=Array.isArray(manifest?.index)?manifest.index:[]
+  const openIndex=index.filter(item=>publishedSet.has(item.stage))
+  const openNos=new Set(openIndex.map(item=>item.no))
+  const totalDone=[...openNos].filter(no=>store.completed[String(no)]).length
+  const dueList=dueLessons(store).filter(d=>openNos.has(d.no))
 
   const cardsHtml=STAGE_META.map(m=>{
-   const avail=publishedSet.has(m.stage)
+   const avail=openIndex.some(item=>item.stage===m.stage)
    const count=m.last-m.first+1
-   let doneInStage=0
-   for(let no=m.first;no<=m.last;no++)if(store.completed[String(no)])doneInStage++
-   const pct=Math.round(doneInStage/count*100)
+   const open=openIndex.filter(item=>item.stage===m.stage)
+   const doneInStage=open.filter(item=>store.completed[String(item.no)]).length
+   const pct=open.length?Math.round(doneInStage/open.length*100):0
    return `<article class="card cur-stage-card">
-    <div class="line"><span class="chip">${esc(m.badge)}</span><small>第 ${m.first}–${m.last} 课 · 共 ${count} 课</small></div>
+    <div class="line"><span class="chip">${esc(m.badge)}</span><small>第 ${m.first}–${m.last} 课 · 计划 ${count} 课</small></div>
     <h3>${esc(m.title)}</h3>
     <p class="prose">${esc(m.desc)}</p>
     <div class="cur-bar"><i style="width:${pct}%"></i></div>
     <div class="line">
-     <small>${avail?('已完成 '+doneInStage+' / '+count+' 课'):'正在编写中'}</small>
-     ${avail?`<a class="primary" href="#stage/${m.stage}">进入阶段 ${m.stage} →</a>`:'<span class="chip">即将上线</span>'}
+     <small>${avail?('已完成 '+doneInStage+' / '+open.length+' 节已开放课'):'未开放'}</small>
+     ${avail?`<a class="primary" href="#stage/${m.stage}">进入阶段 ${m.stage} →</a>`:'<span class="chip">未开放</span>'}
     </div>
    </article>`
   }).join('')
@@ -181,15 +184,16 @@
 
   display(`<section class="narrow cur-hub">
    <div class="line"><a class="text" href="#home">← 返回首页</a><a class="text" href="#spiral">螺旋入门 S01–S48</a><a class="text" href="#clinics">专题库 R01–R18</a></div>
-   <p class="eyebrow">从 1 级到 TOPIK 6 级 · 全程 550 课系统精讲</p>
-   <h1>阶段 1–6 完整进阶课程</h1>
-   <p class="prose">全部 550 节正式进阶课（第 117–666 课）均按 v2.1 四层渐进讲解编写：先用自然流畅的中文讲透核心用法与真实韩国语境，再按需展开「为什么会这样」「中韩易错反例」「FAQ 与 TOPIK 考法」，并配互动练习与柔性间隔复习。已完成 <strong>${totalDone} / 550</strong> 课。</p>
+   <p class="eyebrow">从 1 级到 TOPIK 6 级 · 规划 550 节进阶课</p>
+   <h1>阶段 1–6 进阶课程路线</h1>
+   <p class="prose">第 117–666 课按阶段开放。当前开放 <strong>${openNos.size} / 550</strong> 课，你已完成其中 ${totalDone} 课。</p>
+   ${openNos.size?'':'<p class="tip">进阶课尚未开放试读。可以先学原版第 1–116 课。</p>'}
    ${dueHtml}
-   <div class="cur-search card pad">
-    <label for="cur-q"><strong>快速查找课程（输入课号 117–666 或语法/场景关键词）：</strong></label>
-    <input id="cur-q" type="search" placeholder="例如：117、敬语、不规则、间接引语、53 题、반말、에/에서…" autocomplete="off">
+   ${openNos.size?`<div class="cur-search card pad">
+    <label for="cur-q"><strong>查找已开放课程：</strong></label>
+    <input id="cur-q" type="search" placeholder="输入课号或语法、场景关键词" autocomplete="off">
     <div id="cur-results" class="cur-results"></div>
-   </div>
+   </div>`:''}
    <div class="cur-grid">${cardsHtml}</div>
   </section>`,false)
 
@@ -199,7 +203,7 @@
    input.oninput=()=>{
     const q=input.value.trim().toLowerCase()
     if(!q){resBox.innerHTML='';return}
-    const hits=manifest.index.filter(item=>
+    const hits=openIndex.filter(item=>
      String(item.no)===q||
      item.title.toLowerCase().includes(q)||
      (item.pattern&&item.pattern.toLowerCase().includes(q))||
