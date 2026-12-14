@@ -41,6 +41,18 @@
 | [0302 Fire](https://global-asp.github.io/storybooks-korea/stories/ko/0302/) | Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano | Rob Owen | Michelle Kim |
 | [0327 Counting animals](https://global-asp.github.io/storybooks-korea/stories/ko/0327/) | Zanele Buthelezi, Thembani Dladla, Clare Verbeek | Rob Owen | Scarlet Kim (김새봄) |
 | [0342 Punishment](https://global-asp.github.io/storybooks-korea/stories/ko/0342/) | Adelheid Marie Bwire | Melany Pietersen | Jong Yong Park |
+| [0004 Goat, Dog and Cow](https://global-asp.github.io/storybooks-korea/stories/ko/0004/) | Fabian Wakholi | Marleen Visser, Ingrid Schechter | Michelle Kim |
+| [0027 Decisions](https://global-asp.github.io/storybooks-korea/stories/ko/0027/) | Ursula Nafula | Vusi Malindi | Jong Yong Park |
+| [0066 Nozibele and the three hairs](https://global-asp.github.io/storybooks-korea/stories/ko/0066/) | Tessa Welch | Wiehan de Jager | Jong Yong Park |
+| [0089 Khalai talks to plants](https://global-asp.github.io/storybooks-korea/stories/ko/0089/) | Ursula Nafula | Jesse Pietersen | Jong Yong Park |
+| [0110 Little seed: Wangari Maathai](https://global-asp.github.io/storybooks-korea/stories/ko/0110/) | Nicola Rijsdijk | Maya Marshak | Michelle Kim |
+| [0111 Why Hippo has no hair](https://global-asp.github.io/storybooks-korea/stories/ko/0111/) | Basilio Gimo, David Ker | Carol Liddiment | Michelle Kim |
+| [0141 Chicken and Millipede](https://global-asp.github.io/storybooks-korea/stories/ko/0141/) | Winny Asara | Magriet Brink | Michelle Kim |
+| [0158 Hen and Eagle](https://global-asp.github.io/storybooks-korea/stories/ko/0158/) | Ann Nduku | Wiehan de Jager | Michelle Kim |
+| [0243 Holiday with Grandmother](https://global-asp.github.io/storybooks-korea/stories/ko/0243/) | Violet Otieno | Catherine Groenewald | Scarlet Kim (김새봄) |
+| [0315 Sakima's song](https://global-asp.github.io/storybooks-korea/stories/ko/0315/) | Ursula Nafula | Peris Wachuka | Jong Yong Park |
+| [0324 The day I left home for the city](https://global-asp.github.io/storybooks-korea/stories/ko/0324/) | Lesley Koyi, Ursula Nafula | Brian Wambi | Jong Yong Park |
+| [0337 Wax children](https://global-asp.github.io/storybooks-korea/stories/ko/0337/) | Southern African Folktale | Wiehan de Jager | Jong Yong Park |
 
 [韩语录音包](https://github.com/global-asp/gsn-audio/releases/download/1.0/ko-audio-gsn.zip)的 SHA-256 为 `fd438af06ed51af213cc2ed473d71b9fdd0a353a2260dd0e07a2ac5bf6a49ec1`。例如 `0087-02` 对应 `ko/0087/mp3/02.mp3`。原图来自 [GSN Image Bank](https://github.com/global-asp/gsn-imagebank)。[素材记录](sources.tsv)列出每页插图地址、原音频哈希、处理前后响度、成品采样峰值和秒数。
 

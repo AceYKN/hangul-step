@@ -5,7 +5,7 @@ const read=file=>readFileSync('library/'+file,'utf8')
 const js=read('shelf.js')
 assert.doesNotMatch(js,/speechSynthesis|SpeechSynthesisUtterance/)
 const entries=runInNewContext(read('stories.js')+'\n'+js+'\nentries')
-assert.equal(entries.length,19)
+assert.equal(entries.length,31)
 assert.equal(new Set(entries.map(b=>b.id)).size,entries.length)
 const lessonSource=readFileSync('src/lesson-reading.js','utf8')
 const reader=runInNewContext([read('stories.js'),js,lessonSource,'makeLessonReading("")'].join('\n'))
@@ -15,8 +15,8 @@ for(const item of entries){
  assert.ok(reader.slot(item.after,phase).includes('data-reading="'+item.id+'"'),item.id)
  assert.equal(reader.slot(item.after,item.pool?'complete':'review'),'')
 }
-for(const [code,id] of Object.entries({S01:'first',S03:'people',S04:'listen-na',S14:'family',S19:'where'}))
- assert.ok(reader.slot(code,code==='S04'?'complete':'review').includes('data-reading="'+id+'"'))
+for(const [code,id] of Object.entries({S01:'first',S03:'people',S04:'listen-na',S14:'family',S19:'where',S26:'0111',S29:'0337',S31:'0089',S35:'0027',S39:'0004',S41:'0141',S43:'0066',S47:'0110',S48:'0315'}))
+ assert.ok(reader.slot(code,['S01','S03','S14','S19'].includes(code)?'review':'complete').includes('data-reading="'+id+'"'))
 assert.equal(reader.slot(3,'welcome'),'')
 assert.equal(reader.slot(9,'welcome'),'')
 const clips=new Set()
@@ -50,7 +50,7 @@ for(const item of entries){
   clips.add(line.clip)
  }
 }
-assert.equal(clips.size,30)
+assert.equal(clips.size,59)
 const rows=read('sources.tsv').trim().split(/\r?\n/).slice(1)
 assert.equal(rows.length,clips.size)
 for(const row of rows){
@@ -61,4 +61,4 @@ for(const row of rows){
  assert.ok(Number.isFinite(+source)&&Math.abs(+lufs+19)<0.25&&+peak>0&&+peak<1&&+seconds>0.5,clip)
  for(const ext of ['mp3','jpg'])assert.ok(statSync('library/media/'+clip+'.'+ext).size>1000)
 }
-console.log('OK · library: 19 activities, licensed sources, 30 local recording and illustration pairs')
+console.log('OK · library: 31 activities, licensed sources, 59 local recording and illustration pairs')
