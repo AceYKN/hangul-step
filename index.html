@@ -255,6 +255,11 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .spiral-callout h3{margin:0 0 4px;font-size:17px;color:var(--green)}
 .spiral-callout p{margin:0;font-size:14px;color:#435f59}
 @media(max-width:760px){.spiral-callout{flex-direction:column;align-items:flex-start}}
+.sp-picture,.sp-pictures{display:grid;place-items:center;margin:12px auto}
+.sp-pictures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:320px;padding:0;list-style:none}
+.sp-pictures li{display:flex;align-items:center;width:100%;min-width:0;background:#f8f7ef;border-radius:12px}
+.sp-pictures b{color:var(--sub);margin-left:6px;font-size:14px}
+.sp-pictures svg{display:block;width:min(112px,calc(100% - 20px));height:auto;margin:6px auto}
 .spiral-builder{max-width:560px}
 .spiral-builder #blocks{flex-wrap:wrap}
 .spiral-builder .keys{flex-wrap:wrap}
@@ -3064,22 +3069,22 @@ function question(i,q){
    title:'第一格韩文：孩子',word:'아이',meaning:'孩子',add:'ㅇㅏㅣ',
    goal:'认出韩文方块结构，听懂、说出并拼出「아이」（孩子）。',
    coreSteps:[
-    {word:'아이',title:'先听第一个韩语词',body:'韩文把声音装进小方块里，一格就是一拍。先听一遍「아이」，它有两拍，意思是“孩子”。',gloss:'孩子'},
-    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'左边的 ㅇ 在开头不发音，只占位置；右边的 ㅏ 张嘴读 a。两笔合在一起，就是第一格。',gloss:'音节 a'},
-    {word:'이',title:'第二格：占位圆圈 + ㅣ',body:'同样用 ㅇ 占开头，右边一条竖线 ㅣ 嘴角展开读 i。把两格连起来，就是“孩子”。',gloss:'音节 i'}
+    {word:'아이',title:'先听第一个韩语词',body:'先听「아이」，意思是“孩子”。这是一个词。你听到两拍，看到两个方块。每一拍叫一个音节，写成一格。拼出一格的小零件叫字母。',gloss:'孩子'},
+    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'张嘴发 a，能这样直接发出来的音叫元音。ㅏ 是写这个元音的字母。开头空着怎么办？先点圆圈 ㅇ 占位，它在开头不发音。再点 ㅏ，两个字母就拼成 아。',gloss:'音节 a'},
+    {word:'이',title:'第二格：占位圆圈 + ㅣ',body:'嘴角展开读 i，这个元音写作一条竖线 ㅣ。第二格也先点 ㅇ，再点 ㅣ，拼成 이。下一页用屏幕上的字母键试试：每填完一格，光标会自动移到下一格。',gloss:'音节 i'}
    ],
    layers:{
-    deepDive:[{title:'为什么元音不能单独写？',body:'韩文字块要求“先有开头位置，再放元音”。没有辅音开头时，必须补一个不发音的 ㅇ 让方块工整。'}],
+    deepDive:[{title:'为什么元音不能单独写？',body:'要写完整的一格，开头和元音两个位置都得填。韩语里，能放在开头位置的字母叫辅音字母。直接从元音读起时，也要用辅音字母 ㅇ 把开头补上。'}],
     traps:[{id:'s01-zero',title:'千万别漏掉开头的 ㅇ',body:'手写或按键拼元音音节时，必须先点 ㅇ 再点元音。',counterExample:'只写 ㅏ（错）→ 아（对）'}],
-    reference:[{kind:'faq',title:'ㅇ 永远都不发音吗？',body:'只在音节开头静音；放到格底作收音时，它会发鼻音 ng（单元 S04 会专门学）。'}],
+    reference:[{kind:'faq',title:'ㅇ 永远都不发音吗？',body:'在这一格的开头，它不发音。放在格子最下方表示结尾的音时，它会发出鼻音。这个结尾叫收音，第 4 单元再练。'}],
     jaNote:'ㅏ、ㅣ 的口型与日语「あ」「い」接近，先听示范模仿即可。'
    },
    vocabNew:[{word:'아이',meaning:'孩子',role:'productive'}],
    exercises:[
-    {id:'s01-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「아이」，听音跟着拼一遍“孩子”。',answer:'아이',modelWord:'아이',padLetters:'ㅇㅏㅣ'},
-    {id:'s01-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，给“孩子”图写上韩文。',answer:'아이',hints:['共两格，每格都以 ㅇ 开头','第一格元音是 ㅏ，第二格是 ㅣ'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
+    {id:'s01-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟着拼“孩子”：先点 ㅇ、ㅏ，再点 ㅇ、ㅣ。两格填好，点“检查拼写”。',answer:'아이',modelWord:'아이',padLetters:'ㅇㅏㅣ'},
+    {id:'s01-r1',scenes:['child'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'这次没有示范。看图，用韩文拼出“孩子”。',answer:'아이',hints:['两格都从元音直接读起，想想开头要用什么占位。','第一格张嘴，第二格嘴角向两边展开。两格的元音都放在右边。'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
     {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-demo',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'嘴角展开的 i 写作 이。'}],correctIndex:0},
-    {id:'s01-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'想象有人指着一个小朋友，问你这是谁。只说“孩子”这个词。',cue:'分两拍说，别把两格挤成一拍。',modelText:'아이',meaning:'孩子'}
+    {id:'s01-sp1',scenes:['child'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'想象有人指着一个小朋友，问你这是谁。只说“孩子”这个词。',cue:'分两拍说，别把两格挤成一拍。',modelText:'아이',meaning:'孩子'}
    ]
   },
   {
@@ -3101,8 +3106,8 @@ function question(i,q){
    exercises:[
     {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先听音频（遮住文字），选出你听到的圆唇音节。',options:[{label:'오',why:'ㅗ 短竖朝上，开口略大读 o。'},{label:'우',why:'ㅜ 短竖朝下，双唇拢得更小读 u。'}],correctIndex:1,trapId:'s02-dir'},
     {id:'s02-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「오이」，跟着拼出“黄瓜”。',answer:'오이',modelWord:'오이',padLetters:'ㅇㅏㅣㅗㅜ'},
-    {id:'s02-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'隐去示范，看“黄瓜”词义独立拼写。',answer:'오이',hints:['第一格圆唇音短竖朝上：ㅇ + ㅗ','第二格是熟格：ㅇ + ㅣ'],padLetters:'ㅇㅏㅣㅗㅜ',trapId:'s02-dir'},
-    {id:'s02-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面前放着一根黄瓜。用韩语说出它的名字。',cue:'听示范时留意第一拍嘴唇的形状。',modelText:'오이',meaning:'黄瓜'}
+    {id:'s02-r1',scenes:['cucumber'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'看图，自己给“黄瓜”写个韩文标签。',answer:'오이',hints:['第一格先拢圆嘴唇，元音放在开头下面。','第一格的短竖朝上。第二格和“孩子”的第二格相同。'],padLetters:'ㅇㅏㅣㅗㅜ',trapId:'s02-dir'},
+    {id:'s02-sp1',scenes:['cucumber'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面前放着一根黄瓜。用韩语说出它的名字。',cue:'听示范时留意第一拍嘴唇的形状。',modelText:'오이',meaning:'黄瓜'}
    ]
   },
   {
@@ -3137,15 +3142,15 @@ function question(i,q){
    layers:{
     deepDive:[{title:'对比 누 与 무',body:'两格元音都是 ㅜ：舌尖轻碰发 누，双唇合拢发 무。'}],
     traps:[{id:'s04-m',title:'别把 ㅁ 和 ㅇ 混成同一种圆',body:'ㅇ 是无声占位圆圈，ㅁ 是有四条直边的方框，发闭唇鼻音 m。',counterExample:'把树写成 나우（错）→ 나무（对）'}],
-    reference:[{kind:'faq',title:'本课为什么不加新字母就练 4 个词？',body:'这是第一单元的流利度巩固：用刚学过的 4 个熟词提速，让耳朵和嘴巴形成直觉。'}],
+    reference:[{kind:'faq',title:'刚学了 ㅁ，为什么还要把四个词连着说？',body:'单看“树”时，你知道要用 ㅁ。换着看四幅图，还能顺利想起每个词吗？先慢慢说准，再试着缩短看图和开口之间的停顿。'}],
     jaNote:'ㅁ 对应日语「ま行」的闭唇辅音。'
    },
    vocabNew:[{word:'나무',meaning:'树',role:'productive'}],
    exercises:[
     {id:'s04-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'무',meaning:'音节 mu',audioSource:'tts',prompt:'听音频，找出“树”的第二格。',options:[{label:'누',why:'누 是舌尖起音 ㄴ。'},{label:'무',why:'무 是双唇合拢的 ㅁ。'}],correctIndex:1,trapId:'s04-m'},
-    {id:'s04-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“树”图写上韩文标签。',answer:'나무',hints:['第一格是熟词 나','第二格是双唇方框 ㅁ + 短竖朝下的 ㅜ'],padLetters:'ㅇㄴㅁㅏㅣㅗㅜ',trapId:'s04-m'},
+    {id:'s04-r1',scenes:['tree'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“树”图写上韩文标签。',answer:'나무',hints:['第一格就是和朋友聊天时说的“我”。','第二格先闭拢双唇。用小方框开头，下面的元音有一根朝下的短竖。'],padLetters:'ㅇㄴㅁㅏㅣㅗㅜ',trapId:'s04-m'},
     {id:'s04-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오이',meaning:'黄瓜',audioSource:'tts',prompt:'第一单元熟词快听：听完立刻选出对应中文。',options:[{label:'孩子',why:'아이 才是孩子。'},{label:'黄瓜',why:'正确！오이 是黄瓜。'},{label:'树',why:'나무 才是树。'}],correctIndex:1},
-    {id:'s04-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'依次说出“孩子、黄瓜、我、树”四个熟词。',cue:'示范只读最后一个词“树”，对照第二拍的双唇动作。',modelText:'나무',meaning:'树'}
+    {id:'s04-sp1',scenes:['child','cucumber','self','tree'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'按图上的序号说出四个词：孩子、黄瓜、我、树。第 3 幅图指的是和朋友聊天时说的“我”。',cue:'示范只读最后一个词“树”，对照第二拍的双唇动作。',modelText:'나무',meaning:'树'}
    ]
   },
 
@@ -3202,25 +3207,25 @@ function question(i,q){
   {
    code:'S07',unit:1,stage:0,lessonId:'s07-glide-yu',edition:1,
    title:'滑音起步：牛奶',word:'우유',meaning:'牛奶',add:'ㅠ',
-   goal:'对比 1 笔 ㅜ 与 2 笔 ㅠ，听辨 우 / 유，看图并独立拼出「우유」（牛奶）。',
+   goal:'数一数 ㅜ 和 ㅠ 横线下的短竖，听出 우 和 유 的不同，再看图拼出「우유」（牛奶）。',
    coreSteps:[
     {word:'우유',title:'先听“牛奶”',body:'「우유」意思是“牛奶”，两格都很轻快。第一格是熟格 우，第二格在 ㅜ 上多添了一根短竖。',gloss:'牛奶'},
-    {word:'유',title:'多加一笔就是 y 滑音',body:'点下方对比听：ㅜ 有 1 根朝下短竖（우），ㅠ 有 2 根朝下短竖（유），轻轻带出 y 滑音连成一拍。',gloss:'音节 yu',contrastPairs:[['우','1 根朝下 · u'],['유','2 根朝下 · yu']]},
-    {word:'우유',title:'两格节奏一起听',body:'第一格 1 笔，第二格 2 笔：우 · 유。看清两格短竖数量不同，拼写就不容易漏笔。',gloss:'우 + 유',contrastPairs:[['우','第 1 格（1 笔）'],['유','第 2 格（2 笔）']]}
+    {word:'유',title:'多一根短竖，声音怎么变？',body:'对比听：우 直接读 u。读 유 时，嘴角先像读 i 那样展开，再迅速拢圆滑到 u。这一下很快的过渡叫 y 滑音。两者都只读一拍。',gloss:'音节 yu',contrastPairs:[['우','1 根朝下 · u'],['유','2 根朝下 · yu']]},
+    {word:'우유',title:'两格节奏一起听',body:'只数横线下的短竖，不数整个字的笔画。第一格 우 的 ㅜ 有一根短竖，第二格 유 的 ㅠ 有两根。把两格连起来读。',gloss:'우 + 유',contrastPairs:[['우','第 1 格 · 一根短竖'],['유','第 2 格 · 两根短竖']]}
    ],
    layers:{
     deepDive:[{title:'滑音是怎么连起来的？',body:'嘴型先轻轻经过 i，再迅速滑向 u，连成完整的一拍 유，不要拆成两拍念。'}],
     traps:[{id:'s07-yu',title:'数清第二格有两根短竖',body:'牛奶第一格 1 根短竖（우），第二格 2 根短竖（유）。',counterExample:'우우（错）→ 우유（对）'}],
-    reference:[{kind:'faq',title:'所有元音都能加一笔吗？',body:'ㅏ→ㅑ、ㅓ→ㅕ、ㅗ→ㅛ、ㅜ→ㅠ 这四组都遵循“加一短笔添 y 滑音”规律。'}],
+    reference:[{kind:'faq',title:'多一根短竖，为什么不多读一拍？',body:'多出来的短竖改变了嘴形的起点，不是另写一格。试着拍两下手：第一下说 우，第二下说 유。'}],
     jaNote:'近似日语「ゆ」，但收尾双唇更圆。'
    },
    vocabNew:[{word:'우유',meaning:'牛奶',role:'productive'}],
    exercises:[
-    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'유',meaning:'音节 yu',audioSource:'tts',prompt:'盲听辨音：刚才听到的是带 y 滑音的两笔 ㅠ 还是单笔 ㅜ？',options:[{label:'우',why:'우 是单笔 ㅜ，没有 y 滑音。'},{label:'유',why:'正确！유 是两根短竖朝下的 ㅠ，带 y 滑音。'}],correctIndex:1,trapId:'s07-yu'},
+    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'유',meaning:'音节 yu',audioSource:'tts',prompt:'听这一拍：是直接读 u，还是很快地从 i 滑到 u？选出对应的一格。',options:[{label:'우',why:'우 里的 ㅜ 只有一根朝下的短竖，没有 y 滑音。'},{label:'유',why:'正确！유 是两根短竖朝下的 ㅠ，带 y 滑音。'}],correctIndex:1,trapId:'s07-yu'},
     {id:'s07-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「우유」，按两格跟拼一遍“牛奶”。',answer:'우유',modelWord:'우유',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ'},
-    {id:'s07-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“牛奶”，给牛奶盒贴上标签。',answer:'우유',hints:['两格都以 ㅇ 开头','第 1 格 1 笔 ㅜ，第 2 格 2 笔 ㅠ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'},
+    {id:'s07-r1',scenes:['milk'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“牛奶”，给牛奶盒贴上标签。',answer:'우유',hints:['两格开头都用圆圈占位，元音放在下面。','只数横线下的短竖：第一格一根，第二格两根。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'},
     {id:'s07-l2',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'听词选义：刚才听到的词对应哪一项？',options:[{label:'牛奶',why:'正确！우유 就是牛奶。'},{label:'黄瓜',why:'오이 才是黄瓜。'},{label:'母亲',why:'어머니 才是母亲。'}],correctIndex:0},
-    {id:'s07-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'早餐桌上有一杯牛奶。只说杯子里这种饮品的名字。',cue:'听示范，比较第一拍和第二拍的起头。',modelText:'우유',meaning:'牛奶'}
+    {id:'s07-sp1',scenes:['milk'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'早餐桌上有一杯牛奶。只说杯子里这种饮品的名字。',cue:'听示范，比较第一拍和第二拍的起头。',modelText:'우유',meaning:'牛奶'}
    ]
   },
   {
@@ -4571,6 +4576,31 @@ function question(i,q){
 ;(function(root){
  const SPIRAL_KEY='hangul-step.spiral.v1'
 
+ // Only authored visual cues. Never derive a picture from a correct answer
+ // or expose the lookup key in the learner's markup or accessible name.
+ const scenes={
+  child:'아이',cucumber:'오이',tree:'나무',
+  self:['说话的人用手指着自己，表示“我”',
+   '<path fill="#8bc5e0" d="M21 69q3-23 33-23t33 23Z"/><path fill="#f9c796" d="M48 38v10q7 10 14 0V38"/>'+
+   '<path fill="#ffd3a6" d="M39 19Q38 3 55 3t16 16q10-1 4 10l-4 1q-2 13-16 13T39 30l-4-1q-6-11 4-10Z"/>'+
+   '<path fill="#65493e" d="M38 20C33 6 44 2 55 2s21 4 17 19l-9-9q-6 8-25 8Z"/><path d="M48 24v2m14-2v2m-13 5q6 6 12 0"/>'+
+   '<path fill="#ffd3a6" d="M93 64l-19-9-13 2q-4 3 0 5l7 1 6 5h17Z"/><path stroke="#b77028" d="M52 56l-4-3m4 11-5 1"/>'],
+  milk:['一盒牛奶和一杯倒好的牛奶',
+   '<path fill="#fbfdfc" d="M18 21 28 9h29l11 12v44H18Z"/><path fill="#8fcde8" d="M18 21h36l7-12H28Zm10-12V4h33v5ZM18 54q9-8 18 0t18 0v11H18Z"/>'+
+   '<path fill="#d9e9ee" d="M54 21l7-12 7 12v44H54Z"/><path fill="#8fcde8" d="M36 27q-14 17 0 18 14-1 0-18Z"/>'+
+   '<path fill="#f2faff" d="M69 32h32l-4 33H73Z"/><path fill="#fffcef" d="M70 41q5-4 15 0t15 0l-3 24H73Z"/><path stroke="#91c5d0" d="m78 47 1 12"/>']
+ }
+ function sceneCards(ex){
+  if(!ex.scenes||!(ex.kind==='speak_selfcheck'||(ex.kind==='spell'&&ex.tier==='recall')))return ''
+  const images=ex.scenes.map(key=>{
+   const scene=scenes[key]
+   return typeof scene==='string'?picture(scene):pictureCard(scene)
+  })
+  if(images.length===1)return '<div class="sp-picture">'+images[0]+'</div>'
+  return '<ol class="sp-pictures" aria-label="按序号说出图中的词">'+images.map((img,i)=>
+   '<li><b aria-hidden="true">'+(i+1)+'</b>'+img+'</li>').join('')+'</ol>'
+ }
+
  // Draw once per question visit, outside the feedback/replay render loops.
  // Keep each diagnosis attached to its option and leave authored data untouched.
  function presentChoices(task){
@@ -4892,6 +4922,8 @@ function question(i,q){
    const ex=presentChoices(lesson.exercises[exIdx])
    const badge=review&&review.skill!=='write'
     ?'<div class="scaffold-head" data-tier="spaced"><span class="chip tier-spaced">延时辨认</span><small>选对表示能认出来，不代表已经能独立说写。</small></div>'
+    :ex.scenes&&ex.kind==='speak_selfcheck'&&ex.tier==='guided'
+    ?'<div class="scaffold-head" data-tier="guided"><span class="chip tier-guided">看图开口</span><small>先自己说，再听示范。这里只做自查，不计独立成绩。</small></div>'
     :HangulV2UI.renderScaffoldBadge(ex.tier)
    function showExercise(html,move=false){
     if(review&&!review.active())return
@@ -5013,7 +5045,7 @@ function question(i,q){
     const ctrl=HangulV2UI.createSpeakSelfCheck(ex)
     function drawSpeak(statusHtml=''){
      display(`<section class="narrow">${topBar}
-      <article class="card pad">${badge}${ctrl.renderHtml()}${statusHtml}
+      <article class="card pad">${badge}${sceneCards(ex)}${ctrl.renderHtml()}${statusHtml}
       ${!statusHtml?'<button type="button" class="text" id="sp-skip-model">暂时不方便听说，跳过这题</button>':''}</article>
       <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
       <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
@@ -5262,7 +5294,7 @@ function question(i,q){
     // and a contrast only. A second miss at that position earns a clue.
     const drawers=solvedEx?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese}):''
     showExercise(`<section class="narrow">${topBar}
-     <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}
+     <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}${sceneCards(ex)}
      <div class="builder spiral-builder${solvedEx?' complete':''}">
       ${recallAudio}${switchBtn}
       ${usingIme?imeBox:spellPad(activeSlot)}
@@ -7854,8 +7886,8 @@ function studyMap(l,n){
    '<div class="map-tag"><b>'+mark(a)+'</b><span>'+mark(b)+'</span><em>'+mark(c)+'</em></div>').join('')
  return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div'+chain+'>'+body+'</div></figure>'
 }
-function picture(word){
- const card=cards[word]
+function picture(word){return pictureCard(cards[word])}
+function pictureCard(card){
  if(!card)return ''
  const [alt,art]=card
  return '<svg role="img" aria-label="'+alt+'" viewBox="0 0 112 72" width="112" height="72" fill="none" stroke="#244d44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>'+alt+'</title>'+art+'</svg>'

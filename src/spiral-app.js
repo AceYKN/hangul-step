@@ -4,6 +4,31 @@
 ;(function(root){
  const SPIRAL_KEY='hangul-step.spiral.v1'
 
+ // Only authored visual cues. Never derive a picture from a correct answer
+ // or expose the lookup key in the learner's markup or accessible name.
+ const scenes={
+  child:'아이',cucumber:'오이',tree:'나무',
+  self:['说话的人用手指着自己，表示“我”',
+   '<path fill="#8bc5e0" d="M21 69q3-23 33-23t33 23Z"/><path fill="#f9c796" d="M48 38v10q7 10 14 0V38"/>'+
+   '<path fill="#ffd3a6" d="M39 19Q38 3 55 3t16 16q10-1 4 10l-4 1q-2 13-16 13T39 30l-4-1q-6-11 4-10Z"/>'+
+   '<path fill="#65493e" d="M38 20C33 6 44 2 55 2s21 4 17 19l-9-9q-6 8-25 8Z"/><path d="M48 24v2m14-2v2m-13 5q6 6 12 0"/>'+
+   '<path fill="#ffd3a6" d="M93 64l-19-9-13 2q-4 3 0 5l7 1 6 5h17Z"/><path stroke="#b77028" d="M52 56l-4-3m4 11-5 1"/>'],
+  milk:['一盒牛奶和一杯倒好的牛奶',
+   '<path fill="#fbfdfc" d="M18 21 28 9h29l11 12v44H18Z"/><path fill="#8fcde8" d="M18 21h36l7-12H28Zm10-12V4h33v5ZM18 54q9-8 18 0t18 0v11H18Z"/>'+
+   '<path fill="#d9e9ee" d="M54 21l7-12 7 12v44H54Z"/><path fill="#8fcde8" d="M36 27q-14 17 0 18 14-1 0-18Z"/>'+
+   '<path fill="#f2faff" d="M69 32h32l-4 33H73Z"/><path fill="#fffcef" d="M70 41q5-4 15 0t15 0l-3 24H73Z"/><path stroke="#91c5d0" d="m78 47 1 12"/>']
+ }
+ function sceneCards(ex){
+  if(!ex.scenes||!(ex.kind==='speak_selfcheck'||(ex.kind==='spell'&&ex.tier==='recall')))return ''
+  const images=ex.scenes.map(key=>{
+   const scene=scenes[key]
+   return typeof scene==='string'?picture(scene):pictureCard(scene)
+  })
+  if(images.length===1)return '<div class="sp-picture">'+images[0]+'</div>'
+  return '<ol class="sp-pictures" aria-label="按序号说出图中的词">'+images.map((img,i)=>
+   '<li><b aria-hidden="true">'+(i+1)+'</b>'+img+'</li>').join('')+'</ol>'
+ }
+
  // Draw once per question visit, outside the feedback/replay render loops.
  // Keep each diagnosis attached to its option and leave authored data untouched.
  function presentChoices(task){
@@ -325,6 +350,8 @@
    const ex=presentChoices(lesson.exercises[exIdx])
    const badge=review&&review.skill!=='write'
     ?'<div class="scaffold-head" data-tier="spaced"><span class="chip tier-spaced">延时辨认</span><small>选对表示能认出来，不代表已经能独立说写。</small></div>'
+    :ex.scenes&&ex.kind==='speak_selfcheck'&&ex.tier==='guided'
+    ?'<div class="scaffold-head" data-tier="guided"><span class="chip tier-guided">看图开口</span><small>先自己说，再听示范。这里只做自查，不计独立成绩。</small></div>'
     :HangulV2UI.renderScaffoldBadge(ex.tier)
    function showExercise(html,move=false){
     if(review&&!review.active())return
@@ -446,7 +473,7 @@
     const ctrl=HangulV2UI.createSpeakSelfCheck(ex)
     function drawSpeak(statusHtml=''){
      display(`<section class="narrow">${topBar}
-      <article class="card pad">${badge}${ctrl.renderHtml()}${statusHtml}
+      <article class="card pad">${badge}${sceneCards(ex)}${ctrl.renderHtml()}${statusHtml}
       ${!statusHtml?'<button type="button" class="text" id="sp-skip-model">暂时不方便听说，跳过这题</button>':''}</article>
       <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
       <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
@@ -695,7 +722,7 @@
     // and a contrast only. A second miss at that position earns a clue.
     const drawers=solvedEx?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese}):''
     showExercise(`<section class="narrow">${topBar}
-     <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}
+     <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}${sceneCards(ex)}
      <div class="builder spiral-builder${solvedEx?' complete':''}">
       ${recallAudio}${switchBtn}
       ${usingIme?imeBox:spellPad(activeSlot)}

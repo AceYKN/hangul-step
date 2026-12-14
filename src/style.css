@@ -248,6 +248,11 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .spiral-callout h3{margin:0 0 4px;font-size:17px;color:var(--green)}
 .spiral-callout p{margin:0;font-size:14px;color:#435f59}
 @media(max-width:760px){.spiral-callout{flex-direction:column;align-items:flex-start}}
+.sp-picture,.sp-pictures{display:grid;place-items:center;margin:12px auto}
+.sp-pictures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:320px;padding:0;list-style:none}
+.sp-pictures li{display:flex;align-items:center;width:100%;min-width:0;background:#f8f7ef;border-radius:12px}
+.sp-pictures b{color:var(--sub);margin-left:6px;font-size:14px}
+.sp-pictures svg{display:block;width:min(112px,calc(100% - 20px));height:auto;margin:6px auto}
 .spiral-builder{max-width:560px}
 .spiral-builder #blocks{flex-wrap:wrap}
 .spiral-builder .keys{flex-wrap:wrap}

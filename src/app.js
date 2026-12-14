@@ -262,8 +262,8 @@ function studyMap(l,n){
    '<div class="map-tag"><b>'+mark(a)+'</b><span>'+mark(b)+'</span><em>'+mark(c)+'</em></div>').join('')
  return '<figure class="study-map map-'+kind+'"><figcaption>'+caption+'</figcaption><div'+chain+'>'+body+'</div></figure>'
 }
-function picture(word){
- const card=cards[word]
+function picture(word){return pictureCard(cards[word])}
+function pictureCard(card){
  if(!card)return ''
  const [alt,art]=card
  return '<svg role="img" aria-label="'+alt+'" viewBox="0 0 112 72" width="112" height="72" fill="none" stroke="#244d44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>'+alt+'</title>'+art+'</svg>'
