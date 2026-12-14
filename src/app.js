@@ -52,33 +52,44 @@ const stages=[
  ['5 级','新闻与议论','听讲座，识别立场，写反驳段落'],
  ['6 级','学术与综合表达','评价陌生材料的证据，限时论述与改稿']]
 const groups=[[0,4,'拼出第一批词'],[4,8,'口型与滑音'],[8,12,'收音与礼貌回应'],[12,16,'句尾、连读与滑音'],[16,20,'从猜测到问答'],[20,23,'图卡里的新字母'],[23,27,'看图找店，开口问物'],[27,31,'先问清，再点单'],[31,35,'读菜单，认对餐点'],[35,39,'野餐前读标签'],[39,43,'读懂图画书的标题'],[43,47,'兔子的食品店'],[47,50,'帮店主分标签'],[50,53,'饭桌上的收音'],[53,56,'七种收尾，怎么写？'],[56,59,'三张卡，同一个读音'],[59,62,'从开头到收音'],[62,64,'写成双份，怎么收尾？'],[64,65,'一张特别的字母名片'],[65,67,'说说什么东西大'],[67,69,'接上助词再读读'],[69,72,'谁在看，看什么？'],[72,76,'菜地和菜地下面'],[76,82,'字母名、词尾和四种读法'],[82,88,'格底的两个字母怎么读？'],[88,92,'什么时候读紧，怎样写回去？'],[92,97,'鼻音和舌侧音怎样相接？'],[97,102,'听到的音，哪些要写？'],[102,107,'从词的接缝到整句书写'],[107,111,'从声音到短句听写'],[111,course.length,'从打字到四项自查']]
+function foundationProgress(){
+ const lessons=typeof HangulSpiralPilot==='undefined'?[]:HangulSpiralPilot.SPIRAL_LESSONS
+ const ended=new Set(typeof HangulSpiralApp==='undefined'?[]:HangulSpiralApp.loadSpiralSave().completed)
+ return {lessons,done:lessons.filter(l=>ended.has(l.lessonId)).length,next:lessons.findIndex(l=>!ended.has(l.lessonId))}
+}
 function header(page){
-  const count=due(state,Date.now()).length+state.mistakes.length+extraCount()
-  $('nav').innerHTML=[['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'+(count?' · '+count:'')],['path','route','路线']].map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
-  $('#progress').innerHTML='<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
+  const {lessons,done}=foundationProgress()
+  const menu=lessons.length?[['home','book','课程'],['lab','lab','拼读台'],['path','route','路线']]:
+   [['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'],['path','route','路线']]
+  $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
+  $('#progress').innerHTML=lessons.length?'<i style="--p:'+done/lessons.length*100+'%"></i>'+done+' / '+lessons.length+' 入门课':
+   '<i style="--p:'+known()/course.length*100+'%"></i>'+known()+' / '+course.length+' 课'
 }
 const volumes=[[0,76,'认字与拼读'],[76,course.length,'发音与听写']]
 function lessonSlot(number,phase){
  return typeof lessonReading==='undefined'?'':lessonReading.slot(number,phase)
 }
 function home(){
+  const {lessons,done,next}=foundationProgress()
+  if(!lessons.length)return archiveHome()
+  const finished=next<0,l=lessons[next]
+  return `<section class="hero"><div><div class="eyebrow"><b></b> ${finished?'入门已完成':(l.code+' · 入门主线')}</div>
+  <h1>${finished?'准备进入下一阶段':done?mark(l.title):'边认字，边学会开口'}</h1>
+  <p>${finished?'可以继续复习，也可以查看进阶课的开放情况。':done?mark(l.goal):'从第一格韩文开始，把学过的声音用进问候、自我介绍和日常对话。不需要会日语。'}</p>
+  <div class="today">${link(finished?'curriculum':'spiral/'+next,(finished?'查看进阶路线':done?'继续 '+l.code:'开始第 1 课 · S01')+icon('arrow'),'primary')}${link('spiral','课程目录','back')}</div></div>${$('#art').innerHTML}</section>
+  <article class="card pad"><h2>随课补充</h2><p>遇到难读的字再查专题，想多练时再打开听读小馆。</p>
+  <div class="line actions">${link('clinics','语音与拼写专题','text')} <a class="text reading-link" href="./library/">听读小馆</a>
+  ${finished?'':link('curriculum','查看进阶路线','text')} ${link('backup','进度与备份','text')}</div></article>`
+}
+function archiveHome(){
   const i=target(),l=course[i],done=known()===course.length
-  const hasSpiral=typeof HangulSpiralApp!=='undefined'
-  const spiralStarted=hasSpiral&&HangulSpiralApp.loadSpiralSave().completed.length>0
-  const useSpiral=hasSpiral&&!known()&&!state.step&&!state.mistakes.length
-  const next=useSpiral?(spiralStarted?'spiral':'spiral/0'):(done?'review':'learn/'+i)
-  const nextLabel=useSpiral?(spiralStarted?'继续螺旋入门':'从 S01 开始'):(done?'查看复习':state.step||i?'继续原版课程':'开始第 1 课')
-  return `<section class="hero"><div><div class="eyebrow"><b></b> ${useSpiral?'零基础推荐 · 螺旋入门':done?'已完成原版课程':'原版课程 · 单元 '+num(groups.findIndex(([a,b])=>a<=i&&i<b)+1)+'　/　第 '+num(i+1)+' 课'+(state.step?'　·　上次学到第 '+(state.step+1)+' 步':'')}</div>
-  <h1>${useSpiral?'边认字，边学会开口':done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
-  <p>${useSpiral?'第一次学韩语？从 S01 开始。先拆读一格韩文，再把学过的声音用进问候和日常对话。这条路线有 48 课，不要求会日语。':done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
-  <div class="today">${link(next,nextLabel+icon('arrow'),'primary')}${!useSpiral&&!done?link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back'):''}</div></div>${$('#art').innerHTML}</section>
-  <article class="card pad"><h2>${useSpiral?'其他学习资源':'继续你的路线，或换一种学法'}</h2>
-  <p>已有原版进度就继续原版，不用重学。原版和螺旋入门是两条入门路线，分别保存进度；不需要先后学完两遍。</p>
-  <div class="line actions">${hasSpiral?link('spiral','螺旋入门目录','text'):''} ${typeof HangulCurriculumApp!=='undefined'?link('curriculum','查看进阶路线','text'):''} <a class="text reading-link" href="./library/?after=${known()}">听读小馆 · 补充练习</a></div>
-  ${typeof HangulCurriculumApp!=='undefined'?'<small>阶段 1–6 进阶路线（第 117–666 课）</small>':''}</article>
-  ${useSpiral?'':lessonSlot(known(),'welcome')}
-  ${!useSpiral&&known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
-  <div class="dashboard"><section><div class="line"><h2>原版 116 课目录</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
+  return `<section class="hero"><div><div class="eyebrow"><b></b> 历史学习记录 · ${known()} / ${course.length} 课</div>
+  <h1>${done?'历史记录已学完':!i?'历史学习记录':l.title}</h1>
+  <p>这里保留你此前学习过的课件和进度，不影响主线学习。</p>
+  <div class="today">${link(done?'review':'learn/'+i,(done?'查看历史复习':'从原记录续读')+icon('arrow'),'primary')}${link('home','回到主线','back')}</div></div>${$('#art').innerHTML}</section>
+  ${lessonSlot(known(),'welcome')}
+  ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
+  <div class="dashboard"><section><div class="line"><h2>历史 116 课记录</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
   ${groups.map(([start,end,name],g)=>start<from||end>to?'':`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
   ${course.slice(start,end).map((lesson,j)=>{
@@ -94,11 +105,11 @@ function home(){
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
- return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>初学者从螺旋 S01 开始，原版 116 课试读仍保留，已有进度可以接着学。专题和听读小馆是补充，不是另一条必修主线。进阶课的开放情况以实际目录为准。</p>
- <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('spiral','新版螺旋入门 →','text'):j===1?link('clinics','18 节专题库 →','text'):link('curriculum','查看开放情况 →','text')}</small></div>`).join('')}</div>
- <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
- <p>点喇叭听原速，点“慢速”听 0.8 倍速。真人录音和预制合成音都随教材提供，无需安装语音包。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>
- ${link('backup','进度与备份 →','text')}　<a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">查看完整课程规格 ↗</a></article></section>`
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到进阶韩语</h1><p>按同一条主线学：先完成入门，再进入开放的进阶课程。专题和听读小馆按需查练。</p>
+ <div class="card"><div class="stage"><strong>入门</strong><div><h3>S01–S48 入门课</h3><p>认字、开口、听辨到韩语输入。</p></div><small>${link('spiral','看入门目录 →','text')}</small></div>
+ ${stages.slice(2).map(([level,name,detail])=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${link('curriculum','查看开放情况 →','text')}</small></div>`).join('')}</div>
+ <article class="card pad"><h2>需要复查时</h2><p>需要巩固发音、拼写或遇到例外，打开专题即可。不用先把专题读完才能继续学。</p>
+ ${link('clinics','语音与拼写专题 →','text')}　${link('backup','进度与备份 →','text')}　<a class="text" href="https://github.com/AceYKN/hangul-step/blob/main/SPEC.md">课程规格 ↗</a></article></section>`
 }
 let current,typed='',solved=false,missed=false,lab
 function enter(i,step){
@@ -781,6 +792,7 @@ function route(){
  if(p==='ime'&&imeExamplesFor(known()).length)return imePractice()
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
+ if(p==='archive')return display(archiveHome())
  if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i,b):HangulSpiralApp.spiralHome()
  if(p==='clinics'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.clinicsHome()
  if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()
@@ -806,7 +818,7 @@ document.addEventListener('click',e=>{
    japanese=!japanese
    try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
    if(current)renderLesson(current.i,current.step)
-   else display(home(),false)
+   else display(location.hash==='#archive'?archiveHome():home(),false)
    return
  }
  if(act==='play')return speak(word,b.classList.contains('slow'),b)

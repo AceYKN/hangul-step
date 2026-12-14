@@ -52,7 +52,7 @@
  function spiralHome(){
   const {SPIRAL_UNITS,SPIRAL_LESSONS}=HangulSpiralPilot
   const data=loadSpiralSave()
-  const doneSet=new Set(data.completed)
+  const doneSet=new Set(SPIRAL_LESSONS.filter(l=>data.completed.includes(l.lessonId)).map(l=>l.lessonId))
   const today=spiralToday()
   const dueList=data.retrieval?HangulRetrieval.dueTargets(data.retrieval,today):[]
   const nextIdx=SPIRAL_LESSONS.findIndex(l=>!doneSet.has(l.lessonId))
@@ -88,20 +88,20 @@
   }).join('')
 
   display(`<section class="narrow spiral-shell">
-   <div class="line">${link('home',icon('left')+' 返回旧版 116 课','text')}<small>v2.1 螺旋入门全主线 · 独立存档，不影响原进度</small></div>
+   <div class="line">${link('home',icon('left')+' 返回首页','text')}<small>入门主线</small></div>
    <section class="card pad spiral-banner">
-    <p class="eyebrow">Hangul Step v2.1 · 螺旋式零基础入门主线（S01–S48 · 12 单元）</p>
+    <p class="eyebrow">零基础入门主线（S01–S48 · 12 单元）</p>
     <h1>边识字，边开口说韩语</h1>
     <p>第 3 单元即开口说「<span lang="ko">안녕하세요. / 감사합니다.</span>」，第 6 单元自我介绍，第 9–11 单元点单询价与约时间，第 12 单元上手韩语键盘；复杂双收音与音变例外按需查阅 18 节专题库。</p>
     <div class="line actions">
-     ${link('spiral/'+resumeIdx,(doneSet.size?'继续 '+SPIRAL_LESSONS[resumeIdx].code:'从 S01 开始学习')+icon('arrow'),'primary')}
+     ${nextIdx<0?link('curriculum','查看进阶课程'+icon('arrow'),'primary'):link('spiral/'+resumeIdx,(doneSet.size?'继续 '+SPIRAL_LESSONS[resumeIdx].code:'从 S01 开始学习')+icon('arrow'),'primary')}
      ${typeof HangulRefClinics!=='undefined'?link('clinics','按需语音与正字专题库（R01–R18）','back'):''}
      <button type="button" class="back" id="spiral-preview-toggle">${data.previewAll?'已开启自由预览（点此恢复逐课解锁）':'自由预览全部 48 课'}</button>
     </div>
    </section>
    ${pending?'<section class="card pad"><h2>待补听辨</h2>'+pending+'</section>':''}
    ${dueHtml}
-   <div class="line"><h2>螺旋主线目录（12 单元 · 48 课）</h2><small>已完成 ${doneSet.size} / ${SPIRAL_LESSONS.length} 课</small></div>
+   <div class="line"><h2>入门目录（12 单元 · 48 课）</h2><small>已完成 ${doneSet.size} / ${SPIRAL_LESSONS.length} 课</small></div>
    ${unitHtml}
   </section>`)
 
@@ -565,6 +565,7 @@
   function renderComplete(){
    if(!data.completed.includes(lesson.lessonId))data.completed.push(lesson.lessonId)
    saveSpiral(data)
+   if(typeof header==='function')header('home')
    const target=data.retrieval?.targets[lesson.lessonId+':core:write:1']||data.retrieval?.targets[lesson.lessonId+':core:listen:1']
    const status=target?HangulRetrieval.formatTargetStatus(target):'本课已完成，可随时回看或跟读。'
    display(`<section class="narrow card pad">
@@ -576,7 +577,7 @@
     ${lessonSlot(lesson.code,'complete')}
     <div class="line actions">
      ${link('spiral','返回螺旋目录','text')}
-     ${idx+1<SPIRAL_LESSONS.length?link('spiral/'+(idx+1),'下一课 '+SPIRAL_LESSONS[idx+1].code+icon('arrow'),'primary'):link('clinics','探索按需专题库 R01–R18'+icon('arrow'),'primary')}
+     ${idx+1<SPIRAL_LESSONS.length?link('spiral/'+(idx+1),'下一课 '+SPIRAL_LESSONS[idx+1].code+icon('arrow'),'primary'):link('curriculum','查看进阶课程'+icon('arrow'),'primary')}
     </div></section>`)
   }
 

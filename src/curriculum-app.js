@@ -234,11 +234,11 @@
   </article>`:''
 
   display(`<section class="narrow cur-hub">
-   <div class="line"><a class="text" href="#home">← 返回首页</a><a class="text" href="#spiral">螺旋入门 S01–S48</a><a class="text" href="#clinics">专题库 R01–R18</a></div>
+   <div class="line"><a class="text" href="#home">← 返回首页</a><a class="text" href="#spiral">入门主线 S01–S48</a><a class="text" href="#clinics">专题库 R01–R18</a></div>
    <p class="eyebrow">从 1 级到 TOPIK 6 级 · 规划 550 节进阶课</p>
    <h1>阶段 1–6 进阶课程路线</h1>
    <p class="prose">第 117–666 课按阶段开放。当前开放 <strong>${openNos.size} / 550</strong> 课，你已完成其中 ${totalDone} 课。</p>
-   ${openNos.size?'':'<p class="tip">进阶课尚未开放试读。可以先学原版第 1–116 课。</p>'}
+   ${openNos.size?'':'<p class="tip">进阶课尚未开放试读，请先从入门主线学习。</p>'}
    ${dueHtml}
    ${openNos.size?`<div class="cur-search card pad">
     <label for="cur-q"><strong>查找已开放课程：</strong></label>
@@ -334,7 +334,7 @@
    </div>
    <div class="cur-units">${unitsHtml}</div>
    <div class="line actions">
-    ${n>1?`<a class="back" href="#stage/${n-1}">← 上一阶段（阶段 ${n-1}）</a>`:'<a class="back" href="#spiral">← 回看螺旋入门 S01–S48</a>'}
+    ${n>1?`<a class="back" href="#stage/${n-1}">← 上一阶段（阶段 ${n-1}）</a>`:'<a class="back" href="#spiral">← 回看入门主线 S01–S48</a>'}
     ${manifestCache?.stages.some(m=>m.stage===n+1)?`<a class="primary" href="#stage/${n+1}">下一阶段（阶段 ${n+1}）→</a>`:'<a class="primary" href="#curriculum">查看全程总览 →</a>'}
    </div>
   </section>`,false)

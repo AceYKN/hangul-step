@@ -746,7 +746,8 @@ location.hash='#learn/62';route();assert.equal(current,null)
 location.hash='#learn/63';route();assert.equal(current,null)
 location.hash='#learn/64';route();assert.equal(current,null)
 for(const n of [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115]){location.hash='#learn/'+n;route();assert.equal(current,null)}
-assert.ok(main.innerHTML.includes('116 课'))
+assert.ok(main.innerHTML.includes('S01'))
+location.hash='#archive';route();assert.ok(main.innerHTML.includes('116 课'))
 for(const step of [3,4])assert.ok(studyMap(course[94],step).includes('data-chain'))
 assert.ok(!studyMap(course[94],7).includes('data-chain'))
 for(const step of [4,6])assert.ok(studyMap(course[97],step).includes('data-chain'))
@@ -770,7 +771,7 @@ for(const [lesson,step,kind] of [[107,1,'parts'],[107,3,'parts'],[107,5,'flow'],
 assert.ok(studyMap(course[68],7).includes('비치'))
 assert.ok(!studyMap(course[67],5).includes('비치'))
 assert.equal(studyMap(course[0],1),'')
-assert.ok(pathPage().includes('116 课试读'))
+assert.ok(pathPage().includes('S01–S48 入门课'))
 assert.equal(groups.flatMap(([start,end])=>course.slice(start,end)).map(l=>l.word).join(' '),
  course.map(l=>l.word).join(' '))
 // Opening the exact teaching step must not restart the lesson or grade an attempt.
@@ -827,10 +828,10 @@ for(let i=0;i<course.length;i++){
  if(word!==l.word)assert.ok(!main.innerHTML.includes('<strong>'+l.meaning+'</strong>'))
  if(i>=20){
   assert.ok(main.innerHTML.includes('role="img" aria-label="'+cards[l.word][0]+'"'))
-  assert.ok(home().includes('href="#learn/'+i+'"'))
+  assert.ok(archiveHome().includes('href="#learn/'+i+'"'))
  }
  if(i===14){
-  assert.ok(home().includes('href="#learn/14"'))
+  assert.ok(archiveHome().includes('href="#learn/14"'))
   assert.equal(known(),14)
   for(let n=0;n<course[i].steps.length;n++)click('next')
   assert.ok(main.innerHTML.includes('lang="ja"'))
@@ -989,7 +990,7 @@ assert.ok(!main.innerHTML.includes('href="#learn/76"'))
 assert.ok(!main.innerHTML.includes('href="#learn/82"'))
 assert.ok(!main.innerHTML.includes('href="#learn/88"'))
 assert.ok(!main.innerHTML.includes('href="#learn/92"'))
-assert.ok(home().includes('116 课'))
+assert.ok(archiveHome().includes('116 课'))
 assert.ok(!main.innerHTML.includes('href="#learn/97"'))
 assert.ok(!main.innerHTML.includes('href="#learn/102"'))
 assert.ok(!main.innerHTML.includes('href="#learn/107"'))

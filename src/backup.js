@@ -65,12 +65,14 @@ function createProgressBridge(book,storage,initial,notice){
 }
 
 function showBackup(bridge,installed,flash=''){
+ const {lessons,done}=foundationProgress()
  const notice='已完成指做完课内练习。听、读、写、说各自记录，不代表通过等级考试。'
  display(`<section class="narrow backup">
-  <a class="text" href="#review">← 我的复习</a>
+  <a class="text" href="#spiral">← 返回课程目录</a>
   <h1>进度与备份</h1>
   <div class="card pad">
    <h2>本机记录</h2>
+   ${lessons.length?'<p>入门主线：已完成 '+done+' / '+lessons.length+' 课，进度保存在当前浏览器。</p>':''}
    <p id="backup-current">正在读取…</p>
    <div id="backup-skills" hidden>
     <label>查看某课的记录<select id="backup-lesson"></select></label>
@@ -81,7 +83,7 @@ function showBackup(bridge,installed,flash=''){
   </div>
   <section class="card pad">
    <h2>保存备份</h2>
-   <p>换设备或清理浏览器前，把进度文件保存到自己能找到的地方。文件不含答题原文和录音。</p>
+   <p>此处的 JSON 文件只备份历史学习记录，不含入门主线进度、答题原文或录音。</p>
    <div id="backup-downloads"></div>
   </section>
   <section class="card pad">
@@ -99,13 +101,14 @@ function showBackup(bridge,installed,flash=''){
    </div>
   </section>
   <p id="backup-status" role="status" aria-live="polite" tabindex="-1"></p>
- </section>`)
+ ${known()||state.step||state.mistakes.length?'<p><a class="text" href="#archive">打开历史学习记录</a></p>':''}
+  </section>`)
  const root=main.querySelector('.backup')
  const el=id=>root.querySelector('#backup-'+id)
  const urls=[],alive=()=>root.isConnected&&location.hash==='#backup'
  const say=message=>{el('status').textContent=message}
  let view,ticket,busy=false
- const origin=key=>({v1:'原版学习记录',new:'空白记录',v2:'恢复后的记录',
+ const origin=key=>({v1:'历史学习记录',new:'空白记录',v2:'恢复后的记录',
   previous:'替换前的快照','parts-1':'分卷备份'})[key]||'本机记录'
  const stamp=ms=>ms?new Date(ms).toLocaleString('zh-CN',{hour12:false}):'未记录'
  const node=(element,text)=>{
@@ -160,7 +163,7 @@ function showBackup(bridge,installed,flash=''){
    view=await bridge.inspectCurrent()
    if(!alive())return
    const {data}=view
-   el('current').textContent='已完成 '+data.records.length+' / '+course.length+' 课 · 错题 '+data.mistakes.length+' 道'
+   el('current').textContent='历史学习记录：已完成 '+data.records.length+' / '+course.length+' 课 · 错题 '+data.mistakes.length+' 道'
    el('note').textContent=view.warnings.join('。')
    if(data.records.length){
     const selector=el('lesson')

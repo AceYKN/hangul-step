@@ -77,6 +77,9 @@ try{
   if(i<3)await page.locator('main a[href="#learn/'+(i+1)+'"]').click()
  }
  await page.locator('main a[href="#home"]').click()
+ await page.waitForSelector('.hero a[href="#spiral/0"]')
+ await page.locator('main a[href="#backup"]').click()
+ await page.getByRole('link',{name:'打开历史学习记录'}).click()
  await page.reload()
  await page.waitForSelector('.warmup')
  await page.setViewportSize({width:1280,height:840})

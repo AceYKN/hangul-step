@@ -17,7 +17,7 @@ export async function checkLessons(browser,base){
   window.clips=[]
   window.Audio=class extends RealAudio{constructor(...args){super(...args);clips.push(this)}}
  },seed(4))
- await page.goto(base)
+ await page.goto(base+'#archive')
  await control('all').waitFor()
  assert.equal(await host.getAttribute('data-reading'),'listen-na')
  const initial=await saved()
