@@ -288,7 +288,7 @@
    if(ex.kind==='choice'){
     let done=false
     function drawChoice(fbHtml='',openTrap=null){
-     const curDrawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap})
+     const curDrawers=fbHtml?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap}):''
      display(`<section class="narrow">${topBar}
       <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>
       <div class="choices">${ex.options.map((o,k)=>'<button type="button" class="choice" data-sp-choice="'+k+'"'+(done?' disabled':'')+'>'+mark(o.label)+'</button>').join('')}</div>

@@ -101,7 +101,11 @@ export async function checkLessons(browser,base){
  await advance()
  await listen()
  for(const step of ['spoke','model'])await page.locator('[data-speak-step="'+step+'"]').click()
- for(const box of await page.locator('[data-speak-check]').all())await box.check()
+ // The self-check is mounted only after the model has actually finished.
+ const checks=page.locator('[data-speak-check]')
+ await checks.first().waitFor()
+ assert.equal(await checks.count(),3)
+ for(const box of await checks.all())await box.check()
  await page.locator('[data-speak-submit]').click()
  await advance()
  assert.equal(await host.getAttribute('data-reading'),'listen-na')
