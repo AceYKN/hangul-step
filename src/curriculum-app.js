@@ -657,12 +657,7 @@
     const ctrl=exState[ei].speakCtrl
     const spokeBtn=card.querySelector('[data-speak-step="spoke"]')
     if(spokeBtn)spokeBtn.onclick=()=>{ctrl.markSpokeFirst();draw()}
-    const modelBtn=card.querySelector('[data-speak-step="model"]')
-    if(modelBtn)modelBtn.onclick=()=>{
-     ctrl.markListenedModel()
-     playIfBundled(ex.modelText||'',modelBtn)
-     draw()
-    }
+    ctrl.bindModel(card,playClip,draw)
     card.querySelectorAll('[data-speak-check]').forEach(box=>{
      box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}
     })

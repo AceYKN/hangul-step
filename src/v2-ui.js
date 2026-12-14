@@ -238,24 +238,45 @@
     :items.map((label,i)=>'<label class="speak-check"><input type="checkbox" data-speak-check="'+i+'"'+(scores[i]?' checked':'')+'> '+esc(label)+'</label>').join('')
 
    return '<div class="speak-card" data-speak-mode="'+esc(mode)+'">'+
-    '<p class="eyebrow">开口跟读与本地自查 · 录音绝不上传</p>'+
+    '<p class="eyebrow">开口自查 · 不开启麦克风</p>'+
     '<h3>'+esc(task.prompt)+'</h3>'+
     (task.cue?'<p class="tip">'+markKo(task.cue)+'</p>':'')+
     '<div class="speak-steps">'+
-    '<button type="button" class="back" data-speak-step="spoke" aria-pressed="'+spokeFirst+'">1. 我已先开口说了一遍</button>'+
-    '<button type="button" class="slow" data-speak-step="model">2. 听示范音频对照</button>'+
+    '<button type="button" class="back" data-speak-step="spoke" aria-pressed="'+spokeFirst+'"'+(spokeFirst?' disabled':'')+'>1. 我已先开口说了一遍</button>'+
+    '<button type="button" class="slow" data-speak-step="model"'+(spokeFirst?'':' disabled')+'>2. 听示范音频对照</button>'+
     '</div>'+
-    '<div class="speak-checklist"'+(listenedModel?'':' hidden')+'>'+
-    '<p class="tip">示范原文：'+markKo(task.modelText)+(task.meaning?' · '+esc(task.meaning):'')+'</p>'+
-    rows+
-    '<button type="button" class="primary" data-speak-submit="1">保存本地自查记录</button>'+
-    '</div>'+
+    '<small role="status" data-speak-status></small>'+
+    (listenedModel?'<div class="speak-checklist">'+
+      '<p class="tip">示范原文：'+markKo(task.modelText)+(task.meaning?' · '+esc(task.meaning):'')+'</p>'+
+      rows+
+      '<button type="button" class="primary" data-speak-submit="1">完成本次自查</button>'+
+     '</div>':'')+
     '</div>'
   }
 
   return {
    markSpokeFirst(){spokeFirst=true;return spokeFirst},
-   markListenedModel(){listenedModel=true;return listenedModel},
+   // display() cancels active audio. Keep the current DOM in place until
+   // playClip reports playing -> ended; a click alone isn't listening.
+   bindModel(container,play,redraw){
+    const btn=container.querySelector('[data-speak-step="model"]')
+    const status=container.querySelector('[data-speak-status]')
+    if(!btn||!status||!spokeFirst)return
+    btn.onclick=()=>{
+     if(btn.disabled)return
+     btn.disabled=true
+     status.textContent='正在播放示范…'
+     play(task.modelText,1,ok=>{
+      if(!btn.isConnected)return
+      btn.disabled=false
+      status.textContent=ok?'已播完示范。':'示范没播完，请重新播放。'
+      if(ok&&!listenedModel){
+       listenedModel=true
+       redraw()
+      }
+     })
+    }
+   },
    markLocalRecording({recorded=false,replayed=false}={}){
     recordedLocally=Boolean(recorded)
     replayedLocally=Boolean(replayed)
@@ -271,7 +292,7 @@
     return true
    },
    submit(){
-    if(!listenedModel)return {ok:false,reason:'请先听一遍示范音频再对照自查。'}
+    if(!spokeFirst||!listenedModel)return {ok:false,reason:'先自己说，再听完示范音频对照自查。'}
     if(mode==='rubric6'){
      if(scores.some(v=>v===null))return {ok:false,reason:'请为 6 个维度都选择 0–2 自评分。'}
      return {

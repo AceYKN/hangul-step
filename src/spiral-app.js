@@ -221,14 +221,19 @@
     const ctrl=HangulV2UI.createSpeakSelfCheck(ex)
     function drawSpeak(statusHtml=''){
      display(`<section class="narrow">${topBar}
-      <article class="card pad">${badge}${ctrl.renderHtml()}${statusHtml}</article>
+      <article class="card pad">${badge}${ctrl.renderHtml()}${statusHtml}
+      ${!statusHtml?'<button type="button" class="text" id="sp-skip-model">暂时不方便听说，跳过这题</button>':''}</article>
       <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
       <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
      $('#sp-prev').onclick=()=>{pos--;renderStep()}
      const sBtn=main.querySelector('[data-speak-step="spoke"]')
      if(sBtn)sBtn.onclick=()=>{ctrl.markSpokeFirst();drawSpeak()}
-     const mBtn=main.querySelector('[data-speak-step="model"]')
-     if(mBtn)mBtn.onclick=()=>{ctrl.markListenedModel();speak(ex.modelText,false,mBtn);drawSpeak()}
+     ctrl.bindModel(main,playClip,drawSpeak)
+     const skip=$('#sp-skip-model')
+     if(skip)skip.onclick=()=>{
+      drawSpeak('<p class="tip" role="status">口语未测。回到这课能重新练习。</p>')
+      finishExercise()
+     }
      main.querySelectorAll('[data-speak-check]').forEach(box=>{box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}})
      const sub=main.querySelector('[data-speak-submit]')
      if(sub)sub.onclick=()=>{

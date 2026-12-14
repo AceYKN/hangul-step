@@ -139,6 +139,14 @@ const UI=runInNewContext(readFileSync('src/v2-ui.js','utf8')+'\n;globalThis.Hang
 // 4. Speak Self-Check (starter checklist + 6-dim rubric)
 // ---------------------------------------------------------------------------
 {
+ function playModel(ctrl,ok=true){
+  const btn={disabled:false,isConnected:true},status={}
+  let redraw=false
+  ctrl.bindModel({querySelector:key=>key==='[data-speak-status]'?status:btn},
+   (_,rate,done)=>{assert.equal(rate,1);done(ok)},()=>{redraw=true})
+  btn.onclick?.()
+  return redraw
+ }
  const starter=UI.createSpeakSelfCheck({
   prompt:'向新同学打个招呼。',
   cue:'场景：教室门口见到新同学',
@@ -147,8 +155,13 @@ const UI=runInNewContext(readFileSync('src/v2-ui.js','utf8')+'\n;globalThis.Hang
  })
  // Cannot submit before listening to model
  assert.equal(starter.submit().ok,false)
+ assert.equal(playModel(starter),false)
+ assert(!starter.renderHtml().includes('안녕하세요'))
  starter.markSpokeFirst()
- starter.markListenedModel()
+ assert.equal(playModel(starter,false),false)
+ assert.equal(starter.submit().ok,false)
+ assert(!starter.renderHtml().includes('안녕하세요'))
+ assert.equal(playModel(starter),true)
  assert.ok(starter.renderHtml().includes('안녕하세요'))
  starter.setCheck(0,true)
  starter.setCheck(1,true)
@@ -164,7 +177,8 @@ const UI=runInNewContext(readFileSync('src/v2-ui.js','utf8')+'\n;globalThis.Hang
   modelText:'저는 왕민이에요. 학생이에요.',
   rubricMode:'rubric6'
  })
- r6.markListenedModel()
+ r6.markSpokeFirst()
+ assert.equal(playModel(r6),true)
  assert.equal(r6.submit().ok,false,'incomplete 6-dim rubric must be rejected')
  for(let i=0;i<6;i++)assert.equal(r6.setCheck(i,2),true)
  const noRec=r6.submit()

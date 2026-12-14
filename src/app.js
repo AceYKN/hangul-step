@@ -900,12 +900,7 @@ function speakCheckPage(i){
    <div class="line actions">${link('learn/'+i,'回到第 '+num(i+1)+' 课','text')}${link('review','返回复习','text')}</div></section>`,false)
   const spokeBtn=main.querySelector('[data-speak-step="spoke"]')
   if(spokeBtn)spokeBtn.onclick=()=>{ctrl.markSpokeFirst();draw()}
-  const modelBtn=main.querySelector('[data-speak-step="model"]')
-  if(modelBtn)modelBtn.onclick=()=>{
-   ctrl.markListenedModel()
-   speak(l.word,false,modelBtn)
-   draw()
-  }
+  ctrl.bindModel(main,playClip,draw)
   main.querySelectorAll('[data-speak-check]').forEach(box=>{
    box.onchange=()=>{ctrl.setCheck(Number(box.dataset.speakCheck),box.checked)}
   })
