@@ -7,6 +7,8 @@ const {course,guides,writingFormats,layoutKeys,keyLimit,letters,question,spell,p
  attemptKey,writingForms,writingError}=runInNewContext(source+
  '\n;({course,guides,writingFormats,layoutKeys,keyLimit,letters,question,spell,parts,attemptKey,writingForms,writingError})')
 const keys=s=>[...s].map(parts).join('')
+assert.equal(spell('여기요!'),spell('여기요'))
+assert.ok(writingForms({format:'punctuation',answer:'여기요!'})[0].endsWith('!'))
 const validate=(item,allowed)=>{
  const {answer,format}=item
  assert.ok(Object.hasOwn(layoutKeys,format),'unknown keyboard')

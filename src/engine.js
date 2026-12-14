@@ -6,7 +6,7 @@ function parts(s) {
   return n<0||n>=11172 ? s : (initials[Math.floor(n/588)]+vowels[Math.floor(n/28)%21]+finals[n%28]).trim()
 }
 // Legacy spelling exercises check only letters; display and speech keep the full answer.
-const writingUnits=word=>[...word].filter(ch=>!/[.,? ]/.test(ch))
+const writingUnits=word=>[...word].filter(ch=>!/[.,?! ]/.test(ch))
 const spell=word=>writingUnits(word).map(parts).join('')
 // New punctuation or calendar digits alone cannot make a familiar answer a new task.
 // Keep the v1 attempted field strictly in Hangul letters.
