@@ -565,7 +565,11 @@
     ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,lesson.edition,ex.id].join(':'):null
    function hasAid(){
     if(!aidKey)return false
-    try{return localStorage.getItem(aidKey)===spiralToday()}catch{return false}
+    // A restored help marker may only make an attempt assisted. Never clear
+    // a locally seen hint (including one stored by a different tab).
+    const id=aidKey.slice((SPIRAL_KEY+'.aid.').length)
+    try{return localStorage.getItem(aidKey)===spiralToday()||loadSpiralSave().restoredAid?.[id]===spiralToday()}
+    catch{return true}
    }
    function rememberAid(){
     if(!aidKey)return

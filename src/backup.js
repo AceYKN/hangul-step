@@ -65,14 +65,15 @@ function createProgressBridge(book,storage,initial,notice){
 }
 
 function showBackup(bridge,installed,flash=''){
- const {lessons,done}=foundationProgress()
  const notice='已完成指做完课内练习。听、读、写、说各自记录，不代表通过等级考试。'
  display(`<section class="narrow backup">
   <a class="text" href="#spiral">← 返回课程目录</a>
   <h1>进度与备份</h1>
+  <p>各区分开保存。完成课程不等于独立掌握；备份保留原有练习记录，不包含答题原文、写作草稿或录音。</p>
+  <section class="card pad" id="transfer-spiral"></section>
+  <details class="card pad"><summary>进阶课程备份</summary><section id="transfer-curriculum"></section></details>
   <div class="card pad">
-   <h2>本机记录</h2>
-   ${lessons.length?'<p>入门主线：已完成 '+done+' / '+lessons.length+' 课，进度保存在当前浏览器。</p>':''}
+   <h2>历史学习记录</h2>
    <p id="backup-current">正在读取…</p>
    <div id="backup-skills" hidden>
     <label>查看某课的记录<select id="backup-lesson"></select></label>
@@ -82,12 +83,12 @@ function showBackup(bridge,installed,flash=''){
    <p id="backup-note"></p>
   </div>
   <section class="card pad">
-   <h2>保存备份</h2>
-   <p>此处的 JSON 文件只备份历史学习记录，不含入门主线进度、答题原文或录音。</p>
+   <h2>备份历史学习记录</h2>
+   <p>这个文件只含历史学习记录，不含入门主线或进阶课程。</p>
    <div id="backup-downloads"></div>
   </section>
   <section class="card pad">
-   <h2>从文件恢复</h2>
+   <h2>恢复历史学习记录</h2>
    <p>选好文件后先比较记录，确认前不会替换。分卷备份要一次选齐。</p>
    <label class="backup-pick">选择 JSON 备份<input id="backup-files" type="file" accept=".json,application/json" multiple disabled></label>
    <button id="backup-undo" class="text" hidden>预览上一次替换前的记录</button>
@@ -106,6 +107,7 @@ function showBackup(bridge,installed,flash=''){
  const root=main.querySelector('.backup')
  const el=id=>root.querySelector('#backup-'+id)
  const urls=[],alive=()=>root.isConnected&&location.hash==='#backup'
+ for(const track of ['spiral','curriculum'])showLearningBackup(root,track,alive,urls)
  const say=message=>{el('status').textContent=message}
  let view,ticket,busy=false
  const origin=key=>({v1:'历史学习记录',new:'空白记录',v2:'恢复后的记录',
