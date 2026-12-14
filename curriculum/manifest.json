@@ -1,5 +1,64 @@
 {
  "schema": 1,
- "stages": [],
- "index": []
+ "stages": [
+  {
+   "stage": 1,
+   "code": "stage-1",
+   "title": "阶段 1 · 基础生活交际",
+   "first": 117,
+   "last": 121,
+   "count": 5,
+   "units": 1,
+   "url": "./stages/stage-1.json?v=b4944a42558deaf0",
+   "sha": "b4944a42558deaf079fae2fcf6fa98be1229cad62b572b6d2f6daf314e6dd23e",
+   "bytes": 65377
+  }
+ ],
+ "index": [
+  {
+   "no": 117,
+   "lessonId": "l1-sov-word-order",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "谁在看谁",
+   "pattern": "主语（이/가）+ 宾语（을/를）+ 句末谓词的韩语语序"
+  },
+  {
+   "no": 118,
+   "lessonId": "l1-dict-form-pos",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "从会说的词找到词典形",
+   "pattern": "词典形（词干 + 다）与动词（동사）/ 形容词（형용사）区分"
+  },
+  {
+   "no": 119,
+   "lessonId": "l1-ida-anida",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "纠正别人的猜测",
+   "pattern": "名词否定判断句「N이/가 아니에요.」与肯定「N이에요/예요.」"
+  },
+  {
+   "no": 120,
+   "lessonId": "l1-itta-eopta-exist",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "架子上有什么",
+   "pattern": "存在与拥有「N이/가 있어요. / 없어요.」"
+  },
+  {
+   "no": 121,
+   "lessonId": "l1-pronouns-names",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "初次见面怎样称呼",
+   "pattern": "谦称「저」与平称「나」、姓名 +「씨」/ 头衔称呼与「우리 집」"
+  }
+ ]
 }

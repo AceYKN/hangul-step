@@ -7,7 +7,11 @@ import {projectCurriculum,curriculumPath,curriculumText} from '../lib/curriculum
 
 const site=compileSite()
 assert.equal(readFileSync(curriculumPath,'utf8'),curriculumText(site),'Rebuild '+curriculumPath)
-assert.deepEqual(projectCurriculum(site),{schema:1,stages:[],index:[]},'no Stage 1 release approved yet')
+const live=projectCurriculum(site)
+assert.equal(live.stages.length,1,'Stage 1 Unit 1.1 released')
+assert.deepEqual([live.stages[0].code,live.stages[0].first,live.stages[0].last,live.stages[0].count],['stage-1',117,121,5])
+assert.deepEqual(live.index.map(i=>i.no),[117,118,119,120,121])
+assert.doesNotMatch(JSON.stringify(live),/accepted|production|revisit|repairVariants/u)
 
 const fixture=()=>{
  const lessons=Array.from({length:5},(_,i)=>({

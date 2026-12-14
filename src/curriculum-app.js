@@ -116,7 +116,7 @@
  }
  function playIfBundled(text,btn){
   try{
-   if(typeof speechClips!=='undefined'&&typeof speak==='function'&&speechClips.has(text)){
+   if(typeof speak==='function'){
     speak(text,false,btn)
     return true
    }
@@ -389,7 +389,7 @@
   }
   function renderExamples(){
    return (lesson.core.examples||[]).map((ex,idx)=>{
-    const hasBundled=typeof speechClips!=='undefined'&&speechClips.has(ex.ko)
+    const canSpeak=typeof speak==='function'
     return `<div class="cur-ex-row">
     <div class="cur-ex-main">
      <h4>第 ${idx+1} 步 · ${markKo(ex.title)}</h4>
@@ -398,7 +398,7 @@
      ${renderStepMap(ex.diagram)}
      ${ex.note?'<small class="cur-ex-note">'+markKo(ex.note)+'</small>':''}
     </div>
-    ${hasBundled?`<button type="button" class="sound cur-tts" data-cur-say="${idx}" title="播放随课音频" aria-label="播放例句">🔊</button>`:`<button type="button" class="text cur-copy" data-cur-copy="${idx}" title="复制韩语例句">复制</button>`}
+    <div class="cur-ex-btns">${canSpeak?`<button type="button" class="sound cur-tts" data-cur-say="${idx}" title="播放随课示范音频" aria-label="播放例句">🔊</button>`:''}<button type="button" class="text cur-copy" data-cur-copy="${idx}" title="复制韩语例句">复制</button></div>
    </div>`
    }).join('')
   }
