@@ -21,3 +21,7 @@
 ## 可复用接口
 
 `legacyIndex({course,guides,studyMaps})` 生成只读旧题索引；`validateStage1(lessons,prior)` 检查从 117 开始的连续数组及其与旧题的碰撞。`checkUnitOne(lessons.slice(0,5),prior)` 做精确 ID、前置、词形、动形词分类、否定与肯定容许式、地点存在表达和称呼标签核验。新增单元必须另附相应的固定教学断言，按已验证单元顺序扩充 CLI；不能删掉先前检查。开发中的预约答案库只允许用于私有草稿扫描，正式入口不接受预约或占位。
+
+## 进阶课总目
+
+`node build.mjs` 与 `node scripts/build-curriculum-manifest.mjs` 均从同一份构建器核准清单生成 `curriculum/manifest.json`，不扫描草稿。当前是空总目，表示第 117 课起尚无已核准课。不能另放 `curriculum/level-N.json` 来绕过分卷门禁。目录适配器只在内存测试了 1.1 的投影，不能用于授予发布资格；正式启用前仍须对齐作者源、单元语义白名单、界面读取和逐题交互验证。可单跑 `node tests/curriculum-release.mjs` 核对总目与分卷，以及缺课、串卷、同量换包等反例。

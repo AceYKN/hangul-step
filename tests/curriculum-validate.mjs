@@ -1,3 +1,4 @@
+import './curriculum-release.mjs'
 // Comprehensive quality, spec-parity, fluency, anti-leak, and lexicon validator
 // for published Stage 1-6 curriculum JSON packets (curriculum/level-1.json .. level-6.json).
 import assert from 'node:assert/strict'

@@ -1,3 +1,4 @@
 # These generated resources are compared and authenticated as exact UTF-8 bytes.
 /index.html text eol=lf
 /stages/*.json text eol=lf
+/curriculum/manifest.json text eol=lf
