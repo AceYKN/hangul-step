@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 136,
-   "count": 20,
-   "units": 4,
-   "url": "./stages/stage-1.json?v=4bebce843da1b50b",
-   "sha": "4bebce843da1b50b060ef7a58822b374ce9b39db75b2da01247f86a97aaea418",
-   "bytes": 282570
+   "last": 142,
+   "count": 26,
+   "units": 5,
+   "url": "./stages/stage-1.json?v=4f57b87f9f1b1931",
+   "sha": "4f57b87f9f1b1931849e856752e7f4509153b63f78f34bbdf5e97ab502a63e96",
+   "bytes": 367669
   }
  ],
  "index": [
@@ -194,6 +194,60 @@
    "kind": "core",
    "title": "은/는 盖掉宾语与叠在 에/에서 后",
    "pattern": "首次分清格助词 vs 补助词：은/는 替换 이/가/을/를，但叠加在 에/에서 后面（에는 / 에서는）"
+  },
+  {
+   "no": 137,
+   "lessonId": "l1-loc-e-static",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "静态存在与移动终点 에",
+   "pattern": "空间助词 에 的两大空间义（在某处存在 + 往某处移动），不分收音一律紧贴地点名词"
+  },
+  {
+   "no": 138,
+   "lessonId": "l1-position-nouns",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "方位名词与组合定位",
+   "pattern": "八大核心方位名词（위/아래·밑/앞/뒤/옆/안/밖）与「N ␣ 方位词에」空格结构"
+  },
+  {
+   "no": 139,
+   "lessonId": "l1-loc-eseo-action",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "动作发生地与出发点 에서",
+   "pattern": "场所助词 에서 的两大核心义（在某处做动作 + 从某处出发），清晰划开 에 vs 에서 主阵地"
+  },
+  {
+   "no": 140,
+   "lessonId": "l1-e-vs-eseo-faq",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "诊所：서울에 살아요 vs 서울에서 살아요 谁对？",
+   "pattern": "终结全网高频争议：살다 两者皆通、앉다/서다 落脚点用 에、만나다/공부하다/보다 必须用 에서"
+  },
+  {
+   "no": 141,
+   "lessonId": "l1-demonstratives-triad",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "指示体系 이 / 그 / 저 全家桶",
+   "pattern": "韩语严格三分距离（이 近我 / 그 近你或上文已提 / 저 离双方都远），覆盖物、地、人与修饰名词"
+  },
+  {
+   "no": 142,
+   "lessonId": "l1-scene-campus-office",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "场景 2：校园办公定位与“用韩语问韩语”",
+   "pattern": "整合校园/办公高频词与方位定位，并掌握自学者最强元交际句「이거 한국어로 뭐예요?」"
   }
  ]
 }

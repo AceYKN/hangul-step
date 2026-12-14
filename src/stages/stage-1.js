@@ -5307,5 +5307,1540 @@ export const lessons = [
       topikLevel: 1,
       itemTypes: ['语法：宾语对比替换与 에는/에서는 叠加辨识', '阅读：隐含对比语义理解']
     }
+  },
+
+  // ===========================================================================
+  // Unit 1.5 (Lessons 137–142): 地点、方位、에 vs 에서、指示词与实战场景 2
+  // ===========================================================================
+
+  // Lesson 137: l1-loc-e-static — 静态存在与移动终点 에
+  {
+    lessonNo: 137,
+    lessonId: 'l1-loc-e-static',
+    stage: 'topik1-1',
+    unitId: 'u1-05',
+    edition: 1,
+    title: '静态存在与移动终点 에',
+    focus: '空间助词 에 的两大空间义（在某处存在 + 往某处移动），不分收音一律紧贴地点名词',
+    goal: '用「地点 + 에」准确说出某人某物静态待在哪里（配 있다 / 없다）以及移动前往哪里（配 가다 / 오다 / 다니다 / 들어가다）。',
+    prerequisites: ['l1-itta-eopta-exist', 'l1-haeyo-ayo'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '회사', pos: '名词', zh: '公司', role: 'productive', hanja: '會社', reading: null, ruleRef: null },
+      { ko: '은행', pos: '名词', zh: '银行', role: 'productive', hanja: '銀行', reading: null, ruleRef: null },
+      { ko: '병원', pos: '名词', zh: '医院', role: 'productive', hanja: '病院', reading: null, ruleRef: null },
+      { ko: '공원', pos: '名词', zh: '公园', role: 'productive', hanja: '公園', reading: null, ruleRef: null },
+      { ko: '식당', pos: '名词', zh: '餐厅、食堂', role: 'productive', hanja: '食堂', reading: '[식땅]', ruleRef: '标准发音法第 23 条（紧音化）' },
+      { ko: '다니다', pos: '动词', zh: '往返、上学、上班', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '들어가다', pos: '动词', zh: '进去、进入', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '오다', pos: '动词', zh: '来', role: 'receptive', hanja: null, reading: null, ruleRef: null, reviewOf: 'l1-haeyo-ayo' }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '用法一（静态存在）：某人或某物“待在哪里”，地点后贴 에',
+        display: '집에 있어요.',
+        gloss: '在家里。',
+        body: '空间助词 에 有一个超级省心的特点——无论前面的地点名词有没有收音，一律只贴同一个 에（绝不分两种形态！），而且紧贴地点名词不空格。当你想说某人或某物静态地待在某处（配 있다 / 없다）时，就把 에 钉在地点后面：집에 있어요.（在家）、은행에 없어요.（不在银行）。',
+        diagram: [
+          'parts',
+          '地点助词 에 的两大空间功能（不分收音一律贴 에）',
+          ['1. 静态存在（待在哪）', '집에 있어요. / 집에 없어요.', '配 있다 / 없다'],
+          ['2. 移动终点（去/来哪）', '학교에 가요. / 회사에 다녀요.', '配 가다 / 오다 / 다니다 / 들어가다']
+        ],
+        audio: demoAudio('집에 있어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '用法二（移动终点）：去哪、来哪、进哪，终点同样贴 에',
+        display: '학교에 가요.',
+        gloss: '去学校。',
+        body: '除了静态待在原地，只要句子表达人或物体向某个目的地移动（如 가다 去、오다 来、들어가다 进去、도착하다 到达），那个落脚终点后面同样紧贴 에！所以“去学校”是 학교에 가요.，“进医院”是 병원에 들어가요.。记住画面：에 就像地图上的图钉，钉住“存在点”或“终点”。',
+        diagram: null,
+        audio: demoAudio('학교에 가요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'morphology',
+        title: '高频实用动词 다니다：表示固定上学/上班，照样配 에',
+        display: '회사에 다녀요.',
+        gloss: '在公司上班（固定往返于公司）。',
+        body: '韩语表达“正在某所学校上学”或“在某家公司上班”，最地道的高频动词是 다니다（定期往返）！它的词干末格 니 没有收音且元音是 ㅣ，按第 123 课规则 ㅣ+어 缩约成 ㅕ，礼貌体写作 다녀요.。因为表示每天往返那个场所，前面地点同样贴 에：회사에 다녀요.（上班）。',
+        diagram: [
+          'flow',
+          '다니다 礼貌体推导与用法',
+          ['词典形', '다니다（去 다 剩 다니-）', '末格 니 为无收音 ㅣ'],
+          ['缩约变形', '니 + 어요 → 녀요', '다녀요.'],
+          ['搭配助词', '固定搭配地点助词 에', '회사에 다녀요.']
+        ],
+        audio: demoAudio('회사에 다녀요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '易错边界：여기 / 어디 后口语常省 에，但完整书面句可保留',
+        display: '어디에 있어요?',
+        gloss: '在哪里？',
+        body: '平时听韩剧时你常会听到 어디 가요?（去哪儿？）或 여기 있어요.（在这里），把 에 省略了。在轻松口语里，地点指示词（여기 这里、어디 哪里）后面确实常常省掉 에；但在初学打底和本课完整书面句练习里，我们先养成把 에 规范写全的习惯（어디에 있어요?），确保任何正式场合都不漏助词。',
+        diagram: null,
+        audio: demoAudio('어디에 있어요?')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么 에 既表示“在某地”又表示“去某地”，不会搞混吗？',
+          body: '绝不会搞混，因为具体意思由句尾动词决定！句尾是 있어요/없어요 时，에 就是“在某地”；句尾是 가요/와요/들어가요 时，에 自动变成“去/来/进某地”。另外，에 后面还可以贴在时间点上（如 세 시에 在三点），单元 1.7 会系统展开。',
+          backStep: 1
+        }
+      ],
+      traps: [
+        {
+          id: 'e-with-object-particle',
+          title: '把“去学校/进教室”误贴成宾格助词 을/를',
+          body: '中文“去学校”看起来像动词加宾语，但韩语里“学校”是移动目的地，前面必须贴空间助词 에，绝不贴 을/를。',
+          counterExample: '학교를 가요.（中式直译，不规范）→ 학교에 가요.（地道标准）。',
+          backStep: 2
+        },
+        {
+          id: 'e-spacing-trap',
+          title: '把 에 和前面的地点名词用空格拆开',
+          body: '에 是助词，必须紧贴在地点名词最后一格后面，名词加 에 与后面的动词之间才留一格空格。',
+          counterExample: '집 에 있어요.（错）→ 집에 있어요.（对）。',
+          backStep: 1
+        },
+        {
+          id: 'danida-typo',
+          title: '把 다니다 礼貌体错写成 다니아요 或 다니요',
+          body: '다니다 词干末格是无收音 ㅣ，遇 -어요 缩约成 다녀요.（也可以展开写成 다니어요.，但绝不能写 다니요）。',
+          counterExample: '회사에 다니요.（错）→ 회사에 다녀요.（对）。',
+          backStep: 3
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“我在图书馆学习”也能用 에 吗？',
+        a: '不能！本课的 에 只管“静止待在那里（있다/없다）”或“移动前往那里（가다/오다/들어가다）”。只要到了那个地方以后“动起来做具体事情（学习、吃饭、散步）”，就要换成第 139 课的 에서！'
+      },
+      {
+        q: '들어가다 变礼貌体为什么是 들어가요，不是 들어갔어요？',
+        a: '들어가다 的末格是 가（元音 ㅏ，无收音），现在时礼貌体合体成 들어가요.（进去）；들어갔어요 是单元 1.9 才会学到的过去时（进去了）。'
+      }
+    ],
+    l1Trap: '中文“去医院”“进教室”不带介词，初学者极易漏掉 에 或照搬宾语套出 병원을 가요；只要看见“在某地（있다/없다）”或“去/来/进/上班（가다/오다/들어가다/다니다）”，立刻给地点紧贴 에！',
+    compareJa: {
+      text: '和日语的「に」几乎一对一对应！日语「家にいます（집에 있어요）」「学校に行きます（학교에 가요）」「会社に通います（회사에 다녀요）」同样全用「に」承担存在点与移动终点。',
+      examples: [
+        ['家にいます。', '집에 있어요.'],
+        ['会社に通います。', '회사에 다녀요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'e-with-object-particle',
+        prompt: '想用规范礼貌体表达“去公司”，下面哪一句助词和空格完全正确？',
+        audio: null,
+        choices: [
+          choice('회사에 가요.', true, '非常准确！目的地“公司”紧贴空间助词 에，空一格接动词 가요.。', 2),
+          choice('회사를 가요.', false, '你照搬中文把目的地当成了宾语，错贴了宾格助词 를。表示移动终点请改贴 에。回看第 2 步。', 2),
+          choice('회사 에 가요.', false, '助词选对了，但把 에 和名词用空格拆开了。助词必须紧贴在名词后面不空格。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'danida-typo',
+        prompt: '把高频动词「다니다（上学/上班）」变成自然日常礼貌体，哪一项正确？',
+        audio: null,
+        choices: [
+          choice('다녀요.', true, '完全正确！无收音 ㅣ 遇 -어요 自然缩约成 ㅕ，写作 다녀요.。', 3),
+          choice('다니요.', false, '你跳过了中间的连接元音 -어-，直接给词干贴了 요。把 니+어 缩约成 녀 再接 요。回看第 3 步。', 3),
+          choice('다나요.', false, '你误按阳性元音 ㅏ 规则变形了。词干末格 니 是阴性元音 ㅣ，应按 ㅣ+어→ㅕ 缩约。回看第 3 步。', 3)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'e-spacing-trap',
+        prompt: '下面哪项关于空间助词「에」的说法完全准确？',
+        audio: null,
+        choices: [
+          choice('无论地点名词有没有收音，一律紧贴 에，用于静态存在和移动终点', true, '彻底掌握！不用分收音，牢记“待在哪 + 去/来哪”两大场景即可。', 1),
+          choice('有收音地点贴 이에，无收音地点贴 에', false, '에 不像 이/가 那样按收音分两套形态。不管有无收音，一律直接紧贴 에。回看第 1 步。', 1),
+          choice('只能在地点名词和 에 之间空一格才算规范', false, '助词不能与前面的名词分开写。把 에 紧贴在地点名词最后一格后面。回看第 1 步。', 1)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'e-spacing-trap',
+      prompt: '独立造句：用完整日常礼貌体写出“在银行。”（银行 + 空间助词 + 在，句末加半角句号）',
+      accepted: ['은행에 있어요.'],
+      acceptableNotes: '地点“银行”紧贴空间助词 에，空一格接礼貌存在词并加句号。',
+      hint: '给“银行”紧贴静态存在空间助词，再空一格接“在”。',
+      modelWhy: '静态存在地点紧贴不分收音的 에，后空一格接 있어요。',
+      rubric: ['地点名词紧贴 에 无多余空格。', '存在词拼写与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'e-with-object-particle',
+        prompt: '延时回忆：用完整日常礼貌体写出“去医院。”（医院 + 空间助词 + 去）',
+        accepted: ['병원에 가요.'],
+        acceptableNotes: '目的地“医院”紧贴 에，空一格接“去”的缩约礼貌体。',
+        hint: '表示移动终点给“医院”贴空间助词，不要误贴宾格助词。',
+        modelWhy: '移动终点紧贴 에，가다 缩约成 가요 并加句号。',
+        rubric: ['使用空间助词 에 而非宾格。', '动词缩约与句号准确。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'e-with-object-particle',
+        prompt: '间隔复测：用完整日常礼貌体写出“进教室。”（教室 + 空间助词 + 进去）',
+        accepted: ['교실에 들어가요.'],
+        acceptableNotes: '目的地“教室”紧贴 에，“进去”末格无收音 ㅏ 合体缩约。',
+        hint: '给“教室”贴目的地助词，把“进去”变现在时日常礼貌体。',
+        modelWhy: '进入方向终点贴 에，들어가다 缩约成 들어가요。',
+        rubric: ['空间助词紧贴名词。', '动词缩约、空格与句号规范。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'danida-typo',
+        prompt: '远期保持：用本课高频动词写出“上学（往返学校）。”（学校 + 空间助词 + 往返/上学）',
+        accepted: ['학교에 다녀요.'],
+        acceptableNotes: '“学校”紧贴 에，“往返/上学”完成 ㅣ+어→ㅕ 缩约。',
+        hint: '记住“往返/上学”这个动词的末格是无收音 ㅣ，遇 -어요 要缩约。',
+        modelWhy: '固定往返场所贴 에，다니다 缩约成 다녀요。',
+        rubric: ['准确写出 다녀요.，不漏缩约。', '空格与半角句号无误。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'e-spacing-trap',
+        prompt: '错后变式：用完整日常礼貌体写出“在公园。”（公园 + 空间助词 + 在）',
+        accepted: ['공원에 있어요.'],
+        acceptableNotes: '“公园”紧贴 에，空一格接存在词礼貌体。',
+        hint: '不管地点有没有收音，静态存在一律紧贴 에。',
+        modelWhy: '静态存在场所紧贴 에，后接 있어요。',
+        rubric: ['地点紧贴 에 不空格。', '存在词与句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'e-with-object-particle',
+        prompt: '错后变式：用完整日常礼貌体写出“去餐厅。”（餐厅 + 空间助词 + 去）',
+        accepted: ['식당에 가요.'],
+        acceptableNotes: '“餐厅”保留原拼写紧贴 에，空一格接“去”的礼貌体。',
+        hint: '“餐厅”听起来紧音化但写字不改，后面紧贴目的地助词。',
+        modelWhy: '目的地紧贴 에，가다 缩约成 가요。',
+        rubric: ['名词原拼写与助词无误。', '动词缩约与句号准确。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：地点存在与移动终点助词 에 选择', '听力：人物去向与所在场所捕捉']
+    }
+  },
+
+  // Lesson 138: l1-position-nouns — 方位名词与组合定位
+  {
+    lessonNo: 138,
+    lessonId: 'l1-position-nouns',
+    stage: 'topik1-1',
+    unitId: 'u1-05',
+    edition: 1,
+    title: '方位名词与组合定位',
+    focus: '八大核心方位名词（위/아래·밑/앞/뒤/옆/안/밖）与「N ␣ 方位词에」空格结构',
+    goal: '用「参照物 + 空格 + 方位词에」精准描述房间物品与街区建筑的相对位置，并辨清 아래 vs 밑、안 vs 속 的细微画面差。',
+    prerequisites: ['s29-seven-codas', 'ref-p01-jeoleum', 'l1-loc-e-static'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '위', pos: '名词', zh: '上面', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '아래', pos: '名词', zh: '下面（相对下方）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '밑', pos: '名词', zh: '底下（紧贴底部）', role: 'productive', hanja: null, reading: '[믿]', ruleRef: '标准发音法第 9 条（收音 ㅌ 代表音 ㄷ）' },
+      { ko: '앞', pos: '名词', zh: '前面', role: 'productive', hanja: null, reading: '[압]', ruleRef: '标准发音法第 9 条（收音 ㅍ 代表音 ㅂ）' },
+      { ko: '뒤', pos: '名词', zh: '后面', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '옆', pos: '名词', zh: '旁边', role: 'productive', hanja: null, reading: '[엽]', ruleRef: '标准发音法第 9 条（收音 ㅍ 代表音 ㅂ）' },
+      { ko: '안', pos: '名词', zh: '里面（空间内部）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '밖', pos: '名词', zh: '外面', role: 'productive', hanja: null, reading: '[박]', ruleRef: '标准发音法第 9 条（收音 ㄲ 代表音 ㄱ）' },
+      { ko: '탁자', pos: '名词', zh: '桌子', role: 'receptive', hanja: '卓子', reading: '[탁짜]', ruleRef: '标准发音法第 23 条（紧音化）' },
+      { ko: '사이', pos: '名词', zh: '之间、中间', role: 'receptive', hanja: null, reading: null, ruleRef: null },
+      { ko: '건너편', pos: '名词', zh: '对面', role: 'receptive', hanja: null, reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '黄金公式：参照物 + 空格 + 方位词에（不必加“的 의”！）',
+        display: '탁자 위에 있어요.',
+        gloss: '在桌子上。',
+        body: '中文说“在桌子的上面”，韩语干脆省掉“的”，直接用「参照物 + 空格 + 方位词 + 에」：탁자 위에 있어요.（在桌子上）。特别盯紧空格位置——参照物（탁자）和方位词（위）是两个独立名词，中间必须留一格空格；而助词 에 紧贴方位词不空格！',
+        diagram: [
+          'matrix',
+          '核心方位名词全景速查',
+          ['上下 / 前后', '위（上）· 아래/밑（下）', '앞（前）· 뒤（后）'],
+          ['旁 / 里外', '옆（旁）· 사이（之间）', '안/속（里）· 밖（外）'],
+          ['街区拓展', '건너편 / 맞은편（对面）', '结构：N ␣ 方位词에']
+        ],
+        audio: demoAudio('탁자 위에 있어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '街区找建筑：옆（旁边）、앞（前面）、뒤（后面）连读不改字',
+        display: '은행 옆에 있어요.',
+        gloss: '在银行旁边。',
+        body: '给别人指路说“在银行旁边”，写作 은행 옆에 있어요.。留意读音：앞（前）、옆（旁）、밑（底）、밖（外）单读时收音归代表音（[압/엽/믿/박]），但一旦紧贴元音助词 에，原形收音立刻顺滑连读——앞에[아페]、옆에[여페]、밑에[미테]、밖에[바께]！如果前词本身有收音遇到实义方位词（如 밭 아래 菜地下面），按专题 R01 先变代表音再连读成 [바다래]。',
+        diagram: null,
+        audio: demoAudio('은행 옆에 있어요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'contrast',
+        title: '空间内部 vs 外部：안（里）vs 밖（外），再认清 안 vs 속',
+        display: '가방 안에 있어요.',
+        gloss: '在书包里面。',
+        body: '表示在房间、教室、书包等有一定空间的内部，用 안（가방 안에 있어요. 在书包里）；在外部用 밖（학교 밖에 있어요. 在学校外面）。那常听见的 속（里面）和 안 有什么区别？안 指开阔可进入的空间内部（房间里、包里），而 속 更强调被液体、物体或情感严严实实包裹的深处（水里 물속、心里 마음속、抽屉深处）。',
+        diagram: [
+          'matrix',
+          '两组高频近义方位词的画面差',
+          ['아래 vs 밑', '아래：相对下方（不一定要贴着）', '밑：紧贴底部（如 의자 밑 椅子底）'],
+          ['안 vs 속', '안：空间内部（房间/包/教室）', '속：被包裹的深处（水里/心里）']
+        ],
+        audio: demoAudio('가방 안에 있어요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'scene_demo',
+        title: '紧贴底部的“下面”：의자 밑에 있어요.',
+        display: '의자 밑에 있어요.',
+        gloss: '在椅子底下。',
+        body: '钥匙掉到椅子正下方时，说 의자 밑에 있어요.（在椅子底下）或 의자 아래에 있어요.（在椅子下面）都很自然！区别在于 아래 范围更广（比如楼下、文字下方都用 아래），而 밑 画面感更贴近正底部（椅子底、树底、脚底）。',
+        diagram: null,
+        audio: demoAudio('의자 밑에 있어요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么 의자 밑에 读 [미테] 而不像 밭이[바치] 那样腭化？',
+          body: '还记得 S30 和专题 R02 吗？收音 ㅌ 只有撞上元音 이 时才会腭化成 [치]（같이[가치]）。这里的助词是 에（不是 이），所以 ㅌ 保持原音直接连读，读作 [미테]！',
+          backStep: 4
+        }
+      ],
+      traps: [
+        {
+          id: 'pos-space-missing',
+          title: '把参照物和方位词粘连在一起漏空格（如 은행옆에）',
+          body: '参照物和方位词是两个独立名词，中间必须空一格；只有助词 에 紧贴在方位词后面。',
+          counterExample: '탁자위에 있어요.（漏空）→ 탁자 위에 있어요.（规范）。',
+          backStep: 1
+        },
+        {
+          id: 'pos-sound-spell',
+          title: '按连读音把 앞에 / 옆에 / 밖에 错拼成 아페 / 여페 / 바께',
+          body: '앞（ㅍ）、옆（ㅍ）、밑（ㅌ）、밖（ㄲ）接 에 连读时送气或紧音滑向下一格，但书写永远守住原收音！',
+          counterExample: '은행 여페 있어요.（错）→ 은행 옆에 있어요.（对）。',
+          backStep: 2
+        },
+        {
+          id: 'pos-overuse-ui',
+          title: '受中文影响在参照物和方位词之间硬加 의',
+          body: '日常韩语定位直接用「N ␣ 方位词에」，不需要画蛇添足写成 탁자의 위에。',
+          counterExample: '가방의 안에 있어요.（翻译腔）→ 가방 안에 있어요.（地道）。',
+          backStep: 1
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“在银行和医院之间”怎么说？',
+        a: '用 receptive 词 사이（之间）配合后面 1.8 单元会学到的连接词“和”（은행과 병원 사이에 있어요.）。本课先把单参照物定位练成条件反射！'
+      },
+      {
+        q: '밖 底下是双收音 ㄲ，遇 에 怎么读？',
+        a: 'ㄲ 是一个单辅音紧音收音，遇元音 에 整个滑到下一格作声母，读作 [바께]，书写保持 밖에！'
+      }
+    ],
+    l1Trap: '中文“桌子上”“银行旁边”中间没有空格，初学者打韩语极易漏掉参照物和方位词之间的空格；同时务必记住 앞(ㅍ)、옆(ㅍ)、밑(ㅌ)、밖(ㄲ) 四个收音的原字形，绝不按连读乱拼。',
+    compareJa: {
+      text: '日语定位必须在名词和方位词中间加「の」（「テーブルの上」「銀行の隣」）；韩语恰好相反，日常定位几乎不加 의，直接用空格隔开（「탁자 위」「은행 옆」）！这是日韩定位结构最明显的差别。',
+      examples: [
+        ['テーブルの上にあります。', '탁자 위에 있어요.'],
+        ['銀行の隣にあります。', '은행 옆에 있어요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'spacing',
+        backStep: 1,
+        trapId: 'pos-space-missing',
+        prompt: '用规范韩文写出“在桌子上”，下面哪一项的空格和助词全部正确？',
+        audio: null,
+        choices: [
+          choice('탁자 위에 있어요.', true, '标准满分！参照物和方位词之间空一格，助词 에 紧贴方位词。', 1),
+          choice('탁자위에 있어요.', false, '你把参照物 탁자 和独立方位名词 위 粘连在了一起。两个名词之间必须留一格空格。回看第 1 步。', 1),
+          choice('탁자 위 에 있어요.', false, '你在方位词和助词 에 之间多打了空格。助词永远紧贴在方位词后面不空格。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'read',
+        backStep: 2,
+        trapId: 'pos-sound-spell',
+        prompt: '听见有人指路说 [으냉 여페 이써요]，正确的韩文拼写是哪一项？',
+        audio: null,
+        choices: [
+          choice('은행 옆에 있어요.', true, '精准无误！옆 的 ㅍ 收音遇 에 连读成 [여페]，拼写坚守原收音 ㅍ。', 2),
+          choice('은행 여페 있어요.', false, '你把连读后的声音直接写成了字。先还原方位名词“旁边”的原貌 옆，再紧贴 에。回看第 2 步。', 2),
+          choice('은행 엽에 있어요.', false, '你把单读代表音 ㅂ 当成了原收音。方位名词“旁边”的原收音是送气 ㅍ（옆）。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'pos-overuse-ui',
+        prompt: '下面关于「안 vs 속」和「아래 vs 밑」的辨析，哪一项最准确？',
+        audio: null,
+        choices: [
+          choice('안 偏空间内部（包/房间），속 偏被包裹的深处（水里/心里）；밑 比 아래 更贴近底部', true, '画面感拿捏得太准了！这样区分，选方位词绝不会生硬。', 3),
+          choice('안 和 속 写法不同但含义和用法 100% 没区别', false, '两者在画面感上有明确侧重，例如“心里”说 마음속 而不说 마음 안。核对两组对比表。回看第 3 步。', 3),
+          choice('参照物和方位词中间必须加上 의 才算完整韩语', false, '你受中文“的”影响多加了不必要的助词。日常韩语定位直接用「N ␣ 方位词에」空格连接即可。回看第 1 步。', 1)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 2,
+      trapId: 'pos-sound-spell',
+      prompt: '看街区图定位：写出“在学校前面。”（学校 + 空格 + 前面 + 助词 + 在，句末加半角句号）',
+      accepted: ['학교 앞에 있어요.'],
+      acceptableNotes: '参照物与方位词间空一格，“前面”保留 ㅍ 收音紧贴 에。',
+      hint: '记住参照物和方位词之间留一格空格，“前面”的原收音是送气 ㅍ。',
+      modelWhy: '采用「N ␣ 方位词에 있어요.」结构，앞 保留原收音 ㅍ 紧贴 에。',
+      rubric: ['参照物与方位词间空一格，助词紧贴方位词。', '앞 原收音拼写与句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'pos-space-missing',
+        prompt: '延时回忆：写出街区定位句“在图书馆后面。”',
+        accepted: ['도서관 뒤에 있어요.'],
+        acceptableNotes: '“图书馆”与方位词“后面”之间空一格，助词 에 紧贴“后面”。',
+        hint: '套用「参照物 + 空格 + 后面 + 에 + 空格 + 在」。',
+        modelWhy: '独立方位词 뒤 与参照物空格分开，紧贴空间助词 에。',
+        rubric: ['两处词块空格规范。', '方位词与存在词拼写无误。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'pos-sound-spell',
+        prompt: '间隔复测：写出街区定位句“在医院旁边。”',
+        accepted: ['병원 옆에 있어요.'],
+        acceptableNotes: '“旁边”保留原收音 ㅍ 紧贴 에，与“医院”之间空一格。',
+        hint: '“旁边”原收音是 ㅍ，不按连读改字。',
+        modelWhy: '参照物与方位词空格隔开，옆 保留原收音 ㅍ 紧贴 에。',
+        rubric: ['옆 原收音拼写准确。', '空格与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'pos-space-missing',
+        prompt: '远期保持：写出室内定位句“在教室里面。”',
+        accepted: ['교실 안에 있어요.'],
+        acceptableNotes: '表示教室等空间内部用 안，与“教室”间空一格并紧贴 에。',
+        hint: '教室属于可进入的空间内部，选用对应的“里面”方位词。',
+        modelWhy: '空间内部用 안，遵循「N ␣ 方位词에」空格规范。',
+        rubric: ['方位词选用与空格无误。', '句末存在词与句号正确。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'pos-space-missing',
+        prompt: '错后变式：写出室内定位句“在椅子上面。”',
+        accepted: ['의자 위에 있어요.'],
+        acceptableNotes: '“椅子”与“上面”之间空一格，助词紧贴方位词。',
+        hint: '先写“椅子”空一格，再写“上面”紧贴 에。',
+        modelWhy: '参照物与方位词间空格，위 紧贴 에 接 있어요。',
+        rubric: ['空格与助词位置正确。', '拼写与句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'pos-sound-spell',
+        prompt: '错后变式：写出室外定位句“在家外面。”',
+        accepted: ['집 밖에 있어요.'],
+        acceptableNotes: '“外面”保留 ㄲ 收音紧贴 에，与“家”间空一格。',
+        hint: '“外面”底下的收音是双写紧音 ㄲ，与“家”之间留一格空格。',
+        modelWhy: '밖 保留原收音 ㄲ 紧贴 에，与参照物空格分开。',
+        rubric: ['밖 拼写无误。', '空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['听力：看房间/街区方位图选正确位置', '阅读：建筑物相对位置信息核对']
+    }
+  },
+
+  // Lesson 139: l1-loc-eseo-action — 动作发生地与出发点 에서
+  {
+    lessonNo: 139,
+    lessonId: 'l1-loc-eseo-action',
+    stage: 'topik1-1',
+    unitId: 'u1-05',
+    edition: 1,
+    title: '动作发生地与出发点 에서',
+    focus: '场所助词 에서 的两大核心义（在某处做动作 + 从某处出发），清晰划开 에 vs 에서 主阵地',
+    goal: '把“在某场所里动起来做事（吃饭、学习、散步、买东西）”和“从某地出发/来自某地”全部准确配用 에서，不再和 에 混用。',
+    prerequisites: ['l1-haeyo-haeyo', 'l1-loc-e-static'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '일하다', pos: '动词', zh: '工作', role: 'productive', hanja: null, reading: '[이라다]', ruleRef: '标准发音法第 12 条（ㅎ 脱落）' },
+      { ko: '운동장', pos: '名词', zh: '操场、运动场', role: 'productive', hanja: '運動場', reading: null, ruleRef: null },
+      { ko: '기숙사', pos: '名词', zh: '宿舍', role: 'productive', hanja: '寄宿舍', reading: '[기숙싸]', ruleRef: '标准发音法第 23 条（紧音化）' },
+      { ko: '시장', pos: '名词', zh: '市场、菜市场', role: 'productive', hanja: '市場', reading: null, ruleRef: null },
+      { ko: '사다', pos: '动词', zh: '买', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '공항', pos: '名词', zh: '机场', role: 'productive', hanja: '空港', reading: null, ruleRef: null },
+      { ko: '산책하다', pos: '动词', zh: '散步', role: 'productive', hanja: '散策하다', reading: '[산채카다]', ruleRef: '标准发音法第 12 条（送气化）' },
+      { ko: '출발하다', pos: '动词', zh: '出发', role: 'receptive', hanja: '出發하다', reading: null, ruleRef: null, reviewOf: 'l1-haeyo-question-meaning' }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '用法一（动作发生地）：在某场所里“动起来做某事”，必用 에서！',
+        display: '도서관에서 공부해요.',
+        gloss: '在图书馆学习。',
+        body: '中文不管“在图书馆”还是“在图书馆学习”，全都只用一个“在”字；但韩语把这两个画面分得一清二楚！只是静止待在图书馆里（도서관에 있어요.），用 에；可一旦你在图书馆里展开了具体动作（学习、读书、吃饭、喝咖啡、工作、散步、买东西），地点后面必须立刻换上 에서：도서관에서 공부해요.！同样不分收音，紧贴地点不空格。',
+        diagram: [
+          'matrix',
+          '一秒分清 에 vs 에서 的核心画面',
+          ['에（静止存在 / 前往终点）', '도서관에 있어요. / 도서관에 가요.', '只说“待在哪”或“去哪”'],
+          ['에서（里面动起来做事）', '도서관에서 공부해요.', '吃饭 / 喝茶 / 工作 / 散步 / 买东西'],
+          ['에서（出发点：从……）', '집에서 출발해요.', '配 출발하다 / 오다（从哪来）']
+        ],
+        audio: demoAudio('도서관에서 공부해요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '加上宾语更完整：场所에서 + 宾语을/를 + 动作动词',
+        display: '카페에서 커피를 마셔요.',
+        gloss: '在咖啡馆喝咖啡。',
+        body: '把场所、宾语和动作串成一句完整的生活表达，顺序超级自然：先交代在哪（카페에서 在咖啡馆），再交代干什么对象（커피를 咖啡），最后落到句末动作（마셔요. 喝）。试着大声念顺：카페에서 커피를 마셔요.！',
+        diagram: [
+          'flow',
+          '带场所的完整动作句语序',
+          ['1. 动作场所', '카페에서', '地点紧贴 에서'],
+          ['2. 动作对象', '커피를', '名词紧贴宾格 을/를'],
+          ['3. 核心动作', '마셔요.', '动词稳居句末']
+        ],
+        audio: demoAudio('카페에서 커피를 마셔요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '上班地点做事也用 에서：회사에서 일해요.',
+        display: '회사에서 일해요.',
+        gloss: '在公司工作。',
+        body: '注意对比第 137 课和这一句！说“每天去公司上班（往返）”，用 에：회사에 다녀요.；说“在公司里工作（发生工作这个动作）”，必须换 에서：회사에서 일해요.（일하다 连读且 ㅎ 脱落，自然读作 [이래요]，书写保留 일해요.）。',
+        diagram: null,
+        audio: demoAudio('회사에서 일해요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'scene_demo',
+        title: '用法二（出发点“从……”）：집에서 출발해요.',
+        display: '집에서 출발해요.',
+        gloss: '从家里出发。',
+        body: '에서 还有第二个超高频含义——表示空间上的出发点“从某地……”！比如 집에서 출발해요.（从家出发）、어디에서 와요?（从哪儿来？）。以后学了过去时，自我介绍里的“我来自中国”就是 중국에서 왔어요.——都是这个表示出发点的 에서！',
+        diagram: null,
+        audio: demoAudio('집에서 출발해요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么“休息（쉬다）”也用 에서（如 집에서 쉬어요）？',
+          body: '别看“休息”好像没剧烈运动，但在韩语语法里 쉬다（休息）、자다（睡觉）、놀다（玩）都是人主动进行的动词行为，而不是静止位置状态 있다，所以同样必须在场所后面用 에서（집에서 쉬어요. / 방에서 쉬어요.）！',
+          backStep: 1
+        }
+      ],
+      traps: [
+        {
+          id: 'e-for-action-trap',
+          title: '受中文一个“在”字影响，在吃饭/学习/工作等动作句里误用 에',
+          body: '只要句尾是吃、喝、学、买、工作、散步、休息等动作动词，前面地点必须用 에서，不能只写 에。',
+          counterExample: '도서관에 공부해요.（错）→ 도서관에서 공부해요.（对）。',
+          backStep: 1
+        },
+        {
+          id: 'eseo-for-destination',
+          title: '把“去某地（终点）”和“从某地出发（起点）”的 에 / 에서 搞反',
+          body: '前往的目的地用 에（공항에 가요 去机场），离开的出发点用 에서（집에서 출발해요 从家出发）。',
+          counterExample: '공항에서 가요.（意思是“从机场走”，不是“去机场”）→ 去机场说 공항에 가요.。',
+          backStep: 4
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '에서 可以缩成 서 吗？',
+        a: '在极轻松的口语里，前面遇到元音（如 여기서、거기서、어디서）有时会顺嘴略成 서，但规范基础书写和普通名词后（도서관에서、식당에서）请完整写出 에서！'
+      },
+      {
+        q: '“买”사다 变礼貌体为什么是 사요？',
+        a: '因为 사다 去掉 다 剩 사-（末格无收音，元音是 ㅏ），遇 -아요 时两个 ㅏ 合体成一个，写作 사요.！注意和 살다（住 → 살아요.）区分清楚。'
+      }
+    ],
+    l1Trap: '中文“在咖啡馆”和“在咖啡馆喝咖啡”全用一个“在”，这是中文母语者最常把 에 和 에서 混用的根源；牢记“只待着或前往用 에，在里面做事或从哪出发用 에서”。',
+    compareJa: {
+      text: '和日语的「で（动作场所）」「から（出发点）」分工非常清晰！日语「図書館で勉強します（도서관에서 공부해요）」用「で」，「家から出発します（집에서 출발해요）」用「から」，而韩语用同一个 에서 同时包揽了这两项功能！',
+      examples: [
+        ['図書館で勉強します。', '도서관에서 공부해요.'],
+        ['家から出発します。', '집에서 출발해요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'e-for-action-trap',
+        prompt: '想表达“在咖啡馆喝咖啡”，哪一句的场所助词完全正确？',
+        audio: null,
+        choices: [
+          choice('카페에서 커피를 마셔요.', true, '非常地道！“喝咖啡”是在咖啡馆内发生的具体动作，必须用 에서。', 2),
+          choice('카페에 커피를 마셔요.', false, '你在动作发生地误用了静态/终点助词 에。只要在场所里动起来做事，就换用 에서。回看第 1 步。', 1),
+          choice('카페 에서 커피를 마셔요.', false, '助词选对了，但把 에서 和前面的名词空开了。助词必须紧贴地点名词不空格。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'e-for-action-trap',
+        prompt: '对比「회사에 있어요.」和「회사에서 일해요.」，下面哪项解释最准确？',
+        audio: null,
+        choices: [
+          choice('前者只说人在公司（静态存在用 에），后者说在公司工作（动作发生用 에서）', true, '完全透彻！两个句子正好体现了 에 和 에서 最核心的分水岭。', 3),
+          choice('两句意思一样，에 和 에서 可以任意互换', false, '在 일하다（工作）这类具体动作句里不能把 에서 随便换成 에。记住动作发生地必用 에서。回看第 3 步。', 3),
+          choice('因为 회사 没有收音所以既能加 에 也能加 에서', false, '选 에 还是 에서 与收音无关。请改为看句尾动词是存在/终点还是具体动作。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'eseo-for-destination',
+        prompt: '想表达“从家里出发”，下面哪一句准确无误？',
+        audio: null,
+        choices: [
+          choice('집에서 출발해요.', true, '准确！에서 除了动作发生地，还专门标示空间出发点“从……”。', 4),
+          choice('집에 출발해요.', false, '에 表示前往的终点，不能用来表示离开的出发点。表示“从某地出发”请改用 에서。回看第 4 步。', 4),
+          choice('집을 출발해요.', false, '中文“离开家”容易诱导用宾格。搭配 출발하다 表示出发地点请改用 에서。回看第 4 步。', 4)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 2,
+      trapId: 'e-for-action-trap',
+      prompt: '描述日常活动：用完整日常礼貌体写出“在餐厅吃饭。”（餐厅 + 场所助词 + 饭 + 宾语助词 + 吃，句末加半角句号）',
+      accepted: ['식당에서 밥을 먹어요.'],
+      acceptableNotes: '动作场所“餐厅”紧贴 에서，“饭”有收音贴 을，“吃”用阴性礼貌体。',
+      hint: '“吃饭”是具体动作，地点后面贴动作场所助词，再依次接“饭”的宾格与动词。',
+      modelWhy: '动作发生地用 에서，闭音节宾语贴 을，阴性有收音动词接 -어요。',
+      rubric: ['地点紧贴 에서 而非 에。', '宾格助词、动词与空格句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'e-for-action-trap',
+        prompt: '延时回忆：用完整日常礼貌体写出“在公园散步。”（公园 + 场所助词 + 散步）',
+        accepted: ['공원에서 산책해요.'],
+        acceptableNotes: '“公园”紧贴 에서，“散步”为 하다 动词变 해요 并保留原拼写。',
+        hint: '在公园里进行散步动作选 에서，动词是 하다 类。',
+        modelWhy: '动作场所紧贴 에서，산책하다 变 산책해요。',
+        rubric: ['准确使用 에서。', '动词原拼写与半角句号规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'e-for-action-trap',
+        prompt: '间隔复测：用完整日常礼貌体写出“在市场买苹果。”（市场 + 场所助词 + 苹果 + 宾语助词 + 买）',
+        accepted: ['시장에서 사과를 사요.'],
+        acceptableNotes: '“市场”紧贴 에서，“苹果”无收音贴 를，“买”完成 ㅏ 合体缩约。',
+        hint: '先给“市场”贴动作场所助词，“买”词干无收音 ㅏ 记得合体缩约。',
+        modelWhy: '购物动作发生地用 에서，无收音宾语贴 를，사다 缩约成 사요。',
+        rubric: ['场所与宾格助词均准确。', '사요 缩约与句号无误。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'e-for-action-trap',
+        prompt: '远期保持：用完整日常礼貌体写出“在宿舍休息。”（宿舍 + 场所助词 + 休息）',
+        accepted: ['기숙사에서 쉬어요.'],
+        acceptableNotes: '“宿舍”紧贴 에서，“休息”为动词行为配 에서 且绝不缩约。',
+        hint: '“休息”是人主动进行的动词行为，前面用 에서，且 쉬다 不缩约！',
+        modelWhy: '休息动作发生地配 에서，쉬다 保留完整阴性礼貌尾 쉬어요。',
+        rubric: ['准确选用 에서。', '쉬어요 不误缩约，空格句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 4,
+        trapId: 'eseo-for-destination',
+        prompt: '错后变式：用完整日常礼貌体写出“从机场出发。”（机场 + 出发点助词 + 出发）',
+        accepted: ['공항에서 출발해요.'],
+        acceptableNotes: '出发地点“机场”紧贴 에서，空一格接“出发”的礼貌体。',
+        hint: '表示“从某地出发”用哪一个空间助词？动词是 하다 类。',
+        modelWhy: '空间出发点用 에서，출발하다 变 출발해요。',
+        rubric: ['准确使用 에서 表出发点。', '动词变形与句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'e-for-action-trap',
+        prompt: '错后变式：用完整日常礼貌体写出“在操场运动。”（操场 + 场所助词 + 运动）',
+        accepted: ['운동장에서 운동해요.'],
+        acceptableNotes: '动作场所“操场”紧贴 에서，“运动”变 해요。',
+        hint: '在操场上展开运动动作，地点紧贴 에서。',
+        modelWhy: '动作发生地用 에서，운동하다 变 운동해요。',
+        rubric: ['场所助词与动词变形准确。', '空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：动作发生地与出发点 에서 选择', '听力：人物活动场所信息定位']
+    }
+  },
+
+  // Lesson 140: l1-e-vs-eseo-faq — 诊所：서울에 살아요 vs 서울에서 살아요 到底谁对？
+  {
+    lessonNo: 140,
+    lessonId: 'l1-e-vs-eseo-faq',
+    stage: 'topik1-1',
+    unitId: 'u1-05',
+    edition: 1,
+    title: '诊所：서울에 살아요 vs 서울에서 살아요 谁对？',
+    focus: '终结全网高频争议：살다 两者皆通、앉다/서다 落脚点用 에、만나다/공부하다/보다 必须用 에서',
+    goal: '用动作落脚画面彻底分清 에 vs 에서 的所有高频边界动词，再也不会被“到底用 에 还是 에서”卡住。',
+    prerequisites: ['l1-formal-question-l-drop', 'l1-loc-e-static', 'l1-loc-eseo-action'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '앉다', pos: '动词', zh: '坐、坐下', role: 'productive', hanja: null, reading: '[안따]', ruleRef: '标准发音法第 10、23 条（专题 R06）' },
+      { ko: '서다', pos: '动词', zh: '站、停下', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '소파', pos: '名词', zh: '沙发', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '역', pos: '名词', zh: '车站、地铁站', role: 'productive', hanja: '驛', reading: null, ruleRef: null },
+      { ko: '극장', pos: '名词', zh: '电影院、剧场', role: 'productive', hanja: '劇場', reading: '[극짱]', ruleRef: '标准发音法第 23 条（紧音化）' },
+      { ko: '방', pos: '名词', zh: '房间', role: 'productive', hanja: '房', reading: null, ruleRef: null },
+      { ko: '지하철', pos: '名词', zh: '地铁', role: 'receptive', hanja: '地下鐵', reading: null, ruleRef: null },
+      { ko: '눕다', pos: '动词', zh: '躺', role: 'receptive', hanja: null, reading: '[눕따]', ruleRef: '标准发音法第 23 条（紧音化）' }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '全网高频大疑惑揭晓：서울에 살아요 和 서울에서 살아요 竟然都对！',
+        display: '서울에 살아요.',
+        gloss: '住在首尔（侧重居住地点/定居坐标）。',
+        body: '韩语自学论坛最常吵翻天的问题之一就是：“我住在首尔”到底该说 서울에 살아요. 还是 서울에서 살아요.？今天直接给你最权威、最安心的答案——两句在语法和母语口语里都 100% 正确！只是聚焦的画面略有微差：用 에（서울에 살아요.）像在地图上点出一个定居坐标，“我的住址在首尔”。',
+        diagram: [
+          'matrix',
+          '高频边界动词 에 vs 에서 终极判别表',
+          ['动词类型', '正确助词', '核心画面与示范'],
+          ['살다（居住）', '에 与 에서 皆可！', '서울에 살아요.（定居地）/ 서울에서 살아요.（生活展开）'],
+          ['앉다 / 서다 / 눕다', '落脚点用 에！', '의자에 앉아요.（身体落到椅子上）'],
+          ['만나다 / 공부하다 / 보다', '必须用 에서！', '공원에서 만나요.（动作在空间内展开）']
+        ],
+        audio: demoAudio('서울에 살아요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'contrast',
+        title: '换用 서울에서 살아요.：画面感更偏“在首尔展开生活”',
+        display: '서울에서 살아요.',
+        gloss: '在首尔生活、住在首尔（侧重展开日常生活的场所）。',
+        body: '当你说 서울에서 살아요. 时，听话人脑海里浮现的是你每天在首尔这座城市里吃喝、通勤、过日子的“生活舞台”。平时介绍自己住哪座城市，说 에 살아요 稍微更常见简洁；强调“在某地生活过日子”时用 에서 살아요 更有画面感。两者都放心用！',
+        diagram: null,
+        audio: demoAudio('서울에서 살아요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'boundary',
+        title: '必考坑位：앉다（坐）、서다（站）、눕다（躺）落脚点用 에！',
+        display: '의자에 앉아요.',
+        gloss: '坐在椅子上。',
+        body: '这道题几乎是初级考试常客：明明“坐下”是个动作，为什么“坐在椅子上”说 의자에 앉아요. 而不是 의자에서 앉아요？用画面一想就通——你的身体移动之后最终“落脚并停留在椅子这个点上”，所以椅子是动作的着陆终点，必须用 에！同理，“站在学校前”是 학교 앞에 서요.，“躺在床上”也是配 에。（提示：눕다 属 ㅂ 不规则，变形留 1.13 单元学，本课先认读）。',
+        diagram: null,
+        audio: demoAudio('의자에 앉아요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'scene_demo',
+        title: '互动与观影/学习动作绝不退让：만나다 / 공부하다 / 보다 必用 에서！',
+        display: '공원에서 만나요.',
+        gloss: '在公园见面。',
+        body: '千万别把 살다 和 앉다 的规律瞎扩大！像 만나다（见面）、공부하다（学习）、일하다（工作）、영화를 보다（看电影）、밥을 먹다（吃饭）这些在空间里展开过程或双人互动的动作，前面地点 100% 必须用 에서：공원에서 만나요.（在公园见面）、도서관에서 책을 봐요.（在图书馆看书）。绝不能说 공원에 만나요.！',
+        diagram: null,
+        audio: demoAudio('공원에서 만나요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '一句话记住“着陆点 에”和“活动舞台 에서”的底层逻辑',
+          body: '把 에 当成“坐标点/着陆点”（人在哪、去哪、坐到哪、站到哪、定居哪），把 에서 当成“活动舞台”（在这个舞台上见面、吃饭、看电影、读书、生活）。只要先在脑子里放一遍电影画面，95% 以上的句子都能一秒选准！',
+          backStep: 3
+        }
+      ],
+      traps: [
+        {
+          id: 'sit-stand-eseo-trap',
+          title: '给 앉다（坐）/ 서다（站）的落脚点错用 에서',
+          body: '椅子、沙发、车站前是身体坐下或站立的落脚位置，属于着陆点，原则用 에（如 의자에 앉아요.）。',
+          counterExample: '의자에서 앉아요.（不自然）→ 의자에 앉아요.（地道规范）。',
+          backStep: 3
+        },
+        {
+          id: 'meet-study-e-trap',
+          title: '给 만나다（见面）/ 보다（看电影）/ 공부하다（学习）错用 에',
+          body: '见面、学习、看电影都是在某场所内展开的互动或活动，前面必须用 에서，绝不能用 에。',
+          counterExample: '공원에 만나요.（错！）→ 공원에서 만나요.（对）。',
+          backStep: 4
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '앉아요 里的 ㄵ 双收音怎么读？',
+        a: '按第 122 课和专题 R06 的规律：双收音 ㄵ 遇元音 아 时左留右移，ㄴ 留在前格，ㅈ 滑过去连读，读作 [안자요]，写字保留双收音 앉아요.！'
+      },
+      {
+        q: '如果一句话同时有大场所和小落脚点（比如“在咖啡馆坐在椅子上”），怎么区分？',
+        a: '大舞台用 에서，小落脚点用 에：카페에서 의자에 앉아요.！看，是不是瞬间觉得这套画面逻辑超级清晰？'
+      }
+    ],
+    l1Trap: '中文“坐在沙发上”“在公园见面”“住在釜山”清一色用“在”，初学者很难凭中文直觉分清；记住“着陆点用 에（坐/站）、活动舞台用 에서（见面/学习/看电影）、居住 살다 两者皆可”。',
+    compareJa: {
+      text: '和日语高度一致！日语同样说「いすに座ります（의자에 앉아요，用 に）」「公園で会います（공원에서 만나요，用 で）」「ソウルに住んでいます（서울에 살아요，用 に）」。',
+      examples: [
+        ['いすに座ります。', '의자에 앉아요.'],
+        ['公園で会います。', '공원에서 만나요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'sit-stand-eseo-trap',
+        prompt: '想用最自然规范的韩语说“坐在椅子上”，应该选哪一句？',
+        audio: null,
+        choices: [
+          choice('의자에 앉아요.', true, '非常准确！椅子是身体坐下后的落脚着陆点，配用 에。', 3),
+          choice('의자에서 앉아요.', false, '椅子是着陆位置而不是展开活动的舞台，配 앉다 时通常不用 에서。请改用着陆点助词 에。回看第 3 步。', 3),
+          choice('의자를 앉아요.', false, '앉다 是自动词，椅子不是宾语。表示坐落的位置请改贴空间助词 에。回看第 3 步。', 3)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'meet-study-e-trap',
+        prompt: '想约朋友“在公园见面”，下面哪一句语法正确？',
+        audio: null,
+        choices: [
+          choice('공원에서 만나요.', true, '完全正确！“见面”是在公园这个场所内发生的互动动作，必须用 에서。', 4),
+          choice('공원에 만나요.', false, '만나다 属于互动动作动词，不能用静态助词 에。把地点助词换成 에서。回看第 4 步。', 4),
+          choice('공원을 만나요.', false, '把公园贴宾格会变成“去见公园本人”。表达见面场所请贴 에서。回看第 4 步。', 4)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'sit-stand-eseo-trap',
+        prompt: '关于「서울에 살아요.」和「서울에서 살아요.」，哪一项判断正确？',
+        audio: null,
+        choices: [
+          choice('两句都正确：前者偏居住坐标，后者偏在首尔展开生活', true, '彻底消除困惑！以后看到或听到这两种说法都能一眼看懂。', 1),
+          choice('只有 서울에 살아요. 对，서울에서 살아요. 是错句', false, '살다 是少数两者皆可的动词。强调“在某地展开生活”时用 에서 完全正确且自然。回看第 2 步。', 2),
+          choice('只有 서울에서 살아요. 对，서울에 살아요. 是错句', false, '你把两者皆通的动词判成了非黑即白。强调定居点或住址时 서울에 살아요. 甚至更常见简洁。回看第 1 步。', 1)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 3,
+      trapId: 'sit-stand-eseo-trap',
+      prompt: '场景判别写作：用完整日常礼貌体写出“坐在沙发上。”（沙发 + 合适助词 + 坐，句末加半角句号）',
+      accepted: ['소파에 앉아요.'],
+      acceptableNotes: '沙发是身体落脚点，紧贴 에；“坐”保留双收音 ㄵ 接阳性礼貌尾。',
+      hint: '“坐下”的落脚位置用着陆点助词，注意“坐”是双收音 ㄵ 阳性词干。',
+      modelWhy: '着陆点沙发贴 에，앉다 接 -아요 保留双收音 ㄵ。',
+      rubric: ['落脚点准确选用 에。', '双收音拼写、空格与句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 4,
+        trapId: 'meet-study-e-trap',
+        prompt: '延时回忆：用完整日常礼貌体写出“在咖啡馆见老师。”（咖啡馆 + 合适助词 + 老师 + 宾语助词 + 见面）',
+        accepted: ['카페에서 선생님을 만나요.'],
+        acceptableNotes: '见面场所必用 에서，“老师”有收音贴 을，“见面”合体缩约。',
+        hint: '“见面”是互动动作，场所必须用 에서。',
+        modelWhy: '互动场所用 에서，闭音节宾语贴 을，만나다 缩约成 만나요。',
+        rubric: ['见面场所准确选用 에서。', '宾格助词与动词缩约规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'sit-stand-eseo-trap',
+        prompt: '间隔复测：用日常礼貌体写出“住在釜山。”（釜山 + 居住空间助词 + 居住）',
+        accepted: ['부산에 살아요.', '부산에서 살아요.'],
+        acceptableNotes: '살다 配 에 或 에서 均完全成立，两种自然答法均接受；注意 해요체 保留 ㄹ。',
+        hint: '살다 搭配居住地时 에 和 에서 都成立，注意 해요체 里 ㄹ 不脱落。',
+        modelWhy: '살다 允许 에（居住地）或 에서（生活地），阳性 ㄹ 词干接 -아요 保留 ㄹ。',
+        rubric: ['空间助词紧贴地名。', '살아요. 保留 ㄹ 且句号规范。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 4,
+        trapId: 'meet-study-e-trap',
+        prompt: '远期保持：用日常礼貌体写出“在宿舍学习。”（宿舍 + 合适助词 + 学习，用 하다 动词）',
+        accepted: ['기숙사에서 공부해요.'],
+        acceptableNotes: '学习动作场所必用 에서，하다 动词变 해요。',
+        hint: '在场所内展开学习动作，选活动舞台助词。',
+        modelWhy: '动作发生地用 에서，공부하다 变 공부해요。',
+        rubric: ['准确选用 에서。', '动词变形与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'sit-stand-eseo-trap',
+        prompt: '错后变式：用日常礼貌体写出“站在车站前面。”（车站 + 空格 + 前面 + 合适助词 + 站）',
+        accepted: ['역 앞에 서요.'],
+        acceptableNotes: '“车站”与“前面”空一格，落脚位置贴 에，“站”词干 ㅓ 合体留 요。',
+        hint: '“站立”的落脚位置用着陆点助词，“站（서다）”遇 -어요 合体成 서요。',
+        modelWhy: '参照物与方位词空格隔开，落脚位置贴 에，서다 缩约成 서요。',
+        rubric: ['方位空格与 에 准确。', '서요. 变形与句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 4,
+        trapId: 'meet-study-e-trap',
+        prompt: '错后变式：用日常礼貌体写出“在电影院看电影。”（电影院 + 合适助词 + 电影 + 宾语助词 + 看）',
+        accepted: ['극장에서 영화를 봐요.'],
+        acceptableNotes: '观影场所用 에서，“电影”无收音贴 를，“看”缩约成 봐요。',
+        hint: '在电影院里展开看电影的活动，地点后贴活动舞台助词。',
+        modelWhy: '动作发生地用 에서，无收音宾语贴 를，보다 缩约成 봐요。',
+        rubric: ['场所助词与宾格助词准确。', '动词缩约与句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：에 vs 에서 边界动词高频辨析', '阅读：生活场所与动作匹配']
+    }
+  },
+
+  // Lesson 141: l1-demonstratives-triad — 指示体系 이 / 그 / 저 全家桶
+  {
+    lessonNo: 141,
+    lessonId: 'l1-demonstratives-triad',
+    stage: 'topik1-1',
+    unitId: 'u1-05',
+    edition: 1,
+    title: '指示体系 이 / 그 / 저 全家桶',
+    focus: '韩语严格三分距离（이 近我 / 그 近你或上文已提 / 저 离双方都远），覆盖物、地、人与修饰名词',
+    goal: '彻底跳出中文“这/那”二分习惯，按距离与上下文准确选用 이/그/저 及其全家桶（이것/거기/저기/이분 等）。',
+    prerequisites: ['s19-what-where', 'l1-position-nouns'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '이것', pos: '代词', zh: '这个东西（口语常缩 이거）', role: 'productive', hanja: null, reading: '[이걷]', ruleRef: '标准发音法第 9 条（收音 ㅅ 代表音 ㄷ）' },
+      { ko: '그것', pos: '代词', zh: '那个东西（近听者/上文已提，口语 그거）', role: 'productive', hanja: null, reading: '[그걷]', ruleRef: '标准发音法第 9 条（收音 ㅅ 代表音 ㄷ）' },
+      { ko: '저것', pos: '代词', zh: '远处那个东西（口语 저거）', role: 'productive', hanja: null, reading: '[저걷]', ruleRef: '标准发音法第 9 条（收音 ㅅ 代表音 ㄷ）' },
+      { ko: '거기', pos: '代词', zh: '那里（近听者/上文已提的地点）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '저기', pos: '代词', zh: '远处那里（离双方都远）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '이분', pos: '代词', zh: '这位（尊称）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '건물', pos: '名词', zh: '建筑物、大楼', role: 'productive', hanja: '建物', reading: null, ruleRef: null },
+      { ko: '제', pos: '冠形词', zh: '我的（저의 缩略，谦称）', role: 'productive', hanja: null, reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '打破中文“这/那”二分：韩语把“那”严格劈成 그 和 저！',
+        display: '이 책이 재미있어요.',
+        gloss: '这本书很有趣。',
+        body: '中文只有“这”和“那”两档，但韩语指示词严格分三档：① 이（近说话人，相当于“这”：이 책 这本书）；② 그（离听话人近，或者双方眼前看不见、刚才聊天提过的那个：그 카페 那家咖啡馆）；③ 저（离说话人和听话人都远、但双方抬眼能看见：저 건물 远处那栋大楼）。注意 이 / 그 / 저 修饰名词时，和后面的名词之间必须空一格！',
+        diagram: [
+          'matrix',
+          '이 / 그 / 저 三分全家桶总览',
+          ['类别', '이（近我）', '그（近你 / 上文已提）· 저（离双方远）'],
+          ['修饰名词（必空格）', '이 책（这本书）', '그 카페（那家店）· 저 건물（远处那栋楼）'],
+          ['指物（书面 / 口语）', '이것 / 이거', '그것·그거 / 저것·저거'],
+          ['指地点', '여기（这里）', '거기（那里）· 저기（远处那里）'],
+          ['指人（尊称 / 普通）', '이분 / 이 사람', '그분·그 사람 / 저분·저 사람']
+        ],
+        audio: demoAudio('이 책이 재미있어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'contrast',
+        title: '头号必背铁律：眼前看不见、刚聊到过的事物，只能用 그，绝不用 저！',
+        display: '그 카페가 깨끗해요.',
+        gloss: '（刚才提到的）那家咖啡馆很干净。',
+        body: '这是中文母语者最容易踩的大坑！如果朋友刚跟你说起一家不在眼前的咖啡馆，或你刚去过的一家餐厅，你接着评价“那家店真干净”，韩语 100% 必须用 그（그 카페가 깨끗해요.）——绝不能用 저！저 只指现在双方都能用眼睛望见的远处实物。记准这条铁律，将来 4 级看长篇阅读指代题能直接拿满分！',
+        diagram: null,
+        audio: demoAudio('그 카페가 깨끗해요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '指着远处的楼或景点：双方都远且看得见 → 用 저 / 저기',
+        display: '저 건물이 도서관이에요.',
+        gloss: '远处那栋大楼是图书馆。',
+        body: '你和同学一起站在校门口，抬手指着马路对面很远的一栋楼介绍：“远处那栋大楼是图书馆。”因为大楼离你们两个人都很远，又就在视线里，这时候亮出 저：저 건물이 도서관이에요.！同理，指远处那个地方用 저기（저기에 카페가 있어요.）。',
+        diagram: null,
+        audio: demoAudio('저 건물이 도서관이에요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'scene_demo',
+        title: '介绍身边的老师或长辈：用尊称 이분（这位），别随便叫 이 사람',
+        display: '이분은 김 선생님이에요.',
+        gloss: '这位是金老师。',
+        body: '最后看指人的礼貌细节：介绍同龄朋友或普通人可以说 이 사람（这个人），但向别人介绍老师、教授、长辈或客户时，请把 사람 换成尊称 분——이분（这位）、그분（那位）、저분（远处那位）！而且 이분 / 그분 / 저분 已经合成一个词，中间不空格：이분은 김 선생님이에요.。',
+        diagram: null,
+        audio: demoAudio('이분은 김 선생님이에요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '이것 贴上主格 이 和宾格 을 时，口语常怎么缩？',
+          body: '完整书面形是 이것이（这个作主语）、이것을（这个作宾语）、이것은（至于这个）；口语里大家常缩成 이게（이것이）、이걸（이것을）、이건（이것은）！本课先把完整规范形 이것 / 그것 / 저것 和口语基础形 이거 / 그거 / 저거 认准，口语缩约 2 级会系统带练。',
+          backStep: 1
+        }
+      ],
+      traps: [
+        {
+          id: 'geu-vs-jeo-trap',
+          title: '把上文刚提到、眼前看不见的事物误用成 저',
+          body: '只要事物不在眼前、只是刚聊到或心里共知，一律只能用 그 / 거기 / 그것，绝不用 저 / 저기 / 저것！',
+          counterExample: '朋友刚推荐一家餐厅，你说 저 식당（错，看不见）→ 그 식당（对）。',
+          backStep: 2
+        },
+        {
+          id: 'dem-noun-space',
+          title: '修饰名词时漏掉空格（如 이책），或把 이것/이분 拆开写',
+          body: '이/그/저 + 普通名词必须空一格（이 책、그 카페、저 건물）；但合成代词 이것/그것/저것、이분/그분/저분 连写不空格！',
+          counterExample: '이책（漏空）→ 이 책（对）；이 것（多空）→ 이것（对）。',
+          backStep: 1
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '이것（这个）贴上主格 이 时怎么读？',
+        a: '이것 的 ㅅ 收音遇元音 이 直接滑过去连读成 [이거시]（不会变代表音 [ㄷ]），但书写永远是 이것이！'
+      },
+      {
+        q: '“我的手表”里的 제 后面要空格吗？',
+        a: '要空一格！제（我的）修饰后面的名词，写作 제 시계（我的手表）、제 이름（我的名字），和 이 책 一样中间留一格空格。'
+      }
+    ],
+    l1Trap: '中文只有“这/那”两档，初学者最容易把“那”全部随手翻成 저，导致聊起不在眼前的事情时说错；只要记住“看得见的远处用 저，近你或聊起过的用 그”，三档立刻泾渭分明。',
+    compareJa: {
+      text: '和日语的「こ・そ・あ」体系（これ/それ/あれ、ここ/そこ/あそこ、この/その/あの）100% 完美对应！이 = こ、그 = そ、저 = あ，连“上文已提只能用 그/そ”这条规则都分毫不差！',
+      examples: [
+        ['この本は面白いです。', '이 책이 재미있어요.'],
+        ['あの建物は図書館です。', '저 건물이 도서관이에요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'geu-vs-jeo-trap',
+        prompt: '朋友刚才向你推荐了一家不在眼前的咖啡馆，你接着问“那家咖啡馆干净吗？”，应该用哪一个指示词？',
+        audio: null,
+        choices: [
+          choice('그 카페가 깨끗해요?', true, '满分判断！不在眼前、只是上文刚提到过的事物，韩语只能用 그。', 2),
+          choice('저 카페가 깨끗해요?', false, '저 只指双方现在都能用眼睛望见的远处实物，不能指代不在眼前的上文话题。请改用 그。回看第 2 步。', 2),
+          choice('이 카페가 깨끗해요?', false, '이 指离说话人很近的眼前事物，不符合刚才提及的远方门店。上文已提请改用 그。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'spacing',
+        backStep: 1,
+        trapId: 'dem-noun-space',
+        prompt: '下面哪一组指示词的空格完全符合韩文正字法规范？',
+        audio: null,
+        choices: [
+          choice('이 책 / 이것 / 이분', true, '全部规范！修饰独立名词时空格（이 책），合成代词连写不空格（이것 / 이분）。', 1),
+          choice('이책 / 이 것 / 이 분', false, '正好把该空格和不该空格的地方全写反了。记住 이+普通名词空一格，이것/이분 连写。回看第 1 步。', 1),
+          choice('이책 / 이것 / 이분', false, '이것 和 이분 对了，但 이 和普通名词 책 之间漏了空格。在 이 与 책 之间补一格空格。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'register',
+        backStep: 4,
+        trapId: 'dem-noun-space',
+        prompt: '向新同学礼貌介绍站在你身边的金老师，哪一句称呼最得体？',
+        audio: null,
+        choices: [
+          choice('이분은 김 선생님이에요.', true, '敬重自然！介绍身边老师用尊称 이분，姓与头衔间留一格空格。', 4),
+          choice('이 사람은 김 선생님이에요.', false, '对老师用普通指人的 이 사람 显得不够尊重。介绍老师或长辈请把 사람 换成尊称 분。回看第 4 步。', 4),
+          choice('저분은 김 선생님이에요.', false, '老师正站在你身边而不是远处，不应该用远指 저분。近在身边请换用 이분。回看第 4 步。', 4)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'dem-noun-space',
+      prompt: '手里拎着自己身边的书包，用完整日常礼貌体写出：“这个书包大。”（这 + 空格 + 书包 + 主格助词 + 大，加半角句号）',
+      accepted: ['이 가방이 커요.'],
+      acceptableNotes: '指示冠形词 이 与名词“书包”间空一格，“书包”有收音贴 이，“大”完成 ㅡ 脱落。',
+      hint: '在自己身边的事物用近指指示词，与名词之间留一格空格。',
+      modelWhy: '近指 이 空一格修饰 가방，闭音节主语贴 이，크다 脱 ㅡ 变 커요。',
+      rubric: ['이 与名词之间留一格空格。', '主格助词、动词变形与句号无误。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'geu-vs-jeo-trap',
+        prompt: '延时回忆：朋友刚聊到昨天吃的一道菜（不在眼前），你接着说：“那道食物好吃。”（那 + 空格 + 食物 + 主格助词 + 好吃）',
+        accepted: ['그 음식이 맛있어요.'],
+        acceptableNotes: '上文已提、不在眼前必须用 그，与名词间空一格，“食物”有收音贴 이。',
+        hint: '眼前看不见、刚聊到过的事物只能用哪一个指示词？',
+        modelWhy: '上文指代用 그 空一格接 음식，闭音节贴 이，맛있다 变 맛있어요。',
+        rubric: ['准确选用 그 而非 저。', '空格、助词与形容词拼写无误。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'geu-vs-jeo-trap',
+        prompt: '间隔复测：你和朋友一起望向远处的大楼，写出：“（远处）那栋大楼是医院。”（那 + 空格 + 大楼 + 主格助词 + 医院 + 肯定判断尾）',
+        accepted: ['저 건물이 병원이에요.'],
+        acceptableNotes: '双方都能看见的远处大楼用 저，与“大楼”间空一格；“医院”有收音紧贴 이에요。',
+        hint: '离双方都远但就在视野里，用远指指示词；注意“大楼”和“医院”都有收音。',
+        modelWhy: '远指 저 修饰 건물，闭音节主语贴 이，闭音节名词紧贴 이에요。',
+        rubric: ['准确选用 저 并留空格。', '主格助词与判断句尾收音匹配无误。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'geu-vs-jeo-trap',
+        prompt: '远期保持：朋友刚提到他家附近（不在眼前），你说：“那里有银行。”（那里 + 空间助词 + 银行 + 主格助词 + 有）',
+        accepted: ['거기에 은행이 있어요.'],
+        acceptableNotes: '上文提到的地点用 거기 紧贴 에，“银行”有收音贴 이。',
+        hint: '不在眼前、刚提到的“那里”用 거기，后面紧贴静态空间助词。',
+        modelWhy: '中指地点代词 거기 紧贴 에，存在物 은행 贴闭音节主格 이。',
+        rubric: ['准确选用 거기 紧贴 에。', '存在句助词与句号无误。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'geu-vs-jeo-trap',
+        prompt: '错后变式：指着马路远方看得见的绿地，写出：“（远处）那里有公园。”（远处那里 + 空间助词 + 公园 + 主格助词 + 有）',
+        accepted: ['저기에 공원이 있어요.'],
+        acceptableNotes: '远指地点代词 저기 紧贴 에，“公园”有收音贴 이。',
+        hint: '离双方都远且看得见的“那里”用 저기，紧贴静态存在助词。',
+        modelWhy: '远指地点 저기 紧贴 에，存在物 공원 贴闭音节主格 이。',
+        rubric: ['准确选用 저기 并紧贴 에。', '存在句结构与句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'dem-noun-space',
+        prompt: '错后变式：用完整形指物代词说出：“这个是我的手表。”（完整形“这个”+ 主格助词 + 我的 + 空格 + 手表 + 肯定判断尾）',
+        accepted: ['이것이 제 시계예요.'],
+        acceptableNotes: '合成指物代词连写并贴闭音节主格，“我的”与“手表”间空一格，“手表”无收音紧贴开音节肯定判断尾。',
+        hint: '本题用完整形指物代词（连写不空格，末格有收音），再接“我的 + 空格 + 手表”。',
+        modelWhy: '完整形指物代词连写贴闭音节主格，“我的”空一格修饰无收音名词并紧贴开音节判断句尾。',
+        rubric: ['合成指物代词连写与“我的”后空格均规范。', '主格与判断句尾收音匹配无误。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：이/그/저 距离与篇章指代选择', '阅读：指示代词回指确认']
+    }
+  },
+
+  // Lesson 142: l1-scene-campus-office — 场景 2：校园课堂、办公空间定位与“用韩语问韩语”
+  {
+    lessonNo: 142,
+    lessonId: 'l1-scene-campus-office',
+    stage: 'topik1-1',
+    unitId: 'u1-05',
+    edition: 1,
+    title: '场景 2：校园办公定位与“用韩语问韩语”',
+    focus: '整合校园/办公高频词与方位定位，并掌握自学者最强元交际句「이거 한국어로 뭐예요?」',
+    goal: '在教室、图书馆与办公室里独立寻人找物、礼貌提问，并从此具备“直接用韩语向韩国人问生词”的自主学习超能力。',
+    prerequisites: ['l1-greetings-chunks', 'l1-position-nouns', 'l1-e-vs-eseo-faq', 'l1-demonstratives-triad'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '질문', pos: '名词', zh: '问题、提问', role: 'productive', hanja: '質問', reading: null, ruleRef: null },
+      { ko: '사무실', pos: '名词', zh: '办公室', role: 'productive', hanja: '事務室', reading: null, ruleRef: null },
+      { ko: '화장실', pos: '名词', zh: '洗手间、卫生间', role: 'productive', hanja: '化粧室', reading: null, ruleRef: null },
+      { ko: '공책', pos: '名词', zh: '笔记本、练习本', role: 'productive', hanja: '空冊', reading: null, ruleRef: null },
+      { ko: '칠판', pos: '名词', zh: '黑板', role: 'productive', hanja: '漆板', reading: null, ruleRef: null },
+      { ko: '한국어로', pos: '副词短语', zh: '用韩语（整块先用，1.8 单元详拆 로）', role: 'productive', hanja: '韓國語로', reading: '[한구거로]', ruleRef: '标准发音法第 13 条（连读）' },
+      { ko: '잠깐만', pos: '副词', zh: '稍微、请等一下', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '기다리다', pos: '动词', zh: '等待', role: 'productive', hanja: null, reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '赋予自学者超能力：直接用韩语问韩语「이거 한국어로 뭐예요?」',
+        display: '이거 한국어로 뭐예요?',
+        gloss: '这个用韩语怎么说？',
+        body: '恭喜来到阶段 1 第二个实战场景！在真实校园、公司或旅行中，最能让你的韩语突飞猛进的一句救命问话就是：이거 한국어로 뭐예요?（这个用韩语是什么/怎么说？）。한국어로 意思是“用韩语”（工具/语言助词 로 将在单元 1.8 展开，今天先整块拿下！）。看见不认识的东西，随手指着问一句，韩国朋友和老师就是你最好的活词典！',
+        diagram: [
+          'flow',
+          '校园 / 办公四大高频实战句',
+          ['用韩语问词义', '이거 한국어로 뭐예요?', '把 이거 换 그거/저거 即可问远处'],
+          ['课堂举手发问', '질문이 있어요.', '礼貌示意自己有疑问'],
+          ['寻人找场所', '화장실이 어디에 있어요?', '套用「场所이/가 어디에 있어요?」'],
+          ['请对方稍等', '잠깐만 기다려 주세요.', '整块先用，礼貌缓冲']
+        ],
+        audio: demoAudio('이거 한국어로 뭐예요?')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '课堂与会议举手示意：질문이 있어요.',
+        display: '질문이 있어요.',
+        gloss: '我有问题（想提问）。',
+        body: '上课时没听懂，或开会时想插话请教，先礼貌叫一声头衔，再说 질문이 있어요.（我有问题）。复盘第 120 课铁律：질문（问题）是存在物，前面紧贴闭音节主格助词 이，绝不贴宾格 을！',
+        diagram: null,
+        audio: demoAudio('질문이 있어요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '找洗手间、办公室与教室：场所이/가 어디에 있어요?',
+        display: '화장실이 어디에 있어요?',
+        gloss: '洗手间在哪里？',
+        body: '到了新校区、图书馆或写字楼，张口就能用的万能寻路问句：화장실이 어디에 있어요?（洗手间在哪里？）、교실이 어디에 있어요?（教室在哪里？）。听懂对方回答时，耳朵立刻抓本单元刚练熟的方位词（옆에 旁边、앞에 前面、뒤에 后面、안에 里面），就能一步找准！',
+        diagram: [
+          'matrix',
+          '一问一答：校园与办公定位模板',
+          ['问位置', '화장실이 어디에 있어요?', '场所 + 이/가 + 어디에 있어요?'],
+          ['答相对位置', '도서관 옆에 있어요.', '参照物 + 空格 + 方位词에 있어요.'],
+          ['答物品定位', '책이 탁자 위에 있어요.', '物品 + 이/가 + 参照物 ␣ 方位词에 있어요.']
+        ],
+        audio: demoAudio('화장실이 어디에 있어요?')
+      },
+      {
+        stepNo: 4,
+        kind: 'scene_demo',
+        title: '请对方稍等片刻的礼貌缓冲句：잠깐만 기다려 주세요.',
+        display: '잠깐만 기다려 주세요.',
+        gloss: '请稍等一下。',
+        body: '在办公室帮同事查资料，或在柜台找证件时，顺口说一句 잠깐만 기다려 주세요.（请稍微等一下），瞬间让对话从容礼貌。기다리다（等待）遇上礼貌请求结构 -아/어 주세요 缩约成 기다려 주세요.（请求句体系将在单元 1.12 完整推导，今天先整块听懂跟说，能立刻派上用场！）。',
+        diagram: null,
+        audio: demoAudio('잠깐만 기다려 주세요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么在校园里问“黑板在哪”“笔记本在哪”有时用 이/가，有时用 은/는？',
+          body: '如果你先指着刚聊到的特定对象问“至于洗手间嘛，在哪儿呢？”，韩国人也常说 화장실은 어디에 있어요?（带话题承接）；首次客观询问则用 화장실이 어디에 있어요?。两个都自然地道，正好呼应上一单元的焦点原理！',
+          backStep: 3
+        }
+      ],
+      traps: [
+        {
+          id: 'meta-question-space',
+          title: '把 이거 한국어로 뭐예요? 漏掉空格，或把 한국어로 写成 한국어에',
+          body: '“用某种语言”固定用 한국어로（不加空格粘在语言名后），与前后的 이거 和 뭐예요? 各留一格空格。',
+          counterExample: '이거 한국어에 뭐예요?（错）→ 이거 한국어로 뭐예요?（对）。',
+          backStep: 1
+        },
+        {
+          id: 'campus-particle-trap',
+          title: '问位置或提问题时漏掉主格助词，或把 질문 误贴宾格 을',
+          body: '질문이 있어요. 和 화장실이 어디에 있어요? 都是存在句，主语必须贴 이/가，绝不能写 질문을 있어요.。',
+          counterExample: '질문을 있어요.（错）→ 질문이 있어요.（对）。',
+          backStep: 2
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '如果问的对象是老师本人“老师在办公室吗？”，以后要换敬语吗？',
+        a: '非常敏锐！现阶段还没系统学主语敬语 -(으)시- 和 계시다 完整搭配，所以本课先用普通存在句练稳地点定位结构；到了单元 1.13（第 186 课）就会升级成更敬重的 선생님이 사무실에 계세요.！'
+      },
+      {
+        q: '“请稍等”里的 잠깐만 可以只说 잠깐만요! 吗？',
+        a: '可以！日常口语里赶着叫住别人或请人停一下，常简短说 잠깐만요!（等一下！），完整礼貌请求则说 잠깐만 기다려 주세요.。'
+      }
+    ],
+    l1Trap: '中文“这个用韩语怎么说”里有“用”和“怎么说”，初学者容易直译塞进 어떻게；韩语最地道、最简短的说法反而是“这个用韩语是什么？”——이거 한국어로 뭐예요?！',
+    compareJa: {
+      text: '和日语「これは韓国語で何ですか（이거 한국어로 뭐예요?）」完全对应！日语用「で」表语言工具，韩语用「로」（한국어로）；提问“有什么问题”也同样用主格「質問があります（질문이 있어요.）」。',
+      examples: [
+        ['これは韓国語で何ですか。', '이거 한국어로 뭐예요?'],
+        ['トイレはどこにありますか。', '화장실이 어디에 있어요?']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'register',
+        backStep: 1,
+        trapId: 'meta-question-space',
+        prompt: '你在首尔文具店看见一样不认识的东西，想直接用韩语问店员“这个用韩语怎么说？”，选哪一句最地道？',
+        audio: null,
+        choices: [
+          choice('이거 한국어로 뭐예요?', true, '满分地道！以后在韩国随时随地都能用这句自主学新词。', 1),
+          choice('이거 한국어에 뭐예요?', false, '你把表语言工具的 로 错写成了地点助词 에。表示“用韩语”请记牢 한국어로。回看第 1 步。', 1),
+          choice('이거 한국어로 어디예요?', false, '你把疑问词用成了“哪里”，句意不通。询问词义名称请用“什么（뭐예요?）”。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'campus-particle-trap',
+        prompt: '课堂上想礼貌示意“我有问题”，下面哪一句语法完全正确？',
+        audio: null,
+        choices: [
+          choice('질문이 있어요.', true, '标准！存在物“问题”末格有收音，配闭音节主格助词 이。', 2),
+          choice('질문을 있어요.', false, '你照中文“有+宾语”错贴了宾格助词 을。存在词 있어요 前面永远贴主格助词。回看第 2 步。', 2),
+          choice('질문가 있어요.', false, '질문 末格 문 底下有收音 ㄴ，不能贴无收音主格 가。有收音请换贴 이。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'spacing',
+        backStep: 3,
+        trapId: 'campus-particle-trap',
+        prompt: '同事向你打听办公室在哪，对方问“洗手间在哪里？”的规范完整写法是？',
+        audio: null,
+        choices: [
+          choice('화장실이 어디에 있어요?', true, '全部规范！主语贴闭音节主格 이，地点疑问词紧贴 에，词块间空格清晰。', 3),
+          choice('화장실이 어디에서 있어요?', false, '询问静态所在位置不能用动作场所助词 에서。静态存在请改用 에。回看第 3 步。', 3),
+          choice('화장실이 어디 에 있어요?', false, '你在地点疑问词和助词 에 之间多留了空格。助词永远紧贴前词不空格。回看第 3 步。', 3)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 3,
+      trapId: 'campus-particle-trap',
+      prompt: '校园/办公实战：用完整日常礼貌体询问“办公室在哪里？”（办公室 + 主格助词 + 哪里 + 空间助词 + 在，加半角问号）',
+      accepted: ['사무실이 어디에 있어요?'],
+      acceptableNotes: '“办公室”有收音贴闭音节主格，“哪里”紧贴静态空间助词 에，句末加半角问号。',
+      hint: '套用第 3 步万能寻路句「场所 + 主格助词 + 어디에 있어요?」。',
+      modelWhy: '闭音节主语贴 이，静态位置询问用 어디에 있어요?。',
+      rubric: ['主格助词与静态空间助词无误。', '空格与半角问号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'meta-question-space',
+        prompt: '延时回忆：指着对方手里的物品，用口语指示词问：“那个用韩语怎么说？”（口语“那个”+ 用韩语 + 什么 + 日常判断尾，加半角问号）',
+        accepted: ['그거 한국어로 뭐예요?'],
+        acceptableNotes: '近听者用中指口语代词，空一格接“用韩语”副词短语，再空一格接口语疑问判断尾。',
+        hint: '物体靠近听话人时把“这个”换成中指口语代词，后面照套本课救命问句。',
+        modelWhy: '中指口语代词配语言工具短语与口语疑问判断尾，三块间各空一格。',
+        rubric: ['中指口语代词选用无误。', '三处词块空格与半角问号规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'campus-particle-trap',
+        prompt: '间隔复测：回答同学寻物，用完整日常礼貌体写出：“笔记本在桌子上。”（笔记本 + 主格助词 + 桌子 + 空格 + 上面 + 助词 + 在）',
+        accepted: ['공책이 탁자 위에 있어요.'],
+        acceptableNotes: '“笔记本”有收音贴 이，“桌子”与“上面”空一格，助词 에 紧贴方位词。',
+        hint: '主语“笔记本”末格有收音，后面套用「参照物 + 空格 + 方位词에 있어요.」。',
+        modelWhy: '存在物贴闭音节主格 이，定位结构遵循「N ␣ 方位词에」规范。',
+        rubric: ['主格助词与方位空格无误。', '拼写与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'campus-particle-trap',
+        prompt: '远期保持：课堂上举手礼貌示意：“老师，我有问题。”（用「老师头衔, 问题 + 主格助词 + 有.」格式）',
+        accepted: ['선생님, 질문이 있어요.'],
+        acceptableNotes: '头衔后紧跟半角逗号和空格，“问题”有收音贴闭音节主格 이。',
+        hint: '先写老师头衔加半角逗号和空格，再写出存在句“有问题”。',
+        modelWhy: '称呼后加逗号空格，存在物 질문 贴闭音节主格 이 接 있어요。',
+        rubric: ['逗号空格与主格助词准确。', '拼写与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'campus-particle-trap',
+        prompt: '错后变式：给新同学指路，用完整礼貌体写出：“洗手间在图书馆旁边。”（洗手间 + 主格助词 + 图书馆 + 空格 + 旁边 + 助词 + 在）',
+        accepted: ['화장실이 도서관 옆에 있어요.'],
+        acceptableNotes: '“洗手间”有收音贴 이，“图书馆”与“旁边”间空一格，“旁边”保留 ㅍ 收音紧贴 에。',
+        hint: '注意“洗手间”有收音，“旁边”原收音是 ㅍ 且与“图书馆”间留一格空格。',
+        modelWhy: '存在物贴闭音节主格 이，方位词 옆 保留 ㅍ 紧贴 에。',
+        rubric: ['主格与方位词原收音无误。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'campus-particle-trap',
+        prompt: '错后变式：告知同学老师的位置，用基础存在句写出：“老师在办公室里。”（老师 + 主格助词 + 办公室 + 静态空间助词 + 在）',
+        accepted: ['선생님이 사무실에 있어요.'],
+        acceptableNotes: '“老师”有收音贴 이，“办公室”紧贴静态空间助词 에。',
+        hint: '静态位置存在句，给“老师”贴闭音节主格，“办公室”紧贴 에。',
+        modelWhy: '主语贴闭音节主格 이，静态所在场所紧贴 에 接 있어요。',
+        rubric: ['主格与静态空间助词准确。', '空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['口语/语用：校园办公寻人寻物与元交际提问', '听力：室内与建筑方位指引理解']
+    }
   }
 ]

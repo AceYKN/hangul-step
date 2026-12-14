@@ -26,7 +26,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-01',title:'韩语句子骨架与词典形解码',first:117,last:121},
   {code:'u1-02',title:'日常礼貌体 해요체 全推导',first:122,last:126},
   {code:'u1-03',title:'正式体 하십시오체、语体切换与场景 1',first:127,last:131},
-  {code:'u1-04',title:'话题助词 은/는 与主格助词 이/가 深挖',first:132,last:136}
+  {code:'u1-04',title:'话题助词 은/는 与主格助词 이/가 深挖',first:132,last:136},
+  {code:'u1-05',title:'地点方位、에 vs 에서、指示词与场景 2',first:137,last:142}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)

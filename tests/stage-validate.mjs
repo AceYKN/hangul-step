@@ -89,7 +89,10 @@ if(args.includes('--contract-only')||(!exists(src)&&!exists(file))){
  const {checkUnitFour,testUnitFourMutations}=await import('./lib/u1-04.mjs')
  checkUnitFour(released.slice(15,20))
  testUnitFourMutations(released)
+ const {checkUnitFive,testUnitFiveMutations}=await import('./lib/u1-05.mjs')
+ checkUnitFive(released.slice(20,26))
+ testUnitFiveMutations(released)
  // 添加一个已核准的完整单元时，必须同批添加其语义白名单与随堂目标断言。
- assert.equal(released.length,20,'register and validate the next full unit before release')
- console.log('v2: stage 0 packets match sources; Stage 1 Units 1.1–1.4 contract and adversarial probes passed',stats)
+ assert.equal(released.length,26,'register and validate the next full unit before release')
+ console.log('v2: stage 0 packets match sources; Stage 1 Units 1.1–1.5 contract and adversarial probes passed',stats)
 }
