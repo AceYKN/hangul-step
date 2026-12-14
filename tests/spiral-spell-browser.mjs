@@ -179,6 +179,47 @@ try{
   },canonical)
   assert.deepEqual(result.formats,Object.keys(canonical).sort())
   assert(result.total>=70)
+  // Replay a *fresh* sentence, rather than the earlier correction. Seeing
+  // the ready-made spaces/coda slots before returning to IME is assistance.
+  const openItem=async id=>page.evaluate(id=>{
+   const row=HangulSpiralPilot.SPIRAL_LESSONS[45]
+   const saved=row.exercises
+   try{
+    row.exercises=[saved.find(x=>x.id===id)]
+    HangulSpiralApp.spiralLesson(45)
+    for(const step of row.coreSteps)document.querySelector('#sp-next').click()
+   }finally{row.exercises=saved}
+  },id)
+  const reset=async()=>page.evaluate(()=>localStorage.clear())
+  const checkLatest=async(mode,category)=>{
+   const [row]=await writtenHistory()
+   assert.equal(row.inputMode,mode)
+   assert.equal(row.category,category)
+   assert.equal(row.assisted,category==='guided')
+  }
+  const water='물을 주세요.'
+  await reset();await openItem('s46-t2')
+  await field.fill(water);await press(submit)
+  await checkLatest('ime','condition_transfer')
+  await reset();await openItem('s46-t2')
+  await press(swap);await press(swap)
+  assert.deepEqual(await writtenHistory(),[],'showing a scaffold is not an answer')
+  await field.fill(water);await press(submit)
+  await checkLatest('ime','guided')
+  assert.match(await page.locator('.good').innerText(),/借助/)
+  await reset();await openItem('s46-t2');await press(swap)
+  await page.reload();await openItem('s46-t2')
+  await field.fill(water);await press(submit)
+  await checkLatest('ime','guided')
+  await reset();await openItem('s46-r1');await press(page.locator('#sp-hint'))
+  await page.reload();await openItem('s46-r1')
+  await field.fill('문이');await press(submit)
+  await checkLatest('ime','guided')
+  await reset();await openItem('s46-t2');await press(swap)
+  for(const k of 'ㅁㅜㄹㅇㅡㄹㅈㅜㅅㅔㅇㅛ')await press(page.locator('[data-sp-key="'+k+'"]'))
+  await press(submit)
+  await checkLatest('screen','guided')
+  assert.match(await page.locator('.good').innerText(),/不计输入法实打/)
   assert.deepEqual(errors,[])
   console.log('OK · '+width+'px, '+result.total+' spiral spell tasks, 17 canonical forms, native composition guard, fallback drafts, graduated remediation and evidence.')
   await page.close()

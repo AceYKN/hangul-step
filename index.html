@@ -4525,6 +4525,22 @@ function question(i,q){
    const nativeFirst=Number(lesson.code.slice(1))>=45
    let usingIme=nativeFirst,imeDraft=''
    let cursor=0,hintHtml='',solvedEx=false,lastError='',repeat=0,helped=false
+   // The fallback board supplies the coda slots and the word boundaries.
+   // Seeing it (or requesting a hint) is help even after a swap or reload.
+   // Keep a day, never the text or an artificial attempt. Separate markers
+   // cannot overwrite another tab's newer lesson record.
+   const aidKey=nativeFirst&&ex.tier!=='guided'
+    ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,lesson.edition,ex.id].join(':'):null
+   function hasAid(){
+    if(!aidKey)return false
+    try{return localStorage.getItem(aidKey)===spiralToday()}catch{return false}
+   }
+   function rememberAid(){
+    if(!aidKey)return
+    helped=true
+    try{localStorage.setItem(aidKey,spiralToday())}catch{}
+   }
+   helped=hasAid()
 
    function firstEmpty(){return values.findIndex(v=>!v)}
    function composeBlockGlyph(bi){
@@ -4586,6 +4602,7 @@ function question(i,q){
    function judge(problem){
     if(solvedEx)return
     const right=!problem
+    helped=helped||hasAid()
     const attempt=scaf.recordFirstAttempt()
     const result=logRetrieval({skill:'write',correct:right,assisted:attempt.assisted||helped,
      inputMode:usingIme?'ime':'screen',changeType:ex.changeType||'none'})
@@ -4617,6 +4634,7 @@ function question(i,q){
    }
 
    function drawSpell(fbHtml=''){
+    if(!solvedEx&&!helped&&(!usingIme||scaf.hintsUsed>0))rememberAid()
     const activeSlot=slotMeta[cursor]
     const full=values.every(Boolean)
     const modelBox=ex.tier==='guided'&&ex.modelWord
@@ -4630,7 +4648,7 @@ function question(i,q){
     const formatTip=checks.length?'本题也检查'+checks.join('和')+'。':'本题只检查拼字。'
     const imeBox='<label for="ime-field">用韩语输入法作答</label>'+
      '<textarea id="ime-field" lang="ko" rows="2" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="ime-help ime-status"'+(solvedEx?' readonly':'')+'></textarea>'+
-     '<small id="ime-help">'+formatTip+'拼好再点检查，回车不提交。切换键盘各自保留草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
+     '<small id="ime-help">'+(aidKey&&helped?'今天看过这题的提示，按跟练记录。':'')+formatTip+'拼好再点检查，回车不提交。切换键盘各自保留草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
     const cueText=solvedEx?'拼出了 '+written:usingIme?''
      :full?'点格子修改，或检查拼写。':'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
     const canHint=!solvedEx&&(ex.tier!=='transfer'||scaf.firstAttempted)&&scaf.hintsUsed<(ex.hints||[]).length
