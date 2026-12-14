@@ -6699,16 +6699,22 @@ function lessonSlot(number,phase){
 }
 function home(){
   const i=target(),l=course[i],done=known()===course.length
-  return `<section class="hero"><div><div class="eyebrow"><b></b> ${done?'已完成全部课程':'单元 '+num(groups.findIndex(([a,b])=>a<=i&&i<b)+1)+'　/　第 '+num(i+1)+' 课'+(state.step?'　·　上次学到第 '+(state.step+1)+' 步':'')}</div>
-  <h1>${done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
-  <p>${done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
-  <div class="today">${link(done?'review':'learn/'+i,(done?'查看复习':state.step||i?'继续学习':'开始第 1 课')+icon('arrow'),'primary')}${done?'':link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back')}</div></div>${$('#art').innerHTML}</section>
-  ${lessonSlot(known(),'welcome')}
-  ${known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
-  ${typeof HangulSpiralApp!=='undefined'?'<article class="spiral-callout"><div><h3>✨ 新版螺旋入门全主线（S01–S48）+ 18 节专题库</h3><p>第 3 单元开口说你好/谢谢，覆盖自我介绍、咖啡点单、两套数词询价、时间日程与韩语键盘；配四层抽屉、实时组格拼写与柔性复习（独立存档，不影响原 116 课进度）。</p></div>'+link('spiral','进入螺旋主线'+icon('arrow'),'primary')+'</article>':''}
-  ${typeof HangulCurriculumApp!=='undefined'?'<article class="spiral-callout cur-home-callout"><div><h3>阶段 1–6 进阶路线（第 117–666 课）</h3><p>查看各阶段计划、已开放的进阶课程和学习进度。</p></div>'+link('curriculum','查看进阶路线'+icon('arrow'),'primary')+'</article>':''}
-  <a class="card shortcut reading-link" href="./library/?after=${known()}">${icon('book')}<div><h3>听读小馆</h3><small>听真人讲故事，读一张首尔的告示</small></div>${icon('next')}</a>
-  <div class="dashboard"><section><div class="line"><h2>入门课程</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
+  const hasSpiral=typeof HangulSpiralApp!=='undefined'
+  const spiralStarted=hasSpiral&&HangulSpiralApp.loadSpiralSave().completed.length>0
+  const useSpiral=hasSpiral&&!known()&&!state.step&&!state.mistakes.length
+  const next=useSpiral?(spiralStarted?'spiral':'spiral/0'):(done?'review':'learn/'+i)
+  const nextLabel=useSpiral?(spiralStarted?'继续螺旋入门':'从 S01 开始'):(done?'查看复习':state.step||i?'继续原版课程':'开始第 1 课')
+  return `<section class="hero"><div><div class="eyebrow"><b></b> ${useSpiral?'零基础推荐 · 螺旋入门':done?'已完成原版课程':'原版课程 · 单元 '+num(groups.findIndex(([a,b])=>a<=i&&i<b)+1)+'　/　第 '+num(i+1)+' 课'+(state.step?'　·　上次学到第 '+(state.step+1)+' 步':'')}</div>
+  <h1>${useSpiral?'边认字，边学会开口':done?'第一程，学完啦！':!i?'读懂第一个韩语单词':l.title}</h1>
+  <p>${useSpiral?'第一次学韩语？从 S01 开始。先拆读一格韩文，再把学过的声音用进问候和日常对话。这条路线有 48 课，不要求会日语。':done?'回到复习本，试试不看提示还能写出多少。':!i?'从「아이」（孩子）开始，拆开看，听一听，再自己拼出来。':mark(l.goal)}</p>
+  <div class="today">${link(next,nextLabel+icon('arrow'),'primary')}${!useSpiral&&!done?link('review',icon('review')+' 复习 · '+(due(state,Date.now()).length+state.mistakes.length+extraCount()),'back'):''}</div></div>${$('#art').innerHTML}</section>
+  <article class="card pad"><h2>${useSpiral?'其他学习资源':'继续你的路线，或换一种学法'}</h2>
+  <p>已有原版进度就继续原版，不用重学。原版和螺旋入门是两条入门路线，分别保存进度；不需要先后学完两遍。</p>
+  <div class="line actions">${hasSpiral?link('spiral','螺旋入门目录','text'):''} ${typeof HangulCurriculumApp!=='undefined'?link('curriculum','查看进阶路线','text'):''} <a class="text reading-link" href="./library/?after=${known()}">听读小馆 · 补充练习</a></div>
+  ${typeof HangulCurriculumApp!=='undefined'?'<small>阶段 1–6 进阶路线（第 117–666 课）</small>':''}</article>
+  ${useSpiral?'':lessonSlot(known(),'welcome')}
+  ${!useSpiral&&known()>=4&&known()<=groups[1][1]?'<article class="card warmup"><h3>第一单元 · 听词拼写</h3><p>选一个词再练练，不影响下一课的进度。</p><div>'+['孩子','黄瓜','我','树'].map((name,j)=>link('learn/'+j+'/spell',name,'chip')).join('')+'</div></article>':''}
+  <div class="dashboard"><section><div class="line"><h2>原版 116 课目录</h2><small>共 ${groups.length} 个单元 · ${course.length} 课</small></div>
   ${volumes.map(([from,to,title])=>`<details class="book-stage" ${i>=from&&i<to?'open':''}><summary>${title}<small>第 ${from+1}–${to} 课</small>${icon('next')}</summary>
   ${groups.map(([start,end,name],g)=>start<from||end>to?'':`<details class="unit" ${i>=start&&i<end?'open':''}><summary><span class="chip">单元 ${num(g+1)}</span>${name}<small>${Math.max(0,Math.min(known(),end)-start)} / ${end-start}</small>${icon('next')}</summary>
   ${course.slice(start,end).map((lesson,j)=>{
@@ -6724,7 +6730,7 @@ function home(){
   ${link('review',icon('review')+'<div><h3>我的复习</h3><small>'+due(state,Date.now()).length+' 项到期 · '+state.mistakes.length+' 道错题'+(extraCount()?' · '+extraCount()+' 道新题':'')+'</small></div>'+icon('next'),'card shortcut')}</aside></div>`
 }
 function pathPage(){
- return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>原版前两段共 116 课试读，另有螺旋入门和按需专题。第 117–666 课按阶段规划，实际开放的课程请看进阶路线。</p>
+ return `<section class="narrow"><p class="eyebrow">学习路线</p><h1>从第一格到 TOPIK 6 级</h1><p>初学者从螺旋 S01 开始，原版 116 课试读仍保留，已有进度可以接着学。专题和听读小馆是补充，不是另一条必修主线。进阶课的开放情况以实际目录为准。</p>
  <div class="card">${stages.map(([level,name,detail],j)=>`<div class="stage"><strong>${level}</strong><div><h3>${name}</h3><p>${detail}</p></div><small>${j===0?link('spiral','新版螺旋入门 →','text'):j===1?link('clinics','18 节专题库 →','text'):link('curriculum','查看开放情况 →','text')}</small></div>`).join('')}</div>
  <article class="card pad"><h2>怎样使用这本教材</h2><p>每次只学一小步。先试着模仿。想看日语对照时再展开。完成两道判断和一道自己拼写的题后，隔 1、3、7 天各复习一次。三轮都答对，只代表通过这些书面任务，发音与自由会话还需要另练。</p>
  <p>点喇叭听原速，点“慢速”听 0.8 倍速。真人录音和预制合成音都随教材提供，无需安装语音包。进度仅保存在本浏览器，清除网站数据会同时清除记录。</p>

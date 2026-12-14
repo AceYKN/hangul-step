@@ -19,6 +19,8 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(url+'#home')
+  assert.equal(await page.locator('.hero .primary').count(),1)
+  assert.equal(await page.locator('.hero .primary').getAttribute('href'),'#spiral/0')
   await page.getByText('阶段 1–6 进阶路线（第 117–666 课）',{exact:true}).waitFor()
   await page.getByRole('link',{name:/查看进阶路线/}).click()
   await page.getByText('进阶课尚未开放试读。可以先学原版第 1–116 课。',{exact:true}).waitFor()
@@ -26,6 +28,21 @@ try{
   assert.equal(await page.locator('main a[href^="#stage/"], main a[href^="#lesson/"]').count(),0)
   await page.goto(url+'#path')
   assert.equal(await page.locator('main a[href^="#stage/"]').count(),0)
+  await page.evaluate(()=>{
+   localStorage.setItem('hangul-step.v1', JSON.stringify({records:[{round:3,due:0}],step:0,mistakes:[]}))
+  })
+  await page.goto(url+'#home')
+  await page.reload()
+  assert.equal(await page.locator('.hero .primary').getAttribute('href'),'#learn/1')
+  const old=await page.evaluate(()=>localStorage.getItem('hangul-step.v1'))
+  assert.equal(JSON.parse(old).records.length,1)
+  await page.evaluate(()=>{
+   localStorage.removeItem('hangul-step.v1')
+   localStorage.setItem('hangul-step.spiral.v1',JSON.stringify({completed:['s01-first-block']}))
+  })
+  await page.reload()
+  assert.equal(await page.locator('.hero .primary').getAttribute('href'),'#spiral')
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('hangul-step.spiral.v1')).completed.length),1)
   assert.deepEqual(errors,[])
   await page.close()
  }
