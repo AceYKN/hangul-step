@@ -3776,44 +3776,67 @@ function question(i,q){
   // =========================================================================
   {
    code:'S45',unit:11,stage:0,lessonId:'s45-ime-layout',edition:1,
-   title:'韩语标准键盘 5 分钟上手（2-벌식）',word:'커피',meaning:'咖啡（键盘手感）',add:'',
-   goal:'看懂韩语 2-벌식 键盘“左手辅音、右手元音”直觉布局与 Shift 紧音规律，并用熟词完成拼打演练。',
+   title:'上手韩语双式键盘：从孩子到椅子',word:'커피',meaning:'咖啡',add:'',
+   goal:'打开韩语键盘，跟打五个熟词。没有韩语输入法也能用页面上的字母键练拼法。',
    coreSteps:[
-    {word:'커피',title:'左手全辅音，右手全元音！',body:'韩语标准 2-벌식 键盘极符合人体工学：左手区（Q–T / A–G / Z–V）全是辅音，右手区（Y–P / H–L / B–M）全是元音，左右交替敲就能自动合成整格！',gloss:'左手辅音 · 右手元音'},
-    {word:'토끼',title:'Shift 只管 7 个键：5 紧音 + ㅒ / ㅖ',body:'按住 Shift 敲 ㅂ/ㅈ/ㄷ/ㄱ/ㅅ 就是双写紧音 ㅃ/ㅉ/ㄸ/ㄲ/ㅆ；按 Shift 敲 ㅐ/ㅔ 就是 ㅒ/ㅖ。而 ㅘ/ㅝ/ㅟ 等复合元音只需依次按两个基本元音（ㅗ + ㅏ → ㅘ），系统自动合并！',gloss:'Shift 与自动合并'}
+    {word:'아이',title:'把键盘切到韩文，试打“孩子”',body:'在系统的键盘设置里添加韩语，选双式（두벌식）或标准全键盘，再切到韩文。电脑键盘左区是辅音，右区是元音。这里的字母只标英文键的位置，不是读音；除非标出 Shift，都不用按住它。先按 D 出现 ㅇ，再按 K 合成 아。接着按 D、L，得到 아이。两格中间不按空格。',gloss:'孩子 · 两格连打'},
+    {word:'커피',title:'别急着改中途出现的字',body:'按 Z、J，屏幕显示 커。接着按 V，可能暂时变成 컾：输入法先把 ㅍ 放在底下。再按 L，ㅍ 和 ㅣ 合成新格 피，才得到 커피。下划线常表示还在组合。确认整词后再点检查。',gloss:'咖啡 · 看最后的结果'},
+    {word:'토끼',title:'紧音按住 Shift，合成元音连按两键',body:'按住 Shift 再按 ㅂ、ㅈ、ㄷ、ㄱ、ㅅ 中的一个，得到对应的 ㅃ、ㅉ、ㄸ、ㄲ、ㅆ；ㅐ、ㅔ 则变 ㅒ、ㅖ。兔子的第二格要按 Shift 和 R，再松开 Shift 按 L。合成元音不用 Shift，按 ㅗ 再按 ㅏ 就是 ㅘ。',gloss:'兔子 · 第二格是紧音'}
    ],
    layers:{
-    deepDive:[{title:'为什么组合中的韩字下面有下划线？',body:'系统输入法还在等看你后面会不会接着敲收音；一旦你敲下一个辅音或空格，前一格就定型确认，这是正常现象。'}],
-    traps:[{id:'s45-shift',title:'打 ㅘ / ㅝ / ㅢ 不用按 Shift，连敲两键就行',body:'例如打「의자」只需依次敲 ㅇ → ㅡ → ㅣ → ㅈ → ㅏ；也可以随时点本页「拼读台 → 韩语输入法」练真键盘！'}],
-    reference:[{kind:'faq',title:'手机上怎么打韩语？',body:'iOS 和 Android 添加“韩语标准全键盘”后布局与电脑 2-벌식 完全一样，学一套全平台通用！'}],
-    jaNote:'不像日语要靠罗马字拼出再选汉字，韩语输入法按键和字形一一对应，熟练后打字飞快。'
+    deepDive:[
+     {title:'怎样对照实体键盘找字母？',body:'从左往右看三行。上排：Q ㅂ、W ㅈ、E ㄷ、R ㄱ、T ㅅ、Y ㅛ、U ㅕ、I ㅑ、O ㅐ、P ㅔ。中排：A ㅁ、S ㄴ、D ㅇ、F ㄹ、G ㅎ、H ㅗ、J ㅓ、K ㅏ、L ㅣ。下排：Z ㅋ、X ㅌ、C ㅊ、V ㅍ、B ㅠ、N ㅜ、M ㅡ。'},
+     {title:'屏幕上的字母键为什么少一些？',body:'这排键只用来练本题的拼法，不是电脑键盘的布局。系统键盘要连按 ㅗ、ㅐ 得到 ㅙ；页面的字母键直接点一次 ㅙ。先认字形，再练实打。'}
+    ],
+    traps:[{id:'s45-shift',title:'紧音不是同一个键敲两次',body:'要写 ㄲ，电脑上按住 Shift，轻敲 R 一次，然后松开 Shift。若用本页的字母键，直接选 ㄲ。',counterExample:'只按 R 打出的是 ㄱ，不是兔子 토끼 第二格开头的 ㄲ。'}],
+    reference:[
+     {kind:'faq',title:'按 D 只出现英文 d，怎么办？',body:'先点输入框，再看系统键盘是否选了韩语、是否还在英文模式。若状态显示 A，切到 가 再试。手机键盘若只显示数字样式的几大格，改选韩语全键盘；找不到同一布局，先点“用屏幕键盘”。'},
+     {kind:'faq',title:'写错了，按一下退格会删几个字母？',body:'组合中的字可能只退一个部件，已确认的字可能整格消失。按一次就看一次屏幕，从保留下来的部分接着打。不要靠连按退格猜位置。'},
+     {kind:'topik',title:'为什么还要用系统键盘练？',body:'点本站给的候选键，能检查会不会拼；面对没有候选键的机考输入框，还得自己找到字母、分词并改错。先求打对，再计时间。'}
+    ],
+    jaNote:'如果惯用日语罗马字输入，别把这里的 D、K 当成读音。它们对应字母的键位，不用再从候选汉字里选词。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s45-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'在韩语 2-벌식 键盘上，怎么打出「ㅘ」（比如 왕 里的元音）？',options:[{label:'依次按 ㅗ 和 ㅏ，系统自动合成 ㅘ',why:'正确！复合元音由基本元音连续敲击自动合体。'},{label:'按住 Shift 同时敲 ㅗ',why:'Shift 只用于 5 个紧音和 ㅒ / ㅖ。'}],correctIndex:0,trapId:'s45-shift'},
-    {id:'s45-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'按“左手辅音、右手元音”的节奏，跟拼一次「돼지」（注意 ㅙ = ㅗ + ㅐ）。',answer:'돼지',modelWord:'돼지',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
-    {id:'s45-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'不看键盘，依次说出“孩子、咖啡、兔子、椅子”。',cue:'示范只读“椅子”。听完再回想它的第一格怎么拼。',modelText:'의자',meaning:'椅子'}
+    {id:'s45-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'用电脑的韩语双式键盘，怎么打出 왕（王）里的元音 ㅘ？',options:[{label:'依次按 ㅗ 和 ㅏ，系统合成 ㅘ',why:'合成元音在同一格里，先按下方的 ㅗ，再按右边的 ㅏ。'},{label:'按住 Shift，再按 ㅗ',why:'Shift 不会把 ㅗ 变成 ㅘ，还得再打一个 ㅏ。'}],correctIndex:0,trapId:'s45-shift'},
+    {id:'s45-child',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“孩子”：D、K 是 ㅇ、ㅏ，接着 D、L 是 ㅇ、ㅣ。写完两格，不加空格或标点。',answer:'아이',modelWord:'아이',checkSpacing:true,checkPunctuation:true,padLetters:'ㅇㄴㅁㄹㅏㅓㅗㅣ'},
+    {id:'s45-coffee',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“咖啡”：Z、J 是 ㅋ、ㅓ，接着 V、L 是 ㅍ、ㅣ。等最后一键按完再核对。',answer:'커피',modelWord:'커피',checkSpacing:true,checkPunctuation:true,padLetters:'ㄱㅋㅂㅍㅏㅓㅜㅣ'},
+    {id:'s45-rabbit',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“兔子”：X、H 是 ㅌ、ㅗ。按住 Shift 敲 R 打出 ㄲ，松开后按 L 补上 ㅣ。',answer:'토끼',modelWord:'토끼',checkSpacing:true,checkPunctuation:true,padLetters:'ㄷㅌㄱㄲㅗㅜㅡㅣ'},
+    {id:'s45-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“小猪”：E、H、O 是 ㄷ、ㅗ、ㅐ，后两个合成 ㅙ。接着按 W、L 打出 ㅈ、ㅣ。',answer:'돼지',modelWord:'돼지',checkSpacing:true,checkPunctuation:true,padLetters:'ㄷㅌㅈㅊㅙㅚㅞㅣ'},
+    {id:'s45-chair',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“椅子”：D、M、L 是 ㅇ、ㅡ、ㅣ，后两个合成 ㅢ。再按 W、K 打出 ㅈ、ㅏ。',answer:'의자',modelWord:'의자',checkSpacing:true,checkPunctuation:true,padLetters:'ㅇㅁㅈㅊㅢㅣㅏㅓ'},
+    {id:'s45-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'放下键盘，试着说出“椅子”。',cue:'先自己说，再听示范。看看第一格有没有从横着的元音滑向竖着的元音。',modelText:'의자',meaning:'椅子'}
    ]
   },
   {
    code:'S46',unit:11,stage:0,lessonId:'s46-ime-coda-space',edition:1,
-   title:'打字防“收音抢跑”与基本空格规律',word:'문이',meaning:'门（作主语）',add:'',
-   goal:'掌握打字时防止收音被下一格元音“抢跑”的核心技巧（敲占位 ㅇ），并建立“助词紧贴、词间留空”的基本分写意识。',
+   title:'让收音留在原位，写对词间空格',word:'문이',meaning:'门（作主语）',add:'',
+   goal:'先打对“名词＋助词”，再独立打三句。用韩语输入法时，空格和句号也要自己写。',
    coreSteps:[
-    {word:'문이',title:'为什么打「문이」一定要敲占位 ㅇ？',body:'如果敲完 ㅁ ㅜ ㄴ 直接敲 ㅣ，输入法会把 ㄴ 拆给下一格变成错字「무니」！必须多敲一下占位圆圈 ㅇ（键盘 D 键），才能稳稳打出「문이」！',gloss:'敲 ㅇ 防收音抢跑'},
-    {word:'커피 두 잔 주세요.',title:'基本分写口诀：助词紧贴，词与词空一格',body:'像「저는」「카페에」「문이」里，助词紧贴名词不空格；而独立的词之间（「커피 ␣ 두 ␣ 잔 ␣ 주세요.」）空一格！',gloss:'基本空格规范'}
+    {word:'문이',title:'听起来是两拍，写时先认出“门”',body:'按 A、N、S，得到 문（门）。这时直接按 L，原来的 ㄴ 会跑到下一格，变成 무니。要把主语助词 이 贴在“门”后，先按 D 写出占位的 ㅇ，再按 L 补 ㅣ。连读时听到 [무니]，但写出来仍要看得见完整的 문。',gloss:'门作主语 · 两格之间不空'},
+    {word:'커피 두 잔 주세요.',title:'哪些地方按一次空格？',body:'写 저는 민수예요.（我是民洙，민수 是人名），는 紧贴 저，姓名前空一格，礼貌句尾紧贴姓名。再看点单：饮品、数量、量词、请求各写一组。把“咖啡、两、杯、请给我”按顺序写，组间留一格，半角句号紧贴最后一格。',gloss:'请给我两杯咖啡。'},
+    {word:'물 주세요.',title:'同样是有收音，为什么助词会换？',body:'要说谁大，用第 28 课的主语标记；要说看什么、要什么，就标出对象。名词末格有收音，主语贴 이，宾语贴 을；无收音则主语贴 가、宾语贴 를。点单时常省去宾语标记，听起来简短自然。若题目要求保留，就把标记贴在饮品后再空一格写请求。',gloss:'请给我水。这里省了宾语标记。'}
    ],
    layers:{
-    deepDive:[{title:'发现收音被抢跑了怎么办？',body:'直接按一下退格把刚打错的元音删掉，补敲一下 ㅇ（D 键），再敲元音即可瞬间修好！'}],
-    traps:[{id:'s46-steal',title:'打连读词（문이 / 옷이 / 같이）时，手要按原字敲 ㅇ',body:'哪怕嘴巴读作 [무니]，手指必须敲 ㅁ ㅜ ㄴ ㅇ ㅣ！',counterExample:'ㅁㅜㄴㅣ → 무니（错）｜ㅁㅜㄴㅇㅣ → 문이（对）'}],
-    reference:[{kind:'nikl',title:'进阶分写专题：R16（人名/标点/日期）与 R18（双收音盲打）',body:'人名与称呼（김민수 씨）、日期数字单位分写与进阶盲打可在专题库 R16 / R18 按需深入。'}],
-    jaNote:'韩语有明确词间空格（与中文、日语不同），是从入门就养成阅读节奏的好帮手。'
+    deepDive:[
+     {title:'为什么有时连续打两个圆圈？',body:'面包 빵 最底下是收音 ㅇ。它不移到下一格；后面的助词若以元音开头，还需要自己的占位 ㅇ。电脑上两次都按 D，但第一个收尾，第二个起格。记得第 30 课的连读：别的收音常能接到元音开头的助词上去读，打字仍保留原字形。'},
+     {title:'不会打某一格，怎样自己查？',body:'空格前后分开看。先找开头和元音，再看底下有没有收音。回到上一课的“怎样对照实体键盘找字母？”即可查到各键；这课里的 ㅃ 是 Shift 加 Q，ㅘ 需依次按 H、K。'}
+    ],
+    traps:[{id:'s46-steal',title:'打成了读音，怎样改回来？',body:'若刚打成 무니，退格一次后先看屏幕。若剩 문，就补 ㅇ、ㅣ；若只剩 무，先补 ㄴ，再补 ㅇ、ㅣ。不同设备退格时保留的部分可能不同。',counterExample:'문 이 把助词隔开了；문이 才是名词连着助词。'}],
+    reference:[
+     {kind:'faq',title:'为什么中文里不空，韩文却要空？',body:'先圈出名词，把给它标角色的小词也圈在里面。再找到表示动作、性质或请求的那一组。两组之间按一次空格，不要给每个音节都加空格。'},
+     {kind:'nikl',title:'这些写法依据什么规则？',body:'《韩文正字法》第 2 条规定词间分写，第 41 条规定助词紧贴前词，第 43 条规定单位名词原则上分写。门接主语助词的读法见《标准发音法》第 13 条。'},
+     {kind:'topik',title:'打完一句，怎样快速检查？',body:'先核对谁和什么动作，再看每个助词左边有无多余空格，最后检查句末。本站按题目指定的格式练习，不用输入法练习分数推算考试等级。'}
+    ],
+    jaNote:'日语也会在名词后加助词，但通常不空开下一个词。韩语里助词仍贴着前面的名词，下一个独立的词另起一组。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s46-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'用韩语键盘想打出「옷이」（衣服作主语），为什么不能只按 ㅇ ㅗ ㅅ ㅣ？',options:[{label:'那样会把 ㅅ 抢跑成「오시」，必须补敲占位 ㅇ',why:'正确！连敲 ㅇ ㅗ ㅅ ㅇ ㅣ 才能让 ㅅ 稳稳留在第一格格底。'},{label:'因为 ㅅ 不能当收音',why:'ㅅ 完全可以当收音！只是后面直接跟元音会被输入法拆走。'}],correctIndex:0,trapId:'s46-steal'},
-    {id:'s46-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“门（作主语）”（切记第二格开头必须选占位 ㅇ）。',answer:'문이',hints:['第 1 格 ㅁ + ㅜ + ㄴ，第 2 格 ㅇ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s46-steal'},
-    {id:'s46-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：按同样防抢跑原则，把“米饭”接上主语助词“이”拼成两格（注意别让收音被抢跑）。',answer:'밥이',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s46-steal'}
+    {id:'s46-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'用韩语键盘想打出「옷이」（衣服作主语），为什么不能只按 ㅇ ㅗ ㅅ ㅣ？',options:[{label:'那样会把 ㅅ 抢跑成「오시」，必须补敲占位 ㅇ',why:'直接敲 ㅣ，ㅅ 会跑去充当下一格的开头。写完 옷，再敲 ㅇ、ㅣ 就能保住原字。'},{label:'因为 ㅅ 不能当收音',why:'옷 的底下本来就有 ㅅ。刚才的问题是下一格少了自己的开头。'}],correctIndex:0,trapId:'s46-steal'},
+    {id:'s46-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'打出“门”作主语的两格。保留助词，不写句号。',answer:'문이',checkSpacing:true,checkPunctuation:true,hints:['先把名词打完整。','让第二格有自己的开头，别把前一格的收音挪过去。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡ',trapId:'s46-steal'},
+    {id:'s46-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'换成“米饭”作主语，保留助词。只打这两格，不写句号。',answer:'밥이',checkSpacing:true,checkPunctuation:true,allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡ',trapId:'s46-steal'},
+    {id:'s46-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'面包装不进袋子。用第 28 课的礼貌说法写“面包很大”。保留主语标记，句末用半角句号。',answer:'빵이커요',orthography:'빵이 커요.',checkSpacing:true,checkPunctuation:true,hints:['先打“面包”，检查最后一个收音。','说的是它有多大，用主语标记，再空一格写“大”。'],padLetters:'ㅇㄴㅁㄱㅂㅋㅃㅏㅓㅣㅗㅜㅛ',trapId:'s46-steal'},
+    {id:'s46-r3',tier:'recall',strand:'language_focused',kind:'spell',prompt:'朋友问你在看什么。用第 28 课的礼貌说法写“看面包”。只写对象、宾语标记和动作，句末用半角句号。',answer:'빵을봐요',orthography:'빵을 봐요.',checkSpacing:true,checkPunctuation:true,hints:['这次面包是你看的对象，不是发出动作的人。','看名词末格有没有收音，再选相应的宾语标记。'],padLetters:'ㅇㄴㅁㄱㅂㄹㅃㅏㅓㅗㅡㅛㅘㅝ',trapId:'s46-steal'},
+    {id:'s46-t2',tier:'transfer',strand:'meaning_output',kind:'spell',prompt:'在餐厅，礼貌地请店员给你水。这次明确写出宾语标记。只用“水＋标记”和第 33 课的请求说法，句末用半角句号。',answer:'물을주세요',orthography:'물을 주세요.',checkSpacing:true,checkPunctuation:true,allowHintBeforeFirst:false,changeType:'condition',padLetters:'ㅇㄴㅁㄱㅂㄹㅈㅅㅏㅓㅜㅡㅛㅔ',trapId:'s46-steal'}
    ]
   },
   {
@@ -3858,7 +3881,7 @@ function question(i,q){
      {label:'아이스 커피 두 잔 주세요. / 사천 원',why:'두 잔 是两杯，总价是 2,000 + 2,000 = 4,000 韩元。报金额用汉字词数词：사 是四，천 是千，合起来就是 사천 원。'},
      {label:'아이스 커피 한 잔 주세요. / 사천 원',why:'钱数算对了，点单却少了一杯。한 잔 是一杯，数两杯时 둘 在 잔 前要变成 두。'}
     ],correctIndex:1},
-    {id:'s48-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'结业项 3（独立拼写）：听音独立拼出“汤汁”（记住保留原词正字，别按鼻音化读音乱改收音）。',answer:'국물',hints:['汤 국 + 水 물（ㄱ 遇 ㅁ 鼻音化读 [궁물]，写作 국물）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s48-r1',checkSpacing:true,checkPunctuation:true,tier:'recall',strand:'language_focused',kind:'spell',prompt:'结业项 3（独立拼写）：听音独立拼出“汤汁”（记住保留原词正字，别按鼻音化读音乱改收音）。',answer:'국물',hints:['汤 국 + 水 물（ㄱ 遇 ㅁ 鼻音化读 [궁물]，写作 국물）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s48-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'结业项 4（开口自查）：向新同学问好，介绍自己，最后道谢。',cue:'示范只读道谢句。前两句可分别回到 S11 和 S23 核对。',modelText:'감사합니다.',meaning:'谢谢。'}
    ]
   }
@@ -4534,7 +4557,12 @@ function question(i,q){
    }
 
    function errorOnIme(text){
-    if(text===written)return null
+    const applyFormat=value=>{
+     if(ex.checkSpacing===false)value=value.replaceAll(' ','')
+     if(ex.checkPunctuation===false)value=value.replace(/[.,?]/gu,'')
+     return value
+    }
+    if(applyFormat(text)===applyFormat(written))return null
     if(/[0-9]/u.test(text))return {id:'digit',note:'这题不用数字。请检查是否按错了键。'}
     if(text.replace(/[ .,?]/gu,'')===units.join('')){
      const i=[...written].findIndex((ch,j)=>ch!==text[j])
@@ -4594,9 +4622,11 @@ function question(i,q){
      ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+' 听一遍</button><button type="button" class="slow" data-sp-listen="slow">慢速</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
      :''
     const switchBtn=nativeFirst&&!solvedEx?'<button type="button" class="text" id="sp-swap">'+(usingIme?'没装韩语输入法？用屏幕键盘':'切回韩语输入法')+'</button>':''
+    const checks=[ex.checkSpacing!==false?'空格':'',ex.checkPunctuation!==false?'半角标点':''].filter(Boolean)
+    const formatTip=checks.length?'本题也检查'+checks.join('和')+'。':'本题只检查拼字。'
     const imeBox='<label for="ime-field">用韩语输入法作答</label>'+
      '<textarea id="ime-field" lang="ko" rows="2" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="ime-help ime-status"'+(solvedEx?' readonly':'')+'></textarea>'+
-     '<small id="ime-help">拼成完整的字再点检查。回车不提交。两种输入方式各自保留本题草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
+     '<small id="ime-help">'+formatTip+'拼好再点检查，回车不提交。切换键盘各自保留草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
     const cueText=solvedEx?'拼出了 '+written:usingIme?''
      :full?'点格子修改，或检查拼写。':'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
     const canHint=!solvedEx&&(ex.tier!=='transfer'||scaf.firstAttempted)&&scaf.hintsUsed<(ex.hints||[]).length

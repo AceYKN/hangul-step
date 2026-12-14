@@ -44,6 +44,13 @@ try{
   const writtenHistory=async()=>page.evaluate(()=>Object.values(HangulSpiralApp.loadSpiralSave().retrieval.targets)
    .filter(t=>t.skill==='write').flatMap(t=>t.history))
   await start(45)
+  const typeGuided=async word=>{
+   assert.equal(await page.locator('article .big').textContent(),word)
+   await field.fill(word);await press(submit)
+   assert.match(await page.locator('.good').innerText(),/跟练完成/)
+   await press(page.locator('#sp-next'))
+  }
+  for(const word of ['아이','커피','토끼'])await typeGuided(word)
   const event=type=>field.evaluate((f,t)=>f.dispatchEvent(new CompositionEvent(t,{bubbles:true})),type)
   await field.fill('돼지')
   await event('compositionstart')
@@ -70,6 +77,8 @@ try{
   await press(swap)
   await field.fill('돼지'.normalize('NFD'));await press(submit)
   assert.match(await page.locator('.good').innerText(),/跟练完成/)
+  await press(page.locator('#sp-next'))
+  await typeGuided('의자')
   assert.deepEqual(await writtenHistory(),[],'copying is not independent')
   await start(46)
   assert.equal(await page.locator('article [data-word],article details').count(),0)
@@ -93,6 +102,22 @@ try{
   await field.fill('밥이');await press(submit)
   assert.match(await page.locator('.good').innerText(),/独立拼写正确/)
   assert.equal((await writtenHistory())[0].result,'miss')
+  const sentences=['빵이 커요.','빵을 봐요.','물을 주세요.']
+  for(const [i,word] of sentences.entries()){
+   await press(page.locator('#sp-next'))
+   assert.match(await page.locator('#ime-help').innerText(),/空格和半角标点/)
+   assert(!(await page.locator('article').innerHTML()).includes(word),'premature complete answer')
+   if(i===2)assert.equal(await page.locator('#sp-hint,[data-sp-listen],article [data-word]').count(),0)
+   for(const text of [word.replace(' ',''),word.replace(' ','  '),word.slice(0,-1),word+' ']){
+    await field.fill(text);await press(submit)
+    assert.match(await page.locator('.bad').innerText(),/格后/)
+    assert.equal(await field.inputValue(),text)
+   }
+   await field.fill(word);await press(submit)
+   assert.match(await page.locator('.good').innerText(),/订正/)
+   assert.equal(await page.locator('.good [data-word]').getAttribute('data-word'),word)
+  }
+  assert.equal((await writtenHistory()).filter(e=>e.category==='condition_transfer').length,0,'do not promote corrected conditions')
   await start(46)
   await press(swap)
   for(const k of 'ㅁㅜㅁㅇㅣ')await press(page.locator('[data-sp-key="'+k+'"]'))
@@ -153,7 +178,7 @@ try{
    return {total:ids.length,formats:formats.sort()}
   },canonical)
   assert.deepEqual(result.formats,Object.keys(canonical).sort())
-  assert(result.total>=60)
+  assert(result.total>=70)
   assert.deepEqual(errors,[])
   console.log('OK · '+width+'px, '+result.total+' spiral spell tasks, 17 canonical forms, native composition guard, fallback drafts, graduated remediation and evidence.')
   await page.close()

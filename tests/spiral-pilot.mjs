@@ -77,6 +77,44 @@ assert.equal(bill.options[bill.correctIndex].label,correctLabel,'S48: two cups c
 assert.equal(bill.options.filter(o=>o.label===correctLabel).length,1)
 assert.match(bill.options[bill.correctIndex].why,/两杯.*总价/)
 
+// S45 builds five known words. Validate their physical-key paths independently
+// of the site's jamo decomposition and distinguish Shift from an ordinary key.
+const ime45=SPIRAL_LESSONS.find(l=>l.code==='S45')
+const ime46=SPIRAL_LESSONS.find(l=>l.code==='S46')
+const guided=ime45.exercises.filter(e=>e.kind==='spell')
+const forms=ime46.exercises.filter(e=>e.kind==='spell'&&e.orthography)
+assert.deepEqual(guided.map(e=>e.answer),['아이','커피','토끼','돼지','의자'])
+assert.deepEqual(forms.map(e=>e.orthography),['빵이 커요.','빵을 봐요.','물을 주세요.'])
+const taughtLetters=SPIRAL_LESSONS.slice(0,44).map(l=>l.add).join('')
+const {spell}=runInNewContext(readFileSync('src/engine.js','utf8')+'\n;({spell})')
+const keys={D:'ㅇ',K:'ㅏ',L:'ㅣ',Z:'ㅋ',J:'ㅓ',V:'ㅍ',X:'ㅌ',H:'ㅗ','Shift+R':'ㄲ',E:'ㄷ',O:'ㅐ',W:'ㅈ',M:'ㅡ'}
+for(const [idx,item] of guided.entries()){
+ assert.equal(item.tier,'guided')
+ assert.equal(item.modelWord,item.answer)
+ const path=['D K D L','Z J V L','X H Shift+R L','E H O W L','D M L W K'][idx].split(' ')
+ assert.equal(path.map(k=>keys[k]).join('').replace('ㅗㅐ','ㅙ').replace('ㅡㅣ','ㅢ'),spell(item.answer))
+ assert.deepEqual(item.prompt.match(/(?:Shift )?[A-Z](?![a-z])/g).map(k=>k.trim()),path.map(k=>k.replace('Shift+','')))
+}
+for(const item of [...guided,...ime46.exercises.filter(e=>e.kind==='spell')]){
+ assert.equal(item.checkSpacing,true)
+ assert.equal(item.checkPunctuation,true)
+ for(const key of spell(item.answer)){
+  assert(taughtLetters.includes(key),item.id+': untaught key '+key)
+  assert(item.padLetters.includes(key),item.id+': not solvable with the fallback keypad')
+ }
+}
+for(const item of forms){
+ assert.match(item.orthography,/^(빵|물)(이|을) [가-힣]+\.$/u)
+ assert(!item.prompt.includes(item.answer))
+ assert(!item.prompt.includes(item.orthography))
+}
+const newRequest=forms[2]
+assert.equal(newRequest.tier,'transfer')
+assert.equal(newRequest.changeType,'condition')
+assert.equal(newRequest.allowHintBeforeFirst,false)
+const inScope=SPIRAL_LESSONS.slice(0,46).map(l=>({...l,exercises:l.exercises.filter(e=>e!==newRequest)}))
+assert(!JSON.stringify(inScope).replace(/[^가-힣]/gu,'').includes(newRequest.answer),'request form leaks in earlier teaching')
+
 // 5. Verify 100% of audio references across S01-S48 AND R01-R18 exist on disk as >1KB MP3s
 const appSrc=readFileSync('src/app.js','utf8')
 const {clipPath,practiceAudioSource}=runInNewContext(

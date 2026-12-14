@@ -411,7 +411,12 @@
    }
 
    function errorOnIme(text){
-    if(text===written)return null
+    const applyFormat=value=>{
+     if(ex.checkSpacing===false)value=value.replaceAll(' ','')
+     if(ex.checkPunctuation===false)value=value.replace(/[.,?]/gu,'')
+     return value
+    }
+    if(applyFormat(text)===applyFormat(written))return null
     if(/[0-9]/u.test(text))return {id:'digit',note:'这题不用数字。请检查是否按错了键。'}
     if(text.replace(/[ .,?]/gu,'')===units.join('')){
      const i=[...written].findIndex((ch,j)=>ch!==text[j])
@@ -471,9 +476,11 @@
      ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+' 听一遍</button><button type="button" class="slow" data-sp-listen="slow">慢速</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
      :''
     const switchBtn=nativeFirst&&!solvedEx?'<button type="button" class="text" id="sp-swap">'+(usingIme?'没装韩语输入法？用屏幕键盘':'切回韩语输入法')+'</button>':''
+    const checks=[ex.checkSpacing!==false?'空格':'',ex.checkPunctuation!==false?'半角标点':''].filter(Boolean)
+    const formatTip=checks.length?'本题也检查'+checks.join('和')+'。':'本题只检查拼字。'
     const imeBox='<label for="ime-field">用韩语输入法作答</label>'+
      '<textarea id="ime-field" lang="ko" rows="2" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="ime-help ime-status"'+(solvedEx?' readonly':'')+'></textarea>'+
-     '<small id="ime-help">拼成完整的字再点检查。回车不提交。两种输入方式各自保留本题草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
+     '<small id="ime-help">'+formatTip+'拼好再点检查，回车不提交。切换键盘各自保留草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
     const cueText=solvedEx?'拼出了 '+written:usingIme?''
      :full?'点格子修改，或检查拼写。':'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
     const canHint=!solvedEx&&(ex.tier!=='transfer'||scaf.firstAttempted)&&scaf.hintsUsed<(ex.hints||[]).length

@@ -11,7 +11,7 @@ const required={
  's23-t1':'저는 유나예요.', 's28-t1':'모자를 봐요.', 's33-r1':'차 주세요.',
  's33-t1':'빵 주세요.', 's37-r1':'한 잔', 's37-t1':'세 잔', 's38-r1':'삼천 원',
  's39-r1':'얼마예요?', 's41-r1':'두 시 반', 's41-t1':'한 시 반',
- 's43-r1':'카페에 가요.', 's46-t1':'밥이'
+ 's43-r1':'카페에 가요.', 's46-t1':'밥이', 's46-t2':'물을 주세요.'
 }
 const {chromium}=createRequire(import.meta.url)('playwright')
 const server=createServer((req,res)=>{
@@ -102,5 +102,5 @@ try{
  assert.deepEqual(result.seen,required)
  assert.deepEqual(result.played,required)
  assert.ok(result.spells>=63&&result.choices>=9&&result.listens>=55)
- console.log('OK · '+result.spells+' spelling MP3s decoded, 15 former 404s played to completion, '+result.choices+' choices and '+result.listens+' listening tasks hide drawers before answering')
+ console.log('OK · '+result.spells+' spelling MP3s decoded, 15 former 404s and the S46 polite request played to completion, '+result.choices+' choices and '+result.listens+' listening tasks hide drawers before answering')
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
