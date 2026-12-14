@@ -5,7 +5,8 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {legacyIndex,validateStage1} from './lib/stage-contract.mjs'
-import {checkFixture,checkBlindBoundary} from './fixtures/stage-v2-sample.mjs'
+import {foundationRows,stageOnePlan,checkStageOneDependencies} from './lib/stage1-prerequisites.mjs'
+import {validExample,checkFixture,checkBlindBoundary} from './fixtures/stage-v2-sample.mjs'
 
 const root=new URL('../',import.meta.url)
 const at=name=>new URL(name,root)
@@ -42,7 +43,24 @@ for(const [i,entry]of packets.entries()){
 legacy.workshops=plain(runInNewContext(
  read('src/blind.js')+'\n'+read('src/stage-zero.js')+'\n;({earPractice,timedPractice,stageDictation,stageKeyboard,typingModels})'
 ))
+legacy.foundation=foundationRows()
 const prior=legacyIndex(legacy)
+assert.equal(prior.ids.size,116,'S/R must not renumber the legacy course')
+const plan=stageOnePlan(prior.foundationIds)
+const probe=structuredClone(validExample)
+Object.assign(probe,structuredClone(plan.get(117)))
+assert.deepEqual(probe.prerequisites,['s28-first-verbs','s48-stage0-capstone'])
+assert.deepEqual(plan.get(118).prerequisites,['s28-first-verbs','ref-p04-h-aspiration',probe.lessonId])
+checkStageOneDependencies([probe],plan)
+validateStage1([probe],prior)
+assert.throws(()=>validateStage1([{...probe,prerequisites:['s99-nonexistent']}],prior),/unknown or forward/)
+assert.throws(()=>validateStage1([{...probe,lessonId:'s28-first-verbs'}],prior),/lessonId/)
+for(const prerequisites of [['object-eul','stage0-capstone'],['s28-first-verbs'],['s28-first-verbs','s48-stage0-capstone','ref-p04-h-aspiration']]){
+ assert.throws(()=>checkStageOneDependencies([{...probe,prerequisites}],plan),/exact prerequisites/)
+}
+const exposed=structuredClone(probe)
+exposed.production.accepted=['내일 오후 두 시에 만나요.']
+assert.throws(()=>validateStage1([exposed],prior),/foundation field exposes #117/)
 checkFixture(validateStage1,prior)
 checkBlindBoundary(validateStage1,prior)
 const src='src/stages/stage-1.js',file='stages/stage-1.json'
@@ -57,6 +75,7 @@ if(args.includes('--contract-only')||(!exists(src)&&!exists(file))){
  assert(Array.isArray(lessons)&&lessons.length>=5,'partial first unit')
  const released=checkPacket('stage-1',117,116+lessons.length)
  assert.deepEqual(lessons,released,'compiled stage 1 must match the entire authoring source')
+ checkStageOneDependencies(released,plan)
  const stats=validateStage1(released,prior)
  const {checkUnitOne,testMutations}=await import('./lib/u1-01.mjs')
  checkUnitOne(released.slice(0,5),prior)

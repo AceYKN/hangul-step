@@ -29,7 +29,7 @@ const fail=(n,why)=>'Lesson '+n+': '+why
 
 // 复用既有例外：第 1–35 课辨认练习中出现过的公开材料不当作未曝光产出。
 // 新增课绝无此例外。跨列、词表首词及拼接提示均纳入可见面扫描。
-export function legacyIndex({course,guides,studyMaps,workshops},reserved=[]){
+export function legacyIndex({course,guides,studyMaps,workshops,foundation=[]},reserved=[]){
  assert.equal(course.length,guides.length,'old guide count')
  const early=new Set(),panels=[],hidden=[],forms=new Set(),ids=new Map()
  const todo=[]
@@ -76,7 +76,16 @@ export function legacyIndex({course,guides,studyMaps,workshops},reserved=[]){
   const h=index(n,answer)
   if(h.key)hidden.push(h)
  }
- return {ids,panels,hidden,forms}
+ // S/R have their own stable keys, not lesson numbers or proof of completion.
+ const foundationIds=new Set()
+ for(const row of foundation){
+  const id=row.lessonId
+  assert(id&&!ids.has(id)&&!foundationIds.has(id),'duplicate foundation id '+id)
+  foundationIds.add(id)
+  // Even the text shown after a learner answers can spoil a later task.
+  for(const v of raw(row))if(compact(v))panels.push(line(row.code,[v],'foundation field'))
+ }
+ return {ids,panels,hidden,forms,foundationIds}
 }
 
 export function lessonPanels(l){
@@ -152,12 +161,12 @@ const nonempty=(values,why)=>{assert(Array.isArray(values)&&values.length>0,why)
 function checkAnchor(node,l){
  assert(Number.isInteger(node.backStep)&&node.backStep>=1&&node.backStep<=l.steps.length,fail(l.lessonNo,'backStep'))
 }
-function checkLesson(l,ids){
+function checkLesson(l,ids,foundationIds){
  const n=l.lessonNo
  assert(Number.isInteger(n)&&n===ids.size+1,'lesson sequence: '+n)
  const check=(ok,why)=>assert(ok,fail(n,why))
  const requireText=(v,label)=>demandText(v,fail(n,label))
- check(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/u.test(l.lessonId)&&!ids.has(l.lessonId),'lessonId')
+ check(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/u.test(l.lessonId)&&!ids.has(l.lessonId)&&!foundationIds.has(l.lessonId),'lessonId')
  check(l.stage==='topik1-1'&&/^u1-\d\d$/u.test(l.unitId),'stage or unitId')
  check(Number.isInteger(l.edition)&&l.edition>0,'edition')
  for(const name of ['title','focus','goal','l1Trap'])requireText(l[name],name)
@@ -165,7 +174,7 @@ function checkLesson(l,ids){
  nonempty(l.register,'register')
  nonempty(l.prerequisites,'prerequisites')
  check(new Set(l.prerequisites).size===l.prerequisites.length,'prerequisite repetition')
- for(const id of l.prerequisites)check(ids.has(id)&&ids.get(id)<n,'unknown or forward prerequisite '+id)
+ for(const id of l.prerequisites)check(foundationIds.has(id)||(ids.has(id)&&ids.get(id)<n),'unknown or forward prerequisite '+id)
  check(l.examMapping?.topikLevel===1,'TOPIK mapping')
  nonempty(l.examMapping.itemTypes,'TOPIK item types')
  check(Array.isArray(l.faq)&&l.faq.length>0,'faq')
@@ -184,7 +193,7 @@ function checkLesson(l,ids){
    check(/^\[[가-힣ː ]+\]$/u.test(word.reading),'dictionary reading')
    requireText(word.ruleRef,'reading source')
   }
-  if(word.reviewOf)check(ids.has(word.reviewOf),'unknown reviewOf '+word.reviewOf)
+  if(word.reviewOf)check(foundationIds.has(word.reviewOf)||ids.has(word.reviewOf),'unknown reviewOf '+word.reviewOf)
  }
  check(Array.isArray(l.steps)&&l.steps[0]?.kind==='scene_demo','scene demo')
  for(const [i,s] of l.steps.entries()){
@@ -263,7 +272,8 @@ export function validateStage1(lessons,prior){
  assert.equal(prior.ids.size,116,'Stage 1 needs the full stage 0 prerequisite index')
  assert.equal(prior.ids.get('stage0-capstone'),116,'Stage 0 capstone prerequisite')
  const ids=new Map(prior.ids)
- for(const l of lessons)checkLesson(l,ids)
+ const foundationIds=prior.foundationIds??new Set()
+ for(const l of lessons)checkLesson(l,ids,foundationIds)
  const info=checkSpoilers(lessons,prior)
  return {lessonCount:lessons.length,steps:lessons.flatMap(l=>l.steps).length,maps:lessons.flatMap(l=>l.steps).filter(s=>s.diagram).length,
   checks:lessons.flatMap(l=>l.checks).length,writes:lessons.flatMap(tasks).length,...info}
