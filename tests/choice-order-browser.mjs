@@ -62,6 +62,19 @@ try{
       check(JSON.stringify({...after,history:before.history})===JSON.stringify(before),'retry changed schedule or evidence')
      }
      if(listen)check(buttons().every(b=>b.disabled),'answered listening options remain enabled')
+     if(listen&&i!==task.correctIndex&&task.tier!=='guided'){
+      // Playback reveals both the transcript and the explanation. Opening the
+      // same item again on the same day doesn't make that answer unseen.
+      const read=()=>Object.values(HangulSpiralApp.loadSpiralSave().retrieval.targets).find(t=>t.skill==='listen')
+      const before=read()
+      check(before?.history.length===1&&before.history[0].result==='miss','first listening miss')
+      start()
+      document.querySelector('[data-gate-play]').click()
+      buttons().find(b=>b.textContent===authored[task.correctIndex]).click()
+      const after=read()
+      check(after.history.length===2&&after.history[1].category==='correction'&&after.history[1].result==='correct','listen retry after transcript')
+      check(JSON.stringify({...after,history:before.history})===JSON.stringify(before),'listening retry changed evidence')
+     }
      counts.checks++
     }
    }

@@ -59,7 +59,7 @@ function foundationProgress(){
 }
 function header(page){
   const {lessons,done}=foundationProgress()
-  const menu=lessons.length?[['home','book','课程'],['lab','lab','拼读台'],['path','route','路线']]:
+  const menu=lessons.length?[['home','book','课程'],['lab','lab','拼读台'],['spiral-review','review','复习'],['path','route','路线']]:
    [['home','book','课程'],['lab','lab','拼读台'],['review','review','复习'],['path','route','路线']]
   $('nav').innerHTML=menu.map(([a,b,c])=>link(a,icon(b)+c,page===a?'active':'')).join('')
   $('#progress').innerHTML=lessons.length?'<i style="--p:'+done/lessons.length*100+'%"></i>'+done+' / '+lessons.length+' 入门课':
@@ -767,7 +767,7 @@ function route(){
  }
  const [p,a,b]=hash.slice(1).split('/'),i=Number(a),q=Number(b)
  const okay=Number.isInteger(i)&&i>=0&&i<=target()
- header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'?p:['blind','ear','gate','speak','review','mistake','due','extra'].includes(p)?'review':'home')
+ header(p==='backup'?'review':p==='ime'?'lab':p==='lab'||p==='path'||p==='spiral-review'?p:['blind','ear','gate','speak','review','mistake','due','extra'].includes(p)?'review':'home')
  if(book&&okay&&(p==='learn'||
     p==='mistake'&&state.mistakes.includes(i+':'+q)||
     p==='due'&&due(state,Date.now()).includes(i)||
@@ -798,6 +798,7 @@ function route(){
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
  if(p==='archive')return display(archiveHome())
+ if(p==='spiral-review'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.spiralReview(i,b,active)
  if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i,b):HangulSpiralApp.spiralHome()
  if(p==='clinics'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.clinicsHome()
  if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()

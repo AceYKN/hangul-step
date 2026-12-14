@@ -12,6 +12,9 @@
   return {...task,options,correctIndex:options.indexOf(task.options[task.correctIndex])}
  }
 
+ // Only a successful read can authorize a write. An unreadable save may be
+ // displayed as an empty practice session, never replaced by that fallback.
+ const snapshots=new WeakMap()
  function loadSpiralSave(){
   const fallback=()=>({
    completed:[],
@@ -20,7 +23,11 @@
   })
   try{
    const raw=localStorage.getItem(SPIRAL_KEY)
-   if(!raw)return fallback()
+   if(raw===null){
+    const fresh=fallback()
+    snapshots.set(fresh,null)
+    return fresh
+   }
    const parsed=JSON.parse(raw)
    if(!parsed||!Array.isArray(parsed.completed))return fallback()
    if(typeof HangulRetrieval!=='undefined'&&parsed.retrieval){
@@ -28,12 +35,20 @@
    }else if(typeof HangulRetrieval!=='undefined'){
     parsed.retrieval=HangulRetrieval.createRetrievalState()
    }
+   if(parsed.retrieval&&!parsed.retrieval.targets)return fallback()
+   snapshots.set(parsed,raw)
    return parsed
   }catch{return fallback()}
  }
 
  function saveSpiral(data){
-  try{localStorage.setItem(SPIRAL_KEY,JSON.stringify(data))}catch{}
+  if(!snapshots.has(data))return false
+  try{
+   const value=JSON.stringify(data)
+   if(localStorage.getItem(SPIRAL_KEY)!==snapshots.get(data))return false
+   localStorage.setItem(SPIRAL_KEY,value)
+   return localStorage.getItem(SPIRAL_KEY)===value
+  }catch{return false}
  }
 
  function spiralToday(){
@@ -48,7 +63,7 @@
   const key=[lesson.lessonId,'core','listen',lesson.edition].join(':')
   const history=data.retrieval?.targets?.[key]?.history
   if(!Array.isArray(history))return []
-  const last=new Map(history.map(item=>[item?.taskId,item]))
+  const last=new Map(history.filter(item=>!item?.dailyReview).map(item=>[item?.taskId,item]))
   return lesson.exercises.filter(ex=>ex.kind.startsWith('listen_pick_')&&last.get(ex.id)?.category==='invalid')
  }
  function retryLinks(data,lesson,idx){
@@ -57,31 +72,141 @@
   ).join('')
  }
 
+ // A due item is one skill in one edition. Only an exercise actually
+ // encountered on that target is eligible, never an unseen transfer.
+ const skillNames={read:'辨认',write:'拼写',listen:'听辨'}
+ const observed=new Set(['guided','recall','retention','recognition','miss','condition_transfer','context_transfer','speaker_recognition'])
+ function reviewRows(data,day){
+  const R=root.HangulRetrieval,lessons=HangulSpiralPilot.SPIRAL_LESSONS
+  if(!R||!data.retrieval?.targets)return []
+  const rows=[]
+  for(const [key,t]of Object.entries(data.retrieval.targets)){
+   const idx=lessons.findIndex(l=>l.lessonId===t?.lessonId),l=lessons[idx]
+   if(!l||t.legacyWrittenOnly||t.edition!==l.edition||t.pointId!=='core'||!Object.hasOwn(skillNames,t.skill)||
+    key!==R.targetKey(t)||!R.isValidDay(t.dueDate)||!R.isTargetDue(t,day)||
+    !Array.isArray(t.history)||!Array.isArray(t.exposed)||!Number.isInteger(t.round)||t.round<0||t.round>3)continue
+   const pool=l.exercises.filter(e=>e.tier!=='guided'&&t.exposed.includes(e.id)&&
+    (t.skill==='write'?e.kind==='spell':t.skill==='read'?e.kind==='choice':
+      e.kind==='listen_pick_form'||e.kind==='listen_pick_meaning'))
+   // A correction without its original attempt, an imported marker or a
+   // bare exposure is not a prior-day attempt.
+   const valid=t.history.filter(h=>h&&observed.has(h.category)&&R.isValidDay(h.day)&&h.day<day&&
+    ['correct','miss','assisted_ok','assisted_retry','practice_ok','practice_miss'].includes(h.result)&&pool.some(e=>e.id===h.taskId))
+   if(!valid.length||t.lastDecidedDay===day)continue
+   // Recheck the actual failed item; otherwise rotate the least recent familiar task.
+   const retry=t.recheckPending&&valid.findLast(h=>h.assisted||h.result==='miss')
+   const last=e=>valid.findLastIndex(h=>h.taskId===e.id)
+   const familiar=pool.filter(e=>last(e)>=0).sort((a,b)=>last(a)-last(b))
+   const exercise=pool.find(e=>e.id===retry?.taskId)||familiar[0]
+   if(exercise)rows.push({idx,key,target:t,exercise,route:'spiral-review/'+idx+'/'+t.skill})
+  }
+  return rows.sort((a,b)=>a.target.dueDate.localeCompare(b.target.dueDate)||a.idx-b.idx)
+ }
+
+ function reviewLinks(rows){
+  return rows.map(({idx,target,route})=>link(route,
+   '<div><small>'+HangulSpiralPilot.SPIRAL_LESSONS[idx].code+' · '+skillNames[target.skill]+'</small>'+
+   '<h3>'+(target.recheckPending?'次日复查':target.phase==='maintenance'?'长期抽查':'熟题巩固')+'</h3>'+
+   '<small>'+target.dueDate+' 到期</small></div>'+icon('next'),'row')).join('')
+ }
+
+ // Some classroom directions point back to a demonstration or reveal a
+ // specific letter. Give these familiar tasks a self-contained recall cue.
+ const recallCues={
+  's01-r1':'写出“孩子”。','s02-r1':'写出“黄瓜”。','s04-r1':'写出“树”。',
+  's05-r1':'写出“母亲”。','s08-r1':'写出“悠悠球”。',
+  's17-t1':'用礼貌的语气告诉对方“是树”。','s18-t1':'用礼貌的语气告诉对方“是水”。',
+  's28-t1':'用宾语标记和“看”，写出“看帽子”。',
+  's29-r2':'写出“衣服”。','s30-r1':'写出“一起”。','s31-r1':'写出“汤饭”。',
+  's37-t1':'写出“三杯”。','s41-t1':'写出“一点半”。',
+  's46-r1':'写出“门”，再接上主语助词。','s46-t1':'写出“米饭”，再接上主语助词。',
+  's48-r1':'写出“汤汁”。'
+ }
+ function recallTask(ex){
+  const prompt=recallCues[ex.id]||ex.prompt.replace('听音独立','独立').replace(/^[^：]*迁移：/u,'')
+  return {...ex,tier:'spaced',prompt}
+ }
+
+ function spiralReview(idx,skill,active=()=>true){
+  const R=root.HangulRetrieval,day=spiralToday(),data=loadSpiralSave()
+  const rows=reviewRows(data,day)
+  const row=rows.find(r=>r.idx===idx&&r.target.skill===skill)
+  const rollback=data.retrieval?.latestDay>day
+  if(!row||rollback){
+   display(`<section class="narrow card pad"><h1>今日复习</h1>
+    ${rollback?'<p class="bad">当前日期早于已有练习日期，请先核对设备时钟。</p>':
+     rows.length?'<p>还有 '+rows.length+' 项。直接试做，再看解释。</p>'+reviewLinks(rows):
+     '<p>目前没有到期的练习。</p>'}
+    ${link('spiral','返回课程目录','back')}</section>`)
+   return
+  }
+  const {exercise,key,target}=row
+  let expected=JSON.stringify(target),correction=false
+  const review={active,exercise:recallTask(exercise),skill,notice:'',failed:false,record}
+  // Looking at a hint and reloading must not turn an assisted answer into
+  // an independent success. This marker makes no decision and consumes no item.
+  review.hinted=target.helpDay===day&&target.helpTask===exercise.id
+  review.rememberHint=()=>record({hintOnly:true})
+  function record({correct,assisted=false,invalidReason=null,audioSource=null,inputMode=null,hintOnly=false,rates=[]}){
+   if(!active()||review.failed)return
+   const current=loadSpiralSave()
+   const reject=message=>{review.failed=true;review.notice=message+'。本次仅练习，不更新复习时间。'}
+   if(day!==spiralToday()||current.retrieval?.latestDay>day)return reject('日期已变化，请重新打开今日复习')
+   if(JSON.stringify(current.retrieval?.targets?.[key])!==expected)return reject('本项记录已变化，请重新打开今日复习')
+   const save=t=>{
+    if(!saveSpiral(current))return reject('记录已变化或本机未能保存')
+    expected=JSON.stringify(t)
+    return true
+   }
+   if(hintOnly){
+    if(!correction&&!review.hinted){
+     const t=current.retrieval.targets[key]
+     t.helpDay=day;t.helpTask=exercise.id
+     if(save(t))review.hinted=true
+    }
+    return
+   }
+   assisted=assisted||review.hinted
+   const event=R.recordAttempt(current.retrieval,{
+    lessonId:target.lessonId,pointId:target.pointId,skill,edition:target.edition,day,
+    zone:Intl.DateTimeFormat().resolvedOptions().timeZone,taskId:exercise.id,
+    submissionId:JSON.stringify(['spiral-review',key,day,target.dueDate,current.retrieval.targets[key].history.length]),
+    correct,assisted,invalidReason,audioSource,isCorrection:correction,changeType:'none'
+   })
+   if(event.duplicate)return reject('这次复习已经记录过了')
+   const trace=event.target.history.at(-1)
+   trace.dailyReview=true
+   trace.mode=skill==='write'?'production':'recognition'
+   if(inputMode)trace.inputMode=inputMode
+   if(skill==='listen'){trace.audioSource=audioSource;trace.listeningEvidence=false;trace.rates=[...rates];trace.plays=rates.length}
+   if(trace.mode==='recognition'&&['recall','retention'].includes(trace.category))trace.category='recognition'
+   current.retrieval=event.state
+   if(!save(event.target))return
+   if(!invalidReason){
+    review.notice=(correction?'已记为订正，保留首次结果。':assisted?'已记为跟练，明天再独立试一次。':
+     correct?'已记录本次复习。':'今天可以继续订正。')+'下次：'+event.target.dueDate+'。'
+    correction=!correct||assisted
+   }
+   return event
+  }
+  return spiralLesson(idx,undefined,review)
+ }
+
  function spiralHome(){
   const {SPIRAL_UNITS,SPIRAL_LESSONS}=HangulSpiralPilot
   const data=loadSpiralSave()
   const doneSet=new Set(SPIRAL_LESSONS.filter(l=>data.completed.includes(l.lessonId)).map(l=>l.lessonId))
   const today=spiralToday()
-  // Old scenario evidence stays in storage, but playing a revised lesson
-  // cannot satisfy an earlier edition's due item.
-  const editions=new Map(SPIRAL_LESSONS.map(l=>[l.lessonId,l.edition]))
-  const dueList=data.retrieval?HangulRetrieval.dueTargets(data.retrieval,today)
-   .filter(item=>editions.has(item.lessonId)&&editions.get(item.lessonId)===item.edition):[]
+  // reviewRows verifies the edition as well as a matching attempt.
+  const dueList=reviewRows(data,today)
   const nextIdx=SPIRAL_LESSONS.findIndex(l=>!doneSet.has(l.lessonId))
   const resumeIdx=nextIdx<0?0:nextIdx
 
   const dueHtml=dueList.length
-   ?`<section class="card pad"><h2>今日柔和复习 · ${dueList.length} 项到期</h2>
-     <p class="tip">采用 v2.1 软退级机制：单次失误保留已有轮次并排次日复查，绝不一口气清零。</p>
-     ${dueList.map(item=>{
-      const idx=SPIRAL_LESSONS.findIndex(l=>l.lessonId===item.lessonId)
-      const l=SPIRAL_LESSONS[idx]
-      if(!l)return ''
-      const target=data.retrieval.targets[item.key]
-      const status=HangulRetrieval.formatTargetStatus(target)
-      return link('spiral/'+idx,'<div><small>'+l.code+' · '+item.skill+'</small><h3>'+l.title+'</h3><small>'+status+'</small></div>'+icon('next'),'row')
-     }).join('')}</section>`
-   :''
+   ?`<section class="card pad"><div class="line"><h2>今日复习 · ${dueList.length} 项到期</h2>
+     ${link('spiral-review','查看全部','text')}</div>
+     <p>先自己做，再对照。用过提示的题，明天可以再试。</p>
+     ${reviewLinks(dueList)}</section>`:''
 
   const pending=SPIRAL_LESSONS.map((lesson,idx)=>retryLinks(data,lesson,idx)).join('')
   const unitHtml=SPIRAL_UNITS.map((u,ui)=>{
@@ -119,27 +244,37 @@
 
   const previewBtn=$('#spiral-preview-toggle')
   if(previewBtn)previewBtn.onclick=()=>{
-   data.previewAll=!data.previewAll
-   saveSpiral(data)
+   const fresh=loadSpiralSave()
+   fresh.previewAll=!data.previewAll
+   if(!saveSpiral(fresh)){
+    previewBtn.textContent='预览设置未保存，请刷新后重试。'
+    return
+   }
    spiralHome()
   }
  }
 
- function spiralLesson(idx,retryId){
+ function spiralLesson(idx,retryId,review=null){
   const {SPIRAL_LESSONS}=HangulSpiralPilot
-  const lesson=SPIRAL_LESSONS[idx]
-  if(!lesson)return spiralHome()
+  const source=SPIRAL_LESSONS[idx]
+  if(!source)return spiralHome()
+  const lesson=review?{...source,coreSteps:[],exercises:[review.exercise]}:source
   const data=loadSpiralSave()
   const totalSteps=lesson.coreSteps.length+lesson.exercises.length
   // A retry may revisit exactly one pending item, never complete or unlock a lesson.
   const retry=retryId&&pendingListening(data,lesson).find(ex=>ex.id===retryId)
   if(retryId&&!retry)return spiralHome()
+  let unsaved=false
+  const warning='记录已变化或本机未能保存。请返回目录重新打开本课。'
   let pos=retry?lesson.coreSteps.length+lesson.exercises.indexOf(retry):0
 
   function renderStep(){
+   if(review&&pos<0){location.hash='spiral-review';return}
    const isExplain=pos<lesson.coreSteps.length
    const meter=Array.from({length:totalSteps},(_,n)=>'<i class="'+(n<=pos?'filled':'')+'"></i>').join('')
-   const topBar=`<div class="line">${link('spiral',icon('left')+' 螺旋目录','text')}<small>${lesson.code}　${isExplain?lesson.title:'本课练习'}</small><small>${pos+1} / ${totalSteps}</small></div>
+   const topBar=review?`<div class="line">${link('spiral-review','← 今日复习','text')}
+    <small>${source.code} · ${skillNames[review.skill]}</small></div>
+    <p class="tip">这是做过的题。答对可以延长复习间隔。</p><p data-review-notice role="status"></p>`:`<div class="line">${link('spiral',icon('left')+' 螺旋目录','text')}<small>${lesson.code}　${isExplain?lesson.title:'本课练习'}</small><small>${pos+1} / ${totalSteps}</small></div>
     <div class="meter" aria-label="本课进度">${meter}</div>
     <div class="lesson-track"><span${isExplain?' aria-current="step"':''}>1. 听示范学核心</span><span${!isExplain?' aria-current="step"':''}>2. 分层互动练习</span></div>`
 
@@ -188,8 +323,21 @@
 
    const exIdx=pos-lesson.coreSteps.length
    const ex=presentChoices(lesson.exercises[exIdx])
-   const badge=HangulV2UI.renderScaffoldBadge(ex.tier)
-   const drawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese})
+   const badge=review&&review.skill!=='write'
+    ?'<div class="scaffold-head" data-tier="spaced"><span class="chip tier-spaced">延时辨认</span><small>选对表示能认出来，不代表已经能独立说写。</small></div>'
+    :HangulV2UI.renderScaffoldBadge(ex.tier)
+   function showExercise(html,move=false){
+    if(review&&!review.active())return
+    display(html,move)
+    if(!review){
+     if(unsaved)main.querySelector('article').insertAdjacentHTML('beforeend','<p class="bad" role="alert">'+warning+'</p>')
+     return
+    }
+    const notice=main.querySelector('[data-review-notice]')
+    notice.textContent=review.notice
+    if(review.failed)notice.className='bad'
+    $('#sp-prev').textContent='返回复习列表'
+   }
 
    function finishExercise(nextLabel){
     const adv=$('#sp-next')
@@ -200,6 +348,12 @@
       adv.onclick=()=>{location.hash='#spiral'}
       return
      }
+     if(review){
+      const next=reviewRows(loadSpiralSave(),spiralToday()).find(r=>r.idx!==idx||r.target.skill!==review.skill)
+      adv.textContent=next?'下一项复习':'返回今日复习'
+      adv.onclick=()=>{location.hash=next?next.route:'spiral-review'}
+      return
+     }
      adv.textContent=nextLabel||(pos===totalSteps-1?'完成本课':'下一题')
      adv.onclick=()=>{
       if(pos===totalSteps-1)renderComplete()
@@ -208,41 +362,54 @@
     }
    }
 
-   function logRetrieval({skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null,inputMode=null}){
-    if(!data.retrieval||ex.tier==='guided')return
+   function logRetrieval(attempt){
+    if(review)return review.record(attempt)
+    const {skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null,inputMode=null}=attempt
+    if(!data.retrieval||ex.tier==='guided'||unsaved)return
     const desc={lessonId:lesson.lessonId,pointId:'core',skill,edition:lesson.edition}
     const day=spiralToday(),zone=Intl.DateTimeFormat().resolvedOptions().timeZone
-    const history=data.retrieval.targets[HangulRetrieval.targetKey(desc)]?.history||[]
+    // Keep unrelated changes (other review, completion, preview) but never
+    // regrade an item another tab has changed since we opened this class.
+    const fresh=loadSpiralSave(),key=HangulRetrieval.targetKey(desc)
+    const target=fresh.retrieval.targets[key]
+    if(JSON.stringify(target)!==JSON.stringify(data.retrieval.targets[key])){
+     unsaved=true
+     return
+    }
+    const history=target?.history||[]
+    const hinted=target?.helpDay===day&&target.helpTask===ex.id
     const isCorrection=history.some(h=>h.day===day&&h.taskId===ex.id&&
-     (h.assisted||h.category==='miss'||h.result==='practice_miss'))
-    const res=HangulRetrieval.recordAttempt(data.retrieval,{
-     ...desc,taskId:ex.id,day,zone,correct,assisted,invalidReason,changeType,audioSource,isCorrection
+     (h.assisted||h.category==='miss'||h.result==='miss'||h.result==='practice_miss'))
+    const res=HangulRetrieval.recordAttempt(fresh.retrieval,{
+     ...desc,taskId:ex.id,day,zone,correct,assisted:assisted||hinted,invalidReason,changeType,audioSource,isCorrection
     })
     if(inputMode)res.target.history.at(-1).inputMode=inputMode
-    data.retrieval=res.state
-    saveSpiral(data)
+    fresh.retrieval=res.state
+    if(!saveSpiral(fresh))unsaved=true
+    else data.retrieval.targets[key]=res.target
     return res
    }
 
    // Exercise Type 1: Audio-Gated Listening
    if(ex.kind==='listen_pick_form'||ex.kind==='listen_pick_meaning'){
     const gate=HangulV2UI.createAudioGateController(ex,(text,rate,done)=>playClip(text,rate,done))
-    const originalHash=location.hash
+    const originalHash=location.hash,rates=[]
     let left=false,skipped=false
     function drawGate(fbHtml='',openTrap=null){
      const answered=gate.getSnapshot().answered
      // Even a closed drawer exposes the transcript to readers and page search.
      const curDrawers=answered?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap}):''
      const skip=answered||skipped?'':'<button type="button" class="text" id="sp-skip-listen">暂时不方便听，跳过这题</button>'
-     display(`<section class="narrow">${topBar}
-      <article class="card pad">${badge}${skipped?'':gate.renderHtml()}${fbHtml}${curDrawers}${skip}</article>
+     const player=review?gate.renderHtml().replace('授权母语录音（可计入听力证据）','熟题听辨 · 不计陌生素材验收'):gate.renderHtml()
+     showExercise(`<section class="narrow">${topBar}
+      <article class="card pad">${badge}${skipped?'':player}${fbHtml}${curDrawers}${skip}</article>
       <div class="line actions">${retry?'':'<button type="button" class="back" id="sp-prev">'+icon('left')+' 上一步</button>'}
       <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
      if(!retry)$('#sp-prev').onclick=()=>{left=true;pos--;renderStep()}
      if(skip)$('#sp-skip-listen').onclick=()=>{
       skipped=true
-      logRetrieval({skill:'listen',correct:false,invalidReason:'skipped',audioSource:ex.audioSource})
-      drawGate('<p class="tip" role="status">这题听力未测，不记错。可从螺旋目录的「待补听辨」再试。</p>')
+      logRetrieval({skill:'listen',correct:false,invalidReason:'skipped',audioSource:ex.audioSource,rates})
+      drawGate(review?'<p class="tip" role="status">本次未听，不记错，仍可从今日复习再试。</p>':'<p class="tip" role="status">这题听力未测，不记错。可从螺旋目录的「待补听辨」再试。</p>')
       finishExercise()
      }
      main.querySelectorAll('[data-gate-rate]').forEach(b=>{b.onclick=()=>{if(gate.setRate(Number(b.dataset.gateRate)))drawGate()}})
@@ -250,8 +417,10 @@
      if(playBtn)playBtn.onclick=()=>{
       gate.play(snap=>{
        if(left||skipped||location.hash!==originalHash)return
+       if(review&&!review.active())return
+       if(snap.lastPlayOk)rates.push(snap.rate)
        if(snap.invalidReason==='audio_error'){
-        logRetrieval({skill:'listen',correct:false,invalidReason:'audio_error',audioSource:ex.audioSource})
+        logRetrieval({skill:'listen',correct:false,invalidReason:'audio_error',audioSource:ex.audioSource,rates})
         drawGate('<div class="bad"><strong>播放未完成</strong><p>本次不扣次数、不记错，请检查网络后再点播放。</p></div>')
        }else drawGate()
       })
@@ -260,9 +429,10 @@
       b.onclick=()=>{
        const res=gate.choose(Number(b.dataset.gateChoice))
        if(!res.accepted)return
-       logRetrieval({skill:'listen',correct:res.correct,audioSource:res.audioSource})
+       logRetrieval({skill:'listen',correct:res.correct,audioSource:res.audioSource,rates})
        const fb='<div class="'+(res.correct?'good':'bad')+'"><strong>'+(res.correct?'听辨正确':'再对照一遍')+'</strong><p>刚才播的是 '+ko(res.reveal.word)+(res.reveal.meaning?'（'+res.reveal.meaning+'）':'')+'。'+mark(res.reveal.why)+'</p></div>'
-       drawGate(fb,!res.correct?ex.trapId:null)
+       drawGate(fb+(review&&!res.correct?'<button type="button" id="sp-replay" class="back">再听一次并订正</button>':''),!res.correct?ex.trapId:null)
+       if(review&&!res.correct)$('#sp-replay').onclick=()=>renderStep()
        finishExercise()
       }
      })
@@ -307,7 +477,7 @@
     let done=false
     function drawChoice(fbHtml='',openTrap=null){
      const curDrawers=fbHtml?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap}):''
-     display(`<section class="narrow">${topBar}
+     showExercise(`<section class="narrow">${topBar}
       <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>
       <div class="choices">${ex.options.map((o,k)=>'<button type="button" class="choice" data-sp-choice="'+k+'"'+(done?' disabled':'')+'>'+mark(o.label)+'</button>').join('')}</div>
       ${fbHtml}${curDrawers}</article>
@@ -470,8 +640,8 @@
      inputMode:usingIme?'ime':'screen',changeType:ex.changeType||'none'})
     if(right){
      solvedEx=true
-     const tag=(ex.tier==='guided'?'跟练完成。':result?.outcome?.isCorrection?'已订正，保留首次作答记录。'
-      :attempt.assisted||helped?'借助提示拼对了。':'独立拼写正确。')+
+     const tag=(unsaved||review?.failed?'这次拼写正确，未保存。':ex.tier==='guided'?'跟练完成。':result?.outcome?.isCorrection?'已订正，保留首次作答记录。'
+      :attempt.assisted||helped||review?.hinted||result?.outcome?.category==='guided'?'借助提示拼对了。':'独立拼写正确。')+
       (nativeFirst&&!usingIme?'这次练的是点选字母，不计输入法实打。':'')
      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
      finishExercise()
@@ -517,7 +687,7 @@
     // Even collapsed drawers may contain the answer. First error: position
     // and a contrast only. A second miss at that position earns a clue.
     const drawers=solvedEx?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese}):''
-    display(`<section class="narrow">${topBar}
+    showExercise(`<section class="narrow">${topBar}
      <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}
      <div class="builder spiral-builder${solvedEx?' complete':''}">
       ${recallAudio}${switchBtn}
@@ -552,6 +722,7 @@
     bind('#sp-swap',()=>{usingIme=!usingIme;drawSpell()})
     bind('#sp-hint',()=>{
      const r=scaf.requestHint()
+     if(r.allowed&&review)review.rememberHint()
      hintHtml=r.allowed?'<p id="clue" role="status">提示：'+mark(r.hint)+'</p>':'<p class="bad">'+r.reason+'</p>'
      drawSpell(fbHtml)
     })
@@ -593,8 +764,12 @@
   }
 
   function renderComplete(){
+   const data=loadSpiralSave()
    if(!data.completed.includes(lesson.lessonId))data.completed.push(lesson.lessonId)
-   saveSpiral(data)
+   if(unsaved||!saveSpiral(data)){
+    display('<section class="narrow card pad"><h1>练习未保存</h1><p role="alert">'+warning+'</p>'+link('spiral','返回课程目录','primary')+'</section>')
+    return
+   }
    if(typeof header==='function')header('home')
    const current=skill=>data.retrieval?.targets[[lesson.lessonId,'core',skill,lesson.edition].join(':')]
    const target=current('write')||current('listen')
@@ -675,5 +850,5 @@
   draw()
  }
 
- root.HangulSpiralApp=Object.freeze({spiralHome,spiralLesson,clinicsHome,clinicDetail,loadSpiralSave})
+ root.HangulSpiralApp=Object.freeze({spiralHome,spiralReview,spiralLesson,clinicsHome,clinicDetail,loadSpiralSave})
 })(typeof globalThis!=='undefined'?globalThis:this);

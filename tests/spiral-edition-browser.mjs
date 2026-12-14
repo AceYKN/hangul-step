@@ -24,6 +24,12 @@ try{
   const old=R.ensureTarget(saved.retrieval,{lessonId,skill:'write',edition:1})
   old.dueDate='2000-01-01'
   old.history.push({taskId:'original',day:'1999-12-31',result:'correct'})
+  // Prime an actual historical task under its old edition. This would
+  // otherwise be eligible in the new scenario because the task ID is stable.
+  const grade=edition=>{saved.retrieval=R.recordAttempt(saved.retrieval,{
+   lessonId,skill:'read',edition,taskId:task.id,correct:true,day:'2001-02-02'
+  }).state}
+  grade(1)
   const persist=()=>localStorage.setItem('hangul-step.spiral.v1',JSON.stringify(saved))
   const due=()=>[...document.querySelectorAll('main h2')].find(h=>h.textContent.includes('项到期'))?.textContent||''
   persist()
@@ -31,18 +37,23 @@ try{
   const oldDue=due(),unlocked=!!document.querySelector('main a[href="#spiral/34"]')
   const current=R.ensureTarget(saved.retrieval,{lessonId,skill:'listen',edition:2})
   current.dueDate='2001-02-03'
+  // A pending listen target without an answered listen task is not a
+  // review item; the current read attempt is the only actionable one.
+  grade(2)
   persist()
   app.spiralHome()
   const newDue=due()
+  const dueLinks=[...document.querySelectorAll('main a[href^="#spiral-review/"]')].map(a=>a.getAttribute('href'))
   app.spiralLesson(33)
   ;[...document.querySelectorAll('[data-sp-choice]')].find(b=>b.textContent===task.options[task.correctIndex].label).click()
   document.querySelector('#sp-next').click()
   const state=app.loadSpiralSave()
-  return {oldDue,newDue,unlocked,lessonId,completed:state.completed,status:document.querySelector('main .tip')?.textContent,
+  return {oldDue,newDue,dueLinks,unlocked,lessonId,completed:state.completed,status:document.querySelector('main .tip')?.textContent,
    expected:R.formatTargetStatus(current),untouched:JSON.stringify(old)===JSON.stringify(state.retrieval.targets[R.targetKey(old)])}
  })
  assert.equal(results.oldDue,'')
  assert.match(results.newDue,/\b1 项到期/)
+ assert.deepEqual(results.dueLinks,['#spiral-review/33/read'])
  assert.equal(results.status,results.expected)
  assert.equal(results.untouched,true)
  assert.equal(results.unlocked,true)
