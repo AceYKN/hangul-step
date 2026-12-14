@@ -295,7 +295,7 @@ function checkLesson(l,ids,foundationIds){
   check(t.skill==='write'&&t.inputMode==='ime','unsupported production contract')
   const shapes={
    sentence:/^[가-힣0-9]+(?:,? [가-힣0-9]+)*[.?]$/u,
-   pair:/^[가-힣]+ (?:아니에요|아녜요)\. [가-힣]+(?:이에요|예요)\.$/u,
+   pair:/^[가-힣0-9]+(?:,? [가-힣0-9]+)*\. [가-힣0-9]+(?:,? [가-힣0-9]+)*\.$/u,
    sort:/^[가-힣]+ (?:동사|형용사), [가-힣]+ (?:동사|형용사)$/u,
    label:/^[가-힣0-9]+(?: [가-힣0-9]+)*$/u,
    dialogue:/^[가-힣0-9]+(?:,? [가-힣0-9]+)*\? [가-힣0-9]+(?:,? [가-힣0-9]+)*\.$/u

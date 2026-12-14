@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 131,
-   "count": 15,
-   "units": 3,
-   "url": "./stages/stage-1.json?v=d2b31baee0ddc39f",
-   "sha": "d2b31baee0ddc39fd412e09aaee75ed3c7ba599a747160b539bbbf95d3de4e42",
-   "bytes": 210610
+   "last": 136,
+   "count": 20,
+   "units": 4,
+   "url": "./stages/stage-1.json?v=4fdae14a614760db",
+   "sha": "4fdae14a614760db936d909478cb5122b02f23128726531efbd6a1d7557befae",
+   "bytes": 282744
   }
  ],
  "index": [
@@ -149,6 +149,51 @@
    "kind": "core",
    "title": "场景 1：多轮自我介绍与关系切换",
    "pattern": "整合姓名、国籍、职业、专业、爱好与礼貌追问，在同学闲聊与面试正式场合间自由切换"
+  },
+  {
+   "no": 132,
+   "lessonId": "l1-topic-eun-neun",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "话题标签 은/는：定出“接下来要谈谁”",
+   "pattern": "有收音接 은、无收音接 는，掌握话题引出、承接已知信息与对比两样事物三大功能"
+  },
+  {
+   "no": 133,
+   "lessonId": "l1-pronoun-ga-contraction",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "四个必背主格缩约：제가 / 내가 / 네가 / 누가",
+   "pattern": "저/나/平语“你”/누구 贴主格助词 가 时的强制变形，以及 네가 口语读 [니가] 的真相"
+  },
+  {
+   "no": 134,
+   "lessonId": "l1-topic-vs-subject-core",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "은/는 vs 이/가 四大核心判别法",
+   "pattern": "问句焦点、新旧信息、客观现象 vs 对比、固定搭配四维判别矩阵，彻底破除助词焦虑"
+  },
+  {
+   "no": 135,
+   "lessonId": "l1-double-subject",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "“至于 A，它的 B 怎么样”：大话题 + 小主语",
+   "pattern": "韩语标志性双主语结构「N1은/는 + N2이/가 + 形容词/있다·없다」，告别满屏中式“的（의）”"
+  },
+  {
+   "no": 136,
+   "lessonId": "l1-topic-contrast-object",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "은/는 盖掉宾语与叠在 에/에서 后",
+   "pattern": "首次分清格助词 vs 补助词：은/는 替换 이/가/을/를，但叠加在 에/에서 后面（에는 / 에서는）"
   }
  ]
 }
