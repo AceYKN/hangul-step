@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 126,
-   "count": 10,
-   "units": 2,
-   "url": "./stages/stage-1.json?v=91ad9f3dc8835ba8",
-   "sha": "91ad9f3dc8835ba8866ed760985f238b95a59f5ab63cf03a232ec0ce3590323d",
-   "bytes": 132489
+   "last": 131,
+   "count": 15,
+   "units": 3,
+   "url": "./stages/stage-1.json?v=d2b31baee0ddc39f",
+   "sha": "d2b31baee0ddc39fd412e09aaee75ed3c7ba599a747160b539bbbf95d3de4e42",
+   "bytes": 210610
   }
  ],
  "index": [
@@ -104,6 +104,51 @@
    "kind": "core",
    "title": "해요체 的四种用法与疑问词",
    "pattern": "同一礼貌句尾的陈述/疑问/共动/请求功能，以及原位放置的基础疑问词"
+  },
+  {
+   "no": 127,
+   "lessonId": "l1-formal-statement",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "正式体陈述句 -(스)ㅂ니다",
+   "pattern": "无收音接 -ㅂ니다、有收音接 -습니다、名词统一接 입니다 及鼻音化 [ㅁ니다]"
+  },
+  {
+   "no": 128,
+   "lessonId": "l1-formal-question-l-drop",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "正式体疑问句 -(스)ㅂ니까? 与 ㄹ 脱落",
+   "pattern": "正式体提问把 다 换 까?，以及 ㄹ 收音词干遇 ㄴ/ㅂ/ㅅ 时自动脱落"
+  },
+  {
+   "no": 129,
+   "lessonId": "l1-formal-vs-polite",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "하십시오체 vs 해요체：什么场合用哪一种？",
+   "pattern": "两大礼貌语体的场合分工、情感温度差异与真实演讲/对话中的自然混用"
+  },
+  {
+   "no": 130,
+   "lessonId": "l1-greetings-chunks",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "问好后的告别与完整寒暄升级",
+   "pattern": "彻底拆解高频寒暄块的敬语/正式体构造，并精准区分告别对子 안녕히 가세요 / 안녕히 계세요"
+  },
+  {
+   "no": 131,
+   "lessonId": "l1-scene-intro",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "场景 1：多轮自我介绍与关系切换",
+   "pattern": "整合姓名、国籍、职业、专业、爱好与礼貌追问，在同学闲聊与面试正式场合间自由切换"
   }
  ]
 }

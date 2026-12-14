@@ -24,7 +24,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
  }
  const STAGE1_UNITS=[
   {code:'u1-01',title:'韩语句子骨架与词典形解码',first:117,last:121},
-  {code:'u1-02',title:'日常礼貌体 해요체 全推导',first:122,last:126}
+  {code:'u1-02',title:'日常礼貌体 해요체 全推导',first:122,last:126},
+  {code:'u1-03',title:'正式体 하십시오체、语体切换与场景 1',first:127,last:131}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)

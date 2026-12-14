@@ -18,7 +18,10 @@ const line=(n,values,label)=>{
  }
  return panel
 }
-const contains=(panel,h)=>h.owner<36?
+// Single-syllable drills (both lessons 1–35 and coda lessons 51–64 such as 입/납/웃)
+// must match whole tokens so multisyllabic grammar forms like 입니다/끝납니다/웃어요
+// are not falsely treated as exposing a standalone coda syllable.
+const contains=(panel,h)=>h.owner<36||h.key.length===1?
  panel.tokens.includes(h.token)||!!panel.noCueTokens?.includes(h.token):
  panel.text.includes(h.key)||!!panel.noCueText?.includes(h.key)
 // The three options may be shuffled independently of their source order.
