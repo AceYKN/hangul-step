@@ -18,7 +18,7 @@ assert.equal(html.split(pin(production)).length,2)
 const liveManifest=JSON.parse(production)
 assert.equal(liveManifest.schema,1)
 assert.equal(liveManifest.stages.length,1)
-assert.deepEqual(liveManifest.index.map(r=>r.no),Array.from({length:31},(_,k)=>117+k))
+assert.deepEqual(liveManifest.index.map(r=>r.no),Array.from({length:39},(_,k)=>117+k))
 function makeFixture(change=()=>{}){
  const lessons=Array.from({length:5},(_,i)=>{
   const l=structuredClone(validExample)

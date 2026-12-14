@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 147,
-   "count": 31,
-   "units": 6,
-   "url": "./stages/stage-1.json?v=bacea4db3a0fb6df",
-   "sha": "bacea4db3a0fb6df7ef0e1dfe43f9c3f0c11171b0dd26609dd15d990e74483c3",
-   "bytes": 439728
+   "last": 155,
+   "count": 39,
+   "units": 7,
+   "url": "./stages/stage-1.json?v=adfdacb64210773e",
+   "sha": "adfdacb64210773e159700afc1744e16308016c738af945174d8535ec6e3271a",
+   "bytes": 559181
   }
  ],
  "index": [
@@ -293,6 +293,78 @@
    "kind": "core",
    "title": "否定常客：별로 / 전혀 / 하나도 / 아직",
    "pattern": "四大必须与否定形式呼应的高频副词（不太 / 完全不 / 一点也不 / 还没），根治漏掉句尾否定的中式错"
+  },
+  {
+   "no": 148,
+   "lessonId": "l1-sino-numbers",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "汉字词数词深化：百千位、楼层门牌与电话号码",
+   "pattern": "11–9999 的组合铁律（不读 일십/일백/일천）、십육[심뉵] ㄴ 添音暗礁，以及电话号码 공 与连字符 에"
+  },
+  {
+   "no": 149,
+   "lessonId": "l1-sino-large-money",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "万与韩元实战：만 / 원 / 모두 얼마예요?",
+   "pattern": "4 位一节的 만/억 计数体系（与中文完全同步！）、以 만 为单位空格规范，以及任意零散韩元价位读写"
+  },
+  {
+   "no": 150,
+   "lessonId": "l1-native-numbers",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "固有词数词深化：11–99 与口语切回汉字词的现实边界",
+   "pattern": "固有整十 스물(20)/서른(30)/마흔(40)/쉰(50) 与 11–99 拼接、스물→스무 缩约、여덟[여덜] 复盘，以及大数切回汉字词的真实习惯"
+  },
+  {
+   "no": 151,
+   "lessonId": "l1-counters-contraction",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "完整量词表与两套量词分工",
+   "pattern": "高频固有量词（개/명/분/마리/병/권/장/잔）vs 汉字词量词（원/층/호/인분）、语序「名词 + 数词 ␣ 量词」与助词挂载位置"
+  },
+  {
+   "no": 152,
+   "lessonId": "l1-telling-time",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "任意几点几分深化与 시 vs 시간",
+   "pattern": "1–12 点（固有词 + 시）配 1–59 分（汉字词 + 분）、时刻点助词 에，以及死锁 한 시（点钟）vs 한 시간（小时）"
+  },
+  {
+   "no": 153,
+   "lessonId": "l1-dates-days",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "年月日、星期与两个特殊月份（유월 / 시월）",
+   "pattern": "年/月/日汉字数词、六月 유월 与十月 시월 强制去收音、永远写 며칠（不写 몇 일）、星期一至日及 오늘/내일 不接 에 边界"
+  },
+  {
+   "no": 154,
+   "lessonId": "l1-duration-from-to",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "起止与时长：부터~까지 vs 에서~까지",
+   "pattern": "时间起止 부터~까지、空间起止 에서~까지、持续期间 동안 与耗时动词 걸리다（30 분 걸려요）"
+  },
+  {
+   "no": 155,
+   "lessonId": "l1-numbers-clinic",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "场景 3：听不清怎么办？+ 便利店与售票窗实战",
+   "pattern": "先掌三大听不清救命句（다시 한 번 말씀해 주세요 / 천천히 말해 주세요 / 잘 못 들었어요），再实战便利店购物与售票窗核对数量、总价、小票"
   }
  ]
 }
