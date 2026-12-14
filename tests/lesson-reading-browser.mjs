@@ -45,7 +45,7 @@ export async function checkLessons(browser,base){
  await page.waitForFunction(()=>known()===116&&current?.i===4)
  await page.setViewportSize({width:320,height:750})
  const plan=await page.evaluate(()=>Array.from({length:116},(_,i)=>i+1).flatMap(n=>['review','complete'].filter(phase=>lessonSlot(n,phase)).map(phase=>[n,phase])))
- assert.equal(plan.length,19)
+ assert.equal(plan.length,31)
  const ids=new Set()
  for(const [n,phase] of plan){
   await page.evaluate(async([n,phase])=>{
@@ -77,7 +77,7 @@ export async function checkLessons(browser,base){
    assert.equal(await page.evaluate(()=>clips.every(c=>c.paused)),true)
   }
  }
- assert.equal(ids.size,19)
+ assert.equal(ids.size,31)
  for(const n of [1,3,14,19]){
   await page.goto(base+'#spiral/'+(n-1))
   await page.waitForFunction(n=>document.querySelector('.classroom')?.innerText.includes('S'+String(n).padStart(2,'0')),n)
@@ -159,5 +159,5 @@ export async function checkLessons(browser,base){
  await noCoffee(main)
  assert.deepEqual(errors,[])
  await page.close()
- console.log('OK · existing Unit 1 learner, 19 lesson placements, pilot review, media interruption and isolated progress')
+ console.log('OK · existing Unit 1 learner, 31 lesson placements, pilot review, media interruption and isolated progress')
 }

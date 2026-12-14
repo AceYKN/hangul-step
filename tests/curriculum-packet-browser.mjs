@@ -19,6 +19,12 @@ const liveManifest=JSON.parse(production)
 assert.equal(liveManifest.schema,1)
 assert.equal(liveManifest.stages.length,1)
 assert.deepEqual(liveManifest.index.map(r=>r.no),Array.from({length:57},(_,k)=>117+k))
+async function pick(page,i,choice){
+ const buttons=page.locator('[data-ex-idx="'+i+'"] [data-cur-choice]')
+ const labels=await buttons.allTextContents()
+ assert.equal(labels.filter(text=>text===choice.text).length,1)
+ await buttons.nth(labels.indexOf(choice.text)).click()
+}
 function makeFixture(change=()=>{}){
  const lessons=Array.from({length:5},(_,i)=>{
   const l=structuredClone(validExample)
@@ -115,15 +121,15 @@ try{
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow')
    for(const c of l.checks)for(const v of c.choices)assert(!initial.includes(v.why))
    assert(!initial.includes(l.production.acceptableNotes))
-   const [a,b]=l.checks.map(c=>c.choices.findIndex(v=>v.correct))
+   const [a,b]=l.checks.map(c=>c.choices.find(v=>v.correct))
    await page.locator('[data-cur-input="2"]').fill('기록')
-   await page.locator('[data-cur-choice="0:'+((a+1)%3)+'"]').click()
+   await pick(page,0,l.checks[0].choices.find(v=>!v.correct))
    await page.locator('.cur-ex-card .bad').waitFor()
    await page.locator('.cur-backstep summary').click()
    assert((await page.locator('.cur-backstep').innerText()).includes(l.steps[0].body))
    assert.equal(await page.locator('[data-cur-input="2"]').inputValue(),'기록')
-   await page.locator('[data-cur-choice="0:'+a+'"]').click()
-   await page.locator('[data-cur-choice="1:'+b+'"]').click()
+   await pick(page,0,a)
+   await pick(page,1,b)
    await page.locator('[data-cur-input="2"]').fill('오답.')
    await page.locator('[data-cur-submit="2"]').click()
    await page.locator('[data-cur-hint="2"]').waitFor()
@@ -146,7 +152,7 @@ try{
  }
  // Direct links to unpublished stages are plans, not network errors.
  for(const [fixture,routes]of [
-  [{html,text:production},['stage/2','stage/3','stage/4','stage/5','stage/6','lesson/127']],
+  [{html,text:production},['stage/2','stage/3','stage/4','stage/5','stage/6','lesson/'+(liveManifest.index.at(-1).no+1)]],
   [makeFixture(),['stage/2','stage/6','lesson/122']]
  ]){
   const {page,hits}=await open(fixture)
@@ -200,7 +206,7 @@ try{
    assert(!(await page.locator('.layer-stack').textContent()).includes(t.accepted[0]))
   }
   for(const [i,c]of f.lessons[0].checks.entries()){
-   await page.locator('[data-cur-choice="'+i+':'+c.choices.findIndex(v=>!v.correct)+'"]').click()
+   await pick(page,i,c.choices.find(v=>!v.correct))
    assert.equal(await traps.locator('.trap-focus').getAttribute('data-trap-id'),i?'first':'other')
   }
   assert.equal(await traps.locator('.trap-focus .tip').innerText(),'反例：贴在名词后。')

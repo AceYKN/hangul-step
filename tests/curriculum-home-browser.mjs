@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
+import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
-const html=readFileSync('index.html')
+// An unpublished catalogue is not a failed request. Repin only this
+// in-memory empty fixture; production is tested in curriculum-packet-browser.
+const empty=JSON.stringify({schema:1,stages:[],index:[]})+'\n'
+const pin=s=>'const curriculumPackets=createCurriculumPackets("'+createHash('sha256').update(s).digest('hex')+'")'
+const built=readFileSync('index.html','utf8')
+const current=pin(readFileSync('curriculum/manifest.json'))
+assert.equal(built.split(current).length,2)
+const html=built.replace(current,pin(empty))
 const server=createServer((req,res)=>{
+ if(req.url==='/curriculum/manifest.json')return res.writeHead(200,{'Content-Type':'application/json'}).end(empty)
  if(req.url==='/')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
  return res.writeHead(404).end()
 })

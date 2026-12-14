@@ -7,12 +7,17 @@ import {createRequire} from 'node:module'
 import {serveStage} from './lib/serve-stage.mjs'
 import {classroomFixture} from './lib/classroom-view-fixture.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
+const unpublished=classroomFixture({lessons:[]},{schema:1,stages:[],index:[]})
+const catalog=JSON.parse(readFileSync('curriculum/manifest.json','utf8'))
 const course=classroomFixture({lessons:[{no:117,stage:1,edition:1,lessonId:'test',title:'测试',exercises:[
  {id:'p1',targetId:'word',kind:'compose',skill:'write'}]}]})
 const server=createServer((req,res)=>{
  res.setHeader("Content-Type","text/html; charset=utf-8")
  if(serveStage(req,res))return
  if(req.url==='/hangul-step/')return res.end(readFileSync('index.html'))
+ if(req.url==='/hangul-step/?unpublished')return res.end(unpublished)
+ const stage=catalog.stages.find(({url})=>req.url==='/hangul-step/'+url.slice(2))
+ if(stage)return res.writeHead(200,{'Content-Type':'application/json'}).end(readFileSync('stages/stage-'+stage.stage+'.json'))
  if(req.url==='/hangul-step/?fixture')return res.end(course)
  if(req.url==='/hangul-step/curriculum/manifest.json')return res.end(readFileSync('curriculum/manifest.json'))
  res.writeHead(404).end()
@@ -72,8 +77,19 @@ try{
   assert(!raw.includes('private')&&!raw.includes('previewAll'))
   assert.deepEqual(JSON.parse(raw).data.retrieval,prior)
   await page.locator('.backup summary').click()
+  // Production and empty-catalog cases are both required.
+  assert(catalog.index.length>=57)
+  const advancedRaw=await download('curriculum')
+  assert(!advancedRaw.includes('private'))
+  assert.equal(await panel('curriculum').locator('[data-stat]').innerText(),
+   '完成 0 / '+catalog.index.length+' 课 · 练习记录 0 条 · 已排复习 0 项')
+  const beforeEmpty=await get(c)
+  await page.goto(base+'?unpublished#backup')
+  await page.locator('.backup summary').click()
   await panel('curriculum').getByText(/没有可核对/).waitFor()
+  assert.equal(await get(c),beforeEmpty)
   assert.equal(await panel('curriculum').locator('a').count(),0)
+  await page.goto(base+'#backup')
   const empty=JSON.stringify({completed:[],previewAll:false})
   await set(s,empty)
   await page.evaluate(k=>localStorage.removeItem(k),help)

@@ -361,7 +361,13 @@
 
   const store=loadStore()
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
-  const exercises=lesson.exercises||[]
+  // Shuffle once per visit, never on redraw. Keep the verified packet intact;
+  // feedback, back-step and grading travel with the same authored option.
+  const exercises=(lesson.exercises||[]).map(ex=>{
+   if(ex.kind!=='choice')return ex
+   const options=shuffleZero(ex.options)
+   return {...ex,options,correctIndex:options.indexOf(ex.options[ex.correctIndex])}
+  })
   const exState=exercises.map(ex=>({
    done:false,
    missed:false,
@@ -579,7 +585,7 @@
 
    // Bind choice exercises
    main.querySelectorAll('[data-cur-choice]').forEach(btn=>{
-    btn.onclick=()=>{
+    btn.onclick=event=>{
      const [ei,oi]=btn.dataset.curChoice.split(':').map(Number)
      const ex=exercises[ei],st=exState[ei]
      if(st.done)return
@@ -598,6 +604,21 @@
      }
      draw()
      if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)
+     // Keyboard activation replaces the focused node on redraw. Keep a
+     // retry in place; after success, Tab should continue to the next task.
+     if(event.detail===0){
+      const card=main.querySelector('[data-ex-idx="'+ei+'"]')
+      const feedback=card.querySelector(st.done?'.good':'.bad')
+      if(st.done){
+       feedback.tabIndex=-1
+       feedback.focus()
+      }else{
+       const retry=card.querySelector('[data-cur-choice="'+ei+':'+oi+'"]')
+       feedback.id='cur-diagnosis-'+ei
+       retry.setAttribute('aria-describedby',feedback.id)
+       retry.focus()
+      }
+     }
     }
    })
 

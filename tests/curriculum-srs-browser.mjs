@@ -54,7 +54,7 @@ try{
   await el('input',i).fill(text)
   await el('submit',i).click()
  }
- const pick=i=>el('choice',i+':0').click()
+ const pick=i=>page.locator('[data-ex-idx="'+i+'"] [data-cur-choice]').filter({hasText:/^甲$/}).click()
  await day('2026-12-31')
  await load()
  await pick(0)

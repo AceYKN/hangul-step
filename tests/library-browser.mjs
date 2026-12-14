@@ -28,7 +28,7 @@ try{
  const initial=await progress()
  await page.locator('.reading-link').click()
  await page.waitForSelector('#card-first')
- assert.equal(await page.locator('.book').count(),19)
+ assert.equal(await page.locator('.book').count(),31)
  assert.equal(await page.locator('.hero a').getAttribute('href'),'#first')
  await fit()
  const url=base+'library/?after=4'
@@ -105,10 +105,10 @@ try{
   await ctx.close()
   return n
  })
- assert.equal(count,30)
+ assert.equal(count,59)
  assert.equal(await progress(),initial)
  assert.deepEqual(errors,[])
- console.log('OK · 19 reading/listening activities, 30 audio and image pairs, playback, fallback, retries and mobile layouts')
+ console.log('OK · 31 reading/listening activities, 59 recording and illustration pairs, playback, fallback, retries and mobile layouts')
 }finally{
  await browser.close()
  server.close()
