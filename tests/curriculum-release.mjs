@@ -8,9 +8,9 @@ import {projectCurriculum,curriculumPath,curriculumText} from '../lib/curriculum
 const site=compileSite()
 assert.equal(readFileSync(curriculumPath,'utf8'),curriculumText(site),'Rebuild '+curriculumPath)
 const live=projectCurriculum(site)
-assert.equal(live.stages.length,1,'Stage 1 Units 1.1-1.5 released')
-assert.deepEqual([live.stages[0].code,live.stages[0].first,live.stages[0].last,live.stages[0].count,live.stages[0].units],['stage-1',117,142,26,5])
-assert.deepEqual(live.index.map(i=>i.no),Array.from({length:26},(_,k)=>117+k))
+assert.equal(live.stages.length,1,'Stage 1 Units 1.1-1.6 released')
+assert.deepEqual([live.stages[0].code,live.stages[0].first,live.stages[0].last,live.stages[0].count,live.stages[0].units],['stage-1',117,147,31,6])
+assert.deepEqual(live.index.map(i=>i.no),Array.from({length:31},(_,k)=>117+k))
 assert.doesNotMatch(JSON.stringify(live),/accepted|production|revisit|repairVariants/u)
 
 const fixture=()=>{
