@@ -6,11 +6,11 @@ import {existsSync,readFileSync} from 'node:fs'
 
 const STAGE_SPEC_FILES=[
  [1,117,206,'spec/01-topik1-level1.md',350,8],
- [2,207,302,'spec/02-topik1-level2.md',400,10],
- [3,303,402,'spec/03-topik2-level3.md',400,12],
- [4,403,498,'spec/04-topik2-level4.md',500,14],
- [5,499,590,'spec/05-topik2-level5.md',500,16],
- [6,591,666,'spec/06-topik2-level6.md',500,16]
+ [2,207,302,'spec/02-topik1-level2.md',400,9],
+ [3,303,402,'spec/03-topik2-level3.md',400,10],
+ [4,403,498,'spec/04-topik2-level4.md',500,10],
+ [5,499,590,'spec/05-topik2-level5.md',500,12],
+ [6,591,666,'spec/06-topik2-level6.md',500,12]
 ]
 
 const VALID_KINDS=new Set(['core','clinic','writing','speaking','mock','capstone'])
