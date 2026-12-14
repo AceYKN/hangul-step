@@ -64,6 +64,19 @@ const s18=SPIRAL_LESSONS.find(x=>x.lessonId==='s18-copula-closed')
 assert.ok(s18.exercises.some(e=>e.tier==='recall'&&e.answer==='왕'))
 assert.ok(!JSON.stringify(s18).includes('뫙'))
 
+// S48 asks for the bill, not the menu price. Both amounts must be taught in S38.
+const bill=SPIRAL_LESSONS.find(l=>l.code==='S48').exercises.find(e=>e.id==='s48-c1')
+const prices=SPIRAL_LESSONS.find(l=>l.code==='S38').coreSteps.flatMap(s=>s.contrastPairs||[])
+const amount=won=>prices.find(([,zh])=>zh===won.toLocaleString('en-US')+' 韩元')?.[0]
+const unitPrice=Number(bill.prompt.match(/([0-9,]+)원/)?.[1].replaceAll(',',''))
+assert.match(bill.prompt,/两杯.*总价/)
+assert.ok(amount(unitPrice)&&amount(unitPrice*2),'S48: use a taught price for both one and two cups')
+assert.match(bill.prompt,/아이스 커피/)
+const correctLabel='아이스 커피 두 잔 주세요. / '+amount(unitPrice*2)
+assert.equal(bill.options[bill.correctIndex].label,correctLabel,'S48: two cups cost twice the menu price')
+assert.equal(bill.options.filter(o=>o.label===correctLabel).length,1)
+assert.match(bill.options[bill.correctIndex].why,/两杯.*总价/)
+
 // 5. Verify 100% of audio references across S01-S48 AND R01-R18 exist on disk as >1KB MP3s
 const appSrc=readFileSync('src/app.js','utf8')
 const {clipPath}=runInNewContext(

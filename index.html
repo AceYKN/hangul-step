@@ -3666,7 +3666,7 @@ function question(i,q){
    layers:{
     deepDive:[{title:'你已经能独立完成韩国半天生活对话了！',body:'短短 47 节螺旋课，你不仅认全了全部 40 个韩文字母和核心音变，还真正打通了问候、介绍、点单、数词询价与约时间五大生存情景。'}],
     traps:[{id:'s47-turn',title:'真实对话一次只专注回应当前这一句',body:'听清对方问的是“名字（뭐예요?）”“价格（얼마예요?）”还是“时间（몇 시예요?）”，一步一答最稳！'}],
-    reference:[{kind:'faq',title:'准备好结业了吗？',body:'下一课 S48 是阶段 0 四维结业验收，完成后可直接衔接阶段 1（TOPIK I · 1 级，第 117 课起）！'}],
+    reference:[{kind:'faq',title:'准备好结业了吗？',body:'下一课 S48 分开检查听辨、读菜单、拼写和口头回应。哪一项还不熟，就先回到对应场景再练一次。'}],
     jaNote:'五大场景均已完整覆盖零基础生存交际所需。'
    },
    vocabNew:[],
@@ -3679,20 +3679,24 @@ function question(i,q){
   {
    code:'S48',unit:11,stage:0,lessonId:'s48-stage0-capstone',edition:1,isCapstone:true,
    title:'阶段 0 螺旋入门四维结业验收',word:'감사합니다.',meaning:'阶段 0 结业',add:'',
-   goal:'0 新词结业总检：分开检验听辨、读菜单/识别、独立拼写与口头自查；达标即可衔接阶段 1（第 117 课），随时可查专题库 R01–R18！',
+   goal:'不加新词。听懂约见时间，读菜单核对账单，独立拼写，再开口做一次自我介绍。',
    coreSteps:[
     {word:'감사합니다.',title:'恭喜走到阶段 0 终点线！',body:'下面 4 题分别检验你的「听辨」「阅读与语用」「独立拼写」「开口自查」。只整块听说过的句型绝不考默写；听辨与口头自查结果各自独立记录，不混充官方等级考试。',gloss:'四维分别验收'}
    ],
    layers:{
     deepDive:[{title:'阶段 0 毕业后你已具备的 3 项真实能力',body:'① 听懂并回应问候、自我介绍、点单改口、询价与基础时间；② 在给出语境的前提下准确读出含核心规则的词，并知道何时查词典或翻阅专题库 R01–R18；③ 掌握 2-벌식 键盘基本输入与空格规律。'}],
-    traps:[{id:'s48-next',title:'遇到双收音或高阶音变怎么办？',body:'随时点开「语音与正字法按需专题库（R01–R18）」，18 个精炼专题覆盖全部国语院标准发音法与正字法边界！'}],
-    reference:[{kind:'topik',title:'下一步衔接路线',body:'完成本课后，你已做好进入阶段 1（TOPIK I · 1 级，第 117–206 课）的全部前置准备！'}],
+    traps:[{id:'s48-next',title:'遇到双收音或高阶音变怎么办？',body:'打开语音与正字法专题库（R01–R18），按遇到的问题找例词。先自己读一次，再听示范，最后回到原句试读。'}],
+    reference:[{kind:'topik',title:'下一步衔接路线',body:'按课程规划，阶段 1 从第 117 课开始，先学怎么判断一句话里谁在看谁。想先复习，可以回到 S28 看动作句。'}],
     jaNote:'四维独立存证，诚实清晰地记录每一项能力的真实进展。'
    },
    vocabNew:[],
    exercises:[
     {id:'s48-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'结业项 1（听辨）：盲听完整约见语音，选出准确安排。',options:[{label:'今天下午两点见',why:'音频开头是 내일（明天）。'},{label:'明天下午两点见',why:'正确！完整抓出了日期、午别与钟点。'},{label:'明天上午两点半见',why:'音频是 오후 두 시（下午两点）。'}],correctIndex:1},
-    {id:'s48-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'结业项 2（读与语用）：看到咖啡店牌写着「아이스 녹차 4,000원」，想点两杯并确认总价，哪项搭配全对？',options:[{label:'아이스 녹차 두 잔 주세요. / 사천 원',why:'正确！固有词 두 잔 配杯数，汉字词 사천 원 报单价。'},{label:'아이스 녹차 이 잔 주세요. / 네천 원',why:'两套数词用反啦。'}],correctIndex:0},
+    {id:'s48-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'结业项 2（读与语用）：菜单上写着「아이스 커피 2,000원」，这是每杯的价格。你要点两杯冰咖啡。哪一组的点单句和总价都对？',options:[
+     {label:'아이스 커피 두 잔 주세요. / 이천 원',why:'두 잔 的确是两杯，但 이천 원 是一杯的价钱。把菜单上的价格加两次，再核对金额。'},
+     {label:'아이스 커피 두 잔 주세요. / 사천 원',why:'두 잔 是两杯，总价是 2,000 + 2,000 = 4,000 韩元。报金额用汉字词数词：사 是四，천 是千，合起来就是 사천 원。'},
+     {label:'아이스 커피 한 잔 주세요. / 사천 원',why:'钱数算对了，点单却少了一杯。한 잔 是一杯，数两杯时 둘 在 잔 前要变成 두。'}
+    ],correctIndex:1},
     {id:'s48-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'结业项 3（独立拼写）：听音独立拼出“汤汁”（记住保留原词正字，别按鼻音化读音乱改收音）。',answer:'국물',hints:['汤 국 + 水 물（ㄱ 遇 ㅁ 鼻音化读 [궁물]，写作 국물）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s48-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'结业项 4（开口自查）：用自己的节奏完整说出一句问候 + 一句自我介绍 + 一句道谢，再核对示范。',cue:'结业留声：안녕하세요. → 저는 … → 감사합니다.',modelText:'감사합니다.',meaning:'谢谢。'}
    ]
