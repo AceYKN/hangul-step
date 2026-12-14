@@ -74,6 +74,14 @@ export function validateV2Lesson(lesson){
    strandsSeen.add(ex.strand)
   }
 
+  // The learner gets a scene, not the complete answer, before speaking.
+  if(ex.kind==='speak_selfcheck'){
+   const target=normKo(ex.modelText)
+   assert(target&&!/[\[\]ː]/u.test(ex.modelText),'invalid speaking model')
+   assert(!normKo([ex.prompt,ex.cue].join(' ')).includes(target),
+    lesson.lessonId+': speaking prompt or cue leaks modelText')
+  }
+
   // Listening mute-safety check
   if(ex.kind==='listen_pick_form'||ex.kind==='listen_pick_meaning'){
    assert.equal(ex.audioGate,true,`${lesson.lessonId}: listening task must enable audioGate`)

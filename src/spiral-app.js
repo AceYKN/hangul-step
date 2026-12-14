@@ -107,7 +107,7 @@
   function renderStep(){
    const isExplain=pos<lesson.coreSteps.length
    const meter=Array.from({length:totalSteps},(_,n)=>'<i class="'+(n<=pos?'filled':'')+'"></i>').join('')
-   const topBar=`<div class="line">${link('spiral',icon('left')+' 螺旋目录','text')}<small>${lesson.code}　${lesson.title}</small><small>${pos+1} / ${totalSteps}</small></div>
+   const topBar=`<div class="line">${link('spiral',icon('left')+' 螺旋目录','text')}<small>${lesson.code}　${isExplain?lesson.title:'本课练习'}</small><small>${pos+1} / ${totalSteps}</small></div>
     <div class="meter" aria-label="本课进度">${meter}</div>
     <div class="lesson-track"><span${isExplain?' aria-current="step"':''}>1. 听示范学核心</span><span${!isExplain?' aria-current="step"':''}>2. 分层互动练习</span></div>`
 

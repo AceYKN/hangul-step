@@ -35,7 +35,7 @@
     {id:'s01-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「아이」，听音跟着拼一遍“孩子”。',answer:'아이',modelWord:'아이',padLetters:'ㅇㅏㅣ'},
     {id:'s01-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，给“孩子”图写上韩文。',answer:'아이',hints:['共两格，每格都以 ㅇ 开头','第一格元音是 ㅏ，第二格是 ㅣ'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
     {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-reviewed',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'嘴角展开的 i 写作 이。'}],correctIndex:0},
-    {id:'s01-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看图先自己大声说出“孩子”，再听示范核对。',cue:'中文意思：孩子',modelText:'아이',meaning:'孩子'}
+    {id:'s01-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'想象有人指着一个小朋友，问你这是谁。只说“孩子”这个词。',cue:'分两拍说，别把两格挤成一拍。',modelText:'아이',meaning:'孩子'}
    ]
   },
   {
@@ -58,7 +58,7 @@
     {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先听音频（遮住文字），选出你听到的圆唇音节。',options:[{label:'오',why:'ㅗ 短竖朝上，开口略大读 o。'},{label:'우',why:'ㅜ 短竖朝下，双唇拢得更小读 u。'}],correctIndex:1,trapId:'s02-dir'},
     {id:'s02-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「오이」，跟着拼出“黄瓜”。',answer:'오이',modelWord:'오이',padLetters:'ㅇㅏㅣㅗㅜ'},
     {id:'s02-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'隐去示范，看“黄瓜”词义独立拼写。',answer:'오이',hints:['第一格圆唇音短竖朝上：ㅇ + ㅗ','第二格是熟格：ㅇ + ㅣ'],padLetters:'ㅇㅏㅣㅗㅜ',trapId:'s02-dir'},
-    {id:'s02-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“黄瓜”，再听示范对比圆唇口型。',cue:'中文意思：黄瓜',modelText:'오이',meaning:'黄瓜'}
+    {id:'s02-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面前放着一根黄瓜。用韩语说出它的名字。',cue:'听示范时留意第一拍嘴唇的形状。',modelText:'오이',meaning:'黄瓜'}
    ]
   },
   {
@@ -101,7 +101,7 @@
     {id:'s04-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'무',meaning:'音节 mu',audioSource:'tts',prompt:'听音频，找出“树”的第二格。',options:[{label:'누',why:'누 是舌尖起音 ㄴ。'},{label:'무',why:'무 是双唇合拢的 ㅁ。'}],correctIndex:1,trapId:'s04-m'},
     {id:'s04-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“树”图写上韩文标签。',answer:'나무',hints:['第一格是熟词 나','第二格是双唇方框 ㅁ + 短竖朝下的 ㅜ'],padLetters:'ㅇㄴㅁㅏㅣㅗㅜ',trapId:'s04-m'},
     {id:'s04-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오이',meaning:'黄瓜',audioSource:'tts',prompt:'第一单元熟词快听：听完立刻选出对应中文。',options:[{label:'孩子',why:'아이 才是孩子。'},{label:'黄瓜',why:'正确！오이 是黄瓜。'},{label:'树',why:'나무 才是树。'}],correctIndex:1},
-    {id:'s04-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看图依次说出“孩子、黄瓜、我、树”并核对「나무」。',cue:'重点核对：나무（树）',modelText:'나무',meaning:'树'}
+    {id:'s04-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'依次说出“孩子、黄瓜、我、树”四个熟词。',cue:'示范只读最后一个词“树”，对照第二拍的双唇动作。',modelText:'나무',meaning:'树'}
    ]
   },
 
@@ -129,7 +129,7 @@
     {id:'s05-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「어머니」，按格跟拼一遍“母亲”。',answer:'어머니',modelWord:'어머니',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ'},
     {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是放松的 ㅓ、张嘴的 ㅏ 还是拢圆的 ㅗ？',options:[{label:'아',why:'아 开口更大，短横朝右。'},{label:'어',why:'正确！어 嘴唇放松不拢圆，短横朝左。'},{label:'오',why:'오 双唇明显拢圆，短竖朝上。'}],correctIndex:1,trapId:'s05-eo'},
     {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音按三格独立拼出“母亲”。',answer:'어머니',hints:['第 1 格 ㅇ + ㅓ，第 2 格 ㅁ + ㅓ','第 3 格是 ㄴ + ㅣ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'},
-    {id:'s05-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口念出“母亲”，再听示范确认前两格不拢圆。',cue:'中文意思：母亲',modelText:'어머니',meaning:'母亲'}
+    {id:'s05-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'翻到一张家庭合照，指着妈妈说出课里学的“母亲”。',cue:'听示范时留意前两拍嘴唇有没有拢圆。',modelText:'어머니',meaning:'母亲'}
    ]
   },
   {
@@ -152,7 +152,7 @@
     {id:'s06-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「으」，跟拼一次展唇横线音。',answer:'으',modelWord:'으',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ'},
     {id:'s06-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'으',meaning:'练习音 eu',audioSource:'tts',prompt:'盲听辨音：嘴唇是拢圆的还是展平的？选出听到的那一格。',options:[{label:'우',why:'우 双唇明显拢圆。'},{label:'으',why:'正确！으 嘴唇展平不拢圆。'}],correctIndex:1,trapId:'s06-eu'},
     {id:'s06-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单步替换：把「누」下面的元音换成「ㅡ」，开头 ㄴ 不变，拼出新音节。',answer:'느',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ',trapId:'s06-eu'},
-    {id:'s06-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'交替朗读「우」和「으」，感受双唇从圆到平。',cue:'重点：发 으 时嘴唇绝不往前凸',modelText:'으',meaning:'展唇横线音'}
+    {id:'s06-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先发学过的圆唇音 우，再放松嘴唇，发出这课学的横线音。',cue:'示范只读第二个音。对照时留意嘴唇是否还向前凸。',modelText:'으',meaning:'展唇横线音'}
    ]
   },
   {
@@ -176,7 +176,7 @@
     {id:'s07-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「우유」，按两格跟拼一遍“牛奶”。',answer:'우유',modelWord:'우유',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ'},
     {id:'s07-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“牛奶”，给牛奶盒贴上标签。',answer:'우유',hints:['两格都以 ㅇ 开头','第 1 格 1 笔 ㅜ，第 2 格 2 笔 ㅠ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'},
     {id:'s07-l2',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'听词选义：刚才听到的词对应哪一项？',options:[{label:'牛奶',why:'正确！우유 就是牛奶。'},{label:'黄瓜',why:'오이 才是黄瓜。'},{label:'母亲',why:'어머니 才是母亲。'}],correctIndex:0},
-    {id:'s07-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“牛奶”，再听示范对照两格区别。',cue:'中文意思：牛奶',modelText:'우유',meaning:'牛奶'}
+    {id:'s07-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'早餐桌上有一杯牛奶。只说杯子里这种饮品的名字。',cue:'听示范，比较第一拍和第二拍的起头。',modelText:'우유',meaning:'牛奶'}
    ]
   },
   {
@@ -201,7 +201,7 @@
     {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音独立给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同','每格都是 ㅇ + 两根朝上短竖的 ㅛ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
     {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-reviewed',prompt:'第二单元熟词快听（1/2）：听完立刻选出词义。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
     {id:'s08-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'第二单元熟词快听（2/2）：听完立刻选出词义。',options:[{label:'黄瓜',why:'오이 是黄瓜。'},{label:'牛奶',why:'正确！우유 是牛奶。'},{label:'树',why:'나무 是树。'}],correctIndex:1},
-    {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口说出“悠悠球”，再听示范检查圆唇。',cue:'中文意思：悠悠球',modelText:'요요',meaning:'悠悠球'}
+    {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你手里拿着一个悠悠球。用韩语说出它的名字。',cue:'两拍相同，每一拍都要把嘴唇拢圆。',modelText:'요요',meaning:'悠悠球'}
    ]
   },
 
@@ -226,7 +226,7 @@
    exercises:[
     {id:'s09-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'고',meaning:'音节 go',audioSource:'tts',prompt:'盲听辨音：选出舌根起音的那一格。',options:[{label:'고',why:'고 是舌根起音 ㄱ。'},{label:'노',why:'노 是舌尖鼻音 ㄴ。'},{label:'모',why:'모 是双唇鼻音 ㅁ。'}],correctIndex:0,trapId:'s09-g'},
     {id:'s09-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给盘子里的“肉”写上韩文标签。',answer:'고기',hints:['两格都用拐角 ㄱ 开头','元音依次是 ㅗ 和 ㅣ'],padLetters:'ㅇㄴㅁㄱㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s09-g'},
-    {id:'s09-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看词义先自己说出“肉”，再听示范核对两格柔和衔接。',cue:'中文意思：肉',modelText:'고기',meaning:'肉'}
+    {id:'s09-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着盘子里的肉，说出“肉”这个词。',cue:'听示范时注意两拍之间怎样连起来。',modelText:'고기',meaning:'肉'}
    ]
   },
   {
@@ -270,7 +270,7 @@
    vocabNew:[{word:'안녕하세요.',meaning:'你好',role:'productive'}],
    exercises:[
     {id:'s11-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'先听音频，判断对方现在在表达什么意思。',options:[{label:'礼貌打招呼（你好）',why:'안녕하세요. 是最常用的礼貌问候。'},{label:'说“这是牛奶”',why:'우유 才是牛奶。'},{label:'说“这是香蕉”',why:'바나나 才是香蕉。'}],correctIndex:0},
-    {id:'s11-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'场景：走进面包店见到店员。先自己开口打招呼，再听示范核对。',cue:'目标场景：向店员礼貌问好',modelText:'안녕하세요.',meaning:'你好'}
+    {id:'s11-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你刚走进面包店，和第一次见面的店员打声招呼。',cue:'用学过的礼貌问候，不必报名字。',modelText:'안녕하세요.',meaning:'你好'}
    ]
   },
   {
@@ -294,7 +294,7 @@
    exercises:[
     {id:'s12-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'죄송합니다.',meaning:'对不起',audioSource:'tts',prompt:'先听音频，判断这句话该用在哪个场景。',options:[{label:'进店打招呼（你好）',why:'打招呼是 안녕하세요.。'},{label:'接过物品道谢（谢谢）',why:'道谢是 감사합니다.。'},{label:'不小心撞到人道歉（抱歉）',why:'正确！죄송합니다. 是礼貌道歉。'}],correctIndex:2,trapId:'s12-mix'},
     {id:'s12-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'감사합니다.',meaning:'谢谢',audioSource:'tts',prompt:'第三单元快速听辨：听到声音后立刻选出对应意图。',options:[{label:'你好',why:'你好是 안녕하세요.。'},{label:'谢谢',why:'正确！감사합니다. 是谢谢。'},{label:'抱歉',why:'抱歉是 죄송합니다.。'}],correctIndex:1},
-    {id:'s12-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'情景串演：进店打招呼 → 接过商品说谢谢 → 碰掉商品说抱歉。先自己说一遍，再核对道谢示范。',cue:'三连回应：你好 → 谢谢 → 抱歉',modelText:'감사합니다.',meaning:'谢谢'}
+    {id:'s12-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'演一遍：进店问好，接过面包道谢，不小心碰掉东西再道歉。',cue:'示范只读中间的道谢句，先把三句都说完。',modelText:'감사합니다.',meaning:'谢谢'}
    ]
   },
 
@@ -322,7 +322,7 @@
    exercises:[
     {id:'s13-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문',meaning:'门',audioSource:'tts',prompt:'盲听分辨：这个音节末尾有没有舌尖收音？',options:[{label:'무',why:'무 没有收音，以元音结尾。'},{label:'문',why:'문 末尾有舌尖鼻音收尾 ㄴ。'}],correctIndex:1,trapId:'s13-split'},
     {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只有一格，包含三个字母','从上到下依次是 ㅁ · ㅜ · ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
-    {id:'s13-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口念出“门”，再听示范确认舌尖收尾。',cue:'中文意思：门',modelText:'문',meaning:'门'}
+    {id:'s13-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着房间的门，只说“门”这个词。',cue:'听示范，留意最后舌尖停在哪里。',modelText:'문',meaning:'门'}
    ]
   },
   {
@@ -372,7 +372,7 @@
    exercises:[
     {id:'s15-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'응',meaning:'嗯',audioSource:'tts',prompt:'盲听分辨：末尾有没有舌后鼻音收尾？',options:[{label:'으',why:'으 没有收音。'},{label:'응',why:'응 底部圆圈发舌后鼻音 ng。'}],correctIndex:1},
     {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['一格三字母：ㅁ + ㅜ + ㄹ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
-    {id:'s15-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先开口依次念「물」（水）和「보리」（大麦），再听示范对照。',cue:'重点：물 舌尖贴住收尾，不卷舌',modelText:'물',meaning:'水'}
+    {id:'s15-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说“水”，再说“大麦”。',cue:'示范只读“水”。比较这个词收尾时的舌尖动作和“大麦”两拍间的轻碰。',modelText:'물',meaning:'水'}
    ]
   },
   {
@@ -399,7 +399,7 @@
     {id:'s16-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'老师点名问你到了没有，下面哪种回应最得体？',options:[{label:'응',why:'응 只能对亲近好友或晚辈用，对老师不礼貌。'},{label:'네（或 예）',why:'正确！对老师应使用礼貌应答 네 或 예。'}],correctIndex:1,trapId:'s16-reg'},
     {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['三格分别是 아 · 니 · 요','末尾是朝上双短竖的 ㅛ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
     {id:'s16-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-reviewed',prompt:'第四单元熟词快听：听清收音后立刻选出中文意思。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
-    {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'模拟老师点名：先开口礼貌答「네」，再核对示范。',cue:'礼貌应答：네',modelText:'네',meaning:'是的（礼貌）'}
+    {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'老师点到了你的名字。用这课学的日常礼貌说法应一声“是”。',cue:'更正式的答法也可以，示范用日常的那一种。',modelText:'네',meaning:'是的（礼貌）'}
    ]
   },
 
@@ -425,7 +425,7 @@
     {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”（不含标点只拼韩文字母）。',answer:'우유예요',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
     {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”（只拼韩文字母，不加标点）。',answer:'나무예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
-    {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着牛奶先开口说出“是牛奶”，再听示范核对。',cue:'目标句：우유예요.',modelText:'우유예요.',meaning:'是牛奶。'}
+    {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'有人指着杯子问里面是什么。礼貌地回答“是牛奶”。',cue:'说成完整的一句，别只说饮品的名字。',modelText:'우유예요.',meaning:'是牛奶。'}
    ]
   },
   {
@@ -498,7 +498,7 @@
     // TRUE CONTEXT TRANSFER: Companion guessed wrong about a DOOR (문), never shown in S20 text!
     {id:'s20-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单回合情景迁移：同伴指着“门”却猜成了牛奶。请用“不是，是门”礼貌纠正（只拼韩文字母，不加逗号句号）。',answer:'아니요문이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s20-no'},
     {id:'s20-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'前 20 课综合流利度快听：立刻识别这句话的含义。',options:[{label:'你好',why:'正确！안녕하세요. 是礼貌问候。'},{label:'谢谢',why:'谢谢是 감사합니다.。'},{label:'这里',why:'这里是 여기。'}],correctIndex:0},
-    {id:'s20-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'前 20 课情景收官：先开口说「아니요, 오이예요.」，再听示范核对节奏。',cue:'场景：朋友把黄瓜认成了牛奶',modelText:'아니요, 오이예요.',meaning:'不是，是黄瓜。'}
+    {id:'s20-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'朋友把黄瓜认成了牛奶。先说“不是”，再告诉他“是黄瓜”。',cue:'两个部分之间稍停一下，回答时保持礼貌。',modelText:'아니요, 오이예요.',meaning:'不是，是黄瓜。'}
    ]
   }
  ]

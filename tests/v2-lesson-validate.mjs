@@ -77,6 +77,19 @@ assert.equal(unitRes.strands.length,4)
  assert.throws(()=>validateV2Lesson(hintedTransfer),/must not allow hints before first attempt/)
 }
 
+// A complete speaking model cannot be given away by punctuation, spacing,
+// decomposed Hangul, or by spreading it between a prompt and a cue.
+for(const fields of [{prompt:'先说 아이'},{cue:'예시: 아 이.'.normalize('NFD')},{prompt:'아',cue:'이'}]){
+ const leaked=copy(validLesson)
+ Object.assign(leaked.exercises.find(e=>e.kind==='speak_selfcheck'),fields)
+ assert.throws(()=>validateV2Lesson(leaked),/leaks modelText/)
+}
+for(const modelText of ['','아이 [아이]','아ː이']){
+ const malformed=copy(validLesson)
+ malformed.exercises.find(e=>e.kind==='speak_selfcheck').modelText=modelText
+ assert.throws(()=>validateV2Lesson(malformed),/invalid speaking model/)
+}
+
 // (d) Mute-passable listening prompt (leaks Korean audioText in prompt)
 {
  const muteLeak=copy(validLesson)
