@@ -107,6 +107,40 @@ export function lessonPanels(l){
  add(l.vocabNew.map(w=>w.ko),'word list')
  add(l.faq,'faq')
  add(l.compareJa,'comparison')
+ // Scan drawers in display order, not JSON insertion order. Include both JA
+ // settings: hiding the note may put two halves of an answer side by side.
+ if(l.layers){
+  const {deepDive=[],traps=[],reference=[],jaNote}=l.layers
+  const pair=item=>[item.title,item.body]
+  const before=[deepDive.map(pair),traps.map(t=>[...pair(t),t.counterExample])]
+  const after=reference.map(pair)
+  add([before,after],'drawers')
+  if(jaNote)add([before,jaNote,after],'drawers + JA')
+  for(const field of raw(l.layers))add(field,'drawer field')
+ }
+ // Even a non-scoring exercise can reveal the answer to a later test.
+ // Try every option order, including standalone feedback on the chosen label.
+ for(const t of l.practiceOnly??[]){
+  const stem=[t.prompt,t.cue,t.hint,t.hints]
+  for(const field of raw(t))add(field,t.id+' rehearsal field')
+  add(stem,t.id+' rehearsal')
+  for(const model of [t.modelAnswer,t.modelText,t.audioText,t.audio?.text]){
+   if(model)add([stem,model,t.meaning,t.modelWhy],t.id+' rehearsal model')
+  }
+  const options=t.options??[]
+  if(!options.length)continue
+  assert(options.length<=4,fail(n,t.id+' rehearsal needs at most four choices'))
+  const visit=(labels,left)=>{
+   if(!left.length){
+    add([stem,labels],t.id+' rehearsal choices')
+    for(const o of options)add([stem,labels,o.why],t.id+' rehearsal after choice')
+    return
+   }
+   for(const [i,o] of left.entries())visit([...labels,o.label],left.filter((_,j)=>j!==i))
+  }
+  visit([],options)
+  for(const o of options)add([stem,o.label,o.why],t.id+' rehearsal feedback')
+ }
  for(const c of l.checks){
   for(const optionOrder of arrangements(c))add(optionOrder,c.id+' choices')
   for(const v of c.choices)add([c.prompt,v.text,v.why],c.id+' feedback')

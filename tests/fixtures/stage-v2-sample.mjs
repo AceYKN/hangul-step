@@ -39,6 +39,28 @@ export function checkFixture(verify,prior){
   catch(error){if(/exposes #117/u.test(error.message))return;throw error}
   throw Error('validator accepted a split or hidden response')
  }
+ // Optional drawers and rehearsal prompts must not circumvent the main gate.
+ // Reverse key order to catch scanners that use JSON field order only.
+ reject(l=>l.layers={deepDive:[{body:'있어요.',title:'고래가 [읽기]'}]})
+ reject(l=>l.layers={traps:[{counterExample:'있어요.',body:'열기구가'}]})
+ reject(l=>l.layers={reference:[{body:'있어요.',title:'바람개비가'}]})
+ reject(l=>l.layers={reference:[{title:'있어요.'}],traps:[{body:'캥거루가'}]})
+ reject(l=>l.practiceOnly=[{id:'guided',modelAnswer:'고래가 있어요.'}])
+ reject(l=>l.practiceOnly=[{id:'scene',options:[
+  {label:'있어요.',why:'区分两种形式。'},{label:'다음',why:'换个场景。'},{label:'물레방아가',why:'再听。'}]}])
+ reject(l=>l.practiceOnly=[{id:'sound',options:[
+  {label:'두',why:'있어요.'},{label:'타조가',why:'再听。'}]}])
+ reject(l=>l.layers={reference:[{title:'있어요.'}],traps:[{body:'캥거루가'}],jaNote:'토끼'})
+ reject(l=>l.layers={jaNote:'있어요.',traps:[{body:'캥거루가'}]})
+ reject(l=>l.practiceOnly=[{id:'spoken',modelText:'바람개비가 ［읽기］ 있어요.'}])
+ reject(l=>l.practiceOnly=[{id:'listen',audio:{text:'열기구가 있어요.'}}])
+ reject(l=>l.practiceOnly=[{id:'demo',prompt:'고래가',modelText:'있어요.'}])
+ reject(l=>l.practiceOnly=[{id:'test4',options:[
+  {label:'있어요.'},{label:'다음'},{label:'토끼'},{label:'물레방아가'}]}])
+ const extra=structuredClone(validExample)
+ extra.layers={deepDive:[{title:'补充',body:'모래'}],traps:[{body:'词尾是什么？'}],reference:[{body:'看第一步。'}]}
+ extra.practiceOnly=[{id:'seen',prompt:'看图跟读。',modelText:display}]
+ verify([extra],prior)
  reject(l=>l.faq[0].a+='바람개비가 [읽기] 있어요.')
  reject(l=>l.steps[0].body+='열기구가 ［읽기］ 있어요.')
  reject(l=>l.production.rubric[0]+='고래가 [읽기] 있어요.')
