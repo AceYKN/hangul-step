@@ -32,8 +32,19 @@
  function normKo(s){
   return String(s??'').normalize('NFC').replace(/[.?!,~。？！，、\s]+/g,'').trim()
  }
- function normKoWithSpace(s){
-  return String(s??'').normalize('NFC').replace(/[.?!,~。？！，、]+/g,'').replace(/\s+/g,' ').trim()
+ // A missing rule never silently waives a spelling requirement. Equally
+ // valid orthographies are authored in accepted[], not inferred by stripping.
+ function composeKey(raw,ex){
+  let key=raw.normalize('NFC')
+  if(ex.checkSpacing===false)key=key.replaceAll(' ','')
+  if(ex.checkPunctuation===false)key=key.replace(/[.,?!。？！，、]/gu,'')
+  return key
+ }
+
+ function composeNote(ex){
+  const space=ex.checkSpacing===false?'空格不计':'空格也检查'
+  const punct=ex.checkPunctuation===false?'标点不计':'标点按题意书写'
+  return space+'，'+punct+'。回车只用于确认输入，拼好后点「检查答案」。'
  }
 
  function emptyStore(){
@@ -372,11 +383,14 @@
     const canHint=(ex.tier!=='transfer'||st.missed)&&Array.isArray(ex.hints)&&st.hintsUsed<ex.hints.length&&!st.done
     const shownHints=Array.isArray(ex.hints)?ex.hints.slice(0,st.hintsUsed):[]
     body=`<div class="cur-compose">
-     <input type="text" lang="ko" class="cur-input" data-cur-input="${idx}" value="${esc(st.value)}" placeholder="请用韩语键盘输入答案…" autocomplete="off" spellcheck="false"${st.done?' disabled':''}>
+     <label for="cur-answer-${idx}">用韩语作答（练习 ${idx+1}）</label>
+     <small id="cur-rules-${idx}">${composeNote(ex)}</small>
+     <input type="text" lang="ko" class="cur-input" id="cur-answer-${idx}" aria-describedby="cur-rules-${idx} cur-ime-${idx}" autocapitalize="none" autocorrect="off" data-cur-input="${idx}" value="${esc(st.value)}" placeholder="请用韩语键盘输入答案…" autocomplete="off" spellcheck="false"${st.done?' disabled':''}>
      <div class="line">
       ${canHint?`<button type="button" class="text" data-cur-hint="${idx}">看一条提示（${st.hintsUsed}/${ex.hints.length}）</button>`:'<small>'+(ex.tier==='transfer'&&!st.missed&&!st.done?'迁移题首次作答前不提供提示，先独立试写一次。':'')+'</small>'}
       <button type="button" class="primary" data-cur-submit="${idx}"${st.done?' disabled':''}>检查答案</button>
      </div>
+     <div id="cur-ime-${idx}" data-cur-ime="${idx}" role="status" aria-atomic="true"></div>
      ${shownHints.length?'<div class="tip">'+shownHints.map(h=>'💡 '+markKo(h)).join('<br>')+'</div>':''}
     </div>`
    }else if(ex.kind==='writing_workshop'){
@@ -510,39 +524,34 @@
    // Bind compose exercises
    main.querySelectorAll('[data-cur-input]').forEach(inp=>{
     const ei=Number(inp.dataset.curInput)
-    inp.oninput=()=>{exState[ei].value=inp.value}
-    inp.onkeydown=e=>{
-     if(e.key==='Enter'){
-      e.preventDefault()
-      const btn=main.querySelector('[data-cur-submit="'+ei+'"]')
-      if(btn)btn.click()
-     }
-    }
-   })
-   main.querySelectorAll('[data-cur-hint]').forEach(btn=>{
-    btn.onclick=()=>{
-     const ei=Number(btn.dataset.curHint)
-     const st=exState[ei]
+    const ex=exercises[ei],st=exState[ei]
+    const status=main.querySelector('[data-cur-ime="'+ei+'"]')
+    const check=main.querySelector('[data-cur-submit="'+ei+'"]')
+    const hint=main.querySelector('[data-cur-hint="'+ei+'"]')
+    const {guard}=bindIme(inp,status)
+    inp.oninput=()=>{st.value=inp.value}
+    // No implicit submit on Enter. A pointer press can finish composition
+    // before click, so guard both Check and Hint and read the committed field.
+    if(hint)guard(hint,()=>{
+     if(st.done)return
+     st.value=inp.value
      st.hintsUsed++
      st.independent=false
      draw()
-    }
-   })
-   main.querySelectorAll('[data-cur-submit]').forEach(btn=>{
-    btn.onclick=()=>{
-     const ei=Number(btn.dataset.curSubmit)
-     const ex=exercises[ei],st=exState[ei]
+    })
+    guard(check,()=>{
      if(st.done)return
-     const raw=st.value.trim()
-     if(!raw){
-      st.feedbackHtml='<div class="bad"><strong>请先输入韩语答案再检查。</strong></div>'
-      draw()
+     st.value=inp.value
+     const raw=st.value.normalize('NFC')
+     const accepted=(ex.accepted&&ex.accepted.length?ex.accepted:[ex.modelAnswer]).filter(Boolean)
+     // These are input/keyboard issues, not a failed recall. Skip the v1
+     // punctuation filter: later dictations can explicitly allow ! and ？.
+     if(!raw.trim()||/[ː\[\]［］]/u.test(raw)||/[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\ud7b0-\ud7ff\uffa0-\uffdc]/u.test(raw)||!/[가-힣]/u.test(raw)){
+      status.textContent=imeText(raw).note||'请先用韩语键盘输入完整的字。'
       return
      }
-     const accepted=(ex.accepted&&ex.accepted.length?ex.accepted:[ex.modelAnswer]).filter(Boolean)
-     const uStrict=normKoWithSpace(raw)
-     const uLoose=normKo(raw)
-     const matched=accepted.some(a=>normKoWithSpace(a)===uStrict||normKo(a)===uLoose)
+     const key=composeKey(raw,ex)
+     const matched=accepted.some(a=>composeKey(a,ex)===key)
      if(matched){
       st.done=true
       st.feedbackHtml=`<div class="good"><strong>拼写正确！</strong><p>参考写法：${markKo(ex.modelAnswer||accepted[0])}${ex.explanation?'<br>'+markKo(ex.explanation):''}</p></div>`
@@ -551,11 +560,14 @@
       st.missed=true
       st.independent=false
       activeTrapId=ex.trapId||activeTrapId
-      st.feedbackHtml=`<div class="bad"><strong>还差一点点</strong><p>你写了「${esc(raw)}」。再核对一下助词、词尾形态或收音；需要的话可点提示或查看下方避雷抽屉！</p></div>`
+      const loose={checkSpacing:false,checkPunctuation:false}
+      const layoutOnly=accepted.some(a=>composeKey(a,loose)===composeKey(raw,loose))
+      const reason=layoutOnly?'先数词块之间的空格，再核对题目要求的标点位置。':'先检查名词后面的助词，再检查句尾和收音。'
+      st.feedbackHtml=`<div class="bad"><strong>再核对一下</strong><p>你写了「${esc(raw)}」。${reason}</p></div>`
      }
      draw()
      if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)
-    }
+    })
    })
 
    // Bind writing workshop
