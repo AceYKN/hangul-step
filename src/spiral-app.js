@@ -34,6 +34,21 @@
    :new Date().toISOString().slice(0,10)
  }
 
+ // Derive untested items from the existing per-task history, without migrating
+ // anyone's progress or treating an older write/read result as a listening pass.
+ function pendingListening(data,lesson){
+  const key=[lesson.lessonId,'core','listen',lesson.edition].join(':')
+  const history=data.retrieval?.targets?.[key]?.history
+  if(!Array.isArray(history))return []
+  const last=new Map(history.map(item=>[item?.taskId,item]))
+  return lesson.exercises.filter(ex=>ex.kind.startsWith('listen_pick_')&&last.get(ex.id)?.category==='invalid')
+ }
+ function retryLinks(data,lesson,idx){
+  return pendingListening(data,lesson).map(ex=>
+   link('spiral/'+idx+'/'+ex.id,lesson.code+' · 第 '+(lesson.exercises.indexOf(ex)+1)+' 题听力未测，点此补练'+icon('next'),'row')
+  ).join('')
+ }
+
  function spiralHome(){
   const {SPIRAL_UNITS,SPIRAL_LESSONS}=HangulSpiralPilot
   const data=loadSpiralSave()
@@ -56,6 +71,7 @@
      }).join('')}</section>`
    :''
 
+  const pending=SPIRAL_LESSONS.map((lesson,idx)=>retryLinks(data,lesson,idx)).join('')
   const unitHtml=SPIRAL_UNITS.map((u,ui)=>{
    const slice=SPIRAL_LESSONS.slice(u.range[0],u.range[1])
    const unitDone=slice.filter(l=>doneSet.has(l.lessonId)).length
@@ -83,6 +99,7 @@
      <button type="button" class="back" id="spiral-preview-toggle">${data.previewAll?'已开启自由预览（点此恢复逐课解锁）':'自由预览全部 48 课'}</button>
     </div>
    </section>
+   ${pending?'<section class="card pad"><h2>待补听辨</h2>'+pending+'</section>':''}
    ${dueHtml}
    <div class="line"><h2>螺旋主线目录（12 单元 · 48 课）</h2><small>已完成 ${doneSet.size} / ${SPIRAL_LESSONS.length} 课</small></div>
    ${unitHtml}
@@ -96,13 +113,16 @@
   }
  }
 
- function spiralLesson(idx){
+ function spiralLesson(idx,retryId){
   const {SPIRAL_LESSONS}=HangulSpiralPilot
   const lesson=SPIRAL_LESSONS[idx]
   if(!lesson)return spiralHome()
   const data=loadSpiralSave()
   const totalSteps=lesson.coreSteps.length+lesson.exercises.length
-  let pos=0
+  // A retry may revisit exactly one pending item, never complete or unlock a lesson.
+  const retry=retryId&&pendingListening(data,lesson).find(ex=>ex.id===retryId)
+  if(retryId&&!retry)return spiralHome()
+  let pos=retry?lesson.coreSteps.length+lesson.exercises.indexOf(retry):0
 
   function renderStep(){
    const isExplain=pos<lesson.coreSteps.length
@@ -163,6 +183,11 @@
     const adv=$('#sp-next')
     if(adv){
      adv.hidden=false
+     if(retry){
+      adv.textContent='返回螺旋目录'
+      adv.onclick=()=>{location.hash='#spiral'}
+      return
+     }
      adv.textContent=nextLabel||(pos===totalSteps-1?'完成本课':'下一题')
      adv.onclick=()=>{
       if(pos===totalSteps-1)renderComplete()
@@ -184,17 +209,29 @@
    // Exercise Type 1: Audio-Gated Listening
    if(ex.kind==='listen_pick_form'||ex.kind==='listen_pick_meaning'){
     const gate=HangulV2UI.createAudioGateController(ex,(text,rate,done)=>playClip(text,rate,done))
+    const originalHash=location.hash
+    let left=false,skipped=false
     function drawGate(fbHtml='',openTrap=null){
-     const curDrawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap})
+     const answered=gate.getSnapshot().answered
+     // Even a closed drawer exposes the transcript to readers and page search.
+     const curDrawers=answered?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap}):''
+     const skip=answered||skipped?'':'<button type="button" class="text" id="sp-skip-listen">暂时不方便听，跳过这题</button>'
      display(`<section class="narrow">${topBar}
-      <article class="card pad">${badge}${gate.renderHtml()}${fbHtml}${curDrawers}</article>
-      <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
+      <article class="card pad">${badge}${skipped?'':gate.renderHtml()}${fbHtml}${curDrawers}${skip}</article>
+      <div class="line actions">${retry?'':'<button type="button" class="back" id="sp-prev">'+icon('left')+' 上一步</button>'}
       <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
-     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+     if(!retry)$('#sp-prev').onclick=()=>{left=true;pos--;renderStep()}
+     if(skip)$('#sp-skip-listen').onclick=()=>{
+      skipped=true
+      logRetrieval({skill:'listen',correct:false,invalidReason:'skipped',audioSource:ex.audioSource})
+      drawGate('<p class="tip" role="status">这题听力未测，不记错。可从螺旋目录的「待补听辨」再试。</p>')
+      finishExercise()
+     }
      main.querySelectorAll('[data-gate-rate]').forEach(b=>{b.onclick=()=>{if(gate.setRate(Number(b.dataset.gateRate)))drawGate()}})
      const playBtn=main.querySelector('[data-gate-play]')
      if(playBtn)playBtn.onclick=()=>{
       gate.play(snap=>{
+       if(left||skipped||location.hash!==originalHash)return
        if(snap.invalidReason==='audio_error'){
         logRetrieval({skill:'listen',correct:false,invalidReason:'audio_error',audioSource:ex.audioSource})
         drawGate('<div class="bad"><strong>播放未完成</strong><p>本次不扣次数、不记错，请检查网络后再点播放。</p></div>')
@@ -451,6 +488,7 @@
     <h1>${ko(lesson.word)} · ${lesson.meaning}</h1>
     <p>试着不看屏幕，把刚才学到的词或句子大声说一遍。</p>
     <p class="tip">${status}</p>
+    ${retryLinks(data,lesson,idx)}
     ${lessonSlot(lesson.code,'complete')}
     <div class="line actions">
      ${link('spiral','返回螺旋目录','text')}

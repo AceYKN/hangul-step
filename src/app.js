@@ -781,7 +781,7 @@ function route(){
  if(p==='ime'&&imeExamplesFor(known()).length)return imePractice()
  if(p==='lab'||p==='ime'){lab=['ㅇ','ㅏ',' '];return display(labPage())}
  if(p==='path')return display(pathPage())
- if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i):HangulSpiralApp.spiralHome()
+ if(p==='spiral'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.spiralLesson(i,b):HangulSpiralApp.spiralHome()
  if(p==='clinics'&&typeof HangulSpiralApp!=='undefined')return HangulSpiralApp.clinicsHome()
  if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()
  if(p==='curriculum'&&typeof HangulCurriculumApp!=='undefined')return HangulCurriculumApp.curriculumHome(active)
