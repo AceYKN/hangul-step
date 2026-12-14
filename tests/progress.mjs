@@ -203,6 +203,7 @@ try{
   result:'correct',independent:true,fresh:true}
  for(const override of [{independent:false},{fresh:false},{lessonId:catalogue[8].lessonId},{skill:'speak',task:'oral-1'},
   {skill:'listen',task:'blind-1',audio:'tts',hidden:true,finished:true},
+  {skill:'listen',task:'blind-1',audio:'licensed-demo',hidden:true,finished:true},
   {skill:'listen',task:'blind-1',audio:'licensed-reviewed',hidden:false,finished:true},
   {skill:'listen',task:'blind-1',audio:'licensed-reviewed',hidden:true,finished:false},
   {result:'certified'}]){

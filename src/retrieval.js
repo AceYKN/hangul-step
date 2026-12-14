@@ -69,7 +69,8 @@
    }
   }
 
-  if(skill==='listen'&&audioSource&&audioSource!=='licensed-reviewed'){
+  if(skill==='listen'&&audioSource!=='licensed-reviewed'){
+   const sourceLabel=audioSource==='licensed-demo'?'授权真人示范':audioSource==='tts'?'合成音':'音频来源待核对'
    // TTS / unreviewed audio can support practice but never counts as licensed blind listening evidence.
    if(assisted){
     return {
@@ -79,7 +80,7 @@
      countsForTransfer:false,
      consumesFresh:false,
      listeningEvidence:false,
-     label:'跟练（合成音）'
+     label:'跟练（'+sourceLabel+'）'
     }
    }
    return {
@@ -89,7 +90,7 @@
     countsForTransfer:false,
     consumesFresh:false,
     listeningEvidence:false,
-    label:'合成音练习（不计真人听力证据）'
+    label:sourceLabel+'练习（不计真人听力证据）'
    }
   }
 

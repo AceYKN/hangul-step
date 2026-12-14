@@ -198,7 +198,7 @@
     {word:'얘기',meaning:'故事 / 聊天',role:'receptive'}
    ],
    exercises:[
-    {id:'s27-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'의자',meaning:'椅子',audioSource:'licensed-reviewed',prompt:'先听音频，再选出听到的物品。',options:[{label:'猪',why:'猪是 돼지。'},{label:'椅子',why:'正确！의자 是椅子。'},{label:'猕猴桃',why:'猕猴桃是 키위。'}],correctIndex:1},
+    {id:'s27-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'의자',meaning:'椅子',audioSource:'licensed-demo',prompt:'先听音频，再选出听到的物品。',options:[{label:'猪',why:'猪是 돼지。'},{label:'椅子',why:'正确！의자 是椅子。'},{label:'猕猴桃',why:'猕猴桃是 키위。'}],correctIndex:1},
     {id:'s27-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“椅子”。',answer:'의자',hints:['第 1 格 ㅇ + ㅢ，第 2 格 ㅈ + ㅏ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s27-ae'},
     {id:'s27-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“猕猴桃”。',answer:'키위',hints:['第 1 格送气 ㅋ + ㅣ，第 2 格 ㅇ + ㅟ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
    ]

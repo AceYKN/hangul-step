@@ -34,7 +34,7 @@
    exercises:[
     {id:'s01-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「아이」，听音跟着拼一遍“孩子”。',answer:'아이',modelWord:'아이',padLetters:'ㅇㅏㅣ'},
     {id:'s01-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，给“孩子”图写上韩文。',answer:'아이',hints:['共两格，每格都以 ㅇ 开头','第一格元音是 ㅏ，第二格是 ㅣ'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
-    {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-reviewed',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'嘴角展开的 i 写作 이。'}],correctIndex:0},
+    {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-demo',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'嘴角展开的 i 写作 이。'}],correctIndex:0},
     {id:'s01-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'想象有人指着一个小朋友，问你这是谁。只说“孩子”这个词。',cue:'分两拍说，别把两格挤成一拍。',modelText:'아이',meaning:'孩子'}
    ]
   },
@@ -77,7 +77,7 @@
    },
    vocabNew:[{word:'나',meaning:'我（熟人间）',role:'productive'}],
    exercises:[
-    {id:'s03-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'나',meaning:'我（熟人间）',audioSource:'licensed-reviewed',prompt:'听音频，分辨有没有舌尖起音。',options:[{label:'아',why:'아 开头无声，直接发元音。'},{label:'나',why:'나 开头有舌尖鼻音 ㄴ。'}],correctIndex:1},
+    {id:'s03-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'나',meaning:'我（熟人间）',audioSource:'licensed-demo',prompt:'听音频，分辨有没有舌尖起音。',options:[{label:'아',why:'아 开头无声，直接发元音。'},{label:'나',why:'나 开头有舌尖鼻音 ㄴ。'}],correctIndex:1},
     {id:'s03-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着自己，写出熟人间说的“我”。',answer:'나',hints:['开头是舌尖字母 ㄴ，不再写 ㅇ','元音是张嘴的 ㅏ'],padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'},
     {id:'s03-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则小迁移：把「오」的开头换成 ㄴ，拼出新音节。',answer:'노',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'}
    ]
@@ -199,7 +199,7 @@
     {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是 ㅛ（朝上两笔）、ㅠ（朝下两笔）还是 ㅗ？',options:[{label:'오',why:'오 只有 1 根朝上短竖，不带 y 滑音。'},{label:'요',why:'正确！요 两根短竖朝上，带 y 滑音。'},{label:'유',why:'유 两根短竖朝下。'}],correctIndex:1,trapId:'s08-yo'},
     {id:'s08-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「요요」，先跟拼一遍“悠悠球”。',answer:'요요',modelWord:'요요',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ'},
     {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音独立给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同','每格都是 ㅇ + 两根朝上短竖的 ㅛ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
-    {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-reviewed',prompt:'第二单元熟词快听（1/2）：听完立刻选出词义。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
+    {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-demo',prompt:'第二单元熟词快听（1/2）：听完立刻选出词义。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
     {id:'s08-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'第二单元熟词快听（2/2）：听完立刻选出词义。',options:[{label:'黄瓜',why:'오이 是黄瓜。'},{label:'牛奶',why:'正确！우유 是牛奶。'},{label:'树',why:'나무 是树。'}],correctIndex:1},
     {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你手里拿着一个悠悠球。用韩语说出它的名字。',cue:'两拍相同，每一拍都要把嘴唇拢圆。',modelText:'요요',meaning:'悠悠球'}
    ]
@@ -344,7 +344,7 @@
     {word:'몸',meaning:'身体',role:'productive'}
    ],
    exercises:[
-    {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-reviewed',prompt:'先听音频，听清是舌尖收尾还是闭唇收尾，再选中文意思。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
+    {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-demo',prompt:'先听音频，听清是舌尖收尾还是闭唇收尾，再选中文意思。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
     {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“心意”。',answer:'마음',hints:['第一格 마，第二格 ㅇ + ㅡ + 闭唇收音 ㅁ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
     {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格三字母：ㅁ + ㅗ + ㅁ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
    ]
@@ -398,7 +398,7 @@
    exercises:[
     {id:'s16-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'老师点名问你到了没有，下面哪种回应最得体？',options:[{label:'응',why:'응 只能对亲近好友或晚辈用，对老师不礼貌。'},{label:'네（或 예）',why:'正确！对老师应使用礼貌应答 네 或 예。'}],correctIndex:1,trapId:'s16-reg'},
     {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['三格分别是 아 · 니 · 요','末尾是朝上双短竖的 ㅛ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
-    {id:'s16-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-reviewed',prompt:'第四单元熟词快听：听清收音后立刻选出中文意思。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
+    {id:'s16-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-demo',prompt:'第四单元熟词快听：听清收音后立刻选出中文意思。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
     {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'老师点到了你的名字。用这课学的日常礼貌说法应一声“是”。',cue:'更正式的答法也可以，示范用日常的那一种。',modelText:'네',meaning:'是的（礼貌）'}
    ]
   },

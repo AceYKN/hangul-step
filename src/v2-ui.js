@@ -123,14 +123,15 @@
    throw Error('不支持的听辨题型')
   }
   const maxPlays=Number.isInteger(task.maxPlays)&&task.maxPlays>0?task.maxPlays:3
-  const audioSource=task.audioSource||'tts'
+  const audioSource=task.audioSource||'unknown'
   const options=task.options.map((opt,idx)=>({idx,label:opt.label,why:opt.why||''}))
   let rate=1,plays=0,busy=false,answered=false,selectedIdx=null
 
   function getSnapshot(){
    const sourceTag=audioSource==='licensed-reviewed'
     ?'授权母语录音（可计入听力证据）'
-    :'预制合成音 · 仅作练习，不计真人听力证据'
+    :(audioSource==='licensed-demo'?'授权真人示范':audioSource==='tts'?'预制合成音':'音频来源待核对')+
+      ' · 仅作练习，不计真人听力证据'
    return {
     kind:task.kind,
     prompt:task.prompt,

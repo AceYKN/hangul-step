@@ -262,6 +262,16 @@ const tListen={lessonId:'s01-block-ai',pointId:'core',skill:'listen',edition:1}
  const tts=R.classifyAttempt({correct:true,assisted:false,exposedBefore:false,sameDay:false,skill:'listen',audioSource:'tts',changeType:'context'})
  assert.equal(tts.listeningEvidence,false,'TTS must never count as blind listening evidence')
  assert.equal(tts.countsForTransfer,false)
+ for(const audioSource of ['licensed-demo',undefined,'unverified']){
+  for(const assisted of [true,false]){
+   const result=R.classifyAttempt({correct:true,assisted,exposedBefore:false,sameDay:false,skill:'listen',audioSource,changeType:'context'})
+   assert.equal(result.listeningEvidence,false)
+   assert.equal(result.countsForTransfer,false)
+   assert.equal(result.consumesFresh,false)
+   assert.ok(result.label.includes(audioSource==='licensed-demo'?'授权真人示范':'来源待核对'))
+   assert.ok(!result.label.includes('合成音'))
+  }
+ }
  const speaker=R.classifyAttempt({correct:true,assisted:false,exposedBefore:true,sameDay:false,changeType:'speaker_only'})
  assert.equal(speaker.category,'speaker_recognition')
  assert.equal(speaker.countsForTransfer,false)

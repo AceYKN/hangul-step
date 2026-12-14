@@ -119,7 +119,19 @@ const UI=runInNewContext(readFileSync('src/v2-ui.js','utf8')+'\n;globalThis.Hang
  assert.equal(res.countsAsBlindListeningEvidence,false,'TTS must not count as blind listening evidence')
  assert.equal(res.reveal.word,'안녕하세요')
 
- // Licensed-reviewed audio DOES count as blind listening evidence
+ // Familiar licensed word demonstrations, like TTS, allow practice only.
+ for(const [audioSource,tag] of [['licensed-demo','授权真人示范'],[undefined,'音频来源待核对']]){
+  const demo=UI.createAudioGateController({
+   kind:'listen_pick_form',prompt:'听音选字。',audioText:'아',audioSource,
+   options:[{label:'아'},{label:'이'}],correctIndex:0
+  },(t,r,done)=>done(true))
+  assert.ok(demo.renderHtml().includes(tag+' · 仅作练习，不计真人听力证据'))
+  assert.ok(!demo.renderHtml().includes('合成音'))
+  demo.play()
+  assert.equal(demo.choose(0).countsAsBlindListeningEvidence,false)
+ }
+
+ // Test-only fixture: licensed, independently reviewed listening material.
  const licensed=UI.createAudioGateController({
   kind:'listen_pick_form',
   prompt:'听音选出对应的韩文字。',

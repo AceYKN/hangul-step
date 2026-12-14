@@ -622,6 +622,8 @@ function labPage(){
 // pronunciation can change between adjacent syllables.
 const speechClips=new Map([['아','./audio/a.mp3'],['이','./audio/i.mp3'],['아이','./audio/ai.mp3'],['나','./audio/na.mp3'],['너','./audio/neo.mp3'],['물','./audio/mul.mp3'],['입','./audio/ip.mp3'],['시','./audio/si.mp3'],
  ['어머니','./audio/eomeoni.mp3'],['안','./audio/an.mp3'],['마음','./audio/maeum.mp3'],['몸','./audio/mom.mp3'],['여기','./audio/yeogi.mp3'],['이거','./audio/igeo.mp3'],['어디','./audio/eodi.mp3'],['이야기','./audio/iyagi.mp3'],['의자','./audio/uija.mp3']])
+// The licensed word clips are familiar demonstrations, not fresh listening exams.
+function practiceAudioSource(text){return speechClips.has(text)?'licensed-demo':'tts'}
 // Stable filenames keep answer text out of the shell and network URLs.
 // tests/audio-assets.mjs checks the full vocabulary and hash collisions.
 function clipPath(text){
@@ -854,7 +856,7 @@ function gatePractice(){
  }
  const correctIndex=Math.floor(Math.random()*picks.length)
  const target=picks[correctIndex]
- const audioSource=speechClips.has(target.word)?'licensed-reviewed':'tts'
+ const audioSource=practiceAudioSource(target.word)
  const gate=HangulV2UI.createAudioGateController({
   kind:'listen_pick_meaning',
   prompt:'先听完音频，再从下方选出对应的中文意思。',

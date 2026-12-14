@@ -79,9 +79,9 @@ assert.match(bill.options[bill.correctIndex].why,/两杯.*总价/)
 
 // 5. Verify 100% of audio references across S01-S48 AND R01-R18 exist on disk as >1KB MP3s
 const appSrc=readFileSync('src/app.js','utf8')
-const {clipPath}=runInNewContext(
+const {clipPath,practiceAudioSource}=runInNewContext(
  appSrc.slice(appSrc.indexOf('const speechClips='),appSrc.indexOf('let currentClip='))+
- '\n;({clipPath})'
+ '\n;({clipPath,practiceAudioSource})'
 )
 const audioTexts=new Set()
 for(const l of SPIRAL_LESSONS){
@@ -91,6 +91,12 @@ for(const l of SPIRAL_LESSONS){
   for(const [w] of st.contrastPairs||[])audioTexts.add(w)
  }
  for(const ex of l.exercises){
+  if(ex.kind==='listen_pick_form'||ex.kind==='listen_pick_meaning'){
+   // All current MP3s are either the licensed demonstration bank or generated speech.
+   const expected=clipPath(ex.audioText).startsWith('./audio/ko/')?'tts':'licensed-demo'
+   assert.equal(ex.audioSource,expected,ex.id+': wrong practice source or unsupported blind-listening claim')
+   assert.equal(practiceAudioSource(ex.audioText),expected,ex.id+': random practice source drift')
+  }
   if(ex.audioText)audioTexts.add(ex.audioText)
   if(ex.modelText)audioTexts.add(ex.modelText)
   if(ex.modelWord)audioTexts.add(ex.modelWord)
