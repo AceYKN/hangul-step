@@ -30,7 +30,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-05',title:'地点方位、에 vs 에서、指示词与场景 2',first:137,last:142},
   {code:'u1-06',title:'否定表达全系统：안 / -지 않다 / 못 与否定呼应',first:143,last:147},
   {code:'u1-07',title:'两套数词深化、量词、时间、日期、金钱与场景 3',first:148,last:155},
-  {code:'u1-08',title:'连接/对象/工具/比较助词、场景 4 与中程流利度桥',first:156,last:162}
+  {code:'u1-08',title:'连接/对象/工具/比较助词、场景 4 与中程流利度桥',first:156,last:162},
+  {code:'u1-09',title:'过去时、进行态、场景 5 与周末日记',first:163,last:167}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)

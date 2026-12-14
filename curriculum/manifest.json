@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 162,
-   "count": 46,
-   "units": 8,
-   "url": "./stages/stage-1.json?v=d97a1aebb1020ae0",
-   "sha": "d97a1aebb1020ae02a9d9945ac0719c58684a36dcd0f203d6926d3a3294108ac",
-   "bytes": 666905
+   "last": 167,
+   "count": 51,
+   "units": 9,
+   "url": "./stages/stage-1.json?v=75487da11c567e5c",
+   "sha": "75487da11c567e5c92e5696abd6c41f44dec53bc837aeeb90efca251f569b841",
+   "bytes": 741154
   }
  ],
  "index": [
@@ -428,6 +428,51 @@
    "kind": "core",
    "title": "中程流利度与泛读桥（0 新词！）",
    "pattern": "零新词零新语法！把第 117–161 课学过的助词、否定、数词、时间与出行表达真正练顺练快，衔接「听读小馆」实景泛读"
+  },
+  {
+   "no": 163,
+   "lessonId": "l1-past-verb-adj",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "过去时全推导：-았어요 / -었어요 / -했어요",
+   "pattern": "100% 复用单元 1.2 元音和谐与缩约法则——把 해요체 末尾的 요 换成 ㅆ어요（正式体 ㅆ습니다），附 갔다[갇따] vs 갔어요[가써요]"
+  },
+  {
+   "no": 164,
+   "lessonId": "l1-past-ida-anida",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "名词过去时：이었어요 / 였어요 与 아니었어요",
+   "pattern": "有收音名词 이었어요（이었습니다）、无收音名词 였어요（였습니다）与否定过去 이/가 아니었어요，根治 예었어요/이였어요 错拼"
+  },
+  {
+   "no": 165,
+   "lessonId": "l1-progressive-go-itta",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "正在进行 -고 있다 与“正穿着/戴着”状态",
+   "pattern": "动词词干 + -고 있어요（过去进行 -고 있었어요）、禁用于形容词，以及全网高频穿戴动词（입다/신다/쓰다）状态陷阱"
+  },
+  {
+   "no": 166,
+   "lessonId": "l1-scene-daily-routine",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "场景 5：日常作息、频率副词与工作日/周末对比",
+   "pattern": "高频作息动词（일어나다/세수하다/점심/자다）与五大频率副词梯度（항상/보통/자주/가끔/거의 안），结合时刻谈一天安排"
+  },
+  {
+   "no": 167,
+   "lessonId": "l1-diary-past-practice",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "写一篇自己的周末日记：句间连接与过去时串联",
+   "pattern": "用句首连接副词 그리고（然后/而且）、그래서（所以）、하지만/그런데（但是/不过）把单句过去时串成连贯日记段落"
   }
  ]
 }
