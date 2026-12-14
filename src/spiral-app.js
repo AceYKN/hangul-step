@@ -196,14 +196,20 @@
     }
    }
 
-   function logRetrieval({skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null}){
+   function logRetrieval({skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null,inputMode=null}){
     if(!data.retrieval||ex.tier==='guided')return
+    const desc={lessonId:lesson.lessonId,pointId:'core',skill,edition:lesson.edition}
+    const day=spiralToday(),zone=Intl.DateTimeFormat().resolvedOptions().timeZone
+    const history=data.retrieval.targets[HangulRetrieval.targetKey(desc)]?.history||[]
+    const isCorrection=history.some(h=>h.day===day&&h.taskId===ex.id&&
+     (h.assisted||h.category==='miss'||h.result==='practice_miss'))
     const res=HangulRetrieval.recordAttempt(data.retrieval,{
-     lessonId:lesson.lessonId,pointId:'core',skill,edition:lesson.edition,
-     taskId:ex.id,day:spiralToday(),correct,assisted,invalidReason,changeType,audioSource
+     ...desc,taskId:ex.id,day,zone,correct,assisted,invalidReason,changeType,audioSource,isCorrection
     })
+    if(inputMode)res.target.history.at(-1).inputMode=inputMode
     data.retrieval=res.state
     saveSpiral(data)
+    return res
    }
 
    // Exercise Type 1: Audio-Gated Listening
@@ -314,7 +320,7 @@
    // Exercise Type 4: Real-Time Composing Syllable Block-Builder (CV & CVC blocks)
    const written=ex.orthography||ex.answer
    const LETTER_CUES={
-    'ㅇ':'占位圆圈 ㅇ（在开头不发音，在格底发 ng 鼻音）。',
+    'ㅇ':'开头写圆圈 ㅇ，让元音自己发声。',
     'ㄴ':'直角 ㄴ，舌尖轻碰上牙龈发 n。',
     'ㅁ':'小方框 ㅁ，合拢双唇发 m。',
     'ㄱ':'朝左下折的拐角 ㄱ，舌根起音 g/k。',
@@ -340,7 +346,7 @@
    }
    const scaf=HangulV2UI.createScaffoldController({tier:ex.tier,hints:ex.hints||[]})
    const padChars=[...(ex.padLetters||'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ')]
-   const units=writingUnits(ex.answer)
+   const units=writingUnits(written)
    const blocks=units.map(ch=>{
     const p=[...parts(ch)]
     return {expected:p,hasCoda:p.length===3}
@@ -351,21 +357,108 @@
     slotMeta.push({bi,role:1,label:'元音',expected:b.expected[1]})
     if(b.hasCoda)slotMeta.push({bi,role:2,label:'收音',expected:b.expected[2]})
    })
-   const needsCodaRow=blocks.some(b=>b.hasCoda)
-   const onsetKeys=padChars.filter(c=>initials.includes(c))
-   const vowelKeys=padChars.filter(c=>vowels.includes(c))
-   const codaKeys=padChars.filter(c=>finals.includes(c))
+   // Reuse each exercise's taught alphabet, keeping near-neighbours rather
+   // than duplicating every consonant in a separate final row. Key order
+   // stays fixed while the cursor moves; it never encodes answer order.
+   const contrastSets=['ㄱㅋㄲ','ㄴㄷㄹㅌㄸ','ㄴㅁㅇ','ㅂㅍㅃㅁ','ㅅㅆㅈㅊㅉㅎ','ㅏㅓㅑㅕ','ㅗㅜㅛㅠ','ㅡㅣ','ㅐㅔㅒㅖ','ㅘㅙㅚㅝㅞㅟㅢ']
+   function compactKeys(alphabet){
+    const available=[...new Set(padChars)].filter(x=>alphabet.includes(x))
+    const needed=new Set(slotMeta.map(m=>m.expected).filter(x=>alphabet.includes(x)))
+    const peers=contrastSets.filter(group=>[...group].some(x=>needed.has(x))).join('')
+    const ranked=new Set([...needed,...available.filter(x=>peers.includes(x)),...available])
+    const keep=new Set([...ranked].slice(0,Math.max(needed.size,Math.min(8,needed.size+3))))
+    return available.filter(x=>keep.has(x))
+   }
+   const consonants=compactKeys(initials)
+   const vowelKeys=compactKeys(vowels)
    const values=slotMeta.map(()=>'')
-   let cursor=0,hintHtml='',solvedEx=false,showTrapOnErr=null
+   const nativeFirst=Number(lesson.code.slice(1))>=45
+   let usingIme=nativeFirst,imeDraft=''
+   let cursor=0,hintHtml='',solvedEx=false,lastError='',repeat=0,helped=false
 
    function firstEmpty(){return values.findIndex(v=>!v)}
    function composeBlockGlyph(bi){
     const idxs=slotMeta.map((m,idx)=>m.bi===bi?idx:-1).filter(idx=>idx>=0)
     const a=values[idxs[0]],b=values[idxs[1]],c=idxs[2]!==undefined?values[idxs[2]]:''
-    if(a&&b){
-     try{return joinBlock(a,b,c||' ')}catch{return a}
+    if(a&&b)return joinBlock(a,b,c||' ')
+    return a||'□'
+   }
+
+   function spellPad(activeSlot){
+    let bi=0
+    const phrase=written.split(' ').map(word=>{
+     const letters=[...word].map(ch=>{
+      if(!/[가-힣]/u.test(ch))return ch
+      const i=bi++,first=slotMeta.findIndex(m=>m.bi===i)
+      const unlocked=values[first]||first===firstEmpty()
+      return '<button type="button" data-sp-block="'+i+'" aria-label="第 '+(i+1)+' 格，'+(values[first]?composeBlockGlyph(i):'未填')+'" aria-pressed="'+(activeSlot.bi===i)+'"'+(!unlocked||solvedEx?' disabled':'')+'>'+composeBlockGlyph(i)+'</button>'
+     }).join('')
+     return '<span class="sp-chunk">'+letters+'</span>'
+    }).join(' ')
+    const cells=slotMeta.map((m,i)=>{
+     if(m.bi!==activeSlot.bi)return ''
+     const val=values[i]
+     return '<button type="button" data-sp-slot="'+i+'" aria-label="第 '+(m.bi+1)+' 格的'+m.label+' '+(val||'未填')+'" aria-pressed="'+(i===cursor)+'"'+(solvedEx||(!val&&i!==firstEmpty())?' disabled':'')+'>'+ko(val||'＿')+'</button>'
+    }).join('')
+    const row=(label,keys,isVowel)=>'<div class="keys"><small>'+label+'</small>'+keys.map(key=>{
+     const enabled=(activeSlot.role===1)===isVowel&&(activeSlot.role!==2||finals.includes(key))
+     return '<button type="button" data-sp-key="'+key+'"'+(enabled?'':' disabled')+'>'+ko(key)+'</button>'
+    }).join('')+'</div>'
+    return '<div id="sp-phrase" lang="ko" aria-live="polite">'+phrase+'</div>'+
+     (solvedEx?'':('<div id="blocks"><div class="block active"><b>'+ko(composeBlockGlyph(activeSlot.bi))+'</b><div>'+cells+'</div></div></div>'+
+      '<small>点上面的格子可改字。'+(/[ .,?]/u.test(written)?'词间空格和标点已排好，只需填字母。':'')+'</small>'))+
+     row(activeSlot.role===2?'收音':'开头',consonants,false)+row('元音',vowelKeys,true)
+   }
+
+   function errorOnIme(text){
+    if(text===written)return null
+    if(/[0-9]/u.test(text))return {id:'digit',note:'这题不用数字。请检查是否按错了键。'}
+    if(text.replace(/[ .,?]/gu,'')===units.join('')){
+     const i=[...written].findIndex((ch,j)=>ch!==text[j])
+     const pos=i<0?written.length:i
+     const context=[...written.slice(0,pos)].filter(ch=>/[가-힣]/u.test(ch)).length
+     const note=written[pos]===' '?'这里少了一个空格。':text[pos]===' '?'这里多了一个空格。':'请检查半角标点。'
+     return {id:'format:'+pos,note:'字都对了。'+(context?'第 '+context+' 格后，':'开头，')+note}
     }
-    return a||'·'
+    const typed=writingUnits(text)
+    if(typed.length!==units.length)return {id:'length',note:'这次有 '+typed.length+' 格。要写 '+units.length+' 格，先核对有没有漏掉或多打的字。'}
+    const bi=units.findIndex((ch,i)=>ch!==typed[i])
+    const got=parts(typed[bi]),want=parts(units[bi])
+    const role=got[0]!==want[0]?0:got[1]!==want[1]?1:2
+    return {bi,role,label:['开头','元音','收音'][role],actual:got[role],expected:want[role]}
+   }
+
+   function judge(problem){
+    if(solvedEx)return
+    const right=!problem
+    const attempt=scaf.recordFirstAttempt()
+    const result=logRetrieval({skill:'write',correct:right,assisted:attempt.assisted||helped,
+     inputMode:usingIme?'ime':'screen',changeType:ex.changeType||'none'})
+    if(right){
+     solvedEx=true
+     const tag=(ex.tier==='guided'?'跟练完成。':result?.outcome?.isCorrection?'已订正，保留首次作答记录。'
+      :attempt.assisted||helped?'借助提示拼对了。':'独立拼写正确。')+
+      (nativeFirst&&!usingIme?'这次练的是点选字母，不计输入法实打。':'')
+     drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
+     finishExercise()
+     return
+    }
+    const where=problem.id||problem.bi+':'+problem.role
+    repeat=lastError===where?repeat+1:1
+    lastError=where
+    let detail=problem.note
+    if(!detail){
+     const picked=problem.actual?'你选了 '+problem.actual+'。':'这里少了一个字母。'
+     const compare=['起音时，嘴唇和舌尖各在哪儿？','再比较长线方向和短线的位置、数量。','看这个字的底部，收音还留在本格吗？'][problem.role]
+     detail='第 '+(problem.bi+1)+' 格的'+problem.label+'需要再看。'+picked+compare
+     if(repeat>=2){
+      helped=true
+      if(!problem.expected)detail+='这里不用收音。'
+      else if(problem.role===2)detail+='把 '+problem.expected+' 写在这一格底下。'
+      else detail+=LETTER_CUES[problem.expected]||'再听一次，按原字形写。'
+     }
+    }
+    drawSpell('<div class="bad" role="status"><strong>再试一次</strong><p>'+mark(detail)+'</p></div>')
    }
 
    function drawSpell(fbHtml=''){
@@ -374,107 +467,90 @@
     const modelBox=ex.tier==='guided'&&ex.modelWord
      ?'<div class="board"><div class="big">'+ko(ex.modelWord)+'</div><div class="listen">'+audio(ex.modelWord)+audio(ex.modelWord,true)+'</div></div>'
      :''
-    const recallAudio=ex.tier==='recall'
-     ?'<div class="listen">'+button('play',icon('sound')+' 听一遍','sound-pill','data-word="'+(ex.audioWord||ex.answer)+'"')+button('play','慢速','slow','data-word="'+(ex.audioWord||ex.answer)+'"')+'</div>'
+    const recallAudio=ex.tier==='recall'&&!solvedEx
+     ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+' 听一遍</button><button type="button" class="slow" data-sp-listen="slow">慢速</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
      :''
-    const blocksHtml='<div id="blocks" aria-live="polite">'+blocks.map((b,bi)=>{
-     const idxs=slotMeta.map((m,idx)=>m.bi===bi?idx:-1).filter(idx=>idx>=0)
-     const isActiveBlock=!solvedEx&&activeSlot&&activeSlot.bi===bi
-     const cells=idxs.map(idx=>{
-      const m=slotMeta[idx],val=values[idx]
-      const canClick=idx<=cursor||Boolean(val)||idx===firstEmpty()
-      return '<button type="button" data-sp-slot="'+idx+'" aria-label="第 '+(bi+1)+' 格的'+m.label+' '+(val||'未填')+'" aria-pressed="'+(idx===cursor&&!solvedEx)+'"'+(solvedEx||!canClick?' disabled':'')+'>'+ko(val||'＿')+'</button>'
-     }).join('')
-     return '<div class="block'+(isActiveBlock?' active':'')+'"><b>'+ko(composeBlockGlyph(bi))+'</b><div>'+cells+'</div></div>'
-    }).join('')+'</div>'
-
-    const cueText=solvedEx
-     ?'拼出了 '+ex.answer
-     :full
-      ?'全部格位已填好，可点任意字母修改或点「检查拼写」'
-      :'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
-
-    const rowHtml=(title,keys,roleNum)=>{
-     const enabled=!solvedEx&&activeSlot&&activeSlot.role===roleNum
-     return '<div class="keys"><small>'+title+'</small>'+keys.map(k=>
-      '<button type="button" data-sp-key="'+k+'"'+(enabled?'':' disabled')+'>'+ko(k)+'</button>').join('')+'</div>'
-    }
-
-    const canShowHintBtn=Boolean(ex.hints&&ex.hints.length>0)&&!solvedEx&&ex.tier!=='transfer'
-    // Keep Layers 2-4 hidden while recall/transfer is unanswered so drawers never spoil or clutter!
-    const drawerHtml=(solvedEx||showTrapOnErr)
-     ?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:showTrapOnErr})
-     :''
-
+    const switchBtn=nativeFirst&&!solvedEx?'<button type="button" class="text" id="sp-swap">'+(usingIme?'没装韩语输入法？用屏幕键盘':'切回韩语输入法')+'</button>':''
+    const imeBox='<label for="ime-field">用韩语输入法作答</label>'+
+     '<textarea id="ime-field" lang="ko" rows="2" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="ime-help ime-status"'+(solvedEx?' readonly':'')+'></textarea>'+
+     '<small id="ime-help">拼成完整的字再点检查。回车不提交。两种输入方式各自保留本题草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
+    const cueText=solvedEx?'拼出了 '+written:usingIme?''
+     :full?'点格子修改，或检查拼写。':'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
+    const canHint=!solvedEx&&(ex.tier!=='transfer'||scaf.firstAttempted)&&scaf.hintsUsed<(ex.hints||[]).length
+    // Even collapsed drawers may contain the answer. First error: position
+    // and a contrast only. A second miss at that position earns a clue.
+    const drawers=solvedEx?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese}):''
     display(`<section class="narrow">${topBar}
      <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}
      <div class="builder spiral-builder${solvedEx?' complete':''}">
-      ${recallAudio}
-      ${blocksHtml}
-      <div class="line"><strong id="cue">${cueText}</strong>${canShowHintBtn?'<button type="button" class="back" id="sp-hint">给点提示</button>':''}</div>
+      ${recallAudio}${switchBtn}
+      ${usingIme?imeBox:spellPad(activeSlot)}
+      <div class="line"><strong id="cue">${cueText}</strong>${canHint?'<button type="button" class="back" id="sp-hint">给点提示</button>':''}</div>
       ${hintHtml}
-      ${rowHtml('开头',onsetKeys,0)}
-      ${rowHtml('元音',vowelKeys,1)}
-      ${needsCodaRow?rowHtml('收音',codaKeys,2):''}
       <div class="line">
-       <button type="button" class="back" id="sp-undo"${values.every(v=>!v)||solvedEx?' disabled':''}>退格</button>
-       <button type="button" class="primary" id="sp-check"${!full||solvedEx?' disabled':''}>检查拼写</button>
+       ${usingIme?'':'<button type="button" class="back" id="sp-undo"'+(values.every(v=>!v)||solvedEx?' disabled':'')+'>退格</button>'}
+       <button type="button" class="primary" id="sp-check"${(!usingIme&&!full)||solvedEx?' disabled':''}>检查拼写</button>
       </div>
      </div>
-     ${fbHtml}${drawerHtml}</article>
+     ${fbHtml}${drawers}</article>
      <div class="line actions"><button type="button" class="back" id="sp-prev">${icon('left')} 上一步</button>
      <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
-
-    $('#sp-prev').onclick=()=>{pos--;renderStep()}
-    main.querySelectorAll('[data-sp-slot]').forEach(btn=>{
-     btn.onclick=()=>{cursor=Number(btn.dataset.spSlot);drawSpell()}
+    const field=$('#ime-field')
+    if(field)field.value=imeDraft
+    main.querySelectorAll('[data-sp-listen]').forEach(b=>{
+     b.onclick=()=>speak(ex.audioWord||written,b.dataset.spListen==='slow',b)
     })
-    const undoBtn=$('#sp-undo')
-    if(undoBtn)undoBtn.onclick=()=>{
-     const lastFilled=values.map((v,i)=>v?i:-1).filter(i=>i>=0).at(-1)
-     if(lastFilled!==undefined){values[lastFilled]='';cursor=lastFilled}
-     drawSpell()
+    if(solvedEx){
+     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+     return
     }
-    main.querySelectorAll('[data-sp-key]').forEach(b=>{
-     b.onclick=()=>{
-      if(solvedEx||!slotMeta[cursor])return
-      values[cursor]=b.dataset.spKey
-      const next=firstEmpty()
-      cursor=next>=0?next:slotMeta.length-1
-      drawSpell()
-     }
-    })
-    const hintBtn=$('#sp-hint')
-    if(hintBtn)hintBtn.onclick=()=>{
+    const binder=field?bindIme(field,$('#ime-status')):null
+    const bind=(selector,callback)=>{
+     const btn=$(selector)
+     if(!btn)return
+     if(binder)binder.guard(btn,()=>{imeDraft=field.value;callback()})
+     else btn.onclick=callback
+    }
+    bind('#sp-prev',()=>{pos--;renderStep()})
+    bind('#sp-swap',()=>{usingIme=!usingIme;drawSpell()})
+    bind('#sp-hint',()=>{
      const r=scaf.requestHint()
      hintHtml=r.allowed?'<p id="clue" role="status">提示：'+mark(r.hint)+'</p>':'<p class="bad">'+r.reason+'</p>'
      drawSpell(fbHtml)
+    })
+    if(binder){
+     binder.check($('#sp-check'),text=>{imeDraft=field.value;judge(errorOnIme(text))})
+     return
     }
-    const checkBtn=$('#sp-check')
-    if(checkBtn)checkBtn.onclick=()=>{
-     const badIdx=slotMeta.findIndex((m,idx)=>values[idx]!==m.expected)
-     const right=badIdx<0
-     const attemptMeta=scaf.recordFirstAttempt()
-     logRetrieval({
-      skill:'write',
-      correct:right,
-      assisted:attemptMeta.assisted,
-      changeType:ex.tier==='transfer'?'condition':'none'
-     })
-     if(right){
-      solvedEx=true
-      showTrapOnErr=null
-      const tag=ex.tier==='guided'?'跟练完成！':attemptMeta.independent?'独立拼写正确！':'借助提示拼对了（已记为跟练，明天无提示再试）。'
-      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
-      finishExercise()
-     }else{
-      const m=slotMeta[badIdx]
-      cursor=badIdx
-      showTrapOnErr=ex.trapId||null
-      const detail='第 '+(m.bi+1)+' 格的'+m.label+'还不对。'+(ex.tier==='transfer'?'再想一想本课规则后改这一格。':(LETTER_CUES[m.expected]||'再听一遍对照这一格。'))
-      drawSpell('<div class="bad"><strong>再检查第 '+(m.bi+1)+' 格</strong><p>'+mark(detail)+'</p></div>')
+    main.querySelectorAll('[data-sp-block]').forEach(btn=>{
+     btn.onclick=()=>{
+      const bi=Number(btn.dataset.spBlock)
+      const empty=firstEmpty()
+      cursor=slotMeta[empty]?.bi===bi?empty:slotMeta.findIndex(m=>m.bi===bi)
+      drawSpell()
      }
-    }
+    })
+    main.querySelectorAll('[data-sp-slot]').forEach(btn=>{
+     btn.onclick=()=>{cursor=Number(btn.dataset.spSlot);drawSpell()}
+    })
+    bind('#sp-undo',()=>{
+     const last=values.findLastIndex(Boolean)
+     if(last>=0){values[last]='';cursor=last}
+     drawSpell()
+    })
+    main.querySelectorAll('[data-sp-key]').forEach(b=>{
+     b.onclick=()=>{
+      values[cursor]=b.dataset.spKey
+      const next=firstEmpty()
+      if(next>=0)cursor=next
+      drawSpell()
+     }
+    })
+    bind('#sp-check',()=>{
+     const badIdx=slotMeta.findIndex((m,idx)=>values[idx]!==m.expected)
+     if(badIdx>=0)cursor=badIdx
+     judge(badIdx<0?null:{...slotMeta[badIdx],actual:values[badIdx]})
+    })
    }
    drawSpell()
   }

@@ -298,3 +298,12 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .cur-compose,.cur-writing{display:flex;flex-direction:column;gap:10px}
 .cur-checklist{display:flex;flex-direction:column;gap:6px}
 .cur-complete{margin-top:18px;background:#eff9f3;border-color:#a5d6bc}
+.spiral-builder #sp-phrase{text-align:center;font-size:24px;word-spacing:16px;margin:0 0 10px}
+.sp-chunk{display:inline-block;white-space:nowrap;word-spacing:normal;margin:4px 0}
+.sp-chunk button{font:inherit;min-width:42px;min-height:44px;padding:3px;border:1px solid var(--line);border-radius:8px}
+.sp-chunk button[aria-pressed=true]{color:var(--green);background:var(--mint);border-color:var(--green)}
+.spiral-builder #sp-swap{margin:8px 0}
+.spiral-builder .keys{gap:6px}
+.spiral-builder .keys button{min-width:44px;padding:6px 8px}
+.spiral-builder .line{gap:6px;flex-wrap:wrap}
+.spiral-builder #cue{font-size:15px}

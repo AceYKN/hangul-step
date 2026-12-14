@@ -62,6 +62,7 @@ try{
     spells++
     // Only the starter pad grants the canonical keyboard order; follow each
     // enabled key rather than trying to change state or force a correct result.
+    if(main.querySelector('#ime-field'))main.querySelector('#sp-swap')?.click()
     for(const key of spell(ex.answer)){
      const button=main.querySelector('[data-sp-key="'+key+'"]:enabled')
      if(!button){fail('missing key '+key);break}
