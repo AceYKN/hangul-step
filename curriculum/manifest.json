@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 121,
-   "count": 5,
-   "units": 1,
-   "url": "./stages/stage-1.json?v=b4944a42558deaf0",
-   "sha": "b4944a42558deaf079fae2fcf6fa98be1229cad62b572b6d2f6daf314e6dd23e",
-   "bytes": 65377
+   "last": 126,
+   "count": 10,
+   "units": 2,
+   "url": "./stages/stage-1.json?v=91ad9f3dc8835ba8",
+   "sha": "91ad9f3dc8835ba8866ed760985f238b95a59f5ab63cf03a232ec0ce3590323d",
+   "bytes": 132489
   }
  ],
  "index": [
@@ -59,6 +59,51 @@
    "kind": "core",
    "title": "初次见面怎样称呼",
    "pattern": "谦称「저」与平称「나」、姓名 +「씨」/ 头衔称呼与「우리 집」"
+  },
+  {
+   "no": 122,
+   "lessonId": "l1-haeyo-ayo",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "阳性元音配 -아요",
+   "pattern": "词干末格元音为 ㅏ/ㅗ 时接 -아요 及无收音自动缩约"
+  },
+  {
+   "no": 123,
+   "lessonId": "l1-haeyo-eoyo",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "其他元音配 -어요",
+   "pattern": "词干末格非 ㅏ/ㅗ 时接 -어요、常用缩约及 되다 → 돼요 正字"
+  },
+  {
+   "no": 124,
+   "lessonId": "l1-haeyo-haeyo",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "超级大户 -하다 → -해요",
+   "pattern": "所有 하다 动形容词一律变 해요，并区分 좋아하다（动词）与 좋다（形容词）"
+  },
+  {
+   "no": 125,
+   "lessonId": "l1-haeyo-eu-drop",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "词干以 ㅡ 结尾怎么办？",
+   "pattern": "无收音 ㅡ 词干遇 -아/어 时 ㅡ 脱落（单格 -어요，多格看前格元音）及有收音反例"
+  },
+  {
+   "no": 126,
+   "lessonId": "l1-haeyo-question-meaning",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "해요체 的四种用法与疑问词",
+   "pattern": "同一礼貌句尾的陈述/疑问/共动/请求功能，以及原位放置的基础疑问词"
   }
  ]
 }

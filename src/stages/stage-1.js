@@ -1348,5 +1348,1350 @@ export const lessons = [
       topikLevel: 1,
       itemTypes: ['语用：初次见面自我介绍与称呼得体性', '听力：对话人物关系判断']
     }
+  },
+
+  // ===========================================================================
+  // Unit 1.2 (Lessons 122–126): 日常礼貌体 해요체（-아요/어요/해요）全推导
+  // ===========================================================================
+
+  // Lesson 122: l1-haeyo-ayo — 阳性元音配 -아요
+  {
+    lessonNo: 122,
+    lessonId: 'l1-haeyo-ayo',
+    stage: 'topik1-1',
+    unitId: 'u1-02',
+    edition: 1,
+    title: '阳性元音配 -아요',
+    focus: '词干末格元音为 ㅏ/ㅗ 时接 -아요 及无收音自动缩约',
+    goal: '只看词干最后一格的元音：见到 ㅏ 或 ㅗ 就接 -아요；有收音直接拼，无收音按规则自然缩约，独立把规则词典形变成礼貌现在时。',
+    prerequisites: ['ref-p05-h-elision-sn', 'ref-p17-initial-law-contract', 'l1-dict-form-pos'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '만나다', pos: '动词', zh: '见面、遇见', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '받다', pos: '动词', zh: '收到、接受', role: 'productive', hanja: null, reading: '[받따]', ruleRef: '标准发音法第 23 条（紧音化）' },
+      { ko: '닫다', pos: '动词', zh: '关、合上', role: 'productive', hanja: null, reading: '[닫따]', ruleRef: '标准发音法第 23 条（紧音化）' },
+      { ko: '찾다', pos: '动词', zh: '找、寻找', role: 'productive', hanja: null, reading: '[찯따]', ruleRef: '标准发音法第 9、23 条' },
+      { ko: '살다', pos: '动词', zh: '居住、生活', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '놀다', pos: '动词', zh: '玩、休息', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '창문', pos: '名词', zh: '窗户', role: 'productive', hanja: '窓門', reading: null, ruleRef: null },
+      { ko: '선물', pos: '名词', zh: '礼物', role: 'productive', hanja: '膳物', reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '有收音词干：末格元音是 ㅏ 或 ㅗ，直接接 -아요',
+        display: '작아요.',
+        gloss: '小（礼貌现在时）。',
+        body: '把词典形尾巴 다 去掉，只盯住词干“最后一格”里的元音：只要它是阳性元音 ㅏ 或 ㅗ，就接 -아요！当末格底下有收音时（比如 작-、좋-、놀-、많-），直接把 아요 粘在后面即可：작아요.（小）、좋아요.[조아요]（ㅎ 遇元音脱落，见专题 R05）、놀아요.（玩）。',
+        diagram: [
+          'parts',
+          '阳性元音有收音词干直接接 -아요',
+          ['词典形', '去 다 看末格元音', '礼貌体（直接接）'],
+          ['작다（小）', '작-（元音 ㅏ）', '작아요.'],
+          ['놀다（玩）', '놀-（元音 ㅗ）', '놀아요.']
+        ],
+        audio: demoAudio('작아요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'morphology',
+        title: '无收音 ㅏ 遇上 아요：两个 ㅏ 合并成一个',
+        display: '만나요.',
+        gloss: '见面。',
+        body: '如果词干末格没有收音，且元音本身就是 ㅏ（如 가다 去、자다 睡觉、만나다 见面），再加 아요 就会撞成“가아 → 가”，两个相同的 ㅏ 自动合体：가요.、자요.、만나요.。特别留意 만나다：前面有几格不用管，只看词干最后一格 나 里的元音 ㅏ！',
+        diagram: [
+          'flow',
+          '只看词干末格，相同 ㅏ 自动合体',
+          ['词典形', '만나다', '切掉 다 剩 만나-'],
+          ['看末格', '나（元音 ㅏ，无收音）', '配 -아요'],
+          ['合体结果', '만나 + 아요 → 만나요.', '绝不写 만나아요']
+        ],
+        audio: demoAudio('만나요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'morphology',
+        title: '无收音 ㅗ 遇上 아요：拼成复合元音 ㅘ',
+        display: '와요.',
+        gloss: '来。',
+        body: '词干末格无收音且元音是 ㅗ 时（最常见就是 오다 来、보다 看），ㅗ 和 아 顺嘴滑成一步到位的复合元音 ㅘ（底层规律见专题 R17）：오 + 아요 → 와요.，보 + 아요 → 봐요.。你早在阶段 0 用熟的 봐요，原来就是这么推出来的！',
+        diagram: [
+          'parts',
+          'ㅗ + 아 → ㅘ 自然缩约',
+          ['오다（来）', '오 + 아요', '와요.'],
+          ['보다（看）', '보 + 아요', '봐요.']
+        ],
+        audio: demoAudio('와요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '实词演练：有收音连读不改字形',
+        display: '좋아요.',
+        gloss: '好。',
+        body: '再检查两类容易犹豫的词：① 含双收音或 ㅎ 收音的词干（如 많다 → 많아요[마나요]、앉다 → 앉아요[안자요]、좋다 → 좋아요[조아요]），写字一律保留原收音，连读或脱落只在嘴里发生；② 词干末格有收音 ㄹ（살다、놀다）遇 -아요 时不脱落，直接写 살아요.、놀아요.。',
+        diagram: null,
+        audio: demoAudio('좋아요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么偏偏把 ㅏ 和 ㅗ 划成一组？',
+          body: '韩语传统上把 ㅏ、ㅗ 归为“阳性元音（明亮轻快）”，其余元音归为“阴性/中性元音”。同性相吸，所以 ㅏ/ㅗ 词干配带 ㅏ 的 -아요，其余元音词干（下一课学）配带 ㅓ 的 -어요。这套元音和谐在过去时 -았/었- 和连接词尾 -아/어서 里完全复用，学会今天这一步就赚了三倍！',
+          backStep: 1
+        },
+        {
+          title: '为什么 만나다 不看第一格 만？',
+          body: '因为决定接 -아요 还是 -어요 的永远是紧贴词尾的那一格——也就是词干“最后一格”。第一格碰巧是 ㅏ 只是巧合，后面学到多音节词（如 고르다、예쁘다）时更要死守“只看末格”的铁律。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'double-a-uncontracted',
+          title: '无收音 ㅏ 词干忘了合体，写成 가아요 / 만나아요',
+          body: '只要词干末格没有收音且元音是 ㅏ，加 -아요 时两个 ㅏ 必须合成一个，直接留 요。',
+          counterExample: '만나다 → 만나요.（对） / 만나아요.（错）',
+          backStep: 2
+        },
+        {
+          id: 'o-uncontracted',
+          title: 'ㅗ 无收音词干漏缩约或乱加 ㅓ',
+          body: '오다、보다 这类 ㅗ 结尾词干接 -아요 时合体成 ㅘ（와요 / 봐요），不要写成 오아요 或 오어요。',
+          counterExample: '오다 → 와요.（对） / 오아요.（书面罕见，日常请用缩约 와요）',
+          backStep: 3
+        },
+        {
+          id: 'coda-sound-spell',
+          title: '把连读后的声音搬进正字拼写',
+          body: '有收音的词干接 -아요 时，收音照原样留在词干格底下，绝不按连读或 ㅎ 脱落后的声音改字。',
+          counterExample: '좋아요 读 [조아요]，不能写成 조아요；놀아요 读 [노라요]，不能写成 노라요。',
+          backStep: 4
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '词干末格元音是 ㅑ（如 얇다 薄）也算阳性元音吗？',
+        a: '算！ㅑ 本质是 i + ㅏ，所以同样接 -아요（얇아요）。不过日常 1 级高频阳性词几乎全集中在 ㅏ 和 ㅗ。'
+      },
+      {
+        q: '받다、닫다 会不会像 듣다 那样 ㄷ 变 ㄹ？',
+        a: '不会！받다（收）和 닫다（关）是标准规则动词，直接接 -아요，绝不把 ㄷ 变成 ㄹ。'
+      }
+    ],
+    l1Trap: '中文动词没有词尾变化，初学者容易照搬词典形直接说 만나다 요，或者忘了缩约写成 가아요；只要“去 다 → 看末格 → 判有无收音”三步走就能一次推准。',
+    compareJa: {
+      text: '日语动词变ます形要分一类/二类/三类动词并背五段音便；韩语 해요체 规则词干反而更透明——只看词干最后一格元音是不是 ㅏ/ㅗ 即可定 -아요 还是 -어요。',
+      examples: [
+        ['会います', '만나요.'],
+        ['来ます', '와요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'double-a-uncontracted',
+        prompt: '把词典形「자다（睡觉）」变成日常礼貌体，下面哪一项正确？',
+        audio: null,
+        choices: [
+          choice('자요.', true, '漂亮！词干 자 无收音且元音是 ㅏ，与 아요 合体直接得 자요.。', 2),
+          choice('자아요.', false, '你忘了把无收音词干的 ㅏ 和后面的 아 合并。两个相同的 ㅏ 碰在一起要缩成一个。回看第 2 步。', 2),
+          choice('자어요.', false, '你给阳性元音 ㅏ 错配了 -어요。先盯住词干末格元音是 ㅏ/ㅗ 还是其他，再选词尾。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'coda-sound-spell',
+        prompt: '规则动词「놀다（玩）」和「좋다（好）」的礼貌体拼写分别是？',
+        audio: null,
+        choices: [
+          choice('놀아요 / 좋아요', true, '完全正确！两词末格元音都是 ㅗ 且有收音，直接接 -아요，保留原收音拼写。', 1),
+          choice('노라요 / 조아요', false, '你把嘴里连读和 ㅎ 脱落后的声音直接当成了写法。先把词干原字形钉牢，再往后接词尾。回看第 4 步。', 4),
+          choice('놀어요 / 좋어요', false, '你忽略了词干里的阳性元音 ㅗ。见到 ㅏ 或 ㅗ 词干一律配 -아요，不配 -어요。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'o-uncontracted',
+        prompt: '词典形「오다（来）」变成自然日常礼貌体，应该怎么写？',
+        audio: null,
+        choices: [
+          choice('와요.', true, '准确！无收音 ㅗ 遇到 아 自然合体为复合元音 ㅘ，写成 와요.。', 3),
+          choice('오어요.', false, '你给阳性元音 ㅗ 选错了词尾。先把 ㅗ 归入 -아요 阵营，再看无收音缩约。回看第 3 步。', 3),
+          choice('워요.', false, '你把 ㅗ+아 的 ㅘ 和 ㅜ+어 的 ㅝ 弄混了。核对词干原元音是 ㅗ，不是 ㅜ。回看第 3 步。', 3)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 2,
+      trapId: 'double-a-uncontracted',
+      prompt: '独立推导：把“见朋友”（朋友 + 宾语助词 + 见面）写成日常礼貌体完整句（句末加半角句号）。',
+      accepted: ['친구를 만나요.'],
+      acceptableNotes: '朋友末格无收音贴宾格助词；“见面”词干末格无收音 ㅏ 缩约接礼貌体。',
+      hint: '先给“朋友”贴宾语助词，再把“见面”的词典形去掉尾巴并合体变礼貌体。',
+      modelWhy: '朋友无收音贴无收音宾格，动词词干末格为无收音阳性元音，合体后接礼貌句尾。',
+      rubric: ['宾语助词准确。', '动词完成 ㅏ 合体缩约，不重复写 아。', '空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'coda-sound-spell',
+        prompt: '延时回忆：写出日常礼貌句“收礼物。”（礼物 + 宾语助词 + 收）',
+        accepted: ['선물을 받아요.'],
+        acceptableNotes: '“礼物”有收音贴闭音节宾格；“收”为规则阳性词干直接接 -아요。',
+        hint: '检查“礼物”末格收音，动词词干保留原收音直接接阳性礼貌词尾。',
+        modelWhy: '礼物有收音贴闭音节宾格，动词词干含阳性元音且有收音，直接接阳性礼貌词尾。',
+        rubric: ['宾语助词与动词规则变形无误。', '空格与句号规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'coda-sound-spell',
+        prompt: '间隔复测：写出日常礼貌句“关窗户。”（窗户 + 宾语助词 + 关）',
+        accepted: ['창문을 닫아요.'],
+        acceptableNotes: '“窗户”有收音，“关”是规则动词不改收音。',
+        hint: '“关”词干末格是阳性元音且有收音，直接加阳性礼貌词尾。',
+        modelWhy: '窗户有收音配闭音节宾格，规则阳性动词直接接阳性礼貌词尾。',
+        rubric: ['核对规则词干不误改收音。', '核对空格与句号。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'coda-sound-spell',
+        prompt: '远期保持：写出日常礼貌句“找钥匙。”（钥匙 + 宾语助词 + 找）',
+        accepted: ['열쇠를 찾아요.'],
+        acceptableNotes: '“钥匙”无收音，“找”词干有收音且为阳性元音，连读不改拼写。',
+        hint: '给“钥匙”贴无收音宾格，再把“找”变阳性礼貌体。',
+        modelWhy: '钥匙无收音贴无收音宾格，动词词干为有收音阳性元音，直接接阳性礼貌词尾。',
+        rubric: ['动词保留原收音 ㅈ。', '助词、空格与句号正确。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'double-a-uncontracted',
+        prompt: '错后变式：写出日常礼貌句“去家（回家）。”（家 + 目的地助词 에 + 去）',
+        accepted: ['집에 가요.'],
+        acceptableNotes: '地点“家”后紧贴目的地助词，空一格接“去”的缩约礼貌体。',
+        hint: '“去”词干末格无收音且元音为 ㅏ，合体变形。',
+        modelWhy: '目的地名词紧贴空间助词，无收音阳性动词缩约接礼貌句尾。',
+        rubric: ['目的地助词紧贴名词。', '动词缩约正确且有句号。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'o-uncontracted',
+        prompt: '错后变式：写出日常礼貌句“来家（来到家）。”（家 + 目的地助词 에 + 来）',
+        accepted: ['집에 와요.'],
+        acceptableNotes: '“来”词干无收音 ㅗ 缩约成复合元音 ㅘ。',
+        hint: '回想 ㅗ 遇到 아 怎么合并成一个复合元音。',
+        modelWhy: '目的地后贴空间助词，无收音 ㅗ 动词与阳性礼貌词尾缩约为 ㅘ。',
+        rubric: ['缩约元音准确。', '空格与句号正确。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：礼貌体阳性元音推导', '写作：基础日常动词陈述']
+    }
+  },
+
+  // Lesson 123: l1-haeyo-eoyo — 其他元音配 -어요
+  {
+    lessonNo: 123,
+    lessonId: 'l1-haeyo-eoyo',
+    stage: 'topik1-1',
+    unitId: 'u1-02',
+    edition: 1,
+    title: '其他元音配 -어요',
+    focus: '词干末格非 ㅏ/ㅗ 时接 -어요、常用缩约及 되다 → 돼요 正字',
+    goal: '把词干末格为 ㅓ/ㅜ/ㅣ/ㅐ/ㅔ/ㅚ 等元音的词典形准确推导出 -어요，掌握 ㅜ+어→ㅝ、ㅣ+어→ㅕ、되+어→돼（绝不写 되요），并记住 쉬다 不缩约。',
+    prerequisites: ['ref-p17-initial-law-contract', 'l1-haeyo-ayo'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '먹다', pos: '动词', zh: '吃', role: 'productive', hanja: null, reading: '[먹따]', ruleRef: '标准发音法第 23 条（紧音化）', reviewOf: 's28-first-verbs' },
+      { ko: '배우다', pos: '动词', zh: '学习', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '보내다', pos: '动词', zh: '寄、发送、度过', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '쉬다', pos: '动词', zh: '休息', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '되다', pos: '动词', zh: '成为、可以、行', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '한국어', pos: '名词', zh: '韩国语、韩语', role: 'productive', hanja: '韓國語', reading: '[한구거]', ruleRef: '标准发音法第 13 条（连读）' },
+      { ko: '문자', pos: '名词', zh: '短信、文字', role: 'productive', hanja: '文字', reading: '[문짜]', ruleRef: '标准发音法第 26 条（汉字词紧音）' },
+      { ko: '주스', pos: '名词', zh: '果汁', role: 'receptive', hanja: null, reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '不是 ㅏ/ㅗ？一律进 -어요 阵营！',
+        display: '먹어요.',
+        gloss: '吃。',
+        body: '好消息：不用死背一大串阴性元音清单！只要词干最后一格的元音“既不是 ㅏ，也不是 ㅗ”（不管是 ㅓ、ㅜ、ㅣ、ㅐ、ㅔ、ㅚ 还是 ㅟ），全都接 -어요。有收音直接粘上去：먹다 → 먹어요.、읽다 → 읽어요.、있다 → 있어요.。',
+        diagram: [
+          'parts',
+          '非 ㅏ/ㅗ 有收音词干直接接 -어요',
+          ['먹다（吃）', '먹-（元音 ㅓ）', '먹어요.'],
+          ['읽다（读）', '읽-（元音 ㅣ）', '읽어요.']
+        ],
+        audio: demoAudio('먹어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'morphology',
+        title: '无收音三大常用缩约：ㅜ→ㅝ、ㅣ→ㅕ、ㅐ/ㅓ 直接吞掉 어',
+        display: '배워요.',
+        gloss: '学习。',
+        body: '无收音阴性词干遇 -어요 时，嘴巴会自动省力合并（专题 R17）：① ㅜ + 어 → ㅝ（배우다 → 배워요.、주다 → 줘요.）；② ㅣ + 어 → ㅕ（마시다 → 마셔요.）；③ ㅓ / ㅐ / ㅔ 已经带“呃”音，直接吞掉 어 只留 요（서다 → 서요.、보내다 → 보내요.）。',
+        diagram: [
+          'matrix',
+          '无收音 -어요 缩约速查',
+          ['ㅜ + 어요 → ㅝ요', '배우다 / 주다', '배워요. / 줘요.'],
+          ['ㅣ + 어요 → ㅕ요', '마시다', '마셔요.'],
+          ['ㅐ/ㅔ/ㅓ + 어요 → 留 요', '보내다 / 서다', '보내요. / 서요.']
+        ],
+        audio: demoAudio('배워요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'boundary',
+        title: '两个必防坑：되다 → 돼요（绝不写 되요），쉬다 不缩约！',
+        display: '돼요.',
+        gloss: '行、可以、成为。',
+        body: '今天提前埋下全网最高频正字种子：① 되다 遇 -어요 时，ㅚ + 어 缩约成 ㅙ，写作 돼요.（不缩约的되어요 也算对，但**绝对不能写成 되요**！）；② 쉬다（休息）的 ㅟ 后面无法再和 ㅓ 合并，老老实实写 쉬어요.，绝不缩约。',
+        diagram: [
+          'matrix',
+          '高频拼写避雷对照',
+          ['되다（行/成为）', '돼요. / 되어요.（对）', '되요.（错！漏了 어）'],
+          ['쉬다（休息）', '쉬어요.（对，不缩约）', '쉬요.（错！）']
+        ],
+        audio: demoAudio('돼요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'contrast',
+        title: '整句读顺：쉬어요. 与 배워요.',
+        display: '쉬어요.',
+        gloss: '休息。',
+        body: '连成句子时，前面照常放主语、宾语或时间词，句末落到你刚推导出的礼貌体动词上。记住：只看词干最后一格的元音，就能在 1 秒内把规则词送进 -아요 还是 -어요 两条跑道。',
+        diagram: null,
+        audio: demoAudio('쉬어요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么 되다 写成 되요 一定是错的？',
+          body: '因为 되 只是词干，直接贴 요 就等于跳过了核心连接元音 -어-！必须先把 되 + 어 合体变成 돼，再贴 요 才是 돼요（或者展开写成 되어요）。',
+          backStep: 3
+        },
+        {
+          title: '为什么 보내다（寄）能直接变成 보내요，되다 却不能变 되요？',
+          body: '因为 ㅐ、ㅔ 本身已经包含发声结束感，按正字法遇 -어 时直接脱落 -어（보내 + 어요 → 보내요）；而 ㅚ 遇 -어 不会脱落，而是融合成复合元音 ㅙ（되 + 어요 → 돼요）。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'doeyo-typo',
+          title: '把 돼요 错写成 되요',
+          body: '되다 变礼貌体必须写成 돼요 或 되어요，单独写 되요 漏掉了 -어-，是韩国人和自学者最常踩的拼写雷。',
+          counterExample: '돼요.（对） / 되어요.（对） / 되요.（错）',
+          backStep: 3
+        },
+        {
+          id: 'vowel-contract-miss',
+          title: 'ㅜ/ㅣ 无收音缩约出错或给 쉬다 强行缩约',
+          body: '배우다 变 배워요、마시다 变 마셔요；而 쉬다 必须保留 어 写成 쉬어요。',
+          counterExample: '배우어요 在现代口语里通常缩约成 배워요；쉬다 绝不能写成 쉬요。',
+          backStep: 2
+        },
+        {
+          id: 'ayo-eoyo-mix',
+          title: '把非 ㅏ/ㅗ 词干错配成 -아요',
+          body: '只有末格是 ㅏ 或 ㅗ 才配 -아요；ㅓ/ㅜ/ㅣ/ㅐ/ㅟ 全配 -어요。',
+          counterExample: '먹다 末格是 ㅓ → 먹어요（不写 먹아요）。',
+          backStep: 1
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '배우다 写成 배우어요 算错吗？',
+        a: '语法上不算错，但在现代韩语日常交流与 TOPIK 写作中几乎 99% 都用缩约形 배워요，建议直接养成缩约习惯。'
+      },
+      {
+        q: '왜（为什么）和 돼（可以）读音几乎一样，怎么不混？',
+        a: '靠词义和位置区分：왜 是疑问词放在句中问“为什么”，돼 是动词 되다 的变形，出现在句尾（돼요）或词尾前。'
+      }
+    ],
+    l1Trap: '中文母语者最容易对 되다 直接加 요 写成 되요，或者看到 배우다 第一格是 ㅐ 就犹豫该配哪一组；牢记只看词干最后一格，且 되+어 必成 돼！',
+    compareJa: {
+      text: '日语一段动词去る加ます（食べる→食べます）不涉及元音融合；韩语无收音词干遇 -어요 会自然滑音合并（ㅜ+어→ㅝ、ㅣ+어→ㅕ），多读两遍就能靠嘴型记住。',
+      examples: [
+        ['食べます', '먹어요.'],
+        ['学びます', '배워요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'doeyo-typo',
+        prompt: '想用礼貌体说“可以 / 行（되다）”，哪一项拼写规范正确？',
+        audio: null,
+        choices: [
+          choice('돼요.', true, '标准满分！되 + 어 合体为 돼，再接 요 写成 돼요.。', 3),
+          choice('되요.', false, '你把词干直接接上 요，漏掉了中间的 -어-。先把 ㅚ 和 어 融合成 ㅙ 再加 요。回看第 3 步。', 3),
+          choice('되아요.', false, '你给非 ㅏ/ㅗ 元音 ㅚ 错配了 -아요。先确认 ㅚ 属于 -어요 阵营再融合。回看第 3 步。', 3)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'vowel-contract-miss',
+        prompt: '下面哪一组无收音动词的 -어요 礼貌体全部正确？',
+        audio: null,
+        choices: [
+          choice('배워요 / 보내요 / 쉬어요', true, '全部精准！ㅜ→ㅝ、ㅐ 直接留 요、쉬다 不缩约保留 어。', 2),
+          choice('배워요 / 보내요 / 쉬요', false, '你在 쉬다 上强行省掉了 어。记住 ㅟ 无法吞掉 어，必须保留成 쉬어요。回看第 3 步。', 3),
+          choice('배와요 / 보내어요 / 쉬어요', false, '你把 ㅜ+어 错缩成了 ㅘ，而且 보내다 没有按习惯省去多余的 어。核对 ㅜ 缩成 ㅝ、ㅐ 直接留 요。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'ayo-eoyo-mix',
+        prompt: '词典形「먹다（吃）」和「마시다（喝）」的礼貌体分别是？',
+        audio: null,
+        choices: [
+          choice('먹어요 / 마셔요', true, '非常稳！有收音 ㅓ 直接接 -어요，无收音 ㅣ 与 어 缩约成 ㅕ。', 1),
+          choice('먹아요 / 마셔요', false, '你给 ㅓ 元音词干 먹- 错配了 -아요。先看清词干元音不是 ㅏ 或 ㅗ，应进 -어요 跑道。回看第 1 步。', 1),
+          choice('먹어요 / 마시아요', false, '你给 ㅣ 结尾词干错配了 -아요 并且没缩约。ㅣ 不属于 ㅏ/ㅗ，遇 -어요 要缩约成 ㅕ。回看第 2 步。', 2)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 2,
+      trapId: 'vowel-contract-miss',
+      prompt: '独立推导：写出日常礼貌句“学韩语。”（韩国语 + 宾语助词 + 学习，句末加半角句号）',
+      accepted: ['한국어를 배워요.'],
+      acceptableNotes: '“韩语”末格无收音贴无收音宾格；“学习”末格 ㅜ 与 -어요 缩约成 ㅝ。',
+      hint: '先给“韩语”贴宾格助词，再把“学习”词干末格 ㅜ 按缩约规律变礼貌体。',
+      modelWhy: '韩语末格无收音配无收音宾格，动词末格 ㅜ 与阴性礼貌词尾缩约为 ㅝ。',
+      rubric: ['宾格助词与动词缩约均正确。', '空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'vowel-contract-miss',
+        prompt: '延时回忆：写出日常礼貌句“发短信。”（短信 + 宾语助词 + 发送）',
+        accepted: ['문자를 보내요.'],
+        acceptableNotes: '“短信”无收音，“发送”词干末格 ㅐ 直接接 요。',
+        hint: '回想 ㅐ 结尾的词干接阴性礼貌词尾时要不要多写一个 어。',
+        modelWhy: '短信无收音贴无收音宾格，ㅐ 结尾动词直接省去多余的 어 接礼貌尾。',
+        rubric: ['动词不重复多写 어。', '助词、空格与句号规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'vowel-contract-miss',
+        prompt: '间隔复测：写出日常礼貌句“喝果汁。”（果汁 + 宾语助词 + 喝）',
+        accepted: ['주스를 마셔요.'],
+        acceptableNotes: '“果汁”无收音，“喝”词干末格 ㅣ 与 -어요 缩约成 ㅕ。',
+        hint: '给“果汁”贴无收音宾格，动词末格 ㅣ 按缩约规律变形。',
+        modelWhy: '果汁无收音贴无收音宾格，ㅣ 结尾动词与阴性礼貌尾缩约为 ㅕ。',
+        rubric: ['核对 ㅣ 缩约成 ㅕ。', '核对空格与句号。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'vowel-contract-miss',
+        prompt: '远期保持：写出日常礼貌句“今天休息。”（今天 + 空格 + 休息，不加助词）',
+        accepted: ['오늘 쉬어요.'],
+        acceptableNotes: '“今天”时间副词后直接空一格接动词；“休息”绝不缩约。',
+        hint: '注意“休息”的 ㅟ 遇阴性词尾不能省掉 어。',
+        modelWhy: '时间词后空一格，“休息”保留完整阴性礼貌词尾不缩约。',
+        rubric: ['动词保留 어 不误缩。', '空格与句号正确。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'ayo-eoyo-mix',
+        prompt: '错后变式：写出日常礼貌句“吃紫菜包饭。”（紫菜包饭 + 宾语助词 + 吃）',
+        accepted: ['김밥을 먹어요.'],
+        acceptableNotes: '“紫菜包饭”有收音贴闭音节宾格；“吃”有收音直接接阴性礼貌词尾。',
+        hint: '先检查“紫菜包饭”末格收音，动词词干元音不是 ㅏ/ㅗ。',
+        modelWhy: '紫菜包饭有收音贴闭音节宾格，阴性有收音动词直接接 -어요。',
+        rubric: ['助词与阴性词尾均无误。', '空格与句号正确。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'ayo-eoyo-mix',
+        prompt: '错后变式：写出日常礼貌句“读书。”（书 + 宾语助词 + 读）',
+        accepted: ['책을 읽어요.'],
+        acceptableNotes: '“书”有收音贴闭音节宾格；双收音动词保留原字形直接接 -어요。',
+        hint: '双收音词干遇元音连读不改变拼写。',
+        modelWhy: '书有收音配闭音节宾格，双收音阴性词干直接接阴性礼貌词尾。',
+        rubric: ['保留双收音 ㄺ 原拼写。', '空格与句号正确。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：礼貌体阴性元音推导与缩约', '正字：되다 → 돼요 拼写辨识']
+    }
+  },
+
+  // Lesson 124: l1-haeyo-haeyo — 超级大户 -하다 → -해요
+  {
+    lessonNo: 124,
+    lessonId: 'l1-haeyo-haeyo',
+    stage: 'topik1-1',
+    unitId: 'u1-02',
+    edition: 1,
+    title: '超级大户 -하다 → -해요',
+    focus: '所有 하다 动形容词一律变 해요，并区分 좋아하다（动词）与 좋다（形容词）',
+    goal: '用一条零例外规则搞定韩语占比最高的一整类“名词 + 하다”动形容词，同时彻底分清“喜欢（贴宾格）”与“好（贴主格）”。',
+    prerequisites: ['l1-haeyo-eoyo'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '공부하다', pos: '动词', zh: '学习、用功', role: 'productive', hanja: '工夫하다', reading: null, ruleRef: null, reviewOf: 's43-daily-routine' },
+      { ko: '운동하다', pos: '动词', zh: '运动、锻炼', role: 'productive', hanja: '運動하다', reading: null, ruleRef: null },
+      { ko: '요리하다', pos: '动词', zh: '做饭、烹饪', role: 'productive', hanja: '料理하다', reading: null, ruleRef: null },
+      { ko: '좋아하다', pos: '动词', zh: '喜欢', role: 'productive', hanja: null, reading: '[조아하다]', ruleRef: '标准发音法第 12 条（专题 R05）' },
+      { ko: '깨끗하다', pos: '形容词', zh: '干净', role: 'productive', hanja: null, reading: '[깨끄타다]', ruleRef: '标准发音法第 12 条（送气化）' },
+      { ko: '친절하다', pos: '形容词', zh: '亲切、热情', role: 'productive', hanja: '親切하다', reading: null, ruleRef: null },
+      { ko: '음악', pos: '名词', zh: '音乐', role: 'productive', hanja: '音樂', reading: null, ruleRef: null },
+      { ko: '교실', pos: '名词', zh: '教室', role: 'receptive', hanja: '敎室', reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '凡是 하다 结尾，零例外全变 해요！',
+        display: '공부해요.',
+        gloss: '学习。',
+        body: '韩语里有成千上万个“名词 + 하다”构成的词（如 공부하다 学习、운동하다 运动、요리하다 做饭、깨끗하다 干净）。它们根本不用纠结 -아요 还是 -어요——只要词典形以 하다 结尾，变礼貌体一律无条件把 하다 换成 해요！',
+        diagram: [
+          'parts',
+          '“名词 + 하다”超级造词引擎',
+          ['공부（学习）+ 하다', '공부하다', '공부해요.'],
+          ['운동（运动）+ 하다', '운동하다', '운동해요.'],
+          ['깨끗 + 하다', '깨끗하다', '깨끗해요.']
+        ],
+        audio: demoAudio('공부해요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'contrast',
+        title: '高频必辨：좋아하다（喜欢，动词）vs 좋다（好，形容词）',
+        display: '사과를 좋아해요.',
+        gloss: '喜欢苹果。',
+        body: '中文母语者最容易混用这两个词：좋아하다（喜欢）是**动作动词**，后面带喜欢的具体对象，前面名词贴**宾语助词 을/를**（사과를 좋아해요.）；而第 118 课学的 좋다（好）是**形容词**，评价某物不错，前面名词贴**主语助词 이/가**（사과가 좋아요. 苹果好/我中意苹果）。',
+        diagram: [
+          'matrix',
+          '좋아하다 vs 좋다 助词分工',
+          ['좋아하다（喜欢 · 动词）', '前面贴宾格 을/를', '사과를 좋아해요.'],
+          ['좋다（好 · 形容词）', '前面贴主格 이/가', '사과가 좋아요.']
+        ],
+        audio: demoAudio('사과를 좋아해요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '形容词性的 하다 同样变 해요，前配主格 이/가',
+        display: '방이 깨끗해요.',
+        gloss: '房间干净。',
+        body: '除了动作动词，还有一大批表示性质状态的形容词也以 하다 结尾，比如 깨끗하다（干净）、친절하다（亲切）。变形规则完全一样（하다 → 해요），只是因为它们描摹事物的状态，前面要配主语助词 이/가：방이 깨끗해요.（房间干净）。',
+        diagram: null,
+        audio: demoAudio('방이 깨끗해요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '人品与外在评价：선생님이 친절해요.',
+        display: '선생님이 친절해요.',
+        gloss: '老师很亲切。',
+        body: '注意不要受中文“很亲切”影响，非要找一个词翻“很”才敢落笔——韩语里单说 선생님이 친절해요. 就已经自然包含“老师（很）亲切”的完整评价意思。另外，汉字词“공부”在韩语里就是“学习”，可不是中国武术里的“功夫”！',
+        diagram: null,
+        audio: demoAudio('선생님이 친절해요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么 하 里面明明是 ㅏ，却变成 해요 而不是 하요？',
+          body: '历史上 하다 接的是专用形式 -여요（하여요），现代日常与书面规范一律缩略成 해요。记住“하다 → 해요”这一条铁律，所有 하다 动词和形容词零例外通关。',
+          backStep: 1
+        },
+        {
+          title: '汉字名词 + 하다 为什么是中文母语者的外挂？',
+          body: '大量中文双音节动作词（运动 운동、料理 요리、电话 전화、准备 준비）后面加上 하다 就直接变成韩语动词。不过一定要留神像 공부（学习≠功夫）这样的中韩伪友！',
+          backStep: 4
+        }
+      ],
+      traps: [
+        {
+          id: 'hayo-typo',
+          title: '把 하다 错推成 하요 或 하어요',
+          body: '하다 词干绝不走普通 -아요 缩约成 하요，也绝不写成 하어요，一律变成 해요。',
+          counterExample: '공부하다 → 공부해요.（对） / 공부하요.（错）',
+          backStep: 1
+        },
+        {
+          id: 'joahada-particle',
+          title: '把 좋아하다 和 좋다 前面的助词贴反',
+          body: '动词“喜欢（좋아하다）”前贴宾格 을/를；形容词“好（좋다）”前贴主格 이/가。',
+          counterExample: '사과를 좋아해요.（喜欢苹果） vs 사과가 좋아요.（苹果好）',
+          backStep: 2
+        },
+        {
+          id: 'adj-hada-object',
+          title: '给干净/亲切这类形容词错贴宾格助词',
+          body: '깨끗하다、친절하다 是形容词，描述主语的状态特征，前面必须用主格 이/가。',
+          counterExample: '방이 깨끗해요.（对） / 방을 깨끗해요.（错）',
+          backStep: 3
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“我喜欢苹果”说 사과가 좋아요 可以吗？',
+        a: '口语里确实常用 사과가 좋아요 表达“我偏爱苹果/苹果不错”，但语法上它仍是形容词句（主格）；只要用了动词 좋아해요，前面就应该配宾格 사과를 좋아해요。'
+      },
+      {
+        q: '깨끗하다 里的 ㅅ 遇到 ㅎ 怎么读？',
+        a: 'ㅅ 收音先归代表音 [ㄷ]，再与 ㅎ 合并送气化读作 [깨끄타다]，礼貌体读 [깨끄태요]，书写始终保留 깨끗해요。'
+      }
+    ],
+    l1Trap: '中文“喜欢”和“好”之后都不标格助词，初学者最容易写出 음악이 좋아해요（错把主格配给动词）或 공부하요（错按普通 ㅏ 缩约）。',
+    compareJa: {
+      text: '日语的「漢字名詞 + する」（運動する、料理する）和韩语的「名词 + 하다」几乎一一对应！但要注意中韩/日韩三方假朋友：韩语 공부 = 学习（日语 勉強），绝不是“功夫”。',
+      examples: [
+        ['勉強します', '공부해요.'],
+        ['親切です', '친절해요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'hayo-typo',
+        prompt: '把「요리하다（做饭）」和「운동하다（运动）」变成日常礼貌体，哪一项正确？',
+        audio: null,
+        choices: [
+          choice('요리해요 / 운동해요', true, '完美！凡是 하다 结尾零例外全变 해요。', 1),
+          choice('요리하요 / 운동하요', false, '你按普通 ㅏ 词干规则缩成了 하요。记住 하다 走专属规则，一律变成 해요。回看第 1 步。', 1),
+          choice('요리하어요 / 운동하어요', false, '你在 하 后面错加了 -어요。不需要拆开拼，直接把 하다 整体换成 해요。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'joahada-particle',
+        prompt: '想用动词「좋아하다」说出“喜欢苹果”，哪一句助词正确？',
+        audio: null,
+        choices: [
+          choice('사과를 좋아해요.', true, '对了！좋아하다 是动作动词，喜欢的具体对象贴宾格助词 를。', 2),
+          choice('사과가 좋아해요.', false, '你把形容词 좋다 用的主格助词贴给了动词 좋아하다。看见句尾是 좋아해요，前面对象要换宾格助词。回看第 2 步。', 2),
+          choice('사과를 좋아요.', false, '你把宾格助词贴给了形容词 좋다。形容词“好”不带宾语，前面只能用主格或换动词 좋아해요。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'adj-hada-object',
+        prompt: '想说“房间干净”，下面哪一句语法和拼写都正确？',
+        audio: null,
+        choices: [
+          choice('방이 깨끗해요.', true, '非常标准！깨끗하다 是形容词配主格 이，하다 变 해요 且保留 ㅅ 拼写。', 3),
+          choice('방을 깨끗해요.', false, '你给描摹状态的形容词错贴了宾格助词。先确认谁处于“干净”状态，换主格助词。回看第 3 步。', 3),
+          choice('방이 깨끄태요.', false, '你把 ㅅ+ㅎ 送气连读后的声音搬进了拼写。词干原貌是 깨끗-，连读不改字形。回看第 3 步。', 3)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 2,
+      trapId: 'joahada-particle',
+      prompt: '独立造句：用本课动词写出日常礼貌句“喜欢音乐。”（音乐 + 宾语助词 + 喜欢，句末加半角句号）',
+      accepted: ['음악을 좋아해요.'],
+      acceptableNotes: '“音乐”有收音贴闭音节宾格；“喜欢”为 하다 动词变礼貌体。',
+      hint: '先检查“音乐”末格收音选宾语助词，再把动词“喜欢”变礼貌体。',
+      modelWhy: '音乐末格有收音配闭音节宾格，动词“喜欢”以 하다 结尾一律变 해요。',
+      rubric: ['使用宾格助词而非主格。', '动词拼写准确并完成 해요 变形，句末有句号。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'hayo-typo',
+        prompt: '延时回忆：写出日常礼貌句“今天运动。”（今天 + 空格 + 运动）',
+        accepted: ['오늘 운동해요.'],
+        acceptableNotes: '“今天”后空一格接“运动”的礼貌体。',
+        hint: '把“运动”的词典形尾巴换成 해요。',
+        modelWhy: '时间词后空一格，하다 动词一律变 해요。',
+        rubric: ['动词变 해요 不误作 하요。', '空格与句号规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'hayo-typo',
+        prompt: '间隔复测：写出日常礼貌句“学习韩语。”（用本课的“学习/用功”动词：韩语 + 宾语助词 + 学习）',
+        accepted: ['한국어를 공부해요.'],
+        acceptableNotes: '“韩语”无收音贴无收音宾格，空一格接 하다 动词礼貌体。',
+        hint: '注意本题用 하다 类的“用功学习”，别和上一课混淆。',
+        modelWhy: '韩语无收音配无收音宾格，하다 动词变礼貌体。',
+        rubric: ['宾格助词与 하다 变形准确。', '空格与句号正确。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'adj-hada-object',
+        prompt: '远期保持：写出日常礼貌句“教室干净。”（教室 + 主语助词 + 干净）',
+        accepted: ['교실이 깨끗해요.'],
+        acceptableNotes: '“教室”有收音贴闭音节主格；“干净”保留原收音拼写。',
+        hint: '形容词前贴主格助词，注意“干净”不按送气读音改字。',
+        modelWhy: '教室有收音贴闭音节主格，形容词“干净”保留词干原拼写并变 해요。',
+        rubric: ['主格助词与词干原拼写均准确。', '空格与句号正确。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'hayo-typo',
+        prompt: '错后变式：写出日常礼貌句“今天做饭。”（今天 + 空格 + 做饭）',
+        accepted: ['오늘 요리해요.'],
+        acceptableNotes: '“今天”后空一格接“做饭”的礼貌体。',
+        hint: '把“做饭”的 하다 直接换成 해요。',
+        modelWhy: '时间词后空一格，하다 动词变 해요。',
+        rubric: ['动词变形准确。', '空格与句号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'adj-hada-object',
+        prompt: '错后变式：写出日常礼貌句“朋友亲切。”（朋友 + 主语助词 + 亲切）',
+        accepted: ['친구가 친절해요.'],
+        acceptableNotes: '“朋友”末格无收音贴无收音主格，空一格接形容词礼貌体。',
+        hint: '先给“朋友”贴主格助词，再把“亲切”变 해요。',
+        modelWhy: '朋友无收音贴无收音主格，하다 形容词变 해요。',
+        rubric: ['使用主格助词。', '变形、空格与句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：N하다 礼貌体推导', '辨析：좋아하다 与 좋다 助词搭配']
+    }
+  },
+
+  // Lesson 125: l1-haeyo-eu-drop — 词干以 ㅡ 结尾怎么办？
+  {
+    lessonNo: 125,
+    lessonId: 'l1-haeyo-eu-drop',
+    stage: 'topik1-1',
+    unitId: 'u1-02',
+    edition: 1,
+    title: '词干以 ㅡ 结尾怎么办？',
+    focus: '无收音 ㅡ 词干遇 -아/어 时 ㅡ 脱落（单格 -어요，多格看前格元音）及有收音反例',
+    goal: '彻底打通阶段 0 见过的 커요 背后的 ㅡ 脱落规则：能准确推导单音节和多音节 ㅡ 词干，同时绝不误脱有收音词干里的 ㅡ。',
+    prerequisites: ['s28-first-verbs', 'ref-p17-initial-law-contract', 'l1-haeyo-ayo', 'l1-haeyo-eoyo'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '바쁘다', pos: '形容词', zh: '忙碌', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '예쁘다', pos: '形容词', zh: '漂亮、好看', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '아프다', pos: '形容词', zh: '疼、生病', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '기쁘다', pos: '形容词', zh: '高兴、喜悦', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '슬프다', pos: '形容词', zh: '悲伤、难过', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '나쁘다', pos: '形容词', zh: '坏、不好', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '쓰다', pos: '动词', zh: '写、使用、戴（帽/眼镜）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '날씨', pos: '名词', zh: '天气', role: 'productive', hanja: null, reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '揭秘 S28 的 커요：单音节无收音 ㅡ 脱落变 -어요',
+        display: '커요.',
+        gloss: '大。',
+        body: '早在阶段 0 你就用熟了 커요（大），它的词典形是 크다！凡是词干最后一格“只有元音 ㅡ 且没有收音”，遇到 -아/어 时，弱小的 ㅡ 就会立刻让位脱落。如果词干只有一格（크다 大、쓰다 写），前面没别的格可看，一律加 -어요：크 → 커요.，쓰 → 써요.。',
+        diagram: [
+          'flow',
+          '单音节 ㅡ 词干一步推导',
+          ['词典形', '크다 / 쓰다', '词干只有 1 格且无收音'],
+          ['ㅡ 脱落', 'ㅋ + 어요 / ㅆ + 어요', '无前格可看，一律加 -어요'],
+          ['礼貌形', '커요. / 써요.', '终于看懂 S28 的 커요']
+        ],
+        audio: demoAudio('커요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'morphology',
+        title: '多音节 ㅡ 词干：退回看“倒数第二格”的元音！',
+        display: '바빠요.',
+        gloss: '忙。',
+        body: '词干有两格以上时（如 바쁘다 忙、아프다 疼、예쁘다 漂亮），末格的 ㅡ 脱掉后，立刻把目光向左退一格，看**倒数第二格**的元音：① 若是 ㅏ 或 ㅗ → 接 **-아요**（바쁘 → 바빠요.、아프 → 아파요.、나쁘 → 나빠요.）；② 若是其他元音 → 接 **-어요**（예쁘 → 예뻐요.、기쁘 → 기뻐요.、슬프 → 슬퍼요.）。',
+        diagram: [
+          'matrix',
+          '多音节 ㅡ 词干退一格定 -아요 / -어요',
+          ['倒数第二格为 ㅏ/ㅗ', '바쁘다 / 아프다 / 나쁘다', '바빠요. / 아파요. / 나빠요.'],
+          ['倒数第二格为其他', '예쁘다 / 기쁘다 / 슬프다', '예뻐요. / 기뻐요. / 슬퍼요.']
+        ],
+        audio: demoAudio('바빠요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'contrast',
+        title: '对比牢记：바빠요（ㅏ→아요）vs 예뻐요（ㅖ→어요）',
+        display: '예뻐요.',
+        gloss: '漂亮。',
+        body: '把最常说错的两组摆在一起念顺嘴：바빠요（忙，前格 바 是 ㅏ）、아파요（疼，前格 아 是 ㅏ）；예뻐요（漂亮，前格 예 不是 ㅏ/ㅗ）、기뻐요（高兴，前格 기 不是 ㅏ/ㅗ）。只要先切掉 ㅡ 再左退一格，绝不会猜错。',
+        diagram: null,
+        audio: demoAudio('예뻐요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '必守反例：底下有收音的 ㅡ 绝不脱落！',
+        display: '써요.',
+        gloss: '写 / 用 / 戴。',
+        body: '千万别一看见 ㅡ 就全删！这条规则只对“**没有收音**的 ㅡ”生效（如 크다、쓰다、바쁘다）。如果 ㅡ 底下踩着收音——比如 늦다（晚）、만들다（做）、듣다（听）、끊다（断）——收音像船锚一样把 ㅡ 钉得死死的，绝不脱落（늦다 → 늦어요.、만들다 → 만들어요.）！',
+        diagram: [
+          'matrix',
+          '脱还是不脱？看 ㅡ 底下有没有收音',
+          ['无收音（脱 ㅡ）', '쓰다 / 바쁘다 / 슬프다', '써요. / 바빠요. / 슬퍼요.'],
+          ['有收音（绝不脱）', '늦다 / 만들다 / 끊다', '늦어요. / 만들어요. / 끊어요.']
+        ],
+        audio: demoAudio('써요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么 ㅡ 脱落不算“真正的不规则”？',
+          body: '因为全韩语里几乎每一个无收音 ㅡ 结尾词干，遇到 -아/어 都 100% 发生 ㅡ 脱落，没有像 ㅂ/ㄷ 不规则那样一大堆背不完的规则反例！提前在单元 1.2 学透它，后面背 200 个高频形容词几乎零阻力。',
+          backStep: 1
+        },
+        {
+          title: '三音节 ㅡ 词干（如 배고프다 饿）看哪一格？',
+          body: '同样只退一格看倒数第二格！배고프다 去掉 ㅡ 后，前紧挨着的是 고（元音 ㅗ），所以接 -아요 → 배고파요.。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'eu-wrong-harmony',
+          title: '多音节 ㅡ 脱落忘了看前一格，全写成 -어요',
+          body: '바쁘다、아프다、나쁘다 退回一格都是阳性元音 ㅏ，必须加 -아요（바빠요 / 아파요 / 나빠요），不要写成 바뻐요。',
+          counterExample: '바빠요（对） / 바뻐요（错）；예뻐요（对） / 예빠요（错）',
+          backStep: 2
+        },
+        {
+          id: 'eu-with-coda',
+          title: '把有收音词干里的 ㅡ 也错删掉',
+          body: '只有无收音的 ㅡ 才会脱落；底下有收音的 늦다、만들다 等词干永远保留 ㅡ。',
+          counterExample: '늦다 → 늦어요（保留 ㅡ）；만들다 → 만들어요（保留 ㅡ）。',
+          backStep: 4
+        },
+        {
+          id: 'eu-not-dropped',
+          title: '忘了脱 ㅡ，生造 크어요 / 바쁘어요',
+          body: '无收音 ㅡ 遇 -아/어 必须脱落，绝不能保留 ㅡ 再往后硬接 어요。',
+          counterExample: '크다 → 커요（对） / 크어요（错）。',
+          backStep: 1
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '쓰다 一词怎么同时有“写、用、戴、苦”好几个意思？',
+        a: '它们在韩语里是同形词，礼貌体变形完全一样都是 써요！靠前面搭配的名词就能瞬间分清（写字、戴帽子、药苦）。'
+      },
+      {
+        q: '아프다 遇到 -아요 时，为什么 ㅍ 后面的 아 变成了 파？',
+        a: '因为 프 脱掉元音 ㅡ 后只剩声母 ㅍ，它立刻和后面的 아 拼成新音节 파，所以 아프 + 아요 → 아파요！'
+      }
+    ],
+    l1Trap: '初学者最容易忘记退一格看元音，把 바쁘다 错写成 바뻐요、把 아프다 错写成 아퍼요；记住“脱 ㅡ → 退一格 → 看是不是 ㅏ/ㅗ”三步口诀。',
+    compareJa: {
+      text: '日语没有元音脱落后再回看前一音节决定元音和谐的机制，所以用中文按“单格加 ㅓ，多格左退一格看 ㅏ/ㅗ”直接记最省力。',
+      examples: [
+        ['忙しいです', '바빠요.'],
+        ['きれいです', '예뻐요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'eu-wrong-harmony',
+        prompt: '给陌生词「배고프다（肚子饿）」推导礼貌体，应该选哪一项？',
+        audio: null,
+        choices: [
+          choice('배고파요.', true, '推得太准了！末格 프 脱 ㅡ 后左退一格看 고（元音 ㅗ），配 -아요 拼成 배고파요.。', 2),
+          choice('배고퍼요.', false, '你脱掉 ㅡ 后没有左退一格检查元音。看看倒数第二格 고 的元音是 ㅗ，应接 -아요。回看第 2 步。', 2),
+          choice('배고프어요.', false, '你没有让无收音的 ㅡ 脱落。只要末格只有 ㅡ 且没收音，遇 -아/어 必须先删 ㅡ。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'eu-wrong-harmony',
+        prompt: '下面哪一组多音节 ㅡ 词干的礼貌体全部正确？',
+        audio: null,
+        choices: [
+          choice('아파요 / 기뻐요 / 슬퍼요', true, '全对！아 是 ㅏ 配 -아요；기 和 슬 都非 ㅏ/ㅗ，全配 -어요。', 2),
+          choice('아퍼요 / 기뻐요 / 슬퍼요', false, '你在 아프다 上配错了词尾。左退一格看 아 是阳性元音 ㅏ，应拼成 아파요。回看第 2 步。', 2),
+          choice('아파요 / 기빠요 / 슬퍼요', false, '你把 기쁘다 的前格 ㅣ 误判成了阳性元音。只有 ㅏ 和 ㅗ 才接 -아요，ㅣ 接 -어요。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'eu-with-coda',
+        prompt: '遇到词干含收音的「늦다（晚）」和「만들다（制作）」，变礼貌体时 ㅡ 要脱落吗？',
+        audio: null,
+        choices: [
+          choice('不脱落，写作 늦어요 / 만들어요', true, '牢不可破！底下有收音钉着，ㅡ 绝不脱落，按普通阴性词干直连 -어요。', 4),
+          choice('都要脱落，写作 넛어요 / 만덜어요', false, '你把无收音规则误用在了有收音词干上。先检查 ㅡ 底下有没有收音，有收音就不脱。回看第 4 步。', 4),
+          choice('单音节 탈落、多音节不脱落', false, '脱不脱只看末格 ㅡ 底下有没有收音，和音节多少无关。核对 늦 和 들 底下都有收音。回看第 4 步。', 4)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 2,
+      trapId: 'eu-wrong-harmony',
+      prompt: '独立推导：写出日常礼貌句“今天很忙。”（今天 + 空格 + 忙碌，不需要另加“很”，句末加半角句号）',
+      accepted: ['오늘 바빠요.'],
+      acceptableNotes: '“忙碌”去掉 ㅡ 后回看前格阳性元音 ㅏ，接 -아요；中文里的“很”可不直译。',
+      hint: '把“忙碌”脱掉 ㅡ 后退一格看元音，决定接 -아요 还是 -어요。',
+      modelWhy: '时间词后空一格，多音节 ㅡ 词干脱 ㅡ 后前格为 ㅏ，拼成阳性礼貌形。',
+      rubric: ['动词/形容词准确脱 ㅡ 并配对阳性元音。', '空格与句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'eu-wrong-harmony',
+        prompt: '延时回忆：写出日常礼貌句“天气不好。”（天气 + 主语助词 + 坏/不好）',
+        accepted: ['날씨가 나빠요.'],
+        acceptableNotes: '“天气”末格无收音贴无收音主格；“不好”脱 ㅡ 后回看前格 ㅏ。',
+        hint: '先给“天气”贴主格助词，再把“坏/不好”按退一格规律变形。',
+        modelWhy: '天气无收音配无收音主格，形容词脱 ㅡ 后前格为 ㅏ，接阳性礼貌词尾。',
+        rubric: ['主格助词与 ㅡ 脱落变形均准确。', '空格与句号规范。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'eu-wrong-harmony',
+        prompt: '间隔复测：写出日常礼貌句“心里高兴。”（心意 + 主语助词 + 高兴）',
+        accepted: ['마음이 기뻐요.'],
+        acceptableNotes: '“心意”末格有收音贴闭音节主格；“高兴”退一格为 ㅣ 接 -어요。',
+        hint: '“高兴”脱 ㅡ 后看前格元音是不是 ㅏ/ㅗ。',
+        modelWhy: '心意有收音贴闭音节主格，形容词前格非 ㅏ/ㅗ，脱 ㅡ 后接阴性礼貌词尾。',
+        rubric: ['助词与 ㅡ 脱落配 -어요 准确。', '空格与句号正确。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'eu-wrong-harmony',
+        prompt: '远期保持：写出日常礼貌句“朋友生病/疼。”（朋友 + 主语助词 + 疼/生病）',
+        accepted: ['친구가 아파요.'],
+        acceptableNotes: '“朋友”无收音贴无收音主格；“疼”脱 ㅡ 后前格为 ㅏ。',
+        hint: '退回一格看“疼”的第一格元音。',
+        modelWhy: '朋友无收音贴无收音主格，形容词脱 ㅡ 后前格为 ㅏ，接阳性礼貌词尾。',
+        rubric: ['核对 ㅡ 脱落拼写为 아파요.。', '核对助词与句号。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'eu-wrong-harmony',
+        prompt: '错后变式：写出日常礼貌句“手提包/书包漂亮。”（包 + 主语助词 + 漂亮）',
+        accepted: ['가방이 예뻐요.'],
+        acceptableNotes: '“书包”有收音贴闭音节主格；“漂亮”前格非 ㅏ/ㅗ 接 -어요。',
+        hint: '检查“书包”收音和“漂亮”前格元音。',
+        modelWhy: '书包有收音贴闭音节主格，形容词脱 ㅡ 后前格非 ㅏ/ㅗ，接阴性礼貌词尾。',
+        rubric: ['核对 예뻐요 拼写。', '核对助词与句号。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'eu-wrong-harmony',
+        prompt: '错后变式：写出日常礼貌句“心里悲伤。”（心意 + 主语助词 + 悲伤）',
+        accepted: ['마음이 슬퍼요.'],
+        acceptableNotes: '“心意”有收音贴闭音节主格；“悲伤”前格为 ㅡ 非 ㅏ/ㅗ，接 -어요。',
+        hint: '“悲伤”退一格还是 ㅡ，属于非 ㅏ/ㅗ 阵营。',
+        modelWhy: '心意有收音贴闭音节主格，形容词前格非 ㅏ/ㅗ，脱 ㅡ 后接阴性礼貌词尾。',
+        rubric: ['核对 슬퍼요 拼写。', '核对助词与句号。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：ㅡ 脱落正反例推导', '阅读：高频日常感受与天气形容词']
+    }
+  },
+
+  // Lesson 126: l1-haeyo-question-meaning — 해요체 的四种语用功能与基础疑问词
+  {
+    lessonNo: 126,
+    lessonId: 'l1-haeyo-question-meaning',
+    stage: 'topik1-1',
+    unitId: 'u1-02',
+    edition: 1,
+    title: '해요체 的四种用法与疑问词',
+    focus: '同一礼貌句尾的陈述/疑问/共动/请求功能，以及原位放置的基础疑问词',
+    goal: '听懂并运用同一 해요체 靠语调与语境表达不同语气，掌握 누구 / 무엇(뭐) / 어디 / 언제 / 왜 / 어떻게 六大疑问词，并牢记疑问词留在原位、不提前到句首。',
+    prerequisites: ['s19-what-where', 's48-stage0-capstone', 'l1-haeyo-haeyo', 'l1-haeyo-eu-drop'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '누구', pos: '代词', zh: '谁', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '무엇', pos: '代词', zh: '什么（完整形，口语常缩 뭐）', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '언제', pos: '名词', zh: '什么时候', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '왜', pos: '副词', zh: '为什么', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '어떻게', pos: '副词', zh: '怎么、怎样', role: 'productive', hanja: null, reading: '[어떠케]', ruleRef: '标准发音法第 12 条（送气化）' },
+      { ko: '어디', pos: '代词', zh: '哪里', role: 'productive', hanja: null, reading: null, ruleRef: null, reviewOf: 's19-what-where' },
+      { ko: '출발하다', pos: '动词', zh: '出发', role: 'productive', hanja: '出發하다', reading: null, ruleRef: null }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '同一句 가요，换语调和场景就是四种意思',
+        display: '어디에 가요?',
+        gloss: '去哪里？',
+        body: '해요체 非常灵活：不需要换词尾，同一个 가요 凭语调与场景就能充当四种功能——降调陈述（학교에 가요. 我去学校）、升调提问（어디에 가요? 去哪里？）、温和共动（같이 가요! 一起走吧！）、委婉提醒（조심히 가요. 路上小心）。',
+        diagram: [
+          'register',
+          '해요체 一形四用',
+          ['陈述（尾调平降）', '학교에 가요.', '我去学校。'],
+          ['疑问（尾调微升或配疑问词）', '어디에 가요?', '去哪里？'],
+          ['温和共动 / 提醒', '같이 가요.', '一起走吧。']
+        ],
+        audio: demoAudio('어디에 가요?')
+      },
+      {
+        stepNo: 2,
+        kind: 'contrast',
+        title: '六大基础疑问词：留在原位，绝不强行搬到句首！',
+        display: '뭐 먹어요?',
+        gloss: '吃什么？',
+        body: '中文和韩语在疑问词位置上非常友好——疑问词就待在它原本对应的成分位置里！回答是 빵을 먹어요.（吃面包），把“面包”原地换成“什么”，就是 무엇을 먹어요?（口语常说 뭐 먹어요?）。千万别受英语影响把所有疑问词硬拽到句首。',
+        diagram: [
+          'matrix',
+          '六大基础疑问词速查表',
+          ['人 / 物', '누구（谁）/ 무엇·뭐（什么）', '누구를 만나요? / 뭐 먹어요?'],
+          ['地 / 时', '어디（哪里）/ 언제（何时）', '어디에 가요? / 언제 와요?'],
+          ['因 / 式', '왜（为什么）/ 어떻게（怎么）', '왜 바빠요? / 어떻게 가요?']
+        ],
+        audio: demoAudio('뭐 먹어요?')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '问时间和问对象：언제 不接 에，누구 按角色贴助词',
+        display: '언제 와요?',
+        gloss: '什么时候来？',
+        body: '六个疑问词里，언제（什么时候）、왜（为什么）、어떻게（怎么）直接放句中，不需要贴 에 或 을/를，比如 언제 와요?（什么时候来？）；而 누구（谁）、무엇（什么）代表人或物，作宾语时照常贴上宾格助词：누구를 만나요?（见谁？）。',
+        diagram: null,
+        audio: demoAudio('언제 와요?')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '读音与拼写提醒：어떻게 读 [어떠케]，疑问句尾加半角问号',
+        display: '누구를 만나요?',
+        gloss: '见谁？',
+        body: '留意两个细节：① 어떻게（怎么）里的 ㅎ 撞上 ㄱ 送气读作 [어떠케]，但书写必须保留 ㅎ；② 凡带疑问词的问句，语调可以轻微上扬，也可以自然平降（韩国人问 어디에 가요? 时句尾经常并不拼命拔高！），但书面务必写半角问号。',
+        diagram: null,
+        audio: demoAudio('누구를 만나요?')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么带疑问词的句子语调不一定要翘得很高？',
+          body: '在韩语里，是非问句（커피 마셔요? 喝咖啡吗？）必须靠句尾升调才能听出是提问；但已经有 어디 / 언제 / 왜 这类疑问词的句子，听话人一听词就已经知道你在提问，所以自然口语尾调微升或略降都很地道。',
+          backStep: 4
+        },
+        {
+          title: '무엇 和 뭐 什么时候用哪个？',
+          body: '两者意思完全相同。무엇 偏清晰完整，常带助词（무엇을）；뭐 是现代口语高频缩略形，常直接说 뭐 먹어요?（吃什么？）。本课两者皆认准，写作按题干提示选用。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'eonje-e-trap',
+          title: '在 언제（何时）后面多余加时间助词 에',
+          body: '언제 和 오늘 / 내일 一样，直接询问时间时通常不接 에，直接说 언제 와요?。',
+          counterExample: '언제 와요?（对） / 언제에 와요?（不自然）',
+          backStep: 3
+        },
+        {
+          id: 'eotteoke-spell',
+          title: '按读音把 어떻게 错拼成 어떠케，或和 어떡해 混淆',
+          body: '后面还要接动词（怎么去、怎么做）时，一律写副词 어떻게（带 ㅎ）。',
+          counterExample: '어떻게 가요?（怎么去？对） / 어떠케 가요?（错）',
+          backStep: 4
+        },
+        {
+          id: 'wh-word-order',
+          title: '受英语影响把动作提前，或漏掉对象宾格助词',
+          body: '韩语疑问句依然把动作稳稳放在句末，疑问词待在它原本的成分位置，作宾语时在完整书面句里保留宾格助词。',
+          counterExample: '누구를 만나요?（对） / 만나요 누구를?（错）',
+          backStep: 2
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“谁来？”能直接把 누구 贴 가 写成 누구가 와요? 吗？',
+        a: '好问题！누구 贴主格助词 가 时会强制缩约成 누가（不是 누구가！），这一点我们会在单元 1.4 专课细讲；本课先练不发生缩约的宾格 누구를 以及其余疑问词。'
+      },
+      {
+        q: '어떻게 和 以后见到的 어떡해 有什么区别？',
+        a: '后面还要接动词（“怎么去/怎么做”）永远用副词 어떻게；单独感叹“怎么办呀！”才是 어떡해（3 级正字法会专门对比）。'
+      }
+    ],
+    l1Trap: '中文“什么时候”前常加“在”，容易诱导初学者写出 언제에；另外注意 어떻게 的送气读音 [어떠케] 不要写错，且所有疑问句动词依然落句末。',
+    compareJa: {
+      text: '日语和韩语一样，疑问词留在原位、动词在句尾；区别在于日语疑问句尾常加「か」，而韩语 해요체 直接用问号与语调区分，不必额外加疑问助词。',
+      examples: [
+        ['どこへ行きますか。', '어디에 가요?'],
+        ['いつ来ますか。', '언제 와요?']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'eonje-e-trap',
+        prompt: '想问朋友“什么时候学习？”，哪一句最自然正确？',
+        audio: null,
+        choices: [
+          choice('언제 공부해요?', true, '完全自然！언제 直接询问时间不额外加 에，하다 动词变 해요 并加问号。', 3),
+          choice('언제에 공부해요?', false, '你在 언제 后面多贴了一个时间助词 에。直接询问时间时 언제 后通常不加 에。回看第 3 步。', 3),
+          choice('공부해요 언제?', false, '你把动词提前到了疑问词前面。韩语疑问句动作依然稳稳落在句末。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'eotteoke-spell',
+        prompt: '想问“怎么去？”，下面哪一项拼写规范无误？',
+        audio: null,
+        choices: [
+          choice('어떻게 가요?', true, '满分！副词“怎么”保留词干 ㅎ 写作 어떻게，后接动词。', 4),
+          choice('어떠케 가요?', false, '你把 ㅎ+ㄱ 送气后的声音搬进了拼写。读作 [어떠케]，写字必须保留收音 ㅎ。回看第 4 步。', 4),
+          choice('어떡해 가요?', false, '你把单句感叹“怎么办”错当成了修饰动词的副词。后面还要接动词时一律写 어떻게。回看第 4 步。', 4)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'read',
+        backStep: 1,
+        trapId: 'wh-word-order',
+        prompt: '关于日常礼貌体「해요체」的功能，哪项理解正确？',
+        audio: null,
+        choices: [
+          choice('同一个形式可依语调和语境表陈述、疑问、温和共动或提醒', true, '完全掌握！这就是 해요체 成为日常交际绝对主力的原因。', 1),
+          choice('해요체 只能用来回答陈述，提问必须换另一种词尾', false, '你把礼貌体功能想窄了。해요체 换上问号和语调就能直接提问，不需要另换词尾。回看第 1 步。', 1),
+          choice('带疑问词的问句必须把疑问词搬到动作后面', false, '韩语动作永远守在句末，疑问词应留在原本的成分槽位。核对示范句里的位置。回看第 2 步。', 2)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 3,
+      trapId: 'eonje-e-trap',
+      prompt: '独立造句：用完整礼貌体提问“什么时候出发？”（句末加半角问号）',
+      accepted: ['언제 출발해요?'],
+      acceptableNotes: '“什么时候”后不加时间助词，空一格接“出发”的礼貌体，句末用半角问号。',
+      hint: '回想“什么时候”后面要不要贴助词，动词是 하다 类。',
+      modelWhy: '时间疑问词直接前置不加助词，하다 动词变 해요 并配半角问号提问。',
+      rubric: ['没有在时间疑问词后多余加助词。', '动词变形准确且句末用半角问号。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'wh-word-order',
+        prompt: '延时回忆：用完整礼貌体提问“找谁？”（谁 + 宾语助词 + 找，句末加半角问号）',
+        accepted: ['누구를 찾아요?'],
+        acceptableNotes: '“谁”末格无收音贴无收音宾格，空一格接阳性动词礼貌体并加半角问号。',
+        hint: '给“谁”贴宾格助词，再把“找”变阳性礼貌体。',
+        modelWhy: '疑问代词作宾语贴无收音宾格，阳性有收音动词接 -아요 加问号。',
+        rubric: ['疑问词留在宾语原位并贴对宾格助词。', '动词拼写与半角问号正确。']
+      },
+      {
+        id: 'd4',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 4,
+        trapId: 'eotteoke-spell',
+        prompt: '间隔复测：用完整礼貌体提问“怎么做饭？”（怎么 + 空格 + 做饭，句末加半角问号）',
+        accepted: ['어떻게 요리해요?'],
+        acceptableNotes: '副词“怎么”保留 ㅎ 拼写，空一格接“做饭”的礼貌体与半角问号。',
+        hint: '注意“怎么”虽然读送气音，但写字要保留 ㅎ；“做饭”是 하다 动词。',
+        modelWhy: '副词“怎么”修饰句末动作，하다 动词变 해요 并加半角问号。',
+        rubric: ['副词正字无误。', '动词变形、空格与半角问号规范。']
+      },
+      {
+        id: 'd11',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'wh-word-order',
+        prompt: '远期保持：用完整礼貌体提问“住在哪里？”（哪里 + 空间助词 에 + 居住，句末加半角问号）',
+        accepted: ['어디에 살아요?'],
+        acceptableNotes: '完整书面句在“哪里”后保留空间助词，空一格接“居住”的礼貌体。',
+        hint: '“居住”词干有收音 ㄹ 且元音是 ㅏ，遇 -아요 时 ㄹ 不脱落。',
+        modelWhy: '地点疑问词配静态空间助词，阳性 ㄹ 词干直接接 -아요 提问。',
+        rubric: ['空间助词紧贴地点疑问词。', '动词保留 ㄹ 且句末用半角问号。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'wh-word-order',
+        prompt: '错后变式：用完整礼貌体提问“为什么疼？”（为什么 + 空格 + 疼，句末加半角问号）',
+        accepted: ['왜 아파요?'],
+        acceptableNotes: '“为什么”不贴助词，空一格接“疼”的 ㅡ 脱落礼貌形与问号。',
+        hint: '“为什么”直接放句首，复盘“疼”的 ㅡ 脱落规则。',
+        modelWhy: '疑问副词不带助词，形容词脱 ㅡ 后前格为 ㅏ 接阳性礼貌尾并加问号。',
+        rubric: ['副词与 ㅡ 脱落拼写正确。', '空格与半角问号规范。']
+      },
+      {
+        id: 'v2',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'wh-word-order',
+        prompt: '错后变式：用完整礼貌体提问“学什么？”（用完整形“什么”+ 宾语助词 + 学习，句末加半角问号）',
+        accepted: ['무엇을 배워요?'],
+        acceptableNotes: '完整形“什么”末格有收音 ㅅ 贴闭音节宾格；“学习”用缩约礼貌体。',
+        hint: '本题用完整形“什么”配闭音节宾格助词，再接“学习”的缩约形。',
+        modelWhy: '完整形疑问代词有收音贴闭音节宾格，ㅜ 词干缩约接阴性礼貌尾并加问号。',
+        rubric: ['完整形与宾格助词准确。', '动词缩约与半角问号准确。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['听力：听基础疑问词选正确答句', '阅读：基础问句与语境匹配']
+    }
   }
 ]

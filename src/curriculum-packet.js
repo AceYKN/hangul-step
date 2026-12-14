@@ -22,6 +22,10 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   verified.add(data)
   return Object.freeze(data)
  }
+ const STAGE1_UNITS=[
+  {code:'u1-01',title:'韩语句子骨架与词典形解码',first:117,last:121},
+  {code:'u1-02',title:'日常礼貌体 해요체 全推导',first:122,last:126}
+ ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)
   requirePacket(data.schema===1&&Array.isArray(data.stages)&&Array.isArray(data.index))
@@ -30,14 +34,19 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    return seal(data)
   }
   const [entry]=data.stages
+  const unitEnd=STAGE1_UNITS.findIndex(u=>u.last===entry.last)
+  const activeUnits=unitEnd>=0?STAGE1_UNITS.slice(0,unitEnd+1):[]
   requirePacket(data.stages.length===1&&entry.stage===1&&entry.code==='stage-1'&&
-   entry.first===117&&entry.last===121&&entry.count===5&&entry.units===1&&text(entry.title))
+   entry.first===117&&activeUnits.length>0&&entry.count===entry.last-entry.first+1&&
+   entry.units===activeUnits.length&&text(entry.title))
   requirePacket(/^[a-f0-9]{64}$/.test(entry.sha)&&Number.isSafeInteger(entry.bytes)&&entry.bytes>0&&
    entry.url==='./stages/'+entry.code+'.json?v='+entry.sha.slice(0,16))
   const ids=new Set()
   requirePacket(data.index.length===entry.count)
   for(const [i,row]of data.index.entries()){
-   requirePacket(row.no===entry.first+i&&row.stage===entry.stage&&row.unit==='u1-01'&&
+   const no=entry.first+i
+   const expectedUnit=activeUnits.find(u=>no>=u.first&&no<=u.last)
+   requirePacket(row.no===no&&row.stage===entry.stage&&expectedUnit&&row.unit===expectedUnit.code&&
     row.kind==='core'&&text(row.title)&&text(row.lessonId)&&!ids.has(row.lessonId))
    ids.add(row.lessonId)
   }
@@ -143,7 +152,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    Array.isArray(p.lessons)&&p.lessons.length===meta.count)
   const seen=new Set()
   const lessons=p.lessons.map((l,i)=>classroom(l,manifest.index[i],seen))
-  return {...meta,units:[{code:'u1-01',title:'韩语句子骨架与词典形解码'}],lessons}
+  const units=STAGE1_UNITS.slice(0,meta.units).map(({code,title})=>({code,title}))
+  return {...meta,units,lessons}
  }
  return Object.freeze({catalog,stage})
 }

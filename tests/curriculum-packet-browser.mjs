@@ -18,7 +18,7 @@ assert.equal(html.split(pin(production)).length,2)
 const liveManifest=JSON.parse(production)
 assert.equal(liveManifest.schema,1)
 assert.equal(liveManifest.stages.length,1)
-assert.deepEqual(liveManifest.index.map(r=>r.no),[117,118,119,120,121])
+assert.deepEqual(liveManifest.index.map(r=>r.no),[117,118,119,120,121,122,123,124,125,126])
 function makeFixture(change=()=>{}){
  const lessons=Array.from({length:5},(_,i)=>{
   const l=structuredClone(validExample)
@@ -146,7 +146,7 @@ try{
  }
  // Direct links to unpublished stages are plans, not network errors.
  for(const [fixture,routes]of [
-  [{html,text:production},['stage/2','stage/3','stage/4','stage/5','stage/6','lesson/122']],
+  [{html,text:production},['stage/2','stage/3','stage/4','stage/5','stage/6','lesson/127']],
   [makeFixture(),['stage/2','stage/6','lesson/122']]
  ]){
   const {page,hits}=await open(fixture)
