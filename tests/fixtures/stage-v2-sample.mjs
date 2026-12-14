@@ -57,6 +57,10 @@ export function checkFixture(verify,prior){
  reject(l=>l.practiceOnly=[{id:'demo',prompt:'고래가',modelText:'있어요.'}])
  reject(l=>l.practiceOnly=[{id:'test4',options:[
   {label:'있어요.'},{label:'다음'},{label:'토끼'},{label:'물레방아가'}]}])
+ reject(l=>{l.layers={deepDive:[{title:'示范',body:'고래가'}]};l.l1Trap='있어요.'})
+ reject(l=>{l.layers={traps:[{body:'타조가'}]};l.compareJa.text='있어요.'})
+ reject(l=>{l.layers={traps:[{body:'열기구가'}]};l.faq[0].q='있어요.'})
+ reject(l=>{l.layers={deepDive:[{body:'물레방아가'}],traps:[{body:'집'}]};l.faq[0].q='있어요.'})
  const extra=structuredClone(validExample)
  extra.layers={deepDive:[{title:'补充',body:'모래'}],traps:[{body:'词尾是什么？'}],reference:[{body:'看第一步。'}]}
  extra.practiceOnly=[{id:'seen',prompt:'看图跟读。',modelText:display}]

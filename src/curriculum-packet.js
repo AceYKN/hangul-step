@@ -66,6 +66,27 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
     text(d[1])&&d.length>=4&&d.slice(2).every(r=>Array.isArray(r)&&r.length===3&&r.every(text)))
    return {ko:s.display,zh:s.gloss,title:s.title,note:s.body,diagram:d}
   })
+  // Whitelist the reviewed prose; raw HTML, answer keys and arbitrary
+  // renderer properties from the packet must not enter disclosure drawers.
+  const {deepDive=[],traps=[]}=l.layers??{}
+  requirePacket(Array.isArray(deepDive)&&Array.isArray(traps))
+  const entry=d=>{
+   requirePacket(text(d?.title)&&text(d.body)&&(d.backStep===undefined||anchor(d.backStep)))
+   return {title:d.title,body:d.body,...(d.backStep?{backStep:d.backStep}:{})}
+  }
+  const trapIds=new Set()
+  const items=traps.map(t=>{
+   const id=t.id??t.trapId
+   requirePacket(text(id)&&/^[a-z][a-z0-9-]*$/.test(id)&&!trapIds.has(id)&&
+    (t.trapId===undefined||t.trapId===id)&&(t.counterExample===undefined||text(t.counterExample)))
+   trapIds.add(id)
+   return {id,...entry(t),...(t.counterExample?{counterExample:t.counterExample}:{})}
+  })
+  const trapFor=t=>{
+   if(!items.length&&t.trapId===undefined)return 'l1'
+   requirePacket(trapIds.has(t.trapId))
+   return t.trapId
+  }
   const exercises=l.checks.map((c,i)=>{
    // Never downgrade a blind listening exercise into a text-only choice.
    requirePacket(c.id==='c'+(i+1)&&text(c.prompt)&&['read','grammar','spacing','register'].includes(c.skill)&&
@@ -76,7 +97,7 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
     return {label:v.text,why:v.why,backStep:v.backStep}
    })
    return {id:c.id,targetId:target(c),prompt:c.prompt,kind:'choice',tier:'recall',
-    skill:'read',options,correctIndex:c.choices.findIndex(v=>v.correct),trapId:'l1'}
+    skill:'read',options,correctIndex:c.choices.findIndex(v=>v.correct),trapId:trapFor(c)}
   })
   requirePacket(l.revisit?.length===3&&l.repairVariants?.length>=2)
   for(const [i,t]of [l.production,...l.revisit,...l.repairVariants].entries()){
@@ -93,7 +114,7 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   const compose=(p,tier)=>({id:p.id,targetId:p.targetId===undefined?target(l.production):target(p),kind:'compose',tier,allowHintBeforeFirst:false,
    skill:p.skill,prompt:p.prompt,accepted:p.accepted,hints:[p.hint],explanation:p.modelWhy,
    backStep:p.backStep,format:p.format,rubric:p.rubric,acceptableNotes:p.acceptableNotes,
-   checkSpacing:true,checkPunctuation:true,trapId:'l1'})
+   checkSpacing:true,checkPunctuation:true,trapId:trapFor(p)})
   exercises.push(compose(l.production,'transfer'))
   const revisit=l.revisit.map(t=>compose(t,'spaced'))
   const repairVariants=l.repairVariants.map(t=>compose(t,'transfer'))
@@ -108,7 +129,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   })
   reference.push({kind:'topik',body:l.examMapping.itemTypes.join('、')})
   return {...row,edition:l.edition,summary:l.goal,core:{examples},
-   layers:{traps:[{id:'l1',body:l.l1Trap}],reference,
+   layers:{...(deepDive.length?{deepDive:deepDive.map(entry)}:{}),
+    ...(items.length?{trapIntro:l.l1Trap,traps:items}:{traps:[{id:'l1',body:l.l1Trap}]}),reference,
     jaNote:[l.compareJa.text,...l.compareJa.examples.map(p=>p.join(' / '))].join(' ')},
    vocabNew,exercises,revisit,repairVariants}
  }

@@ -16,7 +16,8 @@
  // ---------------------------------------------------------------------------
  function renderDisclosureDrawers(layers={},opts={}){
   const {japanese=true,openTrapId=null}=opts
-  const {deepDive=[],traps=[],reference=[],jaNote=''}=layers||{}
+  const {deepDive=[],traps=[],trapIntro='',reference=[],jaNote=''}=layers||{}
+  const step=item=>Number.isInteger(item.backStep)&&item.backStep>0?'<small>第 '+item.backStep+' 步</small>':''
   const blocks=[]
 
   if(Array.isArray(deepDive)&&deepDive.length){
@@ -24,7 +25,7 @@
     const heading=item.title?'<h4>'+markKo(item.title)+'</h4>':''
     const body=item.body?'<p class="prose">'+markKo(item.body)+'</p>':''
     const map=item.mapHtml||''
-    return '<div class="layer-item">'+heading+body+map+'</div>'
+    return '<div class="layer-item">'+step(item)+heading+body+map+'</div>'
    }).join('')
    blocks.push('<details class="layer-drawer layer-deep" data-layer="2"><summary>为什么会这样<small>深入理解</small></summary><div class="layer-body">'+items+'</div></details>')
   }
@@ -36,13 +37,14 @@
     const id=t.id?esc(t.id):''
     const active=openTrapId&&t.id===openTrapId?' trap-focus':''
     return '<div class="layer-item'+active+'"'+(id?' data-trap-id="'+id+'"':'')+'>'+
-     (t.title?'<h4>'+markKo(t.title)+'</h4>':'')+
+     step(t)+(t.title?'<h4>'+markKo(t.title)+'</h4>':'')+
      '<p class="prose">'+markKo(t.body||'')+'</p>'+
      (t.counterExample?'<p class="tip">反例：'+markKo(t.counterExample)+'</p>':'')+
      '</div>'
    }).join('')
+   const intro=trapIntro?'<p class="prose trap-intro">'+markKo(trapIntro)+'</p>':''
    const jaBlock=japanese&&jaNote?'<div class="layer-item layer-ja" data-ja-note="1"><h4>日韩对照（可选）</h4><p class="prose">'+markKo(jaNote)+'</p></div>':''
-   blocks.push('<details class="layer-drawer layer-traps" data-layer="3"'+(trapOpen?' open':'')+'><summary>易错辨析与反例<small>避雷指南</small></summary><div class="layer-body">'+items+jaBlock+'</div></details>')
+   blocks.push('<details class="layer-drawer layer-traps" data-layer="3"'+(trapOpen?' open':'')+'><summary>易错辨析与反例<small>避雷指南</small></summary><div class="layer-body">'+intro+items+jaBlock+'</div></details>')
   }
 
   if(Array.isArray(reference)&&reference.length){

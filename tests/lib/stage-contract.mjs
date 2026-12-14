@@ -117,6 +117,14 @@ export function lessonPanels(l){
   add([before,after],'drawers')
   if(jaNote)add([before,jaNote,after],'drawers + JA')
   for(const field of raw(l.layers))add(field,'drawer field')
+  // The classroom keeps the native-language warning before the individual
+  // traps, and projects comparison/FAQ from the canonical lesson fields.
+  const [deep,items]=before
+  const tips=[l.l1Trap,items]
+  const refs=[l.faq.map(f=>[f.q,f.a]),l.examMapping.itemTypes]
+  add([deep,tips,refs],'classroom drawers')
+  add([deep,tips,l.compareJa.text,l.compareJa.examples,refs],'classroom drawers + JA')
+  add([deep,refs],'classroom drawers without traps')
  }
  // Even a non-scoring exercise can reveal the answer to a later test.
  // Try every option order, including standalone feedback on the chosen label.

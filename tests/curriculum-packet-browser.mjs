@@ -167,6 +167,49 @@ try{
   assert.deepEqual(rows[1],['p1:p1','d1:p1','d4:p1','d11:p1','v1:p1','v2:p1'])
   await page.close()
  }
+ // The generic fixture still works without any optional authoring layer.
+ // Probe a richer fixture separately, including the actual wrong-answer path.
+ {
+  const f=makeFixture(resealInvalid(([l])=>{
+   l.layers={
+    deepDive:[{title:'先看 <i>词尾</i>',body:'先遮住这一格。',backStep:1,mapHtml:'<i id="raw">unsafe</i>'},
+     {title:'再比较',body:'重新看两格。'}],
+    traps:[{id:'first',title:'第一类',body:'不要拆开。',backStep:1,counterExample:'贴在名词后。'},
+     {trapId:'other',title:'第二类',body:'从句尾检查。',answer:'do not render'}]}
+   const tasks=[...l.checks,l.production,...l.revisit,...l.repairVariants]
+   for(const [i,t]of tasks.entries())t.trapId=i%2?'first':'other'
+  }))
+  const {page}=await open(f,320)
+  await page.goto(base+'#lesson/117')
+  const deep=page.locator('.layer-deep'),traps=page.locator('.layer-traps')
+  await deep.waitFor()
+  assert.equal(await deep.locator('.layer-item').count(),2)
+  assert.equal(await traps.locator('[data-trap-id]').count(),2)
+  assert.equal(await traps.locator('.trap-intro').textContent(),f.lessons[0].l1Trap)
+  assert.equal(await page.locator('.layer-stack details[open],.layer-stack i').count(),0)
+  assert.equal(await deep.locator('.layer-body').isVisible(),false)
+  assert(!(await page.locator('main').textContent()).includes('do not render'))
+  await deep.locator('summary').click()
+  assert.equal(await deep.locator('h4').first().innerText(),'先看 <i>词尾</i>')
+  assert.equal(await deep.locator('.layer-item small').innerText(),'第 1 步')
+  assert.equal(await page.locator('[data-ja-note]').count(),0)
+  for(const t of [f.lessons[0].production,...f.lessons[0].revisit,...f.lessons[0].repairVariants]){
+   assert(!(await page.locator('.layer-stack').textContent()).includes(t.accepted[0]))
+  }
+  for(const [i,c]of f.lessons[0].checks.entries()){
+   await page.locator('[data-cur-choice="'+i+':'+c.choices.findIndex(v=>!v.correct)+'"]').click()
+   assert.equal(await traps.locator('.trap-focus').getAttribute('data-trap-id'),i?'first':'other')
+  }
+  assert.equal(await traps.locator('.trap-focus .tip').innerText(),'反例：贴在名词后。')
+  await page.locator('[data-cur-input="2"]').fill('틀려요.')
+  await page.locator('[data-cur-submit="2"]').click()
+  assert.equal(await traps.locator('.trap-focus').getAttribute('data-trap-id'),'other')
+  await page.goto(base+'#lesson/118')
+  await page.locator('.cur-classroom h1').getByText(f.lessons[1].title,{exact:true}).waitFor()
+  assert.equal(await page.locator('.layer-deep,.trap-intro,.trap-focus').count(),0)
+  assert.equal(await page.locator('[data-trap-id="l1"]').count(),1)
+  await page.close()
+ }
  // Production remains closed, even if a stale catalog claims five lessons.
  for(const text of [production,makeFixture().text]){
   const {page,hits}=await open({html,text})
@@ -187,6 +230,15 @@ try{
   resealInvalid(rows=>rows[4].repairVariants[1].accepted=rows[0].production.accepted),
   resealInvalid(rows=>rows[4].checks[1].choices[0].backStep=0),
   resealInvalid(rows=>rows[4].checks[1].skill='listen'),
+  resealInvalid(rows=>rows[4].layers={deepDive:[{body:42,title:'补充'}]}),
+  resealInvalid(rows=>rows[4].layers={deepDive:[{body:'说明',title:'补充',backStep:0}]}),
+  resealInvalid(rows=>rows[4].layers={traps:{}}),
+  resealInvalid(rows=>rows[4].repairVariants[0].trapId='missing'),
+  resealInvalid(rows=>{
+   const l=rows[0],trap={id:'same',title:'示例',body:'例子'}
+   l.layers={traps:[trap,trap]}
+   for(const t of [...l.checks,l.production,...l.revisit,...l.repairVariants])t.trapId=trap.id
+  }),
   resealInvalid(rows=>rows[4].steps[0].audio.evidence=true)
  ]){
   const {page}=await open(makeFixture(change))
