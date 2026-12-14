@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {createRequire} from 'node:module'
-import {readFileSync} from 'node:fs'
+import {classroomFixture} from './lib/classroom-view-fixture.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 
 // Synthetic exercises, served in memory only. No test lesson in the live manifest.
 // Chromium dispatches composition events; this is NOT physical-keyboard evidence.
 const {chromium}=createRequire(import.meta.url)('playwright')
-const html=readFileSync('index.html')
 const exercises=[
  {tier:'transfer',allowHintBeforeFirst:false},
  {checkSpacing:false},
@@ -22,12 +21,11 @@ const lesson={no:117,lessonId:'test-ime-only',stage:1,unit:'1.1',title:'输入�
  core:{lead:'仅用测试字串。',examples:[]},layers:{},exercises}
 const packet={stage:1,first:117,last:117,units:[{code:lesson.unit}],lessons:[lesson]}
 const manifest={schema:1,stages:[{stage:1,first:117,last:117,count:1}],index:[{no:117,stage:1,lessonId:lesson.lessonId}]}
+const html=classroomFixture(packet,manifest)
 const server=createServer((req,res)=>{
  if(serveStage(req,res))return
  const path=req.url.split('?')[0]
  if(path==='/hangul-step/')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
- const data=path==='/hangul-step/curriculum/level-1.json'?packet:path==='/hangul-step/curriculum/manifest.json'?manifest:null
- if(data)return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(data))
  res.writeHead(404).end()
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))

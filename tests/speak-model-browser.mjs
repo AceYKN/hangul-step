@@ -4,16 +4,17 @@ import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {createRequire} from 'node:module'
 import {readFileSync} from 'node:fs'
+import {classroomFixture} from './lib/classroom-view-fixture.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
 const model={id:'test-model',tier:'guided',kind:'speak_selfcheck',prompt:'说出“黄瓜”。',modelText:'오이'}
 const sample={no:117,stage:1,unit:'test',lessonId:'fixture',title:'仅测试',core:{},layers:{},exercises:[model]}
+const html=classroomFixture({units:[],lessons:[sample]})
 const server=createServer((req,res)=>{
  if(serveStage(req,res))return
  const path=req.url.split('?')[0].replace(/^\/hangul-step\//,'')
- if(!path)return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(readFileSync('index.html'))
- if(path==='curriculum/level-1.json')return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({units:[],lessons:[sample]}))
+ if(!path)return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
  if(/^audio\/(ko\/[a-f0-9]\/)?\w+\.mp3$/.test(path)){
   try{
    const bytes=readFileSync(path)

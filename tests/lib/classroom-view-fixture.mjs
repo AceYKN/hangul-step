@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+
+// Only for isolated classroom component tests. Their partial exercise view
+// models are not release packets. The full, pinned packet path is exercised
+// separately in curriculum-packet-browser.mjs, without this substitution.
+export function classroomFixture(packet,manifest){
+ const html=readFileSync('index.html','utf8')
+ const marker=/const curriculumPackets=createCurriculumPackets\("[a-f0-9]{64}"\)/
+ assert.equal(html.split(marker).length,2,'classroom integration changed')
+ const inline=data=>JSON.stringify(data).replaceAll('<','\\u003c')
+ const index=manifest??{schema:1,stages:[{stage:1}],index:packet.lessons.map(({no})=>({no,stage:1}))}
+ return html.replace(marker,()=>'const curriculumPackets={catalog:async()=>('+inline(index)+'),stage:async()=>('+inline(packet)+')}')
+}

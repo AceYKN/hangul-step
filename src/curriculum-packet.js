@@ -1,0 +1,127 @@
+// The build pins the exact search projection. Only a matching schema-2
+// packet can supply a classroom. Never fetch packets inferred from a hash.
+function createCurriculumPackets(manifestSha,request=fetchStage){
+ function requirePacket(ok){
+  if(!ok)throw Error('课程包与本页版本不符，请刷新后重试。')
+ }
+ const text=s=>typeof s==='string'&&s.trim().length>0
+ const ko=s=>text(s)&&/^[가-힣0-9]+(?:[.?,]? [가-힣0-9]+)*[.?]?$/u.test(s)&&/[가-힣]/u.test(s)
+ async function receive(url,sha,bytes){
+  const data=await request(url)
+  if(bytes!==undefined)requirePacket(data.byteLength===bytes)
+  const digest=await crypto.subtle.digest('SHA-256',data)
+  requirePacket(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===sha)
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))
+ }
+ const verified=new WeakSet()
+ function seal(data){
+  for(const list of [data.stages,data.index]){
+   list.forEach(Object.freeze)
+   Object.freeze(list)
+  }
+  verified.add(data)
+  return Object.freeze(data)
+ }
+ async function catalog(){
+  const data=await receive('./curriculum/manifest.json',manifestSha)
+  requirePacket(data.schema===1&&Array.isArray(data.stages)&&Array.isArray(data.index))
+  if(!data.stages.length){
+   requirePacket(!data.index.length)
+   return seal(data)
+  }
+  const [entry]=data.stages
+  requirePacket(data.stages.length===1&&entry.stage===1&&entry.code==='stage-1'&&
+   entry.first===117&&entry.last===121&&entry.count===5&&entry.units===1&&text(entry.title))
+  requirePacket(/^[a-f0-9]{64}$/.test(entry.sha)&&Number.isSafeInteger(entry.bytes)&&entry.bytes>0&&
+   entry.url==='./stages/'+entry.code+'.json?v='+entry.sha.slice(0,16))
+  const ids=new Set()
+  requirePacket(data.index.length===entry.count)
+  for(const [i,row]of data.index.entries()){
+   requirePacket(row.no===entry.first+i&&row.stage===entry.stage&&row.unit==='u1-01'&&
+    row.kind==='core'&&text(row.title)&&text(row.lessonId)&&!ids.has(row.lessonId))
+   ids.add(row.lessonId)
+  }
+  return seal(data)
+ }
+
+ // Explicit projection: neither raw HTML nor alternate exercises supplied by
+ // the packet may override the reviewed steps and diagnostics. Keep review
+ // and repair slots off the classroom screen until their own prompt.
+ function classroom(l,row,seen){
+  requirePacket(l.lessonNo===row.no&&l.lessonId===row.lessonId&&l.unitId===row.unit&&
+   l.stage==='topik1-1'&&l.title===row.title&&l.focus===row.pattern&&text(l.goal)&&
+   Number.isInteger(l.edition)&&l.edition>0&&Array.isArray(l.steps)&&l.steps.length&&
+   Array.isArray(l.checks)&&l.checks.length>=2&&l.checks.length<=4)
+  const target=t=>{
+   if(t.targetId!==undefined)requirePacket(text(t.targetId)&&!t.targetId.includes(':'))
+   return t.targetId??t.id
+  }
+  const anchor=n=>Number.isInteger(n)&&n>=1&&n<=l.steps.length
+  const examples=l.steps.map((s,i)=>{
+   requirePacket(s.stepNo===i+1&&ko(s.display)&&text(s.gloss)&&text(s.body)&&text(s.title)&&
+    s.audio?.text===s.display&&s.audio.evidence===false&&s.audio.blind===false&&s.audio.clipId===null&&
+    ['1.0','0.8'].every(v=>s.audio.speed?.includes(v)))
+   const d=s.diagram
+   if(d!==null)requirePacket(Array.isArray(d)&&['parts','stack','flow','matrix','tree','timeline','register'].includes(d[0])&&
+    text(d[1])&&d.length>=4&&d.slice(2).every(r=>Array.isArray(r)&&r.length===3&&r.every(text)))
+   return {ko:s.display,zh:s.gloss,title:s.title,note:s.body,diagram:d}
+  })
+  const exercises=l.checks.map((c,i)=>{
+   // Never downgrade a blind listening exercise into a text-only choice.
+   requirePacket(c.id==='c'+(i+1)&&text(c.prompt)&&['read','grammar','spacing','register'].includes(c.skill)&&
+    c.audio===null&&anchor(c.backStep)&&c.choices?.length===3&&c.choices.filter(v=>v.correct===true).length===1&&
+    new Set(c.choices.map(v=>v.text.trim())).size===3)
+   const options=c.choices.map(v=>{
+    requirePacket(typeof v.correct==='boolean'&&text(v.text)&&text(v.why)&&anchor(v.backStep))
+    return {label:v.text,why:v.why,backStep:v.backStep}
+   })
+   return {id:c.id,targetId:target(c),prompt:c.prompt,kind:'choice',tier:'recall',
+    skill:'read',options,correctIndex:c.choices.findIndex(v=>v.correct),trapId:'l1'}
+  })
+  requirePacket(l.revisit?.length===3&&l.repairVariants?.length>=2)
+  for(const [i,t]of [l.production,...l.revisit,...l.repairVariants].entries()){
+   requirePacket(t.id===(['p1','d1','d4','d11'][i]??'v'+(i-3))&&t.skill==='write'&&t.inputMode==='ime'&&
+    anchor(t.backStep)&&['sentence','pair','sort','label','dialogue'].includes(t.format)&&
+    text(t.acceptableNotes)&&Array.isArray(t.rubric)&&t.rubric.length&&t.rubric.every(text)&&
+    text(t.prompt)&&text(t.hint)&&text(t.modelWhy)&&Array.isArray(t.accepted)&&t.accepted.length&&t.accepted.every(ko))
+   const keys=t.accepted.map(a=>a.normalize('NFC').replace(/[^가-힣]/gu,''))
+   requirePacket(keys.every(k=>!seen.has(k)))
+   keys.forEach(k=>seen.add(k))
+  }
+  // Preserve distinct authored targets. In the original schema, unassigned
+  // writing slots share p1's target but never its task ID or exposure record.
+  const compose=(p,tier)=>({id:p.id,targetId:p.targetId===undefined?target(l.production):target(p),kind:'compose',tier,allowHintBeforeFirst:false,
+   skill:p.skill,prompt:p.prompt,accepted:p.accepted,hints:[p.hint],explanation:p.modelWhy,
+   backStep:p.backStep,format:p.format,rubric:p.rubric,acceptableNotes:p.acceptableNotes,
+   checkSpacing:true,checkPunctuation:true,trapId:'l1'})
+  exercises.push(compose(l.production,'transfer'))
+  const revisit=l.revisit.map(t=>compose(t,'spaced'))
+  const repairVariants=l.repairVariants.map(t=>compose(t,'transfer'))
+  requirePacket(Array.isArray(l.vocabNew)&&l.vocabNew.length&&l.faq?.length&&text(l.l1Trap)&&text(l.compareJa?.text))
+  const vocabNew=l.vocabNew.map(v=>{
+   requirePacket(ko(v.ko)&&text(v.zh))
+   return {word:v.ko,meaning:[v.pos,v.zh,v.reading].filter(Boolean).join(' · '),role:v.role}
+  })
+  const reference=l.faq.map(f=>{
+   requirePacket(text(f.q)&&text(f.a))
+   return {kind:'faq',title:f.q,body:f.a}
+  })
+  reference.push({kind:'topik',body:l.examMapping.itemTypes.join('、')})
+  return {...row,edition:l.edition,summary:l.goal,core:{examples},
+   layers:{traps:[{id:'l1',body:l.l1Trap}],reference,
+    jaNote:[l.compareJa.text,...l.compareJa.examples.map(p=>p.join(' / '))].join(' ')},
+   vocabNew,exercises,revisit,repairVariants}
+ }
+ async function stage(manifest,n){
+  requirePacket(verified.has(manifest))
+  const meta=manifest.stages.find(m=>m.stage===n)
+  if(!meta)throw Error('这一阶段尚未开放。')
+  const p=await receive(meta.url,meta.sha,meta.bytes)
+  requirePacket(p.schema===2&&p.stage===meta.code&&p.first===meta.first&&p.last===meta.last&&
+   Array.isArray(p.lessons)&&p.lessons.length===meta.count)
+  const seen=new Set()
+  const lessons=p.lessons.map((l,i)=>classroom(l,manifest.index[i],seen))
+  return {...meta,units:[{code:'u1-01',title:'韩语句子骨架与词典形解码'}],lessons}
+ }
+ return Object.freeze({catalog,stage})
+}

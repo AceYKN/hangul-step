@@ -1,5 +1,5 @@
 // Interactive Stage 1-6 (Lessons 117-666) Classroom & Progress Hub
-// Lazy-loads ./curriculum/level-N.json on demand
+// Loads only approved, integrity-checked schema-2 stage packets.
 // Keeps index.html lightweight and preserves 100% of v1 116-lesson & Stage 0 Spiral data.
 ;(function(root){
  const STORAGE_KEY='hangul-step.curriculum.v1'
@@ -89,19 +89,19 @@
  // must not let the first request repaint the page or replace newer data.
  async function fetchManifest(active){
   if(manifestCache)return manifestCache
-  const res=await fetch('./curriculum/manifest.json')
-  if(!res.ok)throw Error('无法加载课程总目（HTTP '+res.status+'）')
-  const data=await res.json()
+  const data=await curriculumPackets.catalog()
   if(active())manifestCache=data
   return data
  }
 
- async function fetchStage(stageNo,active){
+ async function fetchStage(stageNo,active,lessonNo=null){
   const n=Number(stageNo)
+  const manifest=await fetchManifest(active)
+  if(!active())return
+  if(!manifest.stages.some(m=>m.stage===n)||
+   (lessonNo!==null&&!manifest.index.some(l=>l.stage===n&&l.no===lessonNo)))return null
   if(stageCache.has(n))return stageCache.get(n)
-  const res=await fetch('./curriculum/level-'+n+'.json')
-  if(!res.ok)throw Error('阶段 '+n+' 课程暂未加载成功（HTTP '+res.status+'）')
-  const data=await res.json()
+  const data=await curriculumPackets.stage(manifest,n)
   if(active())stageCache.set(n,data)
   return data
  }
@@ -272,6 +272,15 @@
  // ---------------------------------------------------------------------------
  // Route 2: #stage/:n (Stage Roadmap & Collapsible Units)
  // ---------------------------------------------------------------------------
+ function showPlan(meta,no=null){
+  const title=no===null?meta.title:'第 '+no+' 课'
+  display(`<section class="narrow cur-planned">
+   <p class="eyebrow">${esc(meta.badge)} · 第 ${meta.first}–${meta.last} 课</p>
+   <h1>${esc(title)} · 尚未开放</h1><p class="prose">本阶段计划学习：${esc(meta.desc)}。</p>
+   <div class="line actions"><a class="primary" href="#curriculum">查看课程路线</a><a class="back" href="#home">返回已开放课程</a></div>
+  </section>`,false)
+ }
+
  async function stagePage(stageNo,active=()=>true){
   const n=Number(stageNo)
   const meta=STAGE_META.find(s=>s.stage===n)
@@ -284,6 +293,7 @@
    return
   }
   if(!active())return
+  if(!data)return showPlan(meta)
   const store=loadStore()
   const total=data.lessons.length
   const doneCount=data.lessons.filter(l=>store.completed[String(l.no)]).length
@@ -325,7 +335,7 @@
    <div class="cur-units">${unitsHtml}</div>
    <div class="line actions">
     ${n>1?`<a class="back" href="#stage/${n-1}">← 上一阶段（阶段 ${n-1}）</a>`:'<a class="back" href="#spiral">← 回看螺旋入门 S01–S48</a>'}
-    ${n<6?`<a class="primary" href="#stage/${n+1}">下一阶段（阶段 ${n+1}）→</a>`:'<a class="primary" href="#curriculum">查看全程总览 →</a>'}
+    ${manifestCache?.stages.some(m=>m.stage===n+1)?`<a class="primary" href="#stage/${n+1}">下一阶段（阶段 ${n+1}）→</a>`:'<a class="primary" href="#curriculum">查看全程总览 →</a>'}
    </div>
   </section>`,false)
  }
@@ -339,12 +349,13 @@
   if(!meta)return curriculumHome(active)
   display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,false)
   let stageData
-  try{stageData=await fetchStage(meta.stage,active)}catch(err){
+  try{stageData=await fetchStage(meta.stage,active,no)}catch(err){
    if(!active())return
    display(`<section class="narrow"><h1>加载失败</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
    return
   }
   if(!active())return
+  if(!stageData)return showPlan(meta,no)
   const lesson=stageData.lessons.find(l=>l.no===no)
   if(!lesson)return stagePage(meta.stage,active)
 
@@ -370,13 +381,21 @@
   let justFinished=false
   let activeTrapId=null
 
+  function renderStepMap(diagram){
+   if(!diagram)return ''
+   const [kind,caption,...rows]=diagram
+   const items=rows.map(([a,b,c])=>'<div class="map-tag"><b>'+markKo(a)+'</b><span>'+markKo(b)+'</span><em>'+markKo(c)+'</em></div>').join('')
+   return '<figure class="study-map map-'+esc(kind)+'"><figcaption>'+markKo(caption)+'</figcaption><div>'+items+'</div></figure>'
+  }
   function renderExamples(){
    return (lesson.core.examples||[]).map((ex,idx)=>{
     const hasBundled=typeof speechClips!=='undefined'&&speechClips.has(ex.ko)
     return `<div class="cur-ex-row">
     <div class="cur-ex-main">
+     <h4>第 ${idx+1} 步 · ${markKo(ex.title)}</h4>
      <div class="cur-ex-ko">${markKo(ex.ko)}</div>
      <div class="cur-ex-zh">${esc(ex.zh)}</div>
+     ${renderStepMap(ex.diagram)}
      ${ex.note?'<small class="cur-ex-note">'+markKo(ex.note)+'</small>':''}
     </div>
     ${hasBundled?`<button type="button" class="sound cur-tts" data-cur-say="${idx}" title="播放随课音频" aria-label="播放例句">🔊</button>`:`<button type="button" class="text cur-copy" data-cur-copy="${idx}" title="复制韩语例句">复制</button>`}
@@ -390,9 +409,9 @@
    const prod=list.filter(v=>v.role==='productive')
    const rec=list.filter(v=>v.role!=='productive')
    return `<article class="card pad cur-vocab">
-    <h3>本课词卡（双轨负担控制）</h3>
+    <h3>本课词卡</h3>
     ${prod.length?'<div class="cur-vgroup"><span class="chip tier-recall">核心必会 · '+prod.length+' 词</span><div class="cur-vchips">'+prod.map(v=>'<span class="cur-vchip"><strong>'+markKo(v.word)+'</strong> '+esc(v.meaning)+'</span>').join('')+'</div></div>':''}
-    ${rec.length?'<div class="cur-vgroup"><span class="chip">识读了解 · '+rec.length+' 词</span><div class="cur-vchips">'+rec.map(v=>'<span class="cur-vchip rec"><strong>'+markKo(v.word)+'</strong> '+esc(v.meaning)+'</span>').join('')+'</div></div>':''}
+    ${rec.length?'<div class="cur-vgroup"><span class="chip">词义与读法 · '+rec.length+' 词</span><div class="cur-vchips">'+rec.map(v=>'<span class="cur-vchip rec"><strong>'+markKo(v.word)+'</strong> '+esc(v.meaning)+'</span>').join('')+'</div></div>':''}
    </article>`
   }
 
@@ -408,6 +427,13 @@
    return links?`<div class="cur-clinic-bar"><small>相关语音 / 正字法专题（按需查阅）：</small><div>${links}</div></div>`:''
   }
 
+  function revisitStep(n){
+   const step=lesson.core.examples?.[n-1]
+   if(!step)return ''
+   return '<details class="cur-backstep"><summary>回看第 '+n+' 步 · '+markKo(step.title)+'</summary>'+
+    '<p>'+markKo(step.ko)+' · '+esc(step.zh)+'</p><p>'+markKo(step.note)+'</p>'+renderStepMap(step.diagram)+'</details>'
+  }
+
   function renderExerciseCard(ex,idx){
    const st=exState[idx]
    const badge=root.HangulV2UI?root.HangulV2UI.renderScaffoldBadge(ex.tier||'recall'):''
@@ -416,7 +442,7 @@
    if(ex.kind==='choice'){
     body=`<div class="choices">${ex.options.map((opt,oi)=>`<button type="button" class="choice" data-cur-choice="${idx}:${oi}"${st.done?' disabled':''}>${markKo(opt.label)}</button>`).join('')}</div>`
    }else if(ex.kind==='compose'){
-    const canHint=(ex.tier!=='transfer'||st.missed)&&Array.isArray(ex.hints)&&st.hintsUsed<ex.hints.length&&!st.done
+    const canHint=((ex.tier!=='transfer'&&ex.allowHintBeforeFirst!==false)||st.missed)&&Array.isArray(ex.hints)&&st.hintsUsed<ex.hints.length&&!st.done
     const shownHints=Array.isArray(ex.hints)?ex.hints.slice(0,st.hintsUsed):[]
     body=`<div class="cur-compose">
      <label for="cur-answer-${idx}">用韩语作答（练习 ${idx+1}）</label>
@@ -456,6 +482,9 @@
     <h3>${markKo(ex.prompt)}</h3>
     ${body}
     ${st.feedbackHtml}
+    ${st.missed&&!st.done?revisitStep(st.backStep||ex.backStep):''}
+    ${st.done&&ex.acceptableNotes?'<p>'+markKo(ex.acceptableNotes)+'</p>':''}
+    ${st.done&&ex.rubric?.length?'<ul>'+ex.rubric.map(text=>'<li>'+markKo(text)+'</li>').join('')+'</ul>':''}
    </article>`
   }
 
@@ -482,8 +511,8 @@
    const reviewMessage=!persisted?'本页练习没有保存，重新打开后不会保留本次进度。'
     :review?.dueDate?'下次复习：'+esc(review.dueDate)+'。各项分开安排，订正不会覆盖首次结果。'
     :'自查只记录练过，不计独立成绩，也不另排复习。'
-   const nextNo=no<666?no+1:null
-   const prevNo=no>117?no-1:null
+   const nextNo=manifestCache?.index.some(m=>m.no===no+1)?no+1:null
+   const prevNo=manifestCache?.index.some(m=>m.no===no-1)?no-1:null
    const drawersHtml=root.HangulV2UI?root.HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese:typeof japanese==='undefined'?true:japanese,openTrapId:activeTrapId}):''
    const nextMeta=nextNo?stageForLesson(nextNo):null
 
@@ -503,7 +532,7 @@
 
     <article class="card pad cur-core">
      <p class="eyebrow">第一层 · 核心精讲</p>
-     <p class="prose cur-lead">${markKo(lesson.core.lead)}</p>
+     ${lesson.core.lead?'<p class="prose cur-lead">'+markKo(lesson.core.lead)+'</p>':''}
      ${(lesson.core.points||[]).map(pt=>`<div class="cur-point"><h4>${markKo(pt.heading)}</h4><p class="prose">${markKo(pt.body)}</p></div>`).join('')}
      <div class="cur-examples">
       <div class="line"><h4>地道例句与情景示范</h4><small>点击「复制」可粘到笔记或输入法跟打</small></div>
@@ -526,7 +555,7 @@
      <p class="prose">${reviewMessage}</p>
      <div class="line actions">
       ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 上一课（第 ${prevNo} 课）</a>`:'<a class="back" href="#spiral">← 螺旋入门</a>'}
-      ${nextNo?`<a class="primary" href="#lesson/${nextNo}">下一课：第 ${nextNo} 课${nextMeta&&nextMeta.stage!==lesson.stage?'（进入阶段 '+nextMeta.stage+'）':''} →</a>`:'<a class="primary" href="#curriculum">🎓 全程 666 课总览</a>'}
+      ${nextNo?`<a class="primary" href="#lesson/${nextNo}">下一课：第 ${nextNo} 课${nextMeta&&nextMeta.stage!==lesson.stage?'（进入阶段 '+nextMeta.stage+'）':''} →</a>`:'<a class="primary" href="#curriculum">返回课程总览</a>'}
      </div>
     </article>`:`<div class="line actions">
      ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 第 ${prevNo} 课</a>`:`<a class="back" href="#stage/${lesson.stage}">← 返回课表</a>`}
@@ -555,6 +584,7 @@
      const ex=exercises[ei],st=exState[ei]
      if(st.done)return
      const opt=ex.options[oi]
+     st.backStep=opt.backStep
      logAnswer(ex,st,oi===ex.correctIndex)
      if(oi===ex.correctIndex){
       st.done=true

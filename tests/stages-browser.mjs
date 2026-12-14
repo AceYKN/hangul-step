@@ -112,16 +112,15 @@ try{
   await page.close()
  }
  // Stages 1–6 must obey the same navigation contract as the v1 loader.
- // Synthetic /curriculum files exist only in this isolated browser test.
+ // Stage and lesson routes first request the pinned, currently empty
+ // catalog. A late verified result must not revive an abandoned route.
+ const catalog=readFileSync('curriculum/manifest.json')
  for(const [path,destination,focus] of [
   ['curriculum','backup','#backup-downloads a'],
   ['stage/1','learn/0','[data-act="next"]'],
   ['lesson/117','backup','#backup-downloads a']
  ])for(const status of [200,503]){
   const {page,go,stored}=await open(390,progress(77))
-  const lesson={stage:1,no:117,unit:'01',title:'测试课',core:{lead:'测试'},layers:{},exercises:[]}
-  const data=path==='curriculum'?{stages:[{stage:1}],index:[lesson]}:
-    {stage:1,first:117,last:117,title:'测试',units:[{code:'01',title:'测试'}],lessons:[lesson]}
   let take
   const requested=new Promise(resolve=>{take=resolve})
   await page.route('**/curriculum/*.json',r=>{take(r)})
@@ -135,7 +134,7 @@ try{
   const request=await requested
   await go(destination)
   await page.locator(focus).first().focus()
-  await request.fulfill({status,json:data})
+  await request.fulfill({status,body:catalog,contentType:'application/json'})
   await page.evaluate(()=>window.delayedRoute)
   assert.equal(await page.evaluate(()=>location.hash),'#'+destination)
   assert(await page.locator(focus+':focus').count(),path+' '+status+' replaced '+destination)
@@ -154,7 +153,7 @@ try{
   let calls=0
   await page.route('**/curriculum/manifest.json',r=>{
    if(++calls===1){take(r);return}
-   return r.fulfill({json:{stages:[],index:[]}})
+   return r.fulfill({body:catalog,contentType:'application/json'})
   })
   await page.goto(base+'#home')
   const before=await stored()
@@ -173,6 +172,7 @@ try{
   assert.equal(await page.locator('main').innerText(),original,'late manifest redrew the new overview')
   await page.evaluate(()=>route())
   assert.equal(await page.locator('main').innerText(),original,'late manifest poisoned cache')
+  assert.equal(calls,2,'the current verified manifest should be cached')
   assert.equal(await stored(),before)
   await page.close()
   console.log('OK · stale manifest cannot override current navigation or cache at the same hash')

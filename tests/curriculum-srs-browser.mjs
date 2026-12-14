@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {createRequire} from 'node:module'
-import {readFileSync} from 'node:fs'
+import {classroomFixture} from './lib/classroom-view-fixture.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 
 // Synthetic exercises, served in memory only. No test lesson in the live manifest.
 // No real audio is played here: the speech widget is stubbed only to test the
 // boundary between a saved self-report and scored evidence.
 const {chromium}=createRequire(import.meta.url)('playwright')
-const html=readFileSync('index.html')
 const choice={id:'read',targetId:'word',kind:'choice',tier:'recall',skill:'read',prompt:'哪一项是本课的词？',
  options:[{label:'甲',why:'对。'},{label:'乙',why:'再看一次。'}],correctIndex:0}
 const compose={id:'word.input',targetId:'word',kind:'compose',tier:'recall',skill:'ime',prompt:'试试拼写。',
@@ -26,12 +25,11 @@ const lessons=[
 ]
 const packet={stage:1,first:117,last:119,units:[{code:base.unit}],lessons}
 const manifest={schema:1,stages:[{stage:1,first:117,last:119,count:3}],index:lessons.map(({no,stage,lessonId})=>({no,stage,lessonId}))}
+const html=classroomFixture(packet,manifest)
 const server=createServer((req,res)=>{
  if(serveStage(req,res))return
  const path=req.url.split('?')[0]
  if(path==='/hangul-step/')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
- const data=path==='/hangul-step/curriculum/level-1.json'?packet:path==='/hangul-step/curriculum/manifest.json'?manifest:null
- if(data)return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(data))
  res.writeHead(404).end()
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
