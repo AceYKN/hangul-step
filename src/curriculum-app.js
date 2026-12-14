@@ -50,25 +50,37 @@
  function emptyStore(){
   return {version:1,completed:{},srs:{},speakLogs:{},writingDrafts:{}}
  }
+ const storageSnapshot=new WeakMap()
  function loadStore(){
+  const st=emptyStore()
   try{
    const raw=localStorage.getItem(STORAGE_KEY)
-   if(!raw)return emptyStore()
-   const parsed=JSON.parse(raw)
-   if(!parsed||typeof parsed!=='object')return emptyStore()
-   return {
-    version:1,
-    completed:parsed.completed&&typeof parsed.completed==='object'?parsed.completed:{},
-    srs:parsed.srs&&typeof parsed.srs==='object'?parsed.srs:{},
-    speakLogs:parsed.speakLogs&&typeof parsed.speakLogs==='object'?parsed.speakLogs:{},
-    writingDrafts:parsed.writingDrafts&&typeof parsed.writingDrafts==='object'?parsed.writingDrafts:{}
+   if(raw!==null){
+    const parsed=JSON.parse(raw)
+    const object=x=>x&&typeof x==='object'&&!Array.isArray(x)
+    if(!object(parsed)||parsed.version!==1)return st
+    for(const key of ['completed','srs','speakLogs','writingDrafts']){
+     if(key in parsed&&!object(parsed[key]))return st
+    }
+    Object.assign(st,parsed)
    }
-  }catch{return emptyStore()}
+   storageSnapshot.set(st,raw)
+  }catch{} // Unreadable data must not be replaced with an empty history.
+  return st
  }
  function saveStore(st){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(st))}catch{}
+  try{
+   if(storageSnapshot.has(st)&&localStorage.getItem(STORAGE_KEY)===storageSnapshot.get(st)){
+    const raw=JSON.stringify(st)
+    localStorage.setItem(STORAGE_KEY,raw)
+    if(localStorage.getItem(STORAGE_KEY)===raw){
+     storageSnapshot.set(st,raw)
+     return
+    }
+   }
+  }catch{}
+  storageSnapshot.delete(st)
  }
-
  function stageForLesson(no){
   return STAGE_META.find(s=>no>=s.first&&no<=s.last)||null
  }
@@ -130,34 +142,58 @@
   return out.sort((a,b)=>a.no-b.no)
  }
 
- function recordLessonSrs(store,lesson,allIndependent,hadMiss){
+ // A choice checks recognition, never production. Playback, speech and
+ // workshop self-reports need their own evidence paths, not a synthetic pass.
+ function writtenSkill(ex){
+  if(ex.selfCheck||ex.audio||ex.audioGate||ex.skill==='listen'||ex.skill==='speak')return null
+  if(ex.kind==='choice')return 'read'
+  if(ex.kind==='compose'&&(!ex.skill||['write','spell','ime'].includes(ex.skill)))return ex.skill||'write'
+  return null
+ }
+
+ function recordExercise(store,lesson,ex,st,correct){
+  const skill=writtenSkill(ex)
+  if(!skill)return
   const R=root.HangulRetrieval
   const k=String(lesson.no)
-  store.completed[k]={
+  const old=store.srs[k]
+  const state=old?.retrieval??R.createRetrievalState()
+  const desc={lessonId:lesson.lessonId,pointId:ex.targetId||ex.id,skill,edition:ex.edition??lesson.edition??1}
+  if(!state||state.schema!==R.RETRIEVAL_SCHEMA||!state.targets||Array.isArray(state.targets)||!Array.isArray(state.seenSubmissions))throw Error('无法读取复习记录')
+  const key=R.targetKey(desc)
+  const day=R.localDayFromNow(Date.now())
+  const previous=state.targets[key]?.history||[]
+  // A reload or a second click must not turn today's correction into a
+  // first success. A different task on this target still gets its own audit.
+  const first=previous.find(h=>h.day===day&&h.taskId===ex.id)
+  const isCorrection=Boolean(first&&(first.assisted||first.category==='miss'))
+  const assisted=ex.tier==='guided'||st.hintsUsed>0
+  const changeType=ex.kind==='compose'&&ex.tier==='transfer'&&['context','condition'].includes(ex.changeType)?ex.changeType:'none'
+  const event=R.recordAttempt(state,{
+   ...desc,day,zone:Intl.DateTimeFormat().resolvedOptions().timeZone,taskId:ex.id,
+   submissionId:JSON.stringify([key,ex.id,day,previous.length]),
+   correct,assisted,isCorrection,answerShown:correct,changeType
+  })
+  const row=event.target.history.at(-1)
+  row.mode=ex.kind==='choice'?'recognition':'production'
+  if(row.mode==='recognition'&&['recall','retention'].includes(row.category))row.category='recognition'
+  if(isCorrection||assisted||event.target.recheckPending)st.independent=false
+  // Keep the single due date consumed by the existing hub, but never use
+  // it to advance the other skills. No answer text is stored here.
+  const due=Object.values(event.state.targets).filter(t=>t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
+  store.srs[k]={...old,title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval:event.state}
+  saveStore(store)
+ }
+
+ function recordLessonSrs(store,lesson,allIndependent){
+  store.completed[String(lesson.no)]={
    lessonId:lesson.lessonId,
    stage:lesson.stage,
    doneAt:Date.now(),
    independent:Boolean(allIndependent)
   }
-  if(R){
-   const now=Date.now()
-   let rec=store.srs[k]
-   if(!rec){
-    rec=R.createRecord(lesson.lessonId,'core',now)
-   }
-   const outcome=hadMiss?'miss':(allIndependent?'pass_independent':'pass_assisted')
-   const next=R.applyReview(rec,{
-    outcome,
-    nowMs:now,
-    submissionId:lesson.lessonId+'-'+now,
-    hasUnseenVariant:true
-   })
-   next.title=lesson.title
-   store.srs[k]=next
-  }
   saveStore(store)
  }
-
  // ---------------------------------------------------------------------------
  // Route 1: #curriculum (Full Stage 1-6 Overview & Search Hub)
  // ---------------------------------------------------------------------------
@@ -319,7 +355,7 @@
    done:false,
    missed:false,
    hintsUsed:0,
-   independent:true,
+   independent:Boolean(writtenSkill(ex)),
    feedbackHtml:'',
    value:ex.kind==='writing_workshop'?(store.writingDrafts[lesson.lessonId]||''):'',
    speakCtrl:ex.kind==='speak_selfcheck'&&root.HangulV2UI?root.HangulV2UI.createSpeakSelfCheck({
@@ -423,18 +459,29 @@
    </article>`
   }
 
+  function logAnswer(ex,st,correct){
+   try{recordExercise(store,lesson,ex,st,correct)}
+   catch{
+    st.independent=false
+    storageSnapshot.delete(store)
+   }
+  }
   function checkAllDone(){
    if(exercises.length>0&&exState.every(s=>s.done)&&!justFinished){
     justFinished=true
     savedDone=true
     const allIndependent=exState.every(s=>s.independent&&!s.missed)
-    const hadMiss=exState.some(s=>s.missed)
-    recordLessonSrs(store,lesson,allIndependent,hadMiss)
+    recordLessonSrs(store,lesson,allIndependent)
    }
   }
 
   function draw(){
    const doneEx=exState.filter(s=>s.done).length
+   const persisted=storageSnapshot.has(store)
+   const review=store.srs[String(no)]
+   const reviewMessage=!persisted?'本页练习没有保存，重新打开后不会保留本次进度。'
+    :review?.dueDate?'下次复习：'+esc(review.dueDate)+'。各项分开安排，订正不会覆盖首次结果。'
+    :'自查只记录练过，不计独立成绩，也不另排复习。'
    const nextNo=no<666?no+1:null
    const prevNo=no>117?no-1:null
    const drawersHtml=root.HangulV2UI?root.HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese:typeof japanese==='undefined'?true:japanese,openTrapId:activeTrapId}):''
@@ -448,6 +495,8 @@
     </div>
     <p class="eyebrow">${esc(meta.badge)} · ${esc(KIND_LABELS[lesson.kind]||'核心课程')}${savedDone?' · ✓ 已完成':''}</p>
     <h1>${esc(lesson.title)}</h1>
+    ${persisted?'':'<p class="bad" role="alert">本机存档不可写或已在其他页面发生变化。原存档未覆盖，本次练习仅在当前页面有效。</p>'}
+    ${review?.retrieval?.clockWarning?'<p class="tip">当前日期早于已有练习日期，请核对设备时钟。</p>':''}
     <p class="prose cur-summary">${markKo(lesson.summary)}</p>
 
     ${lesson.pattern?`<div class="card pad cur-pattern-card"><small>本课核心句型 / 焦点</small><div class="cur-pattern">${markKo(lesson.pattern)}</div></div>`:''}
@@ -473,8 +522,8 @@
     </section>
 
     ${justFinished||savedDone?`<article class="card pad cur-complete">
-     <h3>🎉 第 ${no} 课已记录进柔性复习本！</h3>
-     <p class="prose">系统已按 1 → 3 → 7 天（后转 30 / 60 天长期保持）安排延时回忆；偶发答错绝不清零。</p>
+     <h3>第 ${no} 课练习已完成</h3>
+     <p class="prose">${reviewMessage}</p>
      <div class="line actions">
       ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 上一课（第 ${prevNo} 课）</a>`:'<a class="back" href="#spiral">← 螺旋入门</a>'}
       ${nextNo?`<a class="primary" href="#lesson/${nextNo}">下一课：第 ${nextNo} 课${nextMeta&&nextMeta.stage!==lesson.stage?'（进入阶段 '+nextMeta.stage+'）':''} →</a>`:'<a class="primary" href="#curriculum">🎓 全程 666 课总览</a>'}
@@ -506,6 +555,7 @@
      const ex=exercises[ei],st=exState[ei]
      if(st.done)return
      const opt=ex.options[oi]
+     logAnswer(ex,st,oi===ex.correctIndex)
      if(oi===ex.correctIndex){
       st.done=true
       st.feedbackHtml=`<div class="good"><strong>回答正确！</strong><p>${markKo(opt.why||ex.explanation||'很棒，继续下一题！')}</p></div>`
@@ -552,6 +602,7 @@
      }
      const key=composeKey(raw,ex)
      const matched=accepted.some(a=>composeKey(a,ex)===key)
+     logAnswer(ex,st,matched)
      if(matched){
       st.done=true
       st.feedbackHtml=`<div class="good"><strong>拼写正确！</strong><p>参考写法：${markKo(ex.modelAnswer||accepted[0])}${ex.explanation?'<br>'+markKo(ex.explanation):''}</p></div>`
