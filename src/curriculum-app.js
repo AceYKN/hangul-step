@@ -62,21 +62,24 @@
   return STAGE_META.find(s=>no>=s.first&&no<=s.last)||null
  }
 
- async function fetchManifest(){
+ // Use the router’s navigation token, not just the hash: A → B → A
+ // must not let the first request repaint the page or replace newer data.
+ async function fetchManifest(active){
   if(manifestCache)return manifestCache
   const res=await fetch('./curriculum/manifest.json')
   if(!res.ok)throw Error('无法加载课程总目（HTTP '+res.status+'）')
-  manifestCache=await res.json()
-  return manifestCache
+  const data=await res.json()
+  if(active())manifestCache=data
+  return data
  }
 
- async function fetchStage(stageNo){
+ async function fetchStage(stageNo,active){
   const n=Number(stageNo)
   if(stageCache.has(n))return stageCache.get(n)
   const res=await fetch('./curriculum/level-'+n+'.json')
   if(!res.ok)throw Error('阶段 '+n+' 课程暂未加载成功（HTTP '+res.status+'）')
   const data=await res.json()
-  stageCache.set(n,data)
+  if(active())stageCache.set(n,data)
   return data
  }
 
@@ -147,11 +150,12 @@
  // ---------------------------------------------------------------------------
  // Route 1: #curriculum (Full Stage 1-6 Overview & Search Hub)
  // ---------------------------------------------------------------------------
- async function curriculumHome(){
+ async function curriculumHome(active=()=>true){
   const store=loadStore()
   display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,false)
   let manifest=null
-  try{manifest=await fetchManifest()}catch{}
+  try{manifest=await fetchManifest(active)}catch{}
+  if(!active())return
   const publishedSet=new Set((manifest&&manifest.stages||[]).map(s=>s.stage))
   const index=Array.isArray(manifest?.index)?manifest.index:[]
   const openIndex=index.filter(item=>publishedSet.has(item.stage))
@@ -221,16 +225,18 @@
  // ---------------------------------------------------------------------------
  // Route 2: #stage/:n (Stage Roadmap & Collapsible Units)
  // ---------------------------------------------------------------------------
- async function stagePage(stageNo){
+ async function stagePage(stageNo,active=()=>true){
   const n=Number(stageNo)
   const meta=STAGE_META.find(s=>s.stage===n)
-  if(!meta)return curriculumHome()
+  if(!meta)return curriculumHome(active)
   display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,false)
   let data
-  try{data=await fetchStage(n)}catch(err){
+  try{data=await fetchStage(n,active)}catch(err){
+   if(!active())return
    display(`<section class="narrow"><p class="eyebrow">阶段 ${n}</p><h1>暂未加载成功</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
    return
   }
+  if(!active())return
   const store=loadStore()
   const total=data.lessons.length
   const doneCount=data.lessons.filter(l=>store.completed[String(l.no)]).length
@@ -280,18 +286,20 @@
  // ---------------------------------------------------------------------------
  // Route 3: #lesson/:no (Interactive Lesson Classroom for Lessons 117-666)
  // ---------------------------------------------------------------------------
- async function lessonPage(lessonNo){
+ async function lessonPage(lessonNo,active=()=>true){
   const no=Number(lessonNo)
   const meta=stageForLesson(no)
-  if(!meta)return curriculumHome()
+  if(!meta)return curriculumHome(active)
   display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,false)
   let stageData
-  try{stageData=await fetchStage(meta.stage)}catch(err){
+  try{stageData=await fetchStage(meta.stage,active)}catch(err){
+   if(!active())return
    display(`<section class="narrow"><h1>加载失败</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
    return
   }
+  if(!active())return
   const lesson=stageData.lessons.find(l=>l.no===no)
-  if(!lesson)return stagePage(meta.stage)
+  if(!lesson)return stagePage(meta.stage,active)
 
   const store=loadStore()
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
