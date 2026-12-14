@@ -83,12 +83,17 @@ try{
    await p.locator(panel+' a').first().click()
    return readFileSync(await (await ready).path())
   }
-  const restore=async(p,buffer)=>{
+  const restore=async(p,buffer,attempts,active,scheduled)=>{
    assert.equal(await save(p),null)
    await p.goto(base+'#backup')
    await p.locator(panel+' input').setInputFiles({name:'spiral.json',mimeType:'application/json',buffer})
+   await p.locator(panel+' [data-preview]').waitFor()
+   const preview=await p.locator(panel+' tbody tr').evaluateAll(rows=>Object.fromEntries(
+    rows.map(r=>[r.cells[0].textContent,Number(r.cells[2].textContent)])))
+   assert.deepEqual(preview,{'完成课数':2,'练习记录':attempts,'复习目标':active,'已排复习':scheduled})
    await p.locator(panel+' [data-yes]').click()
    await p.locator(panel+' [data-undo]').waitFor()
+   assert.equal(await p.locator(panel+' [data-stat]').textContent(),'练习记录 '+attempts+' 条 · 已排复习 '+scheduled+' 项')
    await p.reload()
    await p.goto(base+'#spiral')
    await p.locator('.spiral-shell').waitFor()
@@ -113,7 +118,7 @@ try{
   const file=await download(previous)
   await previous.close()
   const p=await open()
-  await restore(p,file)
+  await restore(p,file,6,2,1)
   assert.deepEqual((await save(p)).retrieval,old.retrieval)
   const links=async()=>p.locator('main a[href^="#spiral-review/"]').evaluateAll(rows=>rows.map(a=>a.hash))
   assert.deepEqual(await links(),['#spiral-review/17/listen'])
@@ -154,7 +159,7 @@ try{
   const merged=await save(p),secondFile=await download(p)
   await p.close()
   const q=await open()
-  await restore(q,secondFile)
+  await restore(q,secondFile,12,4,3)
   assert.deepEqual((await save(q)).retrieval,merged.retrieval)
   assert.deepEqual((await save(q)).completed,old.completed)
   assert.equal(await q.locator('main a[href$="/write"]').count(),0)

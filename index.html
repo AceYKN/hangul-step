@@ -1736,8 +1736,11 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
  function summary(data){
   const states=spiral?[data.retrieval]:Object.values(data.srs).map(r=>r.retrieval)
   const targets=states.flatMap(s=>Object.values(s?.targets||{}))
-  return {completed:Object.keys(data.completed).length,targets:targets.length,
-   attempts:targets.reduce((n,t)=>n+t.history.length,0),due:targets.filter(t=>t.dueDate).length}
+  // History moves with the learner. Retired skills are not in the current
+  // study plan, even when a historical target still has a due date.
+  const active=spiral?targets.filter(t=>t.edition===HangulSpiralPilot.skillEdition(rows.get(t.lessonId),t.skill)):targets
+  return {completed:Object.keys(data.completed).length,targets:active.length,
+   attempts:targets.reduce((n,t)=>n+t.history.length,0),due:active.filter(t=>t.dueDate).length}
  }
  const app='hangul-step',schema=2,format='practice-1',tickets=new WeakMap()
  async function backupParts(data,savedAt){
