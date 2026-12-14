@@ -11,7 +11,7 @@ const UNIT3_IDS = [
 ]
 
 const FIXED_READINGS = new Map([
-  ['시작하다', '[시작카다]'],
+  ['시작하다', '[시ː자카다]'],
   ['끝나다', '[끈나다]'],
   ['도착하다', '[도차카다]'],
   ['빵집', '[빵찝]'],
@@ -48,6 +48,15 @@ export function checkUnitThree(lessons) {
   }
 
   const [l127, l128, l129, l130, l131] = lessons
+
+  assert.equal(l127.vocabNew.find(v=>v.ko==='시작하다')?.reading, FIXED_READINGS.get('시작하다'))
+  const readingQuestion = l127.checks.find(c=>c.id==='c3')
+  assert.equal(readingQuestion.skill, 'read')
+  assert.equal(readingQuestion.audio, null)
+  assert(l127.steps[0].body.includes('[시자캄니다]'), 'L127: aspiration + nasalization in explanation')
+  assert(JSON.stringify(l127.steps[0].diagram).includes('[시자캄니다]'), 'L127: diagram reading')
+  assert(readingQuestion.prompt.includes('[수어블 시자캄니다]'), 'L127: spelling from reading cue')
+  assert.doesNotMatch(JSON.stringify(l127), /시작카|시작캄/u, 'L127: no doubled ㄱ before ㅋ')
 
   // L127: formal statement -(스)ㅂ니다 / 입니다 (never spelled with ㅁ-coda like 함니다 or 가습니다)
   assert(l127.steps.some(s => s.display === '수업을 시작합니다.') && l127.steps.some(s => s.display === '간호사입니다.'), 'L127: core formal statement demos')
@@ -104,6 +113,10 @@ export function testUnitThreeMutations(allStage1Lessons) {
     mutate(copy)
     assert.throws(() => checkUnitThree(copy.slice(10, 15)), 'Unit 1.3 mutation should fail: ' + name)
   }
+  expectFail('L127 dictionary double coda', l => { l[10].vocabNew.find(v=>v.ko==='시작하다').reading = '[시작카다]' })
+  expectFail('L127 body double coda', l => { l[10].steps[0].body = l[10].steps[0].body.replace('시자캄니다','시작캄니다') })
+  expectFail('L127 diagram double coda', l => { l[10].steps[0].diagram.at(-1)[2] = '读作 [시작캄니다]' })
+  expectFail('L127 cue double coda', l => { l[10].checks[2].prompt = '[수어블 시작캄니다]' })
   expectFail('L127 phonetic typo -ㅁ니다', l => { l[10].production.accepted = ['회의를 준비함니다.'] })
   expectFail('L128 forgot ㄹ drop 열습니까', l => { l[11].production.accepted = ['가게를 열습니까?'] })
   expectFail('L128 statement ending with ?', l => { l[11].revisit[0].accepted = ['음식을 만듭니다?'] })

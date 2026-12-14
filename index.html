@@ -2216,8 +2216,37 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    backStep:p.backStep,format:p.format,rubric:p.rubric,acceptableNotes:p.acceptableNotes,
    checkSpacing:true,checkPunctuation:true,trapId:trapFor(p)})
   exercises.push(compose(l.production,'transfer'))
-  const revisit=l.revisit.map(t=>compose(t,'spaced'))
-  const repairVariants=l.repairVariants.map(t=>compose(t,'transfer'))
+  // Scene labels and ledger links are metadata, not additional hints.
+  const p1=target(l.production)
+  const scene=t=>{
+   if(t.modality===undefined)return {}
+   requirePacket(text(t.modality)&&/^[a-z][a-z0-9-]{0,63}$/.test(t.modality))
+   return {modality:t.modality}
+  }
+  Object.assign(exercises.at(-1),scene(l.production))
+  const revisit=l.revisit.map(t=>({...compose(t,'spaced'),...scene(t),
+   allowHintBeforeFirst:t.tier==='spaced'&&t.allowHintBeforeFirst===true}))
+  const repairVariants=l.repairVariants.map(t=>{
+   const row={...compose(t,'transfer'),...scene(t)}
+   if(t.use!==undefined){
+    requirePacket(text(l.production.targetId)&&text(t.targetId)&&
+     t.use===(t.targetId===p1?'same-target-repair':'independent-challenge'))
+    row.use=t.use
+    if(t.changeType!==undefined){
+     requirePacket(['condition','context','none','speaker_only','lexical','mechanical'].includes(t.changeType))
+     row.changeType=t.changeType
+    }
+   }
+   return row
+  })
+  if(l.vocabLedger!==undefined){
+   requirePacket(Array.isArray(l.vocabLedger))
+   for(const v of l.vocabLedger)if(v.needsExposure===true){
+    const row=repairVariants.find(q=>q.id===v.firstRequired)
+    requirePacket(v.role==='productive'&&row?.use)
+    row.needsExposure=true
+   }
+  }
   requirePacket(Array.isArray(l.vocabNew)&&l.vocabNew.length&&l.faq?.length&&text(l.l1Trap)&&text(l.compareJa?.text))
   const vocabNew=l.vocabNew.map(v=>{
    requirePacket(ko(v.ko)&&text(v.zh))
@@ -2249,8 +2278,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
  return Object.freeze({catalog,stage})
 }
 
-const curriculumPackets=createCurriculumPackets("30980119528c875d277b09ec9496eafdcadf42492fa3b7515d8b15ec8838aa9f")
-const stageStore=createStageStore({"schema":2,"published":[{"stage":"stage-0a","first":1,"last":76,"sha":"e20e57753617e4f11c813226be474affa6386d2ce9912430e2036dcaaa164900","bytes":444219,"url":"./stages/stage-0a.json?v=e20e57753617e4f1"},{"stage":"stage-0b","first":77,"last":116,"sha":"fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9","bytes":345023,"url":"./stages/stage-0b.json?v=fee03473fa344cd9"}],"planned":[{"stage":"stage-1","first":174,"last":206},{"stage":"stage-2","first":207,"last":302},{"stage":"stage-3","first":303,"last":402},{"stage":"stage-4","first":403,"last":498},{"stage":"stage-5","first":499,"last":590},{"stage":"stage-6","first":591,"last":666}],"lessons":[{"lessonId":"block","edition":1,"title":"读出“孩子”","word":"아이","meaning":"孩子","ja":"子ども","add":"ㅇㅏㅣ","goal":"认出 아 和 이，试着把它们拼成一个词。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"horizontal","edition":1,"title":"分清 오 和 우","word":"오이","meaning":"黄瓜","ja":"きゅうり","add":"ㅗㅜ","goal":"听出两个圆唇音的区别，学会写“黄瓜”。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"n-start","edition":1,"title":"用韩语说“我”","word":"나","meaning":"我（和熟人聊天时）","ja":"私","add":"ㄴ","goal":"把 아 的圆圈换成 ㄴ，听听多了什么声音。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"m-start","edition":1,"title":"把“树”拼出来","word":"나무","meaning":"树","ja":"木（き）","add":"ㅁ","goal":"听听 ㄴ 和 ㅁ 有什么不同，再把它们用在同一个词里。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"eo","edition":1,"title":"分清 아 和 어","word":"어머니","meaning":"母亲","ja":"お母さん","add":"ㅓ","goal":"看看短横伸向哪边，再听听“母亲”的第一个音。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"eu","edition":1,"title":"不圆唇的横线","word":"으","meaning":"练习音","ja":"「う」と比較","add":"ㅡ","goal":"知道一条横线也能表示元音，读出它和 우 的区别。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yu","edition":1,"title":"从一个音滑向另一个","word":"우유","meaning":"牛奶","ja":"牛乳（ぎゅうにゅう）","add":"ㅠ","goal":"看懂两根短竖，连贯地读出“牛奶”。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yo","edition":1,"title":"两根短竖向上","word":"요요","meaning":"悠悠球","ja":"ヨーヨー","add":"ㅛ","goal":"把滑动规律迁移到朝上的短竖，读出重复音节。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"n-end","edition":1,"title":"方块最下面的声音","word":"문","meaning":"门","ja":"ドア","add":"","goal":"分清下方的元音与收尾的辅音，学会用舌尖结束。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"m-end","edition":1,"title":"闭上嘴唇收尾","word":"마음","meaning":"心意","ja":"気持ち","add":"","goal":"看同一个方框写在元音之前和之后，分别该先闭唇还是最后闭唇。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ng-end","edition":1,"title":"两个圆圈两种作用","word":"응","meaning":"嗯（随意回应）","ja":"うん","add":"","goal":"分清圆圈的位置，用舌头后部收住声音。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"polite-yes","edition":1,"title":"多一条竖线","word":"예","meaning":"是的（礼貌回应）","ja":"はい","add":"ㅔㅖ","goal":"分辨两个相近的元音，换成礼貌的回应。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"copula-open","edition":1,"title":"说出“是牛奶”","word":"우유예요","meaning":"是牛奶","ja":"牛乳です","add":"","goal":"从一个东西的名称出发，说一句礼貌的话。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"copula-closed","edition":1,"title":"从“门”到“是门”","word":"문이에요","meaning":"是门","ja":"ドアです","add":"","goal":"看名词最后一格有没有收音，再选句尾。听起来分在下一格的音，写在哪里？","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"link-m","edition":1,"title":"收音都能接到下一格吗？","word":"마음이에요","meaning":"是心意","ja":"気持ちです","add":"","goal":"分清单独的回应和句尾。遇到 ㅁ 或 ㅇ 收尾的名词，先选写法，再看怎么读。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"wa","edition":1,"title":"一个元音占两边","word":"왕","meaning":"国王","ja":"王（おう）","add":"ㅘ","goal":"找出同时写在下方和右边的元音。换掉开头后，还能把它和收音放进同一格。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"hold-ng","edition":1,"title":"三种收音，读法一样吗？","word":"왕이에요","meaning":"是国王","ja":"王です","add":"","goal":"把门、身体和国王放在一起比较。先根据有没有收音选句尾，再判断哪一个音接到后面。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"negative","edition":1,"title":"礼貌地纠正猜测","word":"아니요","meaning":"不（礼貌回答）","ja":"いいえ","add":"","goal":"分清三格的“不”和四格的“不是”。当别人猜错时，先回答，再告诉他正确的名称。","stepCount":5,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"what","edition":1,"title":"问一句“是什么”","word":"뭐예요?","meaning":"是什么？","ja":"何ですか。","add":"ㅝ","goal":"区分两个从圆唇起步的元音。看到不认识的东西，会问名称，也会用名称来回答。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"dialogue","edition":1,"title":"先听清，再回答","word":"우유예요?","meaning":"是牛奶吗？","ja":"牛乳ですか。","add":"","goal":"分清对方是在问名称还是猜答案。先决定要不要回答对错，再写出完整的一句。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ya","edition":1,"title":"一声“喵”写几格？","word":"야옹","meaning":"喵（猫叫声）","ja":"にゃあ","add":"ㅑ","goal":"读出一声猫叫里的两格。用新元音拼出“羊”，再用学过的句尾介绍它。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"g-start","edition":1,"title":"两个拐角，谁在起音？","word":"고기","meaning":"肉（食物）","ja":"肉（にく）","add":"ㄱ","goal":"在“肉”里找到两次相同的开头，再拼出刚才发出叫声的动物名。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"b-start","edition":1,"title":"提篮里的三格词","word":"바구니","meaning":"篮子","ja":"かご","add":"ㅂ","goal":"区分两个闭唇的开头，拼出篮子和香蕉，用学过的问法写一来一回。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yeo","edition":1,"title":"指的是地方，还是东西？","word":"여기","meaning":"这里","ja":"ここ","add":"ㅕ","goal":"找出朝左的两根短横，在平面图上说“这里”，再指着手边的东西说“这个”。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"d-start","edition":1,"title":"跟着图找鞋店","word":"구두","meaning":"皮鞋","ja":"革靴（かわぐつ）","add":"ㄷ","goal":"读出皮鞋两格里不同的开头。找商店时会问“在哪儿？”，也会指给同伴看。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"j-start","edition":1,"title":"你猜的是帽子吗？","word":"모자","meaning":"帽子","ja":"帽子（ぼうし）","add":"ㅈ","goal":"拼出帽子和裤子两个词。听清有没有猜具体的东西，再决定怎样礼貌地纠正。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"s-start","edition":1,"title":"下雨前，再问一件东西","word":"우산","meaning":"雨伞","ja":"傘（かさ）","add":"ㅅ","goal":"比较两种让气擦过的开头。给带收音的新名词加句尾，按原样写下柜台前的一问一答。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ch-start","edition":1,"title":"杯子里是茶吗？","word":"차","meaning":"茶（饮品）","ja":"お茶（おちゃ）","add":"ㅊ","goal":"把“帽子”的最后一格改成一种饮品的名字，再说清杯里是牛奶还是茶。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"r-between","edition":1,"title":"菜单上的大麦茶","word":"보리차","meaning":"大麦茶","ja":"麦茶（むぎちゃ）","add":"ㄹ","goal":"在两个元音之间让舌尖轻碰一下。读懂菜单上是哪一种茶，再把名字告诉同伴。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"l-end","edition":1,"title":"同一个字母，停在哪里？","word":"물","meaning":"水","ja":"水（みず）","add":"","goal":"把“门”的最后一个字母换掉，拼出“水”。说“是水”时让舌尖接到下一格，写字时不搬家。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"counter-request","edition":1,"title":"问清楚，再点一杯","word":"주세요","meaning":"请给我（这里用于点单）","ja":"ください","add":"","goal":"问杯里是什么，听完回答再点自己想喝的。能说清“是水”和“请给我水”差在哪儿。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"k-aspirated","edition":1,"title":"先点一杯可可","word":"코코아","meaning":"可可（饮品）","ja":"ココア","add":"ㅋ","goal":"认出可可里重复的两格，从舌头后部送出一股气，再把饮品名换进上次的点单句。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"p-aspirated","edition":1,"title":"两只棕色的杯子","word":"커피","meaning":"咖啡","ja":"コーヒー","add":"ㅍ","goal":"看清可可和咖啡的第一格差在哪里，再换到双唇送气。点单被听错时，能重新说清想要的东西。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"t-aspirated","edition":1,"title":"烤面包里的两个开头","word":"토스트","meaning":"吐司（烤面包片）","ja":"トースト","add":"ㅌ","goal":"舌尖放开时送气，拼出开头和末尾用同一字母的食物名，再替两位客人分别点单。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-start","edition":1,"title":"取餐时认对杯子","word":"홍차","meaning":"红茶","ja":"紅茶（こうちゃ）","add":"ㅎ","goal":"分清一格里上下两个像圆圈的部分。取餐时听清对方是在猜什么，用一句话把饮品说对。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ae-pear","edition":1,"title":"梨的标签只有一格","word":"배","meaning":"梨","ja":"梨（なし）","add":"ㅐ","goal":"在水果摊找到梨的标签，看清右边两根竖线之间有没有短横，再告诉摊主要买什么。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"wi-kiwi","edition":1,"title":"猕猴桃的第二格","word":"키위","meaning":"猕猴桃（奇异果）","ja":"キウイ","add":"ㅟ","goal":"在猕猴桃的标签上找到一个占两边的元音，分清写两格还是三格，再纠正同伴的猜测。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"we-wafer","edition":1,"title":"威化饼里的两个圆圈","word":"웨이퍼","meaning":"威化饼","ja":"ウエハース","add":"ㅞ","goal":"在威化饼的包装上认出另一种占两边的元音，分清哪些笔画在同一格，哪些要另起一格。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"oe-melon","edition":1,"title":"甜瓜的方框写在哪里？","word":"참외","meaning":"韩国甜瓜（香瓜）","ja":"マクワウリ","add":"ㅚ","goal":"从甜瓜的标签认出短竖朝上的元音。即使听着像换了写法，也能把收音留在原来的格子里。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yae-story","edition":1,"title":"三个音节的故事，怎么只剩两格？","word":"얘기","meaning":"故事（这里用简短的说法）","ja":"お話","add":"ㅒ","goal":"认出“故事”的两种说法，给一篇关于猫的故事写小标题。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"wae-pig","edition":1,"title":"有卷尾巴的主角","word":"돼지","meaning":"猪","ja":"豚（ぶた）","add":"ㅙ","goal":"认出猪的第一格，和威化饼、甜瓜中的相似元音作对照，再把同伴猜错的主角说对。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ui-chair","edition":1,"title":"小猪找到一把椅子","word":"의자","meaning":"椅子","ja":"椅子（いす）","add":"ㅢ","goal":"读出“椅子”开头的一次滑动。看到同一个元音换了开头，能分清应该怎样写、怎样读。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ui-owner","edition":1,"title":"两次写同一格，读法一定相同吗？","word":"돼지의 의자","meaning":"小猪的椅子","ja":"豚の椅子","add":"","goal":"给小猪和猫的东西写名牌。分清哪个字表示“的”，哪个字是物品名称的一部分。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"kk-rabbit","edition":1,"title":"谁在柜台后面？","word":"토끼","meaning":"兔子","ja":"うさぎ","add":"ㄲ","goal":"比较三种舌头后部起音的动作，读出兔子的名字，纠正同伴对店主的猜测。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tt-berry","edition":1,"title":"草莓的两格怎么接？","word":"딸기","meaning":"草莓","ja":"いちご","add":"ㄸ","goal":"从舌尖挡气的三个开头中找出紧音，读完第一格底下的收音，再说出想买的水果。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"pp-bread","edition":1,"title":"小圆面包底下的圆圈","word":"빵","meaning":"面包","ja":"パン","add":"ㅃ","goal":"比较三种双唇开头，拼出面包的名称。把它放进答句，找出四个圆圈里哪一个要读鼻音。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ss-rice","edition":1,"title":"分清两袋东西","word":"쌀","meaning":"大米（还没煮的米）","ja":"米（こめ）","add":"ㅆ","goal":"认出不用完全挡气的紧音，再用一句猜测和一句回答分清面包与大米。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"jj-stew","edition":1,"title":"小锅里煮的是什么？","word":"찌개","meaning":"韩式炖菜","ja":"チゲ","add":"ㅉ","goal":"用同一个元音比较松音、送气音和紧音。认出小锅旁的两格菜单，照着名称点菜。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ch-cheese","edition":1,"title":"冷柜里的黄三角","word":"치즈","meaning":"奶酪","ja":"チーズ","add":"","goal":"读出奶酪名称里先送气、后放松的两个开头。看清元音的位置，分清介绍食物和向人要食物。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"j-eraser","edition":1,"title":"写错了，拿什么擦？","word":"지우개","meaning":"橡皮擦","ja":"消しゴム（けしゴム）","add":"","goal":"认出三个开头相近的名称。先看松紧和送气，再看中间那一格有没有漏，把打乱的标签放回原处。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"k-end","edition":1,"title":"一碗汤，两个拐角","word":"국","meaning":"汤","ja":"スープ","add":"","goal":"看出同一个字母在上面怎样起音，在底下怎样收住。一格读完就停，再给没见过的一格添上同样的收音。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"p-end","edition":1,"title":"米煮熟以后","word":"밥","meaning":"米饭","ja":"ご飯（ごはん）","add":"","goal":"用相同的开头和元音，分清闭着嘴哼一声和闭嘴收住。给生米和熟饭配对，再换一格自己拼。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"rice-cake","edition":1,"title":"米糕要怎么收尾？","word":"떡","meaning":"米糕","ja":"餅（もち）","add":"","goal":"在不同的开头和元音后认出同一个收音。只换底下一个字母，拼出没示范过的练习音。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"t-end","edition":1,"title":"还要等很久吗？","word":"곧","meaning":"不久，很快","ja":"もうすぐ","add":"","goal":"在同一个元音后，分清舌尖抵住时能哼、能从两侧过气和挡住就停的三种收尾。自己给一格添上最后一种。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"d-name","edition":1,"title":"这个字母叫什么？","word":"디귿","meaning":"字母 ㄷ 的名称","ja":"文字の名前","add":"","goal":"分清说出字母的名字和把它放在一格底下的区别。把已经学过的七种收尾按动作分组。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"s-as-t","edition":1,"title":"衣服的标签写错了吗？","word":"옷","meaning":"衣服","ja":"服（ふく）","add":"","goal":"知道词典方括号里写的是什么。看到衣服这个词，能在单独读到末尾时用舌尖收住，写回标签时留下原来的字母。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"comb","edition":1,"title":"谁把梳子落下了？","word":"빗","meaning":"梳子","ja":"くし","add":"","goal":"用衣服标签上的收音写出梳子。把两个词分开读，指出哪里读得一样、哪里不同。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"debt","edition":1,"title":"欠的钱也读这个音？","word":"빚","meaning":"债，欠款","ja":"借金（しゃっきん）","add":"","goal":"分清梳子和欠款。知道为什么只听这一个音不能选字，能从事情经过找出要写哪一个。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"light","edition":1,"title":"窗帘一拉，少了什么？","word":"빛","meaning":"光，光线","ja":"光（ひかり）","add":"","goal":"在梳子、欠款和光线三种意思之间选字。写出标签，指出哪一处写法不同，为什么慢放也不能替你选。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field","edition":1,"title":"菜地的牌子怎么成了米饭？","word":"밭","meaning":"旱田，这里是菜地","ja":"畑（はたけ）","add":"","goal":"给米饭和菜地各写一张卡。指出它们最后用哪里挡住气，再说说吐司开头的字母到了菜地卡底下该怎么念。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"kh-name","edition":1,"title":"同一个字母，要送两次气吗？","word":"키읔","meaning":"字母 ㅋ 的名称","ja":"文字の名前","add":"","goal":"找出字母名里重复的那个字母。指着两处，说明读到哪里要放开，哪里该停。再把名字完整写出来。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"front","edition":1,"title":"小猪该往哪边看？","word":"앞","meaning":"前面，前方","ja":"前（まえ）","add":"","goal":"用一格标出面朝的那一边。对照咖啡和米饭，分清放开送气、闭唇收住和真正要写的字母。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"outside","edition":1,"title":"小猪转身后，还在圈外吗？","word":"밖","meaning":"外面，界线以外","ja":"外（そと）","add":"","goal":"先找出界线，再说谁在外面。写这一格时，底下有两个拐角，却只点一次、收住一次。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ss-drill","edition":1,"title":"梳子卡多了两笔","word":"빘","meaning":"练习音 · 不是梳子的写法","ja":"練習用の音節","add":"","goal":"把梳子的收音换成双写，对比两格的形状和收尾。能把练习格拼出来，也能把真正的梳子标签写对。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-name","edition":1,"title":"红茶的第一个字母叫什么？","word":"히읗","meaning":"字母 ㅎ 的名称","ja":"文字の名前","add":"","goal":"把一张字母名片分成两格，指出哪两个圆圈戴着小帽子。写完再念一遍，检查收尾时舌尖停在哪里。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"subject-i","edition":1,"title":"面包有多大？","word":"빵이 커요.","meaning":"面包很大。","ja":"パンが大きいです。","add":"","goal":"听懂“什么东西大”，看清贴在名词后面的 이 是做什么的。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"subject-ga","edition":1,"title":"树的末尾没有收音","word":"나무가 커요.","meaning":"树很大。","ja":"木が大きいです。","add":"","goal":"先找完整的名词，再看最后一格，自己选择主语标记 이 或 가。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"si-link","edition":1,"title":"衣服后面听到什么？","word":"시","meaning":"练习音 · 先听气流","ja":"練習音 · シに近い音","add":"","goal":"先读出 ㅅ 和 ㅣ 拼在一起的声音，再给衣服、梳子标出主语，分清怎么读和怎么写。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"link-trio","edition":1,"title":"同一个尾音，接起来还一样吗？","word":"빛이","meaning":"光（标出主语）","ja":"光が…","add":"","goal":"在三张同音词卡上贴同一个助词，听出差别，再根据意思把原词写回来。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"watch","edition":1,"title":"谁在看？","word":"토끼가 봐요.","meaning":"是兔子在看。","ja":"うさぎが見ています。","add":"","goal":"先指认做动作的角色，再把说大小的部分换成说动作的部分。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"object-reul","edition":1,"title":"看的是哪一样？","word":"나무를 봐요.","meaning":"（我）看树。","ja":"木を見ます。","add":"","goal":"分清谁在看、看什么，给没有收音的名词贴表示动作对象的 를。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"object-eul","edition":1,"title":"换成有收音的对象","word":"빵을 봐요.","meaning":"（我）看面包。","ja":"パンを見ます。","add":"","goal":"先判断名词在句子里做什么，再看收音选择宾语标记。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field-object","edition":1,"title":"窗外的菜地，怎么接着读？","word":"밭을 봐요.","meaning":"（我）看菜地。","ja":"畑を見ます。","add":"","goal":"把菜地标成看的对象。分清停下来念和后面紧贴宾语标记时，舌尖做的事。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field-subject","edition":1,"title":"同一块地，为什么听到另一种声音？","word":"밭이 커요.","meaning":"菜地很大。","ja":"畑が広いです。","add":"","goal":"区分描述菜地和看菜地。能从助词的元音解释读音变化，把两种读法还原成同一个名词。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"below","edition":1,"title":"钥匙掉在树下","word":"아래","meaning":"下面、下方","ja":"下（した）","add":"","goal":"区分物品和它的下方，用两个词标出位置，再把整个位置当作看的对象。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field-below","edition":1,"title":"菜地下面，空格要停吗？","word":"밭 아래","meaning":"菜地下方","ja":"畑の下","add":"","goal":"辨别菜地后面是助词还是位置词。能分开写两个词，说明一口气读时为什么听到 ㄷ。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"letter-name-link","edition":1,"title":"字母名也要接助词吗？","word":"디귿이","meaning":"字母 ㄷ（作主语）","ja":"文字の名前に「が」","add":"","goal":"听见同一个擦音，能先辨认是字母名还是普通名词，写回原来的末笔。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"palatalization-jeoleum-ext","edition":1,"title":"同样连在一起，先看谁跟谁","word":"같이","meaning":"一起","ja":"一緒に","add":"","goal":"先找有意义的分界，再在普通连读、腭化、隔音和字母名特例间选择。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"stem-ending-intro","edition":1,"title":"查词时，把哪一段换回来？","word":"놓다","meaning":"放、搁（词典形式）","ja":"置く","add":"","goal":"辨认词干和词尾，能从见过的礼貌说法找到查词用的形式。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-aspiration","edition":1,"title":"两处字母，一股气","word":"놓고","meaning":"放下后……（连接片段）","ja":"置いて…","add":"","goal":"看清 ㅎ 在交界的哪一侧，读出送气音，写回原来的词干和词尾。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-elision","edition":1,"title":"听不见，为什么还写？","word":"좋아요","meaning":"好、不错（礼貌）","ja":"いいです","add":"","goal":"听出 ㅎ 遇元音时的变化，能把“好、放、放进”准确写给不同对象。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-before-s-n","edition":1,"title":"碰到擦音和鼻音，走哪条路？","word":"놓는","meaning":"放……的（修饰后面的名词）","ja":"置く…","add":"","goal":"看词尾开头决定 ㅎ 的四种读法，能把听到的紧音或鼻音还原为原词。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-left-1","edition":1,"title":"价签只有一格，底下怎么挤了两个字母？","word":"값","meaning":"价格、价钱","ja":"値段","add":"ㅄㄵㄳ","goal":"在一格底下认出两个不同的辅音。读到停顿或本课的词尾时只收一次，凭词义写回两个字母。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-link","edition":1,"title":"为什么价钱后面多了一声紧擦音？","word":"값이","meaning":"价钱（作主语）","ja":"値段が","add":"","goal":"分清接辅音和接元音的两条路。能解释右边的辅音去了哪儿，也能把连读的两拍写回原来两格。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-left-2","edition":1,"title":"同样的格底，宽和踩为什么不同音？","word":"넓다","meaning":"宽、宽敞（词典形）","ja":"広い","add":"ㄼㄽㄾ","goal":"读出以 ㄹ 开头的三对收音，认准“踩”和三个表示形状的例词。换上元音开头的尾巴，仍能把词干拼对。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-right","edition":1,"title":"鸡、人生、吟诵，收尾听右边","word":"닭","meaning":"鸡","ja":"鶏","add":"ㄺㄻㄿ","goal":"会用下一格和词的身份判断三个右音组，能把“读”的三种读音还原成同一对收音。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-h","edition":1,"title":"听不见的那一半，怎么还能让人送气？","word":"많다","meaning":"多（词典形）","ja":"多い","add":"ㄶㅀ","goal":"遇到藏在右边的 ㅎ，能依次判断送气、脱落、擦音收紧和鼻音相邻四种情况，写法不跟着声音改。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-summary","edition":1,"title":"鸡的前面，哪一个音过了空格？","word":"닭 앞에","meaning":"在鸡的前面（位置片段）","ja":"鶏の前に","add":"","goal":"能先认词的边界，再决定双收音是拆开、取一个音还是让右边的呼气字母另走一条路。会查全套 27 种格底写法。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-stops","edition":1,"title":"菜单上写的是饭，耳朵听到的呢？","word":"국밥","meaning":"汤饭","ja":"クッパ（スープご飯）","add":"","goal":"圈出前一格的收音和后一格的起音。能读出第二拍的紧音，再把新词写回原来的字母。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-stem-nm","edition":1,"title":"鞋也在，穿上鞋：找准词的接缝","word":"신다","meaning":"穿鞋袜（词典形）","ja":"履く","add":"","goal":"分清名词后贴标记、词干后接词尾和中间插入新成分三种接法。遇到相同的鼻音收尾，也能决定下一拍要不要紧。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-sino-l","edition":1,"title":"决心和日记，哪一个会变紧？","word":"결심","meaning":"决心","ja":"決心","add":"","goal":"拿到附有汉字来源的词卡，检查词内的 ㄹ 和下一格。能说明何时紧、何时不套用，再把陌生例子的起音写回去。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-adnominal-clinic","edition":1,"title":"写着空格，为什么听起来连在一起？","word":"갈 곳","meaning":"要去的地方","ja":"行く所","add":"","goal":"把“要做的事”和“我来做”拆开。会选修饰名词的词尾，按是否连读判断松紧，再把五条规则分开用。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"nasalize-basic","edition":1,"title":"同一碗汤，怎么有两种收尾？","word":"국물","meaning":"汤汁、汤里的液体","ja":"スープの汁","add":"","goal":"先看右格怎么起头，再摸清左格收在哪里。读出三种鼻音，听到它们时能凭词义和原字线索写回去。","stepCount":13,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"nasalize-r","edition":1,"title":"路牌有 ㄹ，报站怎么像 ㄴ？","word":"종로","meaning":"钟路，首尔的一条街","ja":"鍾路（チョンノ）","add":"","goal":"看清左格已经是哪个鼻音，听出右格开头的变化，能把地名和日历上的字写回原样。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"nasalize-double","edition":1,"title":"听独立这两个字，哪里变了两次？","word":"독립","meaning":"独立","ja":"独立","add":"","goal":"遇到右格的 ㄹ，先看左格收尾。能分清只改右边和两边都改，也能从广播里的读法还原原字。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"liquidize-lr","edition":1,"title":"新罗和农历新年，舌尖怎么接过去？","word":"신라","meaning":"新罗，古代国名","ja":"新羅","add":"","goal":"用舌尖做一次连续的动作，分清写在左下的 ㄴ 和写在右边开头的 ㄴ。看词义和原字线索写回两种次序。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"liquidize-exceptions","edition":1,"title":"生产量里的 ㄹ 为什么没留下？","word":"생산량","meaning":"生产量、产量","ja":"生産量","add":"","goal":"先分清原来写的是哪两个字母，再用词义和构词线索辨别两种读法。能按已核过的读音写回栏目、命令和能力名称。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"n-insertion","edition":1,"title":"花后面怎么多听到一个鼻音？","word":"꽃잎","meaning":"花瓣","ja":"花びら","add":"","goal":"先分清右边是小标记还是另一个词，再试着添音、接上旧规则，最后把听到的词写回原样。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"saisiot-sound","edition":1,"title":"树枝中间为什么多写了一笔？","word":"나뭇가지","meaning":"树枝","ja":"木の枝","add":"","goal":"找出合成词中间的 ㅅ，按右边的起音读出三条路，再从声音找回该写在哪一格。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"saisiot-spelling","edition":1,"title":"听见紧音，一定要写 ㅅ 吗？","word":"숫자","meaning":"数字","ja":"数字","add":"","goal":"先问是不是合成词，再核对词的来源、前半末尾和接缝读法。把“数字”“个数”“次数”分开写。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ui-four-ways","edition":1,"title":"四个一样的 의，为什么不都一样读？","word":"의사","meaning":"医生","ja":"医師","add":"","goal":"先看同一格的开头，再问是不是表示“的”，最后看它是不是词首。能分别读出可选项，写回原来的字。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"modern-spoken-vowels","edition":1,"title":"两种音听着一样，怎么下笔？","word":"게","meaning":"螃蟹","ja":"カニ","add":"","goal":"先从场景认出要写的词，再核对元音笔画。把规范允许的两种读法和日常聊天中可能听到的声音分开。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"spacing-fundamentals","edition":1,"title":"一口气说完，为什么还要留空？","word":"띄어쓰기","meaning":"分写，按规则留空格","ja":"分かち書き","add":"","goal":"看懂三个没有空格的便条，分清助词和独立词，再用空格键写一句新话。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"spacing-punctuation","edition":1,"title":"给姓名牌、留言和日期留对空格","word":"김민수 씨","meaning":"称呼一位叫金民洙的同事","ja":"キム・ミンスさん","add":"","goal":"把姓和名放在一组，分清给人看的称呼、问句和日历上的单位。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"initial-sound-law","edition":1,"title":"同一个“女”，换个位置就换写法？","word":"여자","meaning":"女子、女性","ja":"女性","add":"","goal":"用“女、历、劳、来”四张字卡，找出哪些起音写在词头会换，哪些要照旧写。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"vowel-contraction-preview","edition":1,"title":"两格怎样合成一格？","word":"봐요","meaning":"看（礼貌说法）","ja":"見ます","add":"","goal":"把“来、给、喝、戴”分别拆开，接上礼貌结尾。看清哪些音可以合、哪些必须合、哪些要先撤掉一个元音。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"orthography-sound-gap","edition":1,"title":"听到的音，哪些要写回去？","word":"같이","meaning":"一起","ja":"いっしょに","add":"","goal":"别照中文逐字把一个音死配一个字。先从字推读法，再遮住原字，从意思、接缝和读音把字找回来。每张图选一张小卡，两面都试一次。","stepCount":14,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"blind-listen-triads","edition":1,"title":"只换一个开头，怎么会有三种意思？","word":"불","meaning":"火","ja":"火","add":"","goal":"先把每组三个词相同的部分圈出来，再听起音、认词义，最后盖住字写回来。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"blind-listen-vowels","edition":1,"title":"嘴唇动了以后，声音落在哪里？","word":"벌","meaning":"蜜蜂","ja":"ハチ","add":"","goal":"用嘴唇和舌头各做一次对比，再从整词里找出元音，写出符合场景的字。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"blind-listen-codas-changes","edition":1,"title":"听见的音，能一格一格照抄吗？","word":"문이","meaning":"门（作主语，话还没说完）","ja":"ドアが","add":"","goal":"拿到一小段声音，先问它在说什么，再找词和接在后面的小部分，最后用发音规则验算。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"intonation-dictation","edition":1,"title":"同一句话，是告诉你，还是问你？","word":"물이에요.","meaning":"是水。","ja":"水です。","add":"","goal":"听到短句先猜对方想让你怎么回应，再按词切开，写完整个句子、空格和标点。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-layout-basics","edition":1,"title":"一把键盘，两只手，怎么打出一个格子？","word":"배","meaning":"梨","ja":"梨（なし）","add":"","goal":"打开韩语双式键盘，按位置找到字母，用五个熟词试出自己的键盘是否选对。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-shift-and-diphthongs","edition":1,"title":"一个字母，为什么要按两次？","word":"토끼","meaning":"兔子","ja":"うさぎ","add":"","goal":"找齐七个需要换挡的字母，学会按顺序合成七个元音，再把整词打进输入框。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-double-codas-backspace","edition":1,"title":"明明没换字，格底怎么跑了？","word":"문이","meaning":"门（作主语）","ja":"ドアが","add":"","goal":"用双式键盘保住单收音和双收音，能从读音还原写法，学会撤销、改字和重新确认。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-sentence-speed","edition":1,"title":"句子不赶快，先让每个空格都对","word":"나무가 바지를 봐요.","meaning":"树在看裤子。","ja":"木がズボンを見ています。","add":"","goal":"把图画书里的“谁、看什么、做什么”敲成一句话，学会计时查错，把实机输入和屏幕练习分开看。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"stage0-capstone","edition":1,"title":"读得出、听得清、写得回、打得准吗？","word":"꽃이 커요.","meaning":"花很大。","ja":"花が大きいです。","add":"","goal":"走一遍从字形到声音、再从声音到正字的来回路。四项分开查，找到该回看的具体一课。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2}]})
+const curriculumPackets=createCurriculumPackets("41dc05d54cc08457d70a60c22ffcf9bc7895d5e757a1c8a84fc3086fc0786c33")
+const stageStore=createStageStore({"schema":2,"published":[{"stage":"stage-0a","first":1,"last":76,"sha":"10ecfc7814f36122776bfad3e66df044e1bbf8711331abb881f85b8b0a18f702","bytes":444407,"url":"./stages/stage-0a.json?v=10ecfc7814f36122"},{"stage":"stage-0b","first":77,"last":116,"sha":"fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9","bytes":345023,"url":"./stages/stage-0b.json?v=fee03473fa344cd9"}],"planned":[{"stage":"stage-1","first":174,"last":206},{"stage":"stage-2","first":207,"last":302},{"stage":"stage-3","first":303,"last":402},{"stage":"stage-4","first":403,"last":498},{"stage":"stage-5","first":499,"last":590},{"stage":"stage-6","first":591,"last":666}],"lessons":[{"lessonId":"block","edition":1,"title":"读出“孩子”","word":"아이","meaning":"孩子","ja":"子ども","add":"ㅇㅏㅣ","goal":"认出 아 和 이，试着把它们拼成一个词。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"horizontal","edition":1,"title":"分清 오 和 우","word":"오이","meaning":"黄瓜","ja":"きゅうり","add":"ㅗㅜ","goal":"听出两个圆唇音的区别，学会写“黄瓜”。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"n-start","edition":1,"title":"用韩语说“我”","word":"나","meaning":"我（和熟人聊天时）","ja":"私","add":"ㄴ","goal":"把 아 的圆圈换成 ㄴ，听听多了什么声音。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"m-start","edition":1,"title":"把“树”拼出来","word":"나무","meaning":"树","ja":"木（き）","add":"ㅁ","goal":"听听 ㄴ 和 ㅁ 有什么不同，再把它们用在同一个词里。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"eo","edition":1,"title":"分清 아 和 어","word":"어머니","meaning":"母亲","ja":"お母さん","add":"ㅓ","goal":"看看短横伸向哪边，再听听“母亲”的第一个音。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"eu","edition":1,"title":"不圆唇的横线","word":"으","meaning":"练习音","ja":"「う」と比較","add":"ㅡ","goal":"知道一条横线也能表示元音，读出它和 우 的区别。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yu","edition":1,"title":"从一个音滑向另一个","word":"우유","meaning":"牛奶","ja":"牛乳（ぎゅうにゅう）","add":"ㅠ","goal":"看懂两根短竖，连贯地读出“牛奶”。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yo","edition":1,"title":"两根短竖向上","word":"요요","meaning":"悠悠球","ja":"ヨーヨー","add":"ㅛ","goal":"把滑动规律迁移到朝上的短竖，读出重复音节。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"n-end","edition":1,"title":"方块最下面的声音","word":"문","meaning":"门","ja":"ドア","add":"","goal":"分清下方的元音与收尾的辅音，学会用舌尖结束。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"m-end","edition":1,"title":"闭上嘴唇收尾","word":"마음","meaning":"心意","ja":"気持ち","add":"","goal":"看同一个方框写在元音之前和之后，分别该先闭唇还是最后闭唇。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ng-end","edition":1,"title":"两个圆圈两种作用","word":"응","meaning":"嗯（随意回应）","ja":"うん","add":"","goal":"分清圆圈的位置，用舌头后部收住声音。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"polite-yes","edition":1,"title":"多一条竖线","word":"예","meaning":"是的（礼貌回应）","ja":"はい","add":"ㅔㅖ","goal":"分辨两个相近的元音，换成礼貌的回应。","stepCount":3,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"copula-open","edition":1,"title":"说出“是牛奶”","word":"우유예요","meaning":"是牛奶","ja":"牛乳です","add":"","goal":"从一个东西的名称出发，说一句礼貌的话。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"copula-closed","edition":1,"title":"从“门”到“是门”","word":"문이에요","meaning":"是门","ja":"ドアです","add":"","goal":"看名词最后一格有没有收音，再选句尾。听起来分在下一格的音，写在哪里？","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"link-m","edition":1,"title":"收音都能接到下一格吗？","word":"마음이에요","meaning":"是心意","ja":"気持ちです","add":"","goal":"分清单独的回应和句尾。遇到 ㅁ 或 ㅇ 收尾的名词，先选写法，再看怎么读。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"wa","edition":1,"title":"一个元音占两边","word":"왕","meaning":"国王","ja":"王（おう）","add":"ㅘ","goal":"找出同时写在下方和右边的元音。换掉开头后，还能把它和收音放进同一格。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"hold-ng","edition":1,"title":"三种收音，读法一样吗？","word":"왕이에요","meaning":"是国王","ja":"王です","add":"","goal":"把门、身体和国王放在一起比较。先根据有没有收音选句尾，再判断哪一个音接到后面。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"negative","edition":1,"title":"礼貌地纠正猜测","word":"아니요","meaning":"不（礼貌回答）","ja":"いいえ","add":"","goal":"分清三格的“不”和四格的“不是”。当别人猜错时，先回答，再告诉他正确的名称。","stepCount":5,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"what","edition":1,"title":"问一句“是什么”","word":"뭐예요?","meaning":"是什么？","ja":"何ですか。","add":"ㅝ","goal":"区分两个从圆唇起步的元音。看到不认识的东西，会问名称，也会用名称来回答。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"dialogue","edition":1,"title":"先听清，再回答","word":"우유예요?","meaning":"是牛奶吗？","ja":"牛乳ですか。","add":"","goal":"分清对方是在问名称还是猜答案。先决定要不要回答对错，再写出完整的一句。","stepCount":4,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ya","edition":1,"title":"一声“喵”写几格？","word":"야옹","meaning":"喵（猫叫声）","ja":"にゃあ","add":"ㅑ","goal":"读出一声猫叫里的两格。用新元音拼出“羊”，再用学过的句尾介绍它。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"g-start","edition":1,"title":"两个拐角，谁在起音？","word":"고기","meaning":"肉（食物）","ja":"肉（にく）","add":"ㄱ","goal":"在“肉”里找到两次相同的开头，再拼出刚才发出叫声的动物名。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"b-start","edition":1,"title":"提篮里的三格词","word":"바구니","meaning":"篮子","ja":"かご","add":"ㅂ","goal":"区分两个闭唇的开头，拼出篮子和香蕉，用学过的问法写一来一回。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yeo","edition":1,"title":"指的是地方，还是东西？","word":"여기","meaning":"这里","ja":"ここ","add":"ㅕ","goal":"找出朝左的两根短横，在平面图上说“这里”，再指着手边的东西说“这个”。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"d-start","edition":1,"title":"跟着图找鞋店","word":"구두","meaning":"皮鞋","ja":"革靴（かわぐつ）","add":"ㄷ","goal":"读出皮鞋两格里不同的开头。找商店时会问“在哪儿？”，也会指给同伴看。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"j-start","edition":1,"title":"你猜的是帽子吗？","word":"모자","meaning":"帽子","ja":"帽子（ぼうし）","add":"ㅈ","goal":"拼出帽子和裤子两个词。听清有没有猜具体的东西，再决定怎样礼貌地纠正。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"s-start","edition":1,"title":"下雨前，再问一件东西","word":"우산","meaning":"雨伞","ja":"傘（かさ）","add":"ㅅ","goal":"比较两种让气擦过的开头。给带收音的新名词加句尾，按原样写下柜台前的一问一答。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ch-start","edition":1,"title":"杯子里是茶吗？","word":"차","meaning":"茶（饮品）","ja":"お茶（おちゃ）","add":"ㅊ","goal":"把“帽子”的最后一格改成一种饮品的名字，再说清杯里是牛奶还是茶。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"r-between","edition":1,"title":"菜单上的大麦茶","word":"보리차","meaning":"大麦茶","ja":"麦茶（むぎちゃ）","add":"ㄹ","goal":"在两个元音之间让舌尖轻碰一下。读懂菜单上是哪一种茶，再把名字告诉同伴。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"l-end","edition":1,"title":"同一个字母，停在哪里？","word":"물","meaning":"水","ja":"水（みず）","add":"","goal":"把“门”的最后一个字母换掉，拼出“水”。说“是水”时让舌尖接到下一格，写字时不搬家。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"counter-request","edition":1,"title":"问清楚，再点一杯","word":"주세요","meaning":"请给我（这里用于点单）","ja":"ください","add":"","goal":"问杯里是什么，听完回答再点自己想喝的。能说清“是水”和“请给我水”差在哪儿。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"k-aspirated","edition":1,"title":"先点一杯可可","word":"코코아","meaning":"可可（饮品）","ja":"ココア","add":"ㅋ","goal":"认出可可里重复的两格，从舌头后部送出一股气，再把饮品名换进上次的点单句。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"p-aspirated","edition":1,"title":"两只棕色的杯子","word":"커피","meaning":"咖啡","ja":"コーヒー","add":"ㅍ","goal":"看清可可和咖啡的第一格差在哪里，再换到双唇送气。点单被听错时，能重新说清想要的东西。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"t-aspirated","edition":1,"title":"烤面包里的两个开头","word":"토스트","meaning":"吐司（烤面包片）","ja":"トースト","add":"ㅌ","goal":"舌尖放开时送气，拼出开头和末尾用同一字母的食物名，再替两位客人分别点单。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-start","edition":1,"title":"取餐时认对杯子","word":"홍차","meaning":"红茶","ja":"紅茶（こうちゃ）","add":"ㅎ","goal":"分清一格里上下两个像圆圈的部分。取餐时听清对方是在猜什么，用一句话把饮品说对。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ae-pear","edition":1,"title":"梨的标签只有一格","word":"배","meaning":"梨","ja":"梨（なし）","add":"ㅐ","goal":"在水果摊找到梨的标签，看清右边两根竖线之间有没有短横，再告诉摊主要买什么。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"wi-kiwi","edition":1,"title":"猕猴桃的第二格","word":"키위","meaning":"猕猴桃（奇异果）","ja":"キウイ","add":"ㅟ","goal":"在猕猴桃的标签上找到一个占两边的元音，分清写两格还是三格，再纠正同伴的猜测。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"we-wafer","edition":1,"title":"威化饼里的两个圆圈","word":"웨이퍼","meaning":"威化饼","ja":"ウエハース","add":"ㅞ","goal":"在威化饼的包装上认出另一种占两边的元音，分清哪些笔画在同一格，哪些要另起一格。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"oe-melon","edition":1,"title":"甜瓜的方框写在哪里？","word":"참외","meaning":"韩国甜瓜（香瓜）","ja":"マクワウリ","add":"ㅚ","goal":"从甜瓜的标签认出短竖朝上的元音。即使听着像换了写法，也能把收音留在原来的格子里。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"yae-story","edition":1,"title":"三个音节的故事，怎么只剩两格？","word":"얘기","meaning":"故事（这里用简短的说法）","ja":"お話","add":"ㅒ","goal":"认出“故事”的两种说法，给一篇关于猫的故事写小标题。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"wae-pig","edition":1,"title":"有卷尾巴的主角","word":"돼지","meaning":"猪","ja":"豚（ぶた）","add":"ㅙ","goal":"认出猪的第一格，和威化饼、甜瓜中的相似元音作对照，再把同伴猜错的主角说对。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ui-chair","edition":1,"title":"小猪找到一把椅子","word":"의자","meaning":"椅子","ja":"椅子（いす）","add":"ㅢ","goal":"读出“椅子”开头的一次滑动。看到同一个元音换了开头，能分清应该怎样写、怎样读。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ui-owner","edition":1,"title":"两次写同一格，读法一定相同吗？","word":"돼지의 의자","meaning":"小猪的椅子","ja":"豚の椅子","add":"","goal":"给小猪和猫的东西写名牌。分清哪个字表示“的”，哪个字是物品名称的一部分。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"kk-rabbit","edition":1,"title":"谁在柜台后面？","word":"토끼","meaning":"兔子","ja":"うさぎ","add":"ㄲ","goal":"比较三种舌头后部起音的动作，读出兔子的名字，纠正同伴对店主的猜测。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tt-berry","edition":1,"title":"草莓的两格怎么接？","word":"딸기","meaning":"草莓","ja":"いちご","add":"ㄸ","goal":"从舌尖挡气的三个开头中找出紧音，读完第一格底下的收音，再说出想买的水果。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"pp-bread","edition":1,"title":"小圆面包底下的圆圈","word":"빵","meaning":"面包","ja":"パン","add":"ㅃ","goal":"比较三种双唇开头，拼出面包的名称。把它放进答句，找出四个圆圈里哪一个要读鼻音。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ss-rice","edition":1,"title":"分清两袋东西","word":"쌀","meaning":"大米（还没煮的米）","ja":"米（こめ）","add":"ㅆ","goal":"认出不用完全挡气的紧音，再用一句猜测和一句回答分清面包与大米。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"jj-stew","edition":1,"title":"小锅里煮的是什么？","word":"찌개","meaning":"韩式炖菜","ja":"チゲ","add":"ㅉ","goal":"用同一个元音比较松音、送气音和紧音。认出小锅旁的两格菜单，照着名称点菜。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ch-cheese","edition":1,"title":"冷柜里的黄三角","word":"치즈","meaning":"奶酪","ja":"チーズ","add":"","goal":"读出奶酪名称里先送气、后放松的两个开头。看清元音的位置，分清介绍食物和向人要食物。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"j-eraser","edition":1,"title":"写错了，拿什么擦？","word":"지우개","meaning":"橡皮擦","ja":"消しゴム（けしゴム）","add":"","goal":"认出三个开头相近的名称。先看松紧和送气，再看中间那一格有没有漏，把打乱的标签放回原处。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"k-end","edition":1,"title":"一碗汤，两个拐角","word":"국","meaning":"汤","ja":"スープ","add":"","goal":"看出同一个字母在上面怎样起音，在底下怎样收住。一格读完就停，再给没见过的一格添上同样的收音。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"p-end","edition":1,"title":"米煮熟以后","word":"밥","meaning":"米饭","ja":"ご飯（ごはん）","add":"","goal":"用相同的开头和元音，分清闭着嘴哼一声和闭嘴收住。给生米和熟饭配对，再换一格自己拼。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"rice-cake","edition":1,"title":"米糕要怎么收尾？","word":"떡","meaning":"米糕","ja":"餅（もち）","add":"","goal":"在不同的开头和元音后认出同一个收音。只换底下一个字母，拼出没示范过的练习音。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"t-end","edition":1,"title":"还要等很久吗？","word":"곧","meaning":"不久，很快","ja":"もうすぐ","add":"","goal":"在同一个元音后，分清舌尖抵住时能哼、能从两侧过气和挡住就停的三种收尾。自己给一格添上最后一种。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"d-name","edition":1,"title":"这个字母叫什么？","word":"디귿","meaning":"字母 ㄷ 的名称","ja":"文字の名前","add":"","goal":"分清说出字母的名字和把它放在一格底下的区别。把已经学过的七种收尾按动作分组。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"s-as-t","edition":1,"title":"衣服的标签写错了吗？","word":"옷","meaning":"衣服","ja":"服（ふく）","add":"","goal":"知道词典方括号里写的是什么。看到衣服这个词，能在单独读到末尾时用舌尖收住，写回标签时留下原来的字母。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"comb","edition":1,"title":"谁把梳子落下了？","word":"빗","meaning":"梳子","ja":"くし","add":"","goal":"用衣服标签上的收音写出梳子。把两个词分开读，指出哪里读得一样、哪里不同。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"debt","edition":1,"title":"欠的钱也读这个音？","word":"빚","meaning":"债，欠款","ja":"借金（しゃっきん）","add":"","goal":"分清梳子和欠款。知道为什么只听这一个音不能选字，能从事情经过找出要写哪一个。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"light","edition":1,"title":"窗帘一拉，少了什么？","word":"빛","meaning":"光，光线","ja":"光（ひかり）","add":"","goal":"在梳子、欠款和光线三种意思之间选字。写出标签，指出哪一处写法不同，为什么慢放也不能替你选。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field","edition":1,"title":"菜地的牌子怎么成了米饭？","word":"밭","meaning":"旱田，这里是菜地","ja":"畑（はたけ）","add":"","goal":"给米饭和菜地各写一张卡。指出它们最后用哪里挡住气，再说说吐司开头的字母到了菜地卡底下该怎么念。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"kh-name","edition":1,"title":"同一个字母，要送两次气吗？","word":"키읔","meaning":"字母 ㅋ 的名称","ja":"文字の名前","add":"","goal":"找出字母名里重复的那个字母。指着两处，说明读到哪里要放开，哪里该停。再把名字完整写出来。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"front","edition":1,"title":"小猪该往哪边看？","word":"앞","meaning":"前面，前方","ja":"前（まえ）","add":"","goal":"用一格标出面朝的那一边。对照咖啡和米饭，分清放开送气、闭唇收住和真正要写的字母。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"outside","edition":1,"title":"小猪转身后，还在圈外吗？","word":"밖","meaning":"外面，界线以外","ja":"外（そと）","add":"","goal":"先找出界线，再说谁在外面。写这一格时，底下有两个拐角，却只点一次、收住一次。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ss-drill","edition":1,"title":"梳子卡多了两笔","word":"빘","meaning":"练习音 · 不是梳子的写法","ja":"練習用の音節","add":"","goal":"把梳子的收音换成双写，对比两格的形状和收尾。能把练习格拼出来，也能把真正的梳子标签写对。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-name","edition":1,"title":"红茶的第一个字母叫什么？","word":"히읗","meaning":"字母 ㅎ 的名称","ja":"文字の名前","add":"","goal":"把一张字母名片分成两格，指出哪两个圆圈戴着小帽子。写完再念一遍，检查收尾时舌尖停在哪里。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"subject-i","edition":1,"title":"面包有多大？","word":"빵이 커요.","meaning":"面包很大。","ja":"パンが大きいです。","add":"","goal":"听懂“什么东西大”，看清贴在名词后面的 이 是做什么的。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"subject-ga","edition":1,"title":"树的末尾没有收音","word":"나무가 커요.","meaning":"树很大。","ja":"木が大きいです。","add":"","goal":"先找完整的名词，再看最后一格，自己选择主语标记 이 或 가。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"si-link","edition":1,"title":"衣服后面听到什么？","word":"시","meaning":"练习音 · 先听气流","ja":"練習音 · シに近い音","add":"","goal":"先读出 ㅅ 和 ㅣ 拼在一起的声音，再给衣服、梳子标出主语，分清怎么读和怎么写。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"link-trio","edition":1,"title":"同一个尾音，接起来还一样吗？","word":"빛이","meaning":"光（标出主语）","ja":"光が…","add":"","goal":"在三张同音词卡上贴同一个助词，听出差别，再根据意思把原词写回来。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"watch","edition":1,"title":"谁在看？","word":"토끼가 봐요.","meaning":"是兔子在看。","ja":"うさぎが見ています。","add":"","goal":"先指认做动作的角色，再把说大小的部分换成说动作的部分。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"object-reul","edition":1,"title":"看的是哪一样？","word":"나무를 봐요.","meaning":"（我）看树。","ja":"木を見ます。","add":"","goal":"分清谁在看、看什么，给没有收音的名词贴表示动作对象的 를。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"object-eul","edition":1,"title":"换成有收音的对象","word":"빵을 봐요.","meaning":"（我）看面包。","ja":"パンを見ます。","add":"","goal":"先判断名词在句子里做什么，再看收音选择宾语标记。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field-object","edition":1,"title":"窗外的菜地，怎么接着读？","word":"밭을 봐요.","meaning":"（我）看菜地。","ja":"畑を見ます。","add":"","goal":"把菜地标成看的对象。分清停下来念和后面紧贴宾语标记时，舌尖做的事。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field-subject","edition":1,"title":"同一块地，为什么听到另一种声音？","word":"밭이 커요.","meaning":"菜地很大。","ja":"畑が広いです。","add":"","goal":"区分描述菜地和看菜地。能从助词的元音解释读音变化，把两种读法还原成同一个名词。","stepCount":6,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"below","edition":1,"title":"钥匙掉在树下","word":"아래","meaning":"下面、下方","ja":"下（した）","add":"","goal":"区分物品和它的下方，用两个词标出位置，再把整个位置当作看的对象。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"field-below","edition":1,"title":"菜地下面，空格要停吗？","word":"밭 아래","meaning":"菜地下方","ja":"畑の下","add":"","goal":"辨别菜地后面是助词还是位置词。能分开写两个词，说明一口气读时为什么听到 ㄷ。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"letter-name-link","edition":1,"title":"字母名也要接助词吗？","word":"디귿이","meaning":"字母 ㄷ（作主语）","ja":"文字の名前に「が」","add":"","goal":"听见同一个擦音，能先辨认是字母名还是普通名词，写回原来的末笔。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"palatalization-jeoleum-ext","edition":1,"title":"同样连在一起，先看谁跟谁","word":"같이","meaning":"一起","ja":"一緒に","add":"","goal":"先找有意义的分界，再在普通连读、腭化、隔音和字母名特例间选择。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"stem-ending-intro","edition":1,"title":"查词时，把哪一段换回来？","word":"놓다","meaning":"放、搁（词典形式）","ja":"置く","add":"","goal":"辨认词干和词尾，能从见过的礼貌说法找到查词用的形式。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-aspiration","edition":1,"title":"两处字母，一股气","word":"놓고","meaning":"放下后……（连接片段）","ja":"置いて…","add":"","goal":"看清 ㅎ 在交界的哪一侧，读出送气音，写回原来的词干和词尾。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-elision","edition":1,"title":"听不见，为什么还写？","word":"좋아요","meaning":"好、不错（礼貌）","ja":"いいです","add":"","goal":"听出 ㅎ 遇元音时的变化，能把“好、放、放进”准确写给不同对象。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"h-before-s-n","edition":1,"title":"碰到擦音和鼻音，走哪条路？","word":"놓는","meaning":"放……的（修饰后面的名词）","ja":"置く…","add":"","goal":"看词尾开头决定 ㅎ 的四种读法，能把听到的紧音或鼻音还原为原词。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-left-1","edition":1,"title":"价签只有一格，底下怎么挤了两个字母？","word":"값","meaning":"价格、价钱","ja":"値段","add":"ㅄㄵㄳ","goal":"在一格底下认出两个不同的辅音。读到停顿或本课的词尾时只收一次，凭词义写回两个字母。","stepCount":8,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-link","edition":1,"title":"为什么价钱后面多了一声紧擦音？","word":"값이","meaning":"价钱（作主语）","ja":"値段が","add":"","goal":"分清接辅音和接元音的两条路。能解释右边的辅音去了哪儿，也能把连读的两拍写回原来两格。","stepCount":7,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-left-2","edition":1,"title":"同样的格底，宽和踩为什么不同音？","word":"넓다","meaning":"宽、宽敞（词典形）","ja":"広い","add":"ㄼㄽㄾ","goal":"读出以 ㄹ 开头的三对收音，认准“踩”和三个表示形状的例词。换上元音开头的尾巴，仍能把词干拼对。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-right","edition":1,"title":"鸡、人生、吟诵，收尾听右边","word":"닭","meaning":"鸡","ja":"鶏","add":"ㄺㄻㄿ","goal":"会用下一格和词的身份判断三个右音组，能把“读”的三种读音还原成同一对收音。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-h","edition":1,"title":"听不见的那一半，怎么还能让人送气？","word":"많다","meaning":"多（词典形）","ja":"多い","add":"ㄶㅀ","goal":"遇到藏在右边的 ㅎ，能依次判断送气、脱落、擦音收紧和鼻音相邻四种情况，写法不跟着声音改。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"double-coda-summary","edition":1,"title":"鸡的前面，哪一个音过了空格？","word":"닭 앞에","meaning":"在鸡的前面（位置片段）","ja":"鶏の前に","add":"","goal":"能先认词的边界，再决定双收音是拆开、取一个音还是让右边的呼气字母另走一条路。会查全套 27 种格底写法。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-stops","edition":1,"title":"菜单上写的是饭，耳朵听到的呢？","word":"국밥","meaning":"汤饭","ja":"クッパ（スープご飯）","add":"","goal":"圈出前一格的收音和后一格的起音。能读出第二拍的紧音，再把新词写回原来的字母。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-stem-nm","edition":1,"title":"鞋也在，穿上鞋：找准词的接缝","word":"신다","meaning":"穿鞋袜（词典形）","ja":"履く","add":"","goal":"分清名词后贴标记、词干后接词尾和中间插入新成分三种接法。遇到相同的鼻音收尾，也能决定下一拍要不要紧。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-sino-l","edition":1,"title":"决心和日记，哪一个会变紧？","word":"결심","meaning":"决心","ja":"決心","add":"","goal":"拿到附有汉字来源的词卡，检查词内的 ㄹ 和下一格。能说明何时紧、何时不套用，再把陌生例子的起音写回去。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"tensify-adnominal-clinic","edition":1,"title":"写着空格，为什么听起来连在一起？","word":"갈 곳","meaning":"要去的地方","ja":"行く所","add":"","goal":"把“要做的事”和“我来做”拆开。会选修饰名词的词尾，按是否连读判断松紧，再把五条规则分开用。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"nasalize-basic","edition":1,"title":"同一碗汤，怎么有两种收尾？","word":"국물","meaning":"汤汁、汤里的液体","ja":"スープの汁","add":"","goal":"先看右格怎么起头，再摸清左格收在哪里。读出三种鼻音，听到它们时能凭词义和原字线索写回去。","stepCount":13,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"nasalize-r","edition":1,"title":"路牌有 ㄹ，报站怎么像 ㄴ？","word":"종로","meaning":"钟路，首尔的一条街","ja":"鍾路（チョンノ）","add":"","goal":"看清左格已经是哪个鼻音，听出右格开头的变化，能把地名和日历上的字写回原样。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"nasalize-double","edition":1,"title":"听独立这两个字，哪里变了两次？","word":"독립","meaning":"独立","ja":"独立","add":"","goal":"遇到右格的 ㄹ，先看左格收尾。能分清只改右边和两边都改，也能从广播里的读法还原原字。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"liquidize-lr","edition":1,"title":"新罗和农历新年，舌尖怎么接过去？","word":"신라","meaning":"新罗，古代国名","ja":"新羅","add":"","goal":"用舌尖做一次连续的动作，分清写在左下的 ㄴ 和写在右边开头的 ㄴ。看词义和原字线索写回两种次序。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"liquidize-exceptions","edition":1,"title":"生产量里的 ㄹ 为什么没留下？","word":"생산량","meaning":"生产量、产量","ja":"生産量","add":"","goal":"先分清原来写的是哪两个字母，再用词义和构词线索辨别两种读法。能按已核过的读音写回栏目、命令和能力名称。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"n-insertion","edition":1,"title":"花后面怎么多听到一个鼻音？","word":"꽃잎","meaning":"花瓣","ja":"花びら","add":"","goal":"先分清右边是小标记还是另一个词，再试着添音、接上旧规则，最后把听到的词写回原样。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"saisiot-sound","edition":1,"title":"树枝中间为什么多写了一笔？","word":"나뭇가지","meaning":"树枝","ja":"木の枝","add":"","goal":"找出合成词中间的 ㅅ，按右边的起音读出三条路，再从声音找回该写在哪一格。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"saisiot-spelling","edition":1,"title":"听见紧音，一定要写 ㅅ 吗？","word":"숫자","meaning":"数字","ja":"数字","add":"","goal":"先问是不是合成词，再核对词的来源、前半末尾和接缝读法。把“数字”“个数”“次数”分开写。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ui-four-ways","edition":1,"title":"四个一样的 의，为什么不都一样读？","word":"의사","meaning":"医生","ja":"医師","add":"","goal":"先看同一格的开头，再问是不是表示“的”，最后看它是不是词首。能分别读出可选项，写回原来的字。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"modern-spoken-vowels","edition":1,"title":"两种音听着一样，怎么下笔？","word":"게","meaning":"螃蟹","ja":"カニ","add":"","goal":"先从场景认出要写的词，再核对元音笔画。把规范允许的两种读法和日常聊天中可能听到的声音分开。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"spacing-fundamentals","edition":1,"title":"一口气说完，为什么还要留空？","word":"띄어쓰기","meaning":"分写，按规则留空格","ja":"分かち書き","add":"","goal":"看懂三个没有空格的便条，分清助词和独立词，再用空格键写一句新话。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"spacing-punctuation","edition":1,"title":"给姓名牌、留言和日期留对空格","word":"김민수 씨","meaning":"称呼一位叫金民洙的同事","ja":"キム・ミンスさん","add":"","goal":"把姓和名放在一组，分清给人看的称呼、问句和日历上的单位。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"initial-sound-law","edition":1,"title":"同一个“女”，换个位置就换写法？","word":"여자","meaning":"女子、女性","ja":"女性","add":"","goal":"用“女、历、劳、来”四张字卡，找出哪些起音写在词头会换，哪些要照旧写。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"vowel-contraction-preview","edition":1,"title":"两格怎样合成一格？","word":"봐요","meaning":"看（礼貌说法）","ja":"見ます","add":"","goal":"把“来、给、喝、戴”分别拆开，接上礼貌结尾。看清哪些音可以合、哪些必须合、哪些要先撤掉一个元音。","stepCount":12,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"orthography-sound-gap","edition":1,"title":"听到的音，哪些要写回去？","word":"같이","meaning":"一起","ja":"いっしょに","add":"","goal":"别照中文逐字把一个音死配一个字。先从字推读法，再遮住原字，从意思、接缝和读音把字找回来。每张图选一张小卡，两面都试一次。","stepCount":14,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"blind-listen-triads","edition":1,"title":"只换一个开头，怎么会有三种意思？","word":"불","meaning":"火","ja":"火","add":"","goal":"先把每组三个词相同的部分圈出来，再听起音、认词义，最后盖住字写回来。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"blind-listen-vowels","edition":1,"title":"嘴唇动了以后，声音落在哪里？","word":"벌","meaning":"蜜蜂","ja":"ハチ","add":"","goal":"用嘴唇和舌头各做一次对比，再从整词里找出元音，写出符合场景的字。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"blind-listen-codas-changes","edition":1,"title":"听见的音，能一格一格照抄吗？","word":"문이","meaning":"门（作主语，话还没说完）","ja":"ドアが","add":"","goal":"拿到一小段声音，先问它在说什么，再找词和接在后面的小部分，最后用发音规则验算。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"intonation-dictation","edition":1,"title":"同一句话，是告诉你，还是问你？","word":"물이에요.","meaning":"是水。","ja":"水です。","add":"","goal":"听到短句先猜对方想让你怎么回应，再按词切开，写完整个句子、空格和标点。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-layout-basics","edition":1,"title":"一把键盘，两只手，怎么打出一个格子？","word":"배","meaning":"梨","ja":"梨（なし）","add":"","goal":"打开韩语双式键盘，按位置找到字母，用五个熟词试出自己的键盘是否选对。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-shift-and-diphthongs","edition":1,"title":"一个字母，为什么要按两次？","word":"토끼","meaning":"兔子","ja":"うさぎ","add":"","goal":"找齐七个需要换挡的字母，学会按顺序合成七个元音，再把整词打进输入框。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-double-codas-backspace","edition":1,"title":"明明没换字，格底怎么跑了？","word":"문이","meaning":"门（作主语）","ja":"ドアが","add":"","goal":"用双式键盘保住单收音和双收音，能从读音还原写法，学会撤销、改字和重新确认。","stepCount":9,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"ime-sentence-speed","edition":1,"title":"句子不赶快，先让每个空格都对","word":"나무가 바지를 봐요.","meaning":"树在看裤子。","ja":"木がズボンを見ています。","add":"","goal":"把图画书里的“谁、看什么、做什么”敲成一句话，学会计时查错，把实机输入和屏幕练习分开看。","stepCount":10,"checkCount":2,"revisitCount":3,"extraCount":2},{"lessonId":"stage0-capstone","edition":1,"title":"读得出、听得清、写得回、打得准吗？","word":"꽃이 커요.","meaning":"花很大。","ja":"花が大きいです。","add":"","goal":"走一遍从字形到声音、再从声音到正字的来回路。四项分开查，找到该回看的具体一课。","stepCount":11,"checkCount":2,"revisitCount":3,"extraCount":2}]})
 const {course,guides,studyMaps,wrongStepByChoice,writingFormats}=stageStore
 // Each learning track owns a separate localStorage key. Never export raw
 // localStorage or infer skill results from completion. Legacy v1/v2 use progress.js.
@@ -3758,14 +3787,14 @@ function question(i,q){
    goal:'认出韩文方块结构，听懂、说出并拼出「아이」（孩子）。',
    coreSteps:[
     {word:'아이',title:'先听第一个韩语词',body:'先听「아이」，意思是“孩子”。这是一个词。你听到两拍，看到两个方块。每一拍叫一个音节，写成一格。拼出一格的小零件叫字母。',gloss:'孩子'},
-    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'张嘴发 a，能这样直接发出来的音叫元音。ㅏ 是写这个元音的字母。开头空着怎么办？先点圆圈 ㅇ 占位，它在开头不发音。再点 ㅏ，两个字母就拼成 아。',gloss:'音节 a'},
-    {word:'이',title:'第二格：占位圆圈 + ㅣ',body:'嘴角展开读 i，这个元音写作一条竖线 ㅣ。第二格也先点 ㅇ，再点 ㅣ，拼成 이。下一页用屏幕上的字母键试试：每填完一格，光标会自动移到下一格。',gloss:'音节 i'}
+    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'听 아。自然张口，舌头放低，双唇不拢圆（不收成圆孔），跟读一遍。能像这样直接发出的音叫元音。ㅏ 是写这个元音的字母。开头空着怎么办？先点圆圈 ㅇ 占位，它在开头不发音。再点 ㅏ，两个字母就拼成 아。',gloss:'音节 a'},
+    {word:'이',title:'第二格：占位圆圈 + ㅣ',body:'从 아 换到 이：嘴张小一些，把舌面（舌头朝上的那一面）的前部抬高，双唇仍不拢圆。这个元音写作一条竖线 ㅣ。第二格也先点 ㅇ，再点 ㅣ，拼成 이。下一页用屏幕上的字母键试试：每填完一格，光标会自动移到下一格。',gloss:'音节 i'}
    ],
    layers:{
     deepDive:[{title:'为什么元音不能单独写？',body:'要写完整的一格，开头和元音两个位置都得填。韩语里，能放在开头位置的字母叫辅音字母。直接从元音读起时，也要用辅音字母 ㅇ 把开头补上。'}],
     traps:[{id:'s01-zero',title:'千万别漏掉开头的 ㅇ',body:'手写或按键拼元音音节时，必须先点 ㅇ 再点元音。',counterExample:'只写 ㅏ（错）→ 아（对）'}],
     reference:[{kind:'faq',title:'ㅇ 永远都不发音吗？',body:'在这一格的开头，它不发音。放在格子最下方表示结尾的音时，它会发出鼻音。这个结尾叫收音，第 4 单元再练。'}],
-    jaNote:'ㅏ、ㅣ 的口型与日语「あ」「い」接近，先听示范模仿即可。'
+    jaNote:'日语「あ」到「い」也能练先张口、再抬高舌面前部的动作。回到韩语时跟读 아、이，不要用假名代读。'
    },
    vocabNew:[{word:'아이',meaning:'孩子',role:'productive'}],
    exercises:[
@@ -3781,18 +3810,18 @@ function question(i,q){
    goal:'分清圆唇元音 ㅗ 与 ㅜ 的短竖朝向，听辨并拼出「오이」（黄瓜）。',
    coreSteps:[
     {word:'오이',title:'听一听“黄瓜”',body:'这次听到的两拍是「오이」（黄瓜）。第二格你刚学过，新面孔在第一格。',gloss:'黄瓜'},
-    {word:'오',title:'横着放下面的 ㅗ',body:'ㅗ 有一条长横和朝上的短竖，所以它写在 ㅇ 的正下方。嘴唇拢圆读 o。',gloss:'音节 o'},
-    {word:'우',title:'短竖朝下的 ㅜ',body:'把短竖翻到横线下方就是 ㅜ，嘴唇拢得更小更前凸，读 u。上下两格正好相反。',gloss:'音节 u'}
+    {word:'오',title:'横着放下面的 ㅗ',body:'ㅗ 有一条长横和朝上的短竖，所以它写在 ㅇ 的正下方。拢圆双唇，跟读 오。先摆好口型再出声，一格只发一个稳定的音。',gloss:'音节 o'},
+    {word:'우',title:'短竖朝下的 ㅜ',body:'把短竖翻到横线下方就是 ㅜ。先听 오，再听 우。两次都拢圆双唇，读 우 时试着把舌面后部稍抬高。两音可能听着很近，交替听读，不必用力噘嘴。',gloss:'音节 u'}
    ],
    layers:{
     deepDive:[{title:'元音放右边还是放下面？',body:'以竖线为主的元音（ㅏ、ㅣ）站在开头右边；以横线为主的元音（ㅗ、ㅜ）躺在开头下面。'}],
     traps:[{id:'s02-dir',title:'分清短竖朝上还是朝下',body:'ㅗ 像太阳升在横线上（o），ㅜ 像水流在横线下（u）。',counterExample:'把黄瓜写成 우이（错）→ 오이（对）'}],
-    reference:[{kind:'faq',title:'ㅗ 和中文的 o 一样吗？',body:'韩语 ㅗ 嘴唇更圆且始终保持不动，不要像汉语拼音 o 那样滑成 uo。'}],
-    jaNote:'ㅜ 比日语「う」嘴唇更向前突出并拢圆。'
+    reference:[{kind:'faq',title:'ㅗ 和中文的 o 一样吗？',body:'普通话单韵母 o 也拢圆嘴唇，但这不表示两个音相同。拼音 uo 有从一个音滑向另一个音的过程，读 오 则直接起这个音。如果开头多出一小段 우，先摆好口型再发声。'}],
+    jaNote:'日语「う」也可能有嘴唇前移的动作。练韩语 오 和 우 时都要圆唇，别只根据噘嘴多少来区分。'
    },
    vocabNew:[{word:'오이',meaning:'黄瓜',role:'productive'}],
    exercises:[
-    {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先听音频（遮住文字），选出你听到的圆唇音节。',options:[{label:'오',why:'ㅗ 短竖朝上，开口略大读 o。'},{label:'우',why:'ㅜ 短竖朝下，双唇拢得更小读 u。'}],correctIndex:1,trapId:'s02-dir'},
+    {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先听音频（遮住文字），选出你听到的圆唇音节。',options:[{label:'오',why:'ㅗ 短竖朝上。两音都圆唇，请再听一遍开头。'},{label:'우',why:'ㅜ 短竖朝下。读 우 时试着把舌面后部稍抬高。'}],correctIndex:1,trapId:'s02-dir'},
     {id:'s02-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「오이」，跟着拼出“黄瓜”。',answer:'오이',modelWord:'오이',padLetters:'ㅇㅏㅣㅗㅜ'},
     {id:'s02-r1',scenes:['cucumber'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'看图，自己给“黄瓜”写个韩文标签。',answer:'오이',hints:['第一格先拢圆嘴唇，元音放在开头下面。','第一格的短竖朝上。第二格和“孩子”的第二格相同。'],padLetters:'ㅇㅏㅣㅗㅜ',trapId:'s02-dir'},
     {id:'s02-sp1',scenes:['cucumber'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面前放着一根黄瓜。用韩语说出它的名字。',cue:'听示范时留意第一拍嘴唇的形状。',modelText:'오이',meaning:'黄瓜'}
@@ -3815,7 +3844,7 @@ function question(i,q){
    vocabNew:[{word:'나',meaning:'我（熟人间）',role:'productive'}],
    exercises:[
     {id:'s03-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'나',meaning:'我（熟人间）',audioSource:'licensed-demo',prompt:'听音频，分辨有没有舌尖起音。',options:[{label:'아',why:'아 开头无声，直接发元音。'},{label:'나',why:'나 开头有舌尖鼻音 ㄴ。'}],correctIndex:1},
-    {id:'s03-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着自己，写出熟人间说的“我”。',answer:'나',hints:['开头是舌尖字母 ㄴ，不再写 ㅇ','元音是张嘴的 ㅏ'],padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'},
+    {id:'s03-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着自己，写出熟人间说的“我”。',answer:'나',hints:['先读第一课的 아，再试试“我”。这次发声之前舌尖要先轻碰上牙龈。','开头找直角形的字母，不用占位圆圈。元音放在右边，短横朝右。'],padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'},
     {id:'s03-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则小迁移：把「오」的开头换成 ㄴ，拼出新音节。',answer:'노',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'}
    ]
   },
@@ -3851,12 +3880,12 @@ function question(i,q){
    goal:'对比 아 / 어 / 오 三种口型，听辨并分格拼出三拍词「어머니」（母亲）。',
    coreSteps:[
     {word:'어머니',title:'先听三拍词“母亲”',body:'「어머니」意思是“母亲”，一共三拍。前两格都带新元音 ㅓ，第三格是熟字母 ㄴ + ㅣ。',gloss:'母亲'},
-    {word:'어',title:'短横朝左、嘴唇放松的 ㅓ',body:'把 ㅏ 的短横翻到竖线左边就是 ㅓ。点下方按钮逐个对比：아 张大嘴，어 嘴唇完全放松，오 双唇拢圆。',gloss:'音节 eo',contrastPairs:[['아','张大嘴 · 朝右'],['어','嘴放松 · 朝左'],['오','嘴拢圆 · 朝上']]},
+    {word:'어',title:'短横朝左、嘴唇放松的 ㅓ',body:'把 ㅏ 的短横翻到竖线左边就是 ㅓ。依次听 아、어、오。读 아 时自然张口；读 어 时试着把舌面后部略抬起，嘴唇仍不拢圆；换到 오 时再拢圆嘴唇。',gloss:'音节 eo',contrastPairs:[['아','张大嘴 · 朝右'],['어','嘴放松 · 朝左'],['오','嘴拢圆 · 朝上']]},
     {word:'머',title:'把 ㅓ 接到熟字母 ㅁ 后',body:'双唇起音 ㅁ 加上短横朝左的 ㅓ，就成了第二格「머」。元音 ㅓ 永远站在开头字母右边。',gloss:'第 2 格 meo'},
     {word:'어머니',title:'三格连读一遍',body:'把三格逐拍听顺：어 · 머 · 니。记住前两格元音都是朝左的 ㅓ，最后一格是熟格 니。',gloss:'어 + 머 + 니',contrastPairs:[['어','第 1 格'],['머','第 2 格'],['니','第 3 格']]}
    ],
    layers:{
-    deepDive:[{title:'怎么把 ㅓ 和 ㅗ 彻底分开？',body:'发 ㅗ 时对着镜子能看到嘴唇明显往前嘟圆；发 ㅓ 时嘴唇保持自然放松、绝不拢圆，下巴微微放下。'}],
+    deepDive:[{title:'怎么把 ㅓ 和 ㅗ 彻底分开？',body:'对镜读 오，再松开圆唇读 어。若第二次双唇还拢成圆孔，先停下来，把嘴唇放松再起音。镜子只能看唇形，最后还要听示范，比比自己发的音。'}],
     traps:[{id:'s05-eo',title:'别把 ㅓ 写成 ㅗ 或 ㅏ',body:'ㅓ 短横朝左，站在辅音右边；ㅗ 是长横放下面。',counterExample:'오머니（错）→ 어머니（对）'}],
     reference:[{kind:'faq',title:'어머니 和 엄마 有什么区别？',body:'어머니 更庄重礼貌，엄마 是亲切口语“妈妈”。'}],
     jaNote:'日语没有独立对应 ㅓ 的单音，避免用日语「お」圆唇替代。'
@@ -3865,7 +3894,7 @@ function question(i,q){
    exercises:[
     {id:'s05-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「어머니」，按格跟拼一遍“母亲”。',answer:'어머니',modelWord:'어머니',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ'},
     {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是放松的 ㅓ、张嘴的 ㅏ 还是拢圆的 ㅗ？',options:[{label:'아',why:'아 开口更大，短横朝右。'},{label:'어',why:'正确！어 嘴唇放松不拢圆，短横朝左。'},{label:'오',why:'오 双唇明显拢圆，短竖朝上。'}],correctIndex:1,trapId:'s05-eo'},
-    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音按三格独立拼出“母亲”。',answer:'어머니',hints:['第 1 格 ㅇ + ㅓ，第 2 格 ㅁ + ㅓ','第 3 格是 ㄴ + ㅣ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'},
+    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音按三格独立拼出“母亲”。',answer:'어머니',hints:['一共三格。前两格嘴唇放松，元音相同，最后一格嘴角向两边展开。','第一格以元音开头；第二格先闭唇，用方框起音。最后一格的开头和熟人间说的“我”相同。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'},
     {id:'s05-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'翻到一张家庭合照，指着妈妈说出课里学的“母亲”。',cue:'听示范时留意前两拍嘴唇有没有拢圆。',modelText:'어머니',meaning:'母亲'}
    ]
   },
@@ -3874,15 +3903,15 @@ function question(i,q){
    title:'不圆唇的横线：ㅡ',word:'으',meaning:'练习音 eu',add:'ㅡ',
    goal:'听辨圆唇 ㅜ 与展平 ㅡ，先跟拼「으」，再通过直给单步替换拼出新音节。',
    coreSteps:[
-    {word:'으',title:'嘴角平拉的一条横线 ㅡ',body:'ㅡ 是一条干干净净的水平横线，写在开头字母正下方。发这个音时嘴角自然向两边拉开，绝不嘟嘴。',gloss:'练习音 eu'},
-    {word:'우',title:'逐个对比：우 vs 으 vs 어',body:'点下方按钮连续听：우 双唇拢圆，으 嘴唇展平且开口很小，어 嘴放松略微张开。',gloss:'音节对比',contrastPairs:[['우','双唇拢圆 · u'],['으','嘴角平拉 · eu'],['어','自然微张 · eo']]},
+    {word:'으',title:'嘴唇不拢圆，舌面后部抬高',body:'ㅡ 是一条横线，写在开头字母正下方。先读 우，再放松双唇，不再拢圆。让舌面后部保持较高，不用把舌头使劲往后缩。听示范，跟读 으。',gloss:'练习音 eu'},
+    {word:'우',title:'逐个对比：우 vs 으 vs 어',body:'点下方按钮连续听：우 双唇拢圆，으 嘴唇展平且开口很小，어 嘴放松略微张开。',gloss:'音节对比',contrastPairs:[['우','双唇拢圆 · u'],['으','双唇不拢圆 · eu'],['어','自然微张 · eo']]},
     {word:'으',title:'放进方块的位置规律',body:'因为 ㅡ 是横线，它和 ㅗ、ㅜ 一样，永远躺在开头辅音的正下方。换掉下面的元音，开头辅音保持不动。',gloss:'上下结构'}
    ],
    layers:{
-    deepDive:[{title:'为什么单独用一课练 ㅡ？',body:'中文普通话里没有完全一样的独立高展唇元音，先通过 우/으 最小对立把耳朵和口型校准，后面学 마음、크다 都会用到它。'}],
-    traps:[{id:'s06-eu',title:'不要把 ㅡ 读成“呜”或“额”',body:'保持牙齿轻靠、嘴角平拉，既不嘟嘴（不是 u），也不张大嘴（不是 eo）。',counterExample:'把 으 听写成 우（错）'}],
-    reference:[{kind:'faq',title:'为什么只换「누」里的一个字母？',body:'直白标出只换哪一处零件，不靠绕口令猜谜，让你专注把 ㅡ 的位置和音值练熟。'}],
-    jaNote:'近似日语「う」的不圆唇发法，但舌位更平直。'
+    deepDive:[{title:'为什么单独用一课练 ㅡ？',body:'读 우 和 으 时舌面都抬得较高。先对镜检查：从 우 换到 으，嘴唇有没有从圆形放松？再闭眼听两个示范，听完各跟读一次，不拿拼音替代。'}],
+    traps:[{id:'s06-eu',title:'读 으 时别把嘴唇收圆',body:'如果听起来像 우，先把拢圆的嘴唇松开；若像 어，试着把舌面后部抬高些，再对照示范。不用咬紧牙齿或使劲咧嘴。',counterExample:'把 으 听写成 우（错）'}],
+    reference:[{kind:'faq',title:'为什么只换「누」里的一个字母？',body:'看上半格的 ㄴ，舌尖起音不变。用手遮住下半格的短竖，只剩一条横线。对比两次写法，再比较发音时嘴唇还拢不拢圆。'}],
+    jaNote:'日语「う」单独读时嘴唇也可能向前。韩语 으 与 우 是两个要分辨的音，前者不拢圆，后者拢圆，别用同一个假名替代。'
    },
    vocabNew:[],
    exercises:[
@@ -3935,7 +3964,7 @@ function question(i,q){
    exercises:[
     {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是 ㅛ（朝上两笔）、ㅠ（朝下两笔）还是 ㅗ？',options:[{label:'오',why:'오 只有 1 根朝上短竖，不带 y 滑音。'},{label:'요',why:'正确！요 两根短竖朝上，带 y 滑音。'},{label:'유',why:'유 两根短竖朝下。'}],correctIndex:1,trapId:'s08-yo'},
     {id:'s08-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「요요」，先跟拼一遍“悠悠球”。',answer:'요요',modelWord:'요요',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ'},
-    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音独立给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同','每格都是 ㅇ + 两根朝上短竖的 ㅛ'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
+    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音独立给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同，元音都在圆圈下面。','别和“牛奶”的第二格混了。这里的两根短竖从长横往上伸，不是往下。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
     {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-demo',prompt:'第二单元熟词快听（1/2）：听完立刻选出词义。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
     {id:'s08-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'第二单元熟词快听（2/2）：听完立刻选出词义。',options:[{label:'黄瓜',why:'오이 是黄瓜。'},{label:'牛奶',why:'正确！우유 是牛奶。'},{label:'树',why:'나무 是树。'}],correctIndex:1},
     {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你手里拿着一个悠悠球。用韩语说出它的名字。',cue:'两拍相同，每一拍都要把嘴唇拢圆。',modelText:'요요',meaning:'悠悠球'}
@@ -3962,7 +3991,7 @@ function question(i,q){
    vocabNew:[{word:'고기',meaning:'肉',role:'productive'}],
    exercises:[
     {id:'s09-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'고',meaning:'音节 go',audioSource:'tts',prompt:'盲听辨音：选出舌根起音的那一格。',options:[{label:'고',why:'고 是舌根起音 ㄱ。'},{label:'노',why:'노 是舌尖鼻音 ㄴ。'},{label:'모',why:'모 是双唇鼻音 ㅁ。'}],correctIndex:0,trapId:'s09-g'},
-    {id:'s09-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给盘子里的“肉”写上韩文标签。',answer:'고기',hints:['两格都用拐角 ㄱ 开头','元音依次是 ㅗ 和 ㅣ'],padLetters:'ㅇㄴㅁㄱㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s09-g'},
+    {id:'s09-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给盘子里的“肉”写上韩文标签。',answer:'고기',hints:['两格的开头写同一个字母，别因为听起来有点不同而换字。','找舌根挡住气流的那个拐角。第一格元音放下方，第二格用右侧一条竖线。'],padLetters:'ㅇㄴㅁㄱㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s09-g'},
     {id:'s09-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着盘子里的肉，说出“肉”这个词。',cue:'听示范时注意两拍之间怎样连起来。',modelText:'고기',meaning:'肉'}
    ]
   },
@@ -3986,8 +4015,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s10-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'구두',meaning:'皮鞋',audioSource:'tts',prompt:'先听音频，再选出对应的物品。',options:[{label:'香蕉',why:'바나나 才是香蕉。'},{label:'皮鞋',why:'正确！구두 是皮鞋。'},{label:'肉',why:'고기 才是肉。'}],correctIndex:1},
-    {id:'s10-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“皮鞋”。',answer:'구두',hints:['两格元音都是 ㅜ','开头依次是 ㄱ 和 ㄷ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s10-bd'},
-    {id:'s10-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“香蕉”。',answer:'바나나',hints:['三格元音都是 ㅏ','开头依次是 ㅂ · ㄴ · ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s10-bd'}
+    {id:'s10-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“皮鞋”。',answer:'구두',hints:['两格的元音一样，都放在开头字母下方。','前一格从舌根起音，后一格换成舌尖。后一格的开头像在直角上添了盖子。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s10-bd'},
+    {id:'s10-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“香蕉”。',answer:'바나나',hints:['三格都用同一个元音，第二格和第三格连开头都一样。','第一格先闭唇，再轻轻放开，别哼鼻音。后两格就是你学过的熟人间说的“我”。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s10-bd'}
    ]
   },
   {
@@ -4058,7 +4087,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s13-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문',meaning:'门',audioSource:'tts',prompt:'盲听分辨：这个音节末尾有没有舌尖收音？',options:[{label:'무',why:'무 没有收音，以元音结尾。'},{label:'문',why:'문 末尾有舌尖鼻音收尾 ㄴ。'}],correctIndex:1,trapId:'s13-split'},
-    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只有一格，包含三个字母','从上到下依次是 ㅁ · ㅜ · ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
+    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只占一格。先看开头和元音下方是不是还空着，那里要写收音。','开头先闭唇。收尾时嘴唇分开，舌尖贴住上牙龈，别再添一个元音。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
     {id:'s13-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着房间的门，只说“门”这个词。',cue:'听示范，留意最后舌尖停在哪里。',modelText:'문',meaning:'门'}
    ]
   },
@@ -4082,8 +4111,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-demo',prompt:'先听音频，听清是舌尖收尾还是闭唇收尾，再选中文意思。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
-    {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“心意”。',answer:'마음',hints:['第一格 마，第二格 ㅇ + ㅡ + 闭唇收音 ㅁ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
-    {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格三字母：ㅁ + ㅗ + ㅁ'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
+    {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“心意”。',answer:'마음',hints:['两格，只有后一格带收音。读完第二格要把嘴唇轻轻合上。','第一格开头和第二格最底下用同一个方框。第二格的元音是一道平横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
+    {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格。读之前和读完时都要闭唇，开头和收音写同一个字母。','两个方框之间是元音。想想“黄瓜”第一格的那一根短竖朝哪边。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
    ]
   },
   {
@@ -4108,7 +4137,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s15-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'응',meaning:'嗯',audioSource:'tts',prompt:'盲听分辨：末尾有没有舌后鼻音收尾？',options:[{label:'으',why:'으 没有收音。'},{label:'응',why:'응 底部圆圈发舌后鼻音 ng。'}],correctIndex:1},
-    {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['一格三字母：ㅁ + ㅜ + ㄹ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
+    {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['想想“门”怎么写。“水”和它的开头、元音一样，只换底下的收音。','收尾时舌尖轻贴上牙龈，气从舌头两边走。选折了几次的那个字母。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
     {id:'s15-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说“水”，再说“大麦”。',cue:'示范只读“水”。比较这个词收尾时的舌尖动作和“大麦”两拍间的轻碰。',modelText:'물',meaning:'水'}
    ]
   },
@@ -4134,7 +4163,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s16-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'老师点名问你到了没有，下面哪种回应最得体？',options:[{label:'응',why:'응 只能对亲近好友或晚辈用，对老师不礼貌。'},{label:'네（或 예）',why:'正确！对老师应使用礼貌应答 네 或 예。'}],correctIndex:1,trapId:'s16-reg'},
-    {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['三格分别是 아 · 니 · 요','末尾是朝上双短竖的 ㅛ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
+    {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['这是对别人问题的单独回答，不用补上东西的名字。三格都没有收音。','中间一格用舌尖起音。末格看长横上的两根短竖，别把它们写到下面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
     {id:'s16-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-demo',prompt:'第四单元熟词快听：听清收音后立刻选出中文意思。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
     {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'老师点到了你的名字。用这课学的日常礼貌说法应一声“是”。',cue:'更正式的答法也可以，示范用日常的那一种。',modelText:'네',meaning:'是的（礼貌）'}
    ]
@@ -4159,7 +4188,7 @@ function question(i,q){
    },
    vocabNew:[],
    exercises:[
-    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”。',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'有人问这是什么。请写出完整的礼貌回答：“是牛奶。”',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['先回想“牛奶”的两个字，想一想第二格底下有没有收音。','末格没有收音，选两格的“是”。名词和句尾紧贴，不要加空格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
     {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”。',answer:'나무예요',orthography:'나무예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'有人指着杯子问里面是什么。礼貌地回答“是牛奶”。',cue:'说成完整的一句，别只说饮品的名字。',modelText:'우유예요.',meaning:'是牛奶。'}
@@ -4183,7 +4212,7 @@ function question(i,q){
    vocabNew:[{word:'왕',meaning:'国王',role:'productive'}],
    exercises:[
     {id:'s18-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문이에요.',meaning:'是门。',audioSource:'tts',prompt:'先听音频，选出符合规范正字法的写法（不要按读音拆字）。',options:[{label:'문이에요.',why:'正确！原词 문 保持完整，紧贴 이에요。'},{label:'무니에요.',why:'那是连读时的听感，不是规范写法。'}],correctIndex:0,trapId:'s18-link'},
-    {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['开头占位圆圈 ㅇ + 合体元音 ㅘ + 鼻音收音 ㅇ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
+    {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['一格里有两个圆圈：前一个占开头的位置，后一个才是听得见的收音。','中间的合体元音要同时占下方和右侧。先找有一根短竖朝上的部分。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
     // TRUE RULE TRANSFER: 물 is taught in S15 and NEVER appears in S18 coreSteps/layers!
     {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”。',answer:'물이에요',orthography:'물이에요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
    ]
@@ -4211,8 +4240,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s19-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'뭐예요?',meaning:'是什么？',audioSource:'tts',prompt:'音频门控辨意：听清问句，判断对方是在“问名称”还是“猜牛奶”？',options:[{label:'在问“这是什么？”（要报名称）',why:'正确！听到 뭐예요? 就是在问名称。'},{label:'在猜“这是牛奶吗？”（答是或不是）',why:'猜牛奶会说 우유예요?，不会出现 뭐。'}],correctIndex:0,trapId:'s19-q'},
-    {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格 ㅇ + ㅕ，第二格 ㄱ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”。',answer:'뭐예요',orthography:'뭐예요?',audioWord:'뭐예요?',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
+    {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格由元音起音，记得空开头也要占位。第二格和“肉”的第二格相同。','第一格的两根短横向左伸；只写一根，读音就变了。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
+    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”。',answer:'뭐예요',orthography:'뭐예요?',audioWord:'뭐예요?',hints:['这里问“是什么”，不用写“这个”。先写一格的“什么”，再把判断句尾接上。','开头先闭唇，元音由下方和右侧两部分合成。这格没有收音，用两格礼貌句尾。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
    ]
   },
   {
@@ -4289,7 +4318,7 @@ function question(i,q){
    exercises:[
     {id:'s21-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'사',meaning:'音节 sa',audioSource:'tts',prompt:'盲听分辨：刚才听到的是直接擦气的 ㅅ 还是先挡再擦的 ㅈ？',options:[{label:'자',why:'자 有先挡气再擦出的动作。'},{label:'사',why:'正确！사 直接留缝擦气。'}],correctIndex:1,trapId:'s21-js'},
     {id:'s21-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「모자」，按两格跟拼一遍“帽子”。',answer:'모자',modelWord:'모자',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s21-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“雨伞”。',answer:'우산',hints:['第 1 格 우，第 2 格 ㅅ + ㅏ + 收音 ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s21-js'},
+    {id:'s21-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“雨伞”。',answer:'우산',hints:['第一格和“牛奶”的第一格相同，第二格才有收音。','第二格开头让气从窄缝擦过，找像人字的字母；收尾时舌尖轻抵上牙龈。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s21-js'},
     {id:'s21-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说出“帽子”和“雨伞”，再想象同学指着雨伞问你是什么。',cue:'用“是雨伞”回应。示范只读“雨伞”这个词。',modelText:'우산',meaning:'雨伞'}
    ]
   },
@@ -4315,7 +4344,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s22-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'차',meaning:'茶',audioSource:'tts',prompt:'盲听辨音：有没有明显吹出一口气？选出听到的音节。',options:[{label:'자',why:'자 是不送气的松音。'},{label:'차',why:'正确！차 明显送气。'}],correctIndex:1,trapId:'s22-ch'},
-    {id:'s22-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“红茶”。',answer:'홍차',hints:['第 1 格 ㅎ + ㅗ + 鼻音收音 ㅇ','第 2 格 送气 ㅊ + ㅏ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s22-ch'},
+    {id:'s22-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“红茶”。',answer:'홍차',hints:['先写表示“红”的一格，再写“茶”。前一格带收音，后一格不带。','开头从喉部轻呼气，底下用鼻音圆圈收住。第二格开头送气，要比 ㅈ 多一笔。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s22-ch'},
     {id:'s22-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'菜单上有茶和红茶。说出“红茶”这个词。',cue:'再听示范，留意开头的呼气和后一拍的送气。',modelText:'홍차',meaning:'红茶'}
    ]
   },
@@ -4340,7 +4369,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s23-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 미나예요.',meaning:'我是美娜。',audioSource:'tts',prompt:'先听对方自我介绍，选出正确的信息。',options:[{label:'她叫美娜',why:'正确！저는 미나예요. 是“我是美娜”。'},{label:'他叫王敏',why:'王敏是 저는 왕민이에요.。'},{label:'他在道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
-    {id:'s23-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“我是美娜”。',answer:'저는미나예요',orthography:'저는 미나예요.',audioWord:'저는 미나예요.',hints:['开头是 저는','미나 末格无收音，接 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
+    {id:'s23-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“我是美娜”。',answer:'저는미나예요',orthography:'저는 미나예요.',audioWord:'저는 미나예요.',hints:['初次见面先用谦称“我”，再把话题标记贴在后面。名字另起一个词。','名字的最后一格是 나，底下没有收音。想想介绍牛奶时用的两格句尾。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
     // Transfer: unexposed name '유나' (uses familiar letters only, never shown in lesson!)
     {id:'s23-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：假设你的名字是「유나」，写出“我是 유나”。',answer:'저는유나예요',orthography:'저는 유나예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
     {id:'s23-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'初次见面，先用韩语说“我是美娜”，再用自己的名字说一次。',cue:'示范用美娜的名字。换成自己的名字时，先看最后一格有没有收音。',modelText:'저는 미나예요.',meaning:'我是美娜。'}
@@ -4394,8 +4423,8 @@ function question(i,q){
    exercises:[
     {id:'s25-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'코',meaning:'音节 ko',audioSource:'tts',prompt:'盲听辨送气：先听清声母气流强弱，再选出你听到的那一格。',options:[{label:'고',why:'고 是轻柔不送气的 ㄱ。'},{label:'코',why:'正确！코 气流明显且音高略扬。'}],correctIndex:1,trapId:'s25-asp'},
     {id:'s25-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「커피」，跟拼一遍“咖啡”。',answer:'커피',modelWord:'커피',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s25-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'读菜单记忆：听音独立拼出“咖啡”。',answer:'커피',hints:['两格都是送气音：ㅋ + ㅓ，ㅍ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'},
-    {id:'s25-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“吐司”。',answer:'토스트',hints:['三格依次是 ㅌㅗ · ㅅㅡ · ㅌㅡ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'}
+    {id:'s25-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'读菜单记忆：听音独立拼出“咖啡”。',answer:'커피',hints:['两格开头都送气。先听哪一格用舌根起音，哪一格用双唇起音。','第一格元音的短横朝左，第二格元音只有一竖。第二格开头找两横夹两竖的字母。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'},
+    {id:'s25-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“吐司”。',answer:'토스트',hints:['分三格写。第一和第三格开头相同，第二和第三格元音相同。','两头用舌尖送气，中间用人字形起音。第一格元音有一根短竖朝上，后两格只留平横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'}
    ]
   },
   {
@@ -4421,8 +4450,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s26-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'끼',meaning:'一餐（紧音）',audioSource:'tts',prompt:'盲听三阶：听出哪一个是起音紧脆、不吹大气的紧音？',options:[{label:'기',why:'기 是轻柔松音。'},{label:'키',why:'키 有明显送气气流。'},{label:'끼',why:'正确！끼 起音紧脆且不送气。'}],correctIndex:2,trapId:'s26-tense'},
-    {id:'s26-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“面包”（一格）。',answer:'빵',hints:['双写紧音 ㅃ + ㅏ + 鼻音收音 ㅇ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
-    {id:'s26-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“兔子”。',answer:'토끼',hints:['第 1 格送气 ㅌ + ㅗ，第 2 格紧音 ㄲ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
+    {id:'s26-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“面包”（一格）。',answer:'빵',hints:['一格。开头双唇闭紧后短促地放开，不是用力往外吹气。','开头要双写，底下用圆圈收住鼻音。别把底下的圆圈当作开头。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
+    {id:'s26-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“兔子”。',answer:'토끼',hints:['前一格送气，后一格发得紧。读快一点也别把两个开头都双写。','第一格和“吐司”的第一格一样。第二格选双写的舌根音，元音只用一竖。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
     {id:'s26-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面包店的柜台上有面包和草莓。依次说出这两样东西的名字。',cue:'示范只读“面包”。留意开头紧住又短促放开的感觉。',modelText:'빵',meaning:'面包'}
    ]
   },
@@ -4450,8 +4479,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s27-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'의자',meaning:'椅子',audioSource:'licensed-demo',prompt:'先听音频，再选出听到的物品。',options:[{label:'猪',why:'猪是 돼지。'},{label:'椅子',why:'正确！의자 是椅子。'},{label:'猕猴桃',why:'猕猴桃是 키위。'}],correctIndex:1},
-    {id:'s27-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“椅子”。',answer:'의자',hints:['第 1 格 ㅇ + ㅢ，第 2 格 ㅈ + ㅏ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s27-ae'},
-    {id:'s27-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“猕猴桃”。',answer:'키위',hints:['第 1 格送气 ㅋ + ㅣ，第 2 格 ㅇ + ㅟ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
+    {id:'s27-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“椅子”。',answer:'의자',hints:['第一格是合体元音起音，开头先留一个占位圆圈，下面和右侧都要写。','第一格下面是平横，右侧是一竖。第二格开头和“帽子”的第二格一样。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s27-ae'},
+    {id:'s27-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“猕猴桃”。',answer:'키위',hints:['第一格用舌根送气；第二格从元音直接起音，别漏掉占位圆圈。','两格的右边各有一竖。只有第二格的元音还占下方，长横下伸一根短竖。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
    ]
   },
   {
@@ -4509,8 +4538,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s29-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'밥',meaning:'米饭',audioSource:'tts',prompt:'先听音频，分辨收尾部位，选出对应词义。',options:[{label:'汤',why:'汤是舌根收尾的 국。'},{label:'米饭',why:'正确！밥 是闭唇收尾的米饭。'},{label:'衣服',why:'衣服是舌尖收尾的 옷。'}],correctIndex:1,trapId:'s29-coda'},
-    {id:'s29-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“汤”。',answer:'국',hints:['一格三字母：ㄱ + ㅜ + ㄱ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s29-coda'},
-    {id:'s29-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“衣服”（注意规范写法是 ㅅ 收音）。',answer:'옷',hints:['ㅇ + ㅗ + ㅅ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s29-coda'}
+    {id:'s29-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“汤”。',answer:'국',hints:['一格。开头与结尾都要用舌根，写的是同一个字母。','元音的短竖向下。收尾时用舌根挡住气流就停，不另加元音。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s29-coda'},
+    {id:'s29-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'写出“衣服”（一格）。',answer:'옷',hints:['一格。先写占位的圆圈和元音，再回想“衣服”这个词原来收哪个字母。','最后听见舌尖挡住就停，但不能只凭这个声音选字。这件“衣服”底下写人字形。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s29-coda'}
    ]
   },
   {
@@ -4531,7 +4560,7 @@ function question(i,q){
    vocabNew:[{word:'같이',meaning:'一起',role:'productive'}],
    exercises:[
     {id:'s30-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'같이',meaning:'一起',audioSource:'tts',prompt:'先听音频（意思是“一起”），选出符合规范正字法的写法。',options:[{label:'같이',why:'正确！ㅌ 遇 이 腭化读 [가치]，写法保留 같 + 이。'},{label:'가치',why:'가치 是按读音误写（词义是“价值”）。'}],correctIndex:0,trapId:'s30-pal'},
-    {id:'s30-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“一起”（记住守住原词 ㅌ 收音）。',answer:'같이',hints:['第 1 格 ㄱ + ㅏ + ㅌ，第 2 格 ㅇ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s30-pal'},
+    {id:'s30-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'写出“一起”（两格）。',answer:'같이',hints:['两格。听起来第二格开头像送气音，拼写时却要把这个音的来源放回前一格。','第一格底下用舌尖送气的字母。第二格是占位圆圈加一竖，不把听到的音直接搬过来。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s30-pal'},
     {id:'s30-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说“一起”，再把“菜地”接上学过的宾语助词念出来。',cue:'示范只读“一起”。比较第二拍起音和拼写的差别。',modelText:'같이',meaning:'一起'}
    ]
   },
@@ -4556,7 +4585,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s31-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'국물',meaning:'汤汁',audioSource:'tts',prompt:'先听音频（意思是“汤汁”），还原正确的韩文写法。',options:[{label:'국물',why:'正确！국（汤）+ 물（水），ㄱ 遇 ㅁ 鼻音化读 [궁물]。'},{label:'궁물',why:'那是鼻音化后的读音，不是规范正字。'}],correctIndex:0,trapId:'s31-nasal'},
-    {id:'s31-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“汤饭”（记住由 汤 + 饭 组成，不写双写 ㅃ）。',answer:'국밥',hints:['第 1 格 국（汤），第 2 格 밥（饭）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s31-nasal'},
+    {id:'s31-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'写出“汤饭”（两格）。',answer:'국밥',hints:['先想“汤”和“饭”各自怎么写。第二格开头听着紧，是前一格的收音造成的。','前一格收 ㄱ。后一格还按“饭”的原字写，开头不按紧音双写。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s31-nasal'},
     {id:'s31-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说“汤饭”，再说“汤汁”，听听两词交界处的声音有什么不同。',cue:'示范只读“汤汁”。留意第一拍末尾是否有鼻音。',modelText:'국물',meaning:'汤汁'}
    ]
   },
@@ -4602,7 +4631,7 @@ function question(i,q){
    vocabNew:[{word:'주세요',meaning:'请给我',role:'productive'}],
    exercises:[
     {id:'s33-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'차 주세요.',meaning:'请给我茶。',audioSource:'tts',prompt:'听柜台录音，判断说话人是在介绍饮品还是在点单。',options:[{label:'顾客在点茶（请给我茶）',why:'正确！听到 주세요 就是在提出请求。'},{label:'店员在介绍“这是水”',why:'介绍饮品用 이에요/예요（물이에요.）。'}],correctIndex:0,trapId:'s33-space'},
-    {id:'s33-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'单回合演练：你现在想喝茶，写出你的点单句“请给我茶”。',answer:'차주세요',orthography:'차 주세요.',audioWord:'차 주세요.',hints:['茶是 차，后面接 주세요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
+    {id:'s33-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'单回合演练：你现在想喝茶，写出你的点单句“请给我茶”。',answer:'차주세요',orthography:'차 주세요.',audioWord:'차 주세요.',hints:['把你要点的饮品放在最前面，后面才说“请给我”。','“茶”是一格，开头要送气。“请给我”另写三格，最后是礼貌的 요。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
     // Transfer: unexposed '빵주세요' (빵 taught in S26, never shown in S33 steps/layers!)
     {id:'s33-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'柜台迁移：换到面包店，请点一份“面包”。',answer:'빵주세요',orthography:'빵 주세요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
     {id:'s33-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'在柜台点茶。用一句礼貌的话请店员给你茶。',cue:'只点茶，不说数量。',modelText:'차 주세요.',meaning:'请给我茶。'}
@@ -4654,8 +4683,8 @@ function question(i,q){
    ],
    exercises:[
     {id:'s35-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'김밥',meaning:'紫菜包饭',audioSource:'tts',prompt:'先听小吃店报菜名，选出对应的食物。',options:[{label:'绿茶',why:'绿茶是 녹차。'},{label:'紫菜包饭',why:'正确！김밥 是紫菜包饭。'},{label:'拉面',why:'拉面是 라면。'}],correctIndex:1},
-    {id:'s35-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看菜单词义，独立拼出“紫菜包饭”。',answer:'김밥',hints:['第 1 格 ㄱ + ㅣ + ㅁ，第 2 格 ㅂ + ㅏ + ㅂ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
-    {id:'s35-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“拉面”。',answer:'라면',hints:['第 1 格 ㄹ + ㅏ，第 2 格 ㅁ + ㅕ + ㄴ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s35-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看菜单词义，独立拼出“紫菜包饭”。',answer:'김밥',hints:['回想这道菜由哪两样东西组成。先写海苔，再写饭，两格都带收音。','前一格收尾时双唇合上发鼻音；后一格闭唇挡住就停。想想“汤饭”的第二格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s35-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“拉面”。',answer:'라면',hints:['第一格没有收音，第二格才有。留意第二格元音短横的方向和数量。','开头是轻弹舌尖的字母。第二格从闭唇鼻音开始，两根短横朝左，最后用舌尖鼻音收住。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s35-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'菜单上有冰咖啡。先念饮品名，再把它说成一句完整的点单请求。',cue:'示范只读饮品名，请求部分自己再接一次。',modelText:'아이스 커피',meaning:'冰咖啡'}
    ]
   },
@@ -4706,7 +4735,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s37-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'두 잔',meaning:'两杯',audioSource:'tts',prompt:'听订单里的数量，选出正确杯数。',options:[{label:'一杯',why:'一杯是 한 잔。'},{label:'两杯',why:'正确！두 잔 是两杯。'}],correctIndex:1,trapId:'s37-order'},
-    {id:'s37-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“一杯”。',answer:'한잔',orthography:'한 잔',audioWord:'한 잔',hints:['하나 缩成 한，杯是 잔'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
+    {id:'s37-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“一杯”。',answer:'한잔',orthography:'한 잔',audioWord:'한 잔',hints:['点饮料，先说数量，再用数杯子的量词。','单说“一”是 하나。放在量词前要缩成一格，下面收 ㄴ。量词另写一格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
     // Transfer: unexposed '두개' (개 taught, 두 taught, never written together as 두개 without space) -> check no leak: 두 개 IS in contrastPairs! So use '세잔' (Wait 세 is in body, 잔 is in body, '세잔' is NOT in any single field!)
     {id:'s37-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：3 的缩形是「세」，请拼出“三杯”。',answer:'세잔',orthography:'세 잔',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
     {id:'s37-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'向店员点两杯咖啡，用一句话说清饮品和数量。',cue:'示范只读“两杯”。注意数字放在量词前怎么变。',modelText:'두 잔',meaning:'两杯'}
@@ -4735,7 +4764,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s38-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'盲听收银台报价：听完选出正确价签。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사(四) + 천(千) + 원。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1,trapId:'s38-sys'},
-    {id:'s38-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“三千韩元”。',answer:'삼천원',orthography:'삼천 원',audioWord:'삼천 원',hints:['삼(三) + 천(千) + 원(韩元)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s38-sys'},
+    {id:'s38-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“三千韩元”。',answer:'삼천원',orthography:'삼천 원',audioWord:'삼천 원',hints:['报价格用汉字词数数，别把点三杯时的“三”搬来。','把“三”和“千”连写，表示韩元的单位另写。“三”读完要闭唇，下面收 ㅁ。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s38-sys'},
     {id:'s38-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看价签「4,000원」，用韩语报出完整价格。',cue:'数字和货币单位一起说。',modelText:'사천 원',meaning:'四千韩元'}
    ]
   },
@@ -4756,7 +4785,7 @@ function question(i,q){
    vocabNew:[{word:'얼마예요?',meaning:'多少钱？',role:'productive'}],
    exercises:[
     {id:'s39-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'要表达“买两杯、一共四千韩元”，下面哪一组数词搭配完全正确？',options:[{label:'두 잔 / 사천 원',why:'正确！杯数用固有词 두，钱数用汉字词 사천。'},{label:'이 잔 / 네천 원',why:'两套数词正好用反啦！'}],correctIndex:0,trapId:'s39-unit'},
-    {id:'s39-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“多少钱”。',answer:'얼마예요',orthography:'얼마예요?',audioWord:'얼마예요?',hints:['얼(ㅇㅓㄹ) + 마(ㅁㅏ) + 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s39-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“多少钱”。',answer:'얼마예요',orthography:'얼마예요?',audioWord:'얼마예요?',hints:['单独问价，不加“这个”。先回想表示“多少”的两个字。','第一格收 ㄹ，第二格没有收音。后面紧贴两格礼貌句尾，整句是在提问。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s39-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面包旁边没有价签。指着面包，礼貌地问“这个多少钱？”',cue:'示范保留了“这个”。听听句尾的语调。',modelText:'이거 얼마예요?',meaning:'这个多少钱？'}
    ]
   },
@@ -4806,7 +4835,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s41-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'두 시 삼십 분',meaning:'两点三十分',audioSource:'tts',prompt:'先听报时音频，选出对应的钟面时间。',options:[{label:'1:00',why:'1 点是 한 시。'},{label:'2:00',why:'2 点整是 두 시。'},{label:'2:30',why:'正确！두 시 삼십 분 = 2 点 30 分。'}],correctIndex:2,trapId:'s41-time'},
-    {id:'s41-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“两点半”。',answer:'두시반',orthography:'두 시 반',audioWord:'두 시 반',hints:['두(两) + 시(点) + 반(半)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
+    {id:'s41-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“两点半”。',answer:'두시반',orthography:'두 시 반',audioWord:'두 시 반',hints:['先想“两点”，再补“半”。这里不用把“半”换算成分钟。','“两”在钟点前要缩短，和数两杯时一样。表示几点的单位和“半”各自单写。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
     // Transfer: unexposed '한시반' (한, 시, 반 all taught, never written together as 한시반 in S41!)
     {id:'s41-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法拼出“一点半”。',answer:'한시반',orthography:'한 시 반',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
     {id:'s41-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'钟面显示 2:30。用“几点几分”的完整说法报时。',cue:'也可以说“两点半”。这次听示范核对“三十分”的说法。',modelText:'두 시 삼십 분',meaning:'两点三十分'}
@@ -4835,7 +4864,7 @@ function question(i,q){
    exercises:[
     {id:'s42-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'내일',meaning:'明天',audioSource:'tts',prompt:'先听时间词，选出对应意思。',options:[{label:'今天',why:'今天是 오늘。'},{label:'明天',why:'正确！내일 是明天。'},{label:'上午',why:'上午是 오전。'}],correctIndex:1},
     {id:'s42-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'一家咖啡店门口写着「오전 10시 ~ 오후 6시」，明天下午两点（오후 두 시）去开门吗？',options:[{label:'开门，正在营业时间内',why:'正确！上午 10 点到下午 6 点之间包含下午 2 点。'},{label:'关门了，已经超过时间',why:'오후 6시 是下午 6 点，下午 2 点还开着门。'}],correctIndex:0},
-    {id:'s42-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“今天”。',answer:'오늘',hints:['第 1 格 ㅇ + ㅗ，第 2 格 ㄴ + ㅡ + ㄹ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
+    {id:'s42-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“今天”。',answer:'오늘',hints:['两格。开头是“上午”和“下午”共有的第一格。','第二格底部有收音，和“水”的收音一样；中间的元音只有一横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'}
    ]
   },
   {
@@ -4860,7 +4889,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s43-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'先听朋友发来的语音，选出约好的准确时间。',options:[{label:'今天上午两点见',why:'音频说的是 내일（明天）和 오후（下午）。'},{label:'明天下午两点见',why:'正确！내일 오후 두 시에 만나요.。'},{label:'明天下午两点半见',why:'音频里没有 반 或 삼십 분。'}],correctIndex:1},
-    {id:'s43-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“去咖啡店”。',answer:'카페에가요',orthography:'카페에 가요.',audioWord:'카페에 가요.',hints:['카페(咖啡店) + 에 + 가요(去)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s43-e'},
+    {id:'s43-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“去咖啡店”。',answer:'카페에가요',orthography:'카페에 가요.',audioWord:'카페에 가요.',hints:['先写要去的地方，再写“去”。想想哪个小词标出目的地。','地名末格是 페。标目的地的 에 紧跟在后面，不要因为两个元音相同就省掉一格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s43-e'},
     {id:'s43-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你在跟同学约时间。用韩语说“明天下午两点见”。',cue:'先说日期，再说时段和钟点，最后说约见的动作。',modelText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。'}
    ]
   },
@@ -4893,7 +4922,7 @@ function question(i,q){
    title:'上手韩语双式键盘：从孩子到椅子',word:'커피',meaning:'咖啡',add:'',
    goal:'打开韩语键盘，跟打五个熟词。没有韩语输入法也能用页面上的字母键练拼法。',
    coreSteps:[
-    {word:'아이',title:'把键盘切到韩文，试打“孩子”',body:'在系统的键盘设置里添加韩语，选双式（두벌식）或标准全键盘，再切到韩文。电脑键盘左区是辅音，右区是元音。这里的字母只标英文键的位置，不是读音；除非标出 Shift，都不用按住它。先按 D 出现 ㅇ，再按 K 合成 아。接着按 D、L，得到 아이。两格中间不按空格。',gloss:'孩子 · 两格连打'},
+    {word:'아이',title:'把键盘切到韩文，试打“孩子”',body:'在系统键盘设置里添加韩语，选双式（두벌식）全键盘，切到韩文。电脑上，左边多是辅音，右边多是元音。大写字母只标键位，不是读音；没写 Shift（上档键）就单按。先按 D 出现 ㅇ，再按 K 合成 아。接着按 D、L 得到 아이，两格间不空。没有韩语键盘就用页面的字母键。',gloss:'孩子 · 两格连打'},
     {word:'커피',title:'别急着改中途出现的字',body:'按 Z、J，屏幕显示 커。接着按 V，可能暂时变成 컾：输入法先把 ㅍ 放在底下。再按 L，ㅍ 和 ㅣ 合成新格 피，才得到 커피。下划线常表示还在组合。确认整词后再点检查。',gloss:'咖啡 · 看最后的结果'},
     {word:'토끼',title:'紧音按住 Shift，合成元音连按两键',body:'按住 Shift 再按 ㅂ、ㅈ、ㄷ、ㄱ、ㅅ 中的一个，得到对应的 ㅃ、ㅉ、ㄸ、ㄲ、ㅆ；ㅐ、ㅔ 则变 ㅒ、ㅖ。兔子的第二格要按 Shift 和 R，再松开 Shift 按 L。合成元音不用 Shift，按 ㅗ 再按 ㅏ 就是 ㅘ。',gloss:'兔子 · 第二格是紧音'}
    ],
@@ -4912,7 +4941,11 @@ function question(i,q){
    },
    vocabNew:[],
    exercises:[
-    {id:'s45-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'用电脑的韩语双式键盘，怎么打出 왕（王）里的元音 ㅘ？',options:[{label:'依次按 ㅗ 和 ㅏ，系统合成 ㅘ',why:'合成元音在同一格里，先按下方的 ㅗ，再按右边的 ㅏ。'},{label:'按住 Shift，再按 ㅗ',why:'Shift 不会把 ㅗ 变成 ㅘ，还得再打一个 ㅏ。'}],correctIndex:0,trapId:'s45-shift'},
+    {id:'s45-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'想在电脑韩语双式键盘上打出 왕（王）里的 ㅘ，应该怎样按？',options:[
+     {label:'依次按 ㅗ 和 ㅏ',why:'对。ㅘ 先写下方的 ㅗ，再写右侧的 ㅏ。电脑上依次按 H、K，页面字母键则直接点 ㅘ。'},
+     {label:'依次按 ㅏ 和 ㅗ',why:'你按看图时先看右边的顺序打了。先找下方的横，再找右侧的竖，按这个顺序重试。回看 S45 第 3 步。'},
+     {label:'按住 Shift 再按 ㅗ',why:'你把打紧音的办法用在了合成元音上。松开 Shift，找出构成目标元音的两个键，依次按。回看 S45 第 3 步。'}
+    ],correctIndex:0,trapId:'s45-shift'},
     {id:'s45-child',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“孩子”：D、K 是 ㅇ、ㅏ，接着 D、L 是 ㅇ、ㅣ。写完两格，不加空格或标点。',answer:'아이',modelWord:'아이',checkSpacing:true,checkPunctuation:true,padLetters:'ㅇㄴㅁㄹㅏㅓㅗㅣ'},
     {id:'s45-coffee',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“咖啡”：Z、J 是 ㅋ、ㅓ，接着 V、L 是 ㅍ、ㅣ。等最后一键按完再核对。',answer:'커피',modelWord:'커피',checkSpacing:true,checkPunctuation:true,padLetters:'ㄱㅋㅂㅍㅏㅓㅜㅣ'},
     {id:'s45-rabbit',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟打“兔子”：X、H 是 ㅌ、ㅗ。按住 Shift 敲 R 打出 ㄲ，松开后按 L 补上 ㅣ。',answer:'토끼',modelWord:'토끼',checkSpacing:true,checkPunctuation:true,padLetters:'ㄷㅌㄱㄲㅗㅜㅡㅣ'},
@@ -4927,11 +4960,12 @@ function question(i,q){
    goal:'先打对“名词＋助词”，再独立打三句。用韩语输入法时，空格和句号也要自己写。',
    coreSteps:[
     {word:'문이',title:'听起来是两拍，写时先认出“门”',body:'按 A、N、S，得到 문（门）。这时直接按 L，原来的 ㄴ 会跑到下一格，变成 무니。要把主语助词 이 贴在“门”后，先按 D 写出占位的 ㅇ，再按 L 补 ㅣ。连读时听到 [무니]，但写出来仍要看得见完整的 문。',gloss:'门作主语 · 两格之间不空'},
-    {word:'커피 두 잔 주세요.',title:'哪些地方按一次空格？',body:'写 저는 민수예요.（我是民洙，민수 是人名），는 紧贴 저，姓名前空一格，礼貌句尾紧贴姓名。再看点单：饮品、数量、量词、请求各写一组。把“咖啡、两、杯、请给我”按顺序写，组间留一格，半角句号紧贴最后一格。',gloss:'请给我两杯咖啡。'},
+    {word:'커피 두 잔 주세요.',title:'哪些地方按一次空格？',body:'写 저는 민수예요.（我是民洙，민수 是人名），는 紧贴 저，姓名前空一格，礼貌句尾紧贴姓名。再看点单：饮品、数量、量词、请求各写一组。把“咖啡、两、杯、请给我”按顺序写，组间留一格。半角句号是英文的点「.」，不是中文的「。」；紧贴最后一格。',gloss:'请给我两杯咖啡。'},
     {word:'물 주세요.',title:'同样是有收音，为什么助词会换？',body:'要说谁大，用 S28 学过的主语标记；要说看什么、要什么，就标出对象。名词末格有收音，主语贴 이，宾语贴 을；无收音则主语贴 가、宾语贴 를。点单时常省去宾语标记，听起来简短自然。若题目要求保留，就把标记贴在饮品后再空一格写请求。',gloss:'请给我水。这里省了宾语标记。'}
    ],
    layers:{
     deepDive:[
+     {title:'轮到自己打，先看字底还是先想意思？',body:'先想意思。S28 第 1 步说树大，树是主语；第 3 步说看树，树是动作指向的对象，叫宾语。再看树这个词 나무，末格底下空着，所以说树大用 나무가，说看树用 나무를。先遮住标记，自己选一次，再换一个末格有收音的词试试。'},
      {title:'为什么有时连续打两个圆圈？',body:'面包 빵 最底下是收音 ㅇ。它不移到下一格；后面的助词若以元音开头，还需要自己的占位 ㅇ。电脑上两次都按 D，但第一个收尾，第二个起格。记得 S30 的连读：别的收音常能接到元音开头的助词上去读，打字仍保留原字形。'},
      {title:'不会打某一格，怎样自己查？',body:'空格前后分开看。先找开头和元音，再看底下有没有收音。回到上一课的“怎样对照实体键盘找字母？”即可查到各键；这课里的 ㅃ 是 Shift 加 Q，ㅘ 需依次按 H、K。'}
     ],
@@ -4945,58 +4979,74 @@ function question(i,q){
    },
    vocabNew:[],
    exercises:[
-    {id:'s46-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'用韩语键盘想打出「옷이」（衣服作主语），为什么不能只按 ㅇ ㅗ ㅅ ㅣ？',options:[{label:'那样会把 ㅅ 抢跑成「오시」，必须补敲占位 ㅇ',why:'直接敲 ㅣ，ㅅ 会跑去充当下一格的开头。写完 옷，再敲 ㅇ、ㅣ 就能保住原字。'},{label:'因为 ㅅ 不能当收音',why:'옷 的底下本来就有 ㅅ。刚才的问题是下一格少了自己的开头。'}],correctIndex:0,trapId:'s46-steal'},
+    {id:'s46-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'“衣服”写作 옷。要把它和主语标记 이 打成 옷이，打完 옷 后怎样接？',options:[
+     {label:'接着按 ㅇ、ㅣ，防止 ㅅ 抢跑成下一格的开头',why:'对。第二格要有自己的起音位置，先用 ㅇ 占住它，ㅅ 就能留在第一格底下。'},
+     {label:'接着只按 ㅣ，让 ㅅ 顺着连读接到下一格',why:'你照着连读的声音打，结果成了 오시。看看第一格的 ㅅ 是不是跑到第二格了，再给第二格补上占位圆圈。回看 S46 第 1 步。'},
+     {label:'先空一格固定住衣服的写法，再按 ㅇ、ㅣ',why:'这样虽然保住了收音，却把助词隔开了。把名词和助词看成一组，只在下一组开始前按空格。回看 S46 第 2 步。'}
+    ],correctIndex:0,trapId:'s46-steal'},
     {id:'s46-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'打出“门”作主语的两格。保留助词，不写句号。',answer:'문이',checkSpacing:true,checkPunctuation:true,hints:['先把名词打完整。','让第二格有自己的开头，别把前一格的收音挪过去。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡ',trapId:'s46-steal'},
     {id:'s46-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'换成“米饭”作主语，保留助词。只打这两格，不写句号。',answer:'밥이',checkSpacing:true,checkPunctuation:true,allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡ',trapId:'s46-steal'},
     {id:'s46-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'面包装不进袋子。用 S28 学过的礼貌说法写“面包很大”。保留主语标记，句末用半角句号。',answer:'빵이커요',orthography:'빵이 커요.',checkSpacing:true,checkPunctuation:true,hints:['先打“面包”，检查最后一个收音。','说的是它有多大，用主语标记，再空一格写“大”。'],padLetters:'ㅇㄴㅁㄱㅂㅋㅃㅏㅓㅣㅗㅜㅛ',trapId:'s46-steal'},
     {id:'s46-r3',tier:'recall',strand:'language_focused',kind:'spell',prompt:'朋友问你在看什么。用 S28 学过的礼貌说法写“看面包”。只写对象、宾语标记和动作，句末用半角句号。',answer:'빵을봐요',orthography:'빵을 봐요.',checkSpacing:true,checkPunctuation:true,hints:['这次面包是你看的对象，不是发出动作的人。','看名词末格有没有收音，再选相应的宾语标记。'],padLetters:'ㅇㄴㅁㄱㅂㄹㅃㅏㅓㅗㅡㅛㅘㅝ',trapId:'s46-steal'},
-    {id:'s46-t2',tier:'transfer',strand:'meaning_output',kind:'spell',prompt:'在餐厅，礼貌地请店员给你水。这次明确写出宾语标记。只用“水＋标记”和第 33 课的请求说法，句末用半角句号。',answer:'물을주세요',orthography:'물을 주세요.',checkSpacing:true,checkPunctuation:true,allowHintBeforeFirst:false,changeType:'condition',padLetters:'ㅇㄴㅁㄱㅂㄹㅈㅅㅏㅓㅜㅡㅛㅔ',trapId:'s46-steal'}
+    {id:'s46-t2',tier:'transfer',strand:'meaning_output',kind:'spell',prompt:'在餐厅，礼貌地请店员给你水。这次明确写出宾语标记。只用“水＋标记”和 S33 的请求说法，句末用半角句号。',answer:'물을주세요',orthography:'물을 주세요.',checkSpacing:true,checkPunctuation:true,allowHintBeforeFirst:false,changeType:'condition',padLetters:'ㅇㄴㅁㄱㅂㄹㅈㅅㅏㅓㅜㅡㅛㅔ',trapId:'s46-steal'}
    ]
   },
   {
    code:'S47',unit:11,stage:0,lessonId:'s47-integrated-scenes',edition:1,
-   title:'综合情景串烧：约同学喝咖啡',word:'안녕하세요.',meaning:'完整社交串烧',add:'',
-   goal:'分小段综合复用前 11 单元全部核心技能：问候、自我介绍、点单、询价与约时间，每轮只接一个话轮。',
+   title:'约新同学喝咖啡',word:'안녕하세요.',meaning:'你好。',add:'',
+   goal:'看营业时间选见面时段，向新同学介绍自己，听清店员报价，再开口点两杯咖啡。',
    coreSteps:[
-    {word:'안녕하세요.',title:'第一幕：约时间见面',body:'朋友发来语音「내일 오후 두 시에 만나요.」（明天下午两点见）。见面时先微笑说「안녕하세요.」「저는 미나예요.」「만나서 반갑습니다.」！',gloss:'问候与约见'},
-    {word:'커피 두 잔 주세요.',title:'第二幕：点单、问价与道谢',body:'走进咖啡店：「여기요! 커피 두 잔 주세요.」→ 问总价「이거 얼마예요?」→ 听清店员报「사천 원」→ 接过说「감사합니다.」！',gloss:'点单与结账'}
+    {word:'안녕하세요.',title:'先看时间，再见面打招呼',body:'日程卡：今天下午一点，在咖啡店见。门上写 오전 10시 ~ 오후 6시，上午十点到下午六点营业。下午一点是 13:00，在 10:00 和 18:00 之间，可以见面。新同学说 안녕하세요.（你好。）저는 미나예요.（我是美娜。）만나서 반갑습니다.（很高兴认识你。）回礼时，换成你自己的名字。',gloss:'你好。'},
+    {word:'커피 두 잔 주세요.',title:'指着菜单问价，再点两杯',body:'店员还没看见你，先说 여기요!（这边，麻烦您！）指着菜单上的一款咖啡问 이거 얼마예요?（这个多少钱？）听到的是一杯的价格。要两杯，先说饮品 커피，再说数量 두 잔，最后加上请求 주세요。接过咖啡说 감사합니다.（谢谢。）',gloss:'请给我两杯咖啡。'}
    ],
    layers:{
-    deepDive:[{title:'你已经能独立完成韩国半天生活对话了！',body:'短短 47 节螺旋课，你不仅认全了全部 40 个韩文字母和核心音变，还真正打通了问候、介绍、点单、数词询价与约时间五大生存情景。'}],
-    traps:[{id:'s47-turn',title:'真实对话一次只专注回应当前这一句',body:'听清对方问的是“名字（뭐예요?）”“价格（얼마예요?）”还是“时间（몇 시예요?）”，一步一答最稳！'}],
-    reference:[{kind:'faq',title:'准备好结业了吗？',body:'下一课 S48 分开检查听辨、读菜单、拼写和口头回应。哪一项还不熟，就先回到对应场景再练一次。'}],
-    jaNote:'五大场景均已完整覆盖零基础生存交际所需。'
+    deepDive:[{title:'换个时间，还来得及吗？',body:'仍用这张日程卡：营业时间是上午十点到下午六点。先遮住后半段想一想，改到上午九点或下午三点，选哪一个？上午九点还没开门；下午三点是 15:00，可以。若把上午和下午弄反，回看 S42 第 1 步。'},{title:'店员只报了一个价，怎么核对两杯的钱？',body:'先看价签写的是一杯还是两杯。假设一杯 삼천 원（三千韩元），两杯相同的咖啡就是 3,000 加 3,000。若店员说的是两杯合计，就不能再加一次。这里练的是看懂标价，不考虑折扣。'}],
+    traps:[{id:'s47-turn',title:'听到疑问词，先看对方指着什么',body:'指着菜单问 이거 뭐예요?（这是什么？），想知道的是东西的名称。뭐 本身是“什么”，不是“姓名”。同样指着菜单，换成 이거 얼마예요? 才是问价。若问 몇 시예요?，要回答的是几点。'}],
+    reference:[{kind:'faq',title:'回话时为什么不能原样复述？',body:'저는 是“我”。谁开口，谁就是这里的“我”。跟读时可以重复美娜的话，真正介绍自己时要换名字，再看名字末尾有没有收音。回看 S23 第 1、2 步。'}],
+    jaNote:'日语用「いくらですか」问价，用「何ですか」问是什么。韩语也要先选对疑问词，再接礼貌句尾。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s47-l1',tier:'spaced',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'情景第 1 轮：你问完「이거 얼마예요?」，听店员报价并核对金额。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사천 원 = 4,000 韩元。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1},
-    {id:'s47-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'情景第 2 轮：新同学介绍完自己并说「만나서 반갑습니다.」，你接着该怎么回应最得体？',options:[{label:'안녕하세요. 저는 왕민이에요. 만나서 반갑습니다.',why:'正确！礼貌问候 + 报姓名 + 回应“很高兴认识你”。'},{label:'아니요, 두 잔 주세요.',why:'那是咖啡店改口点单句，不适用于初次见面介绍。'}],correctIndex:0,trapId:'s47-turn'},
-    {id:'s47-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先招呼店员，点两杯咖啡，再问多少钱。',cue:'示范只读中间的点单句，核对杯数和礼貌句尾。',modelText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。'}
+    {id:'s47-l1',tier:'spaced',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'换一家店，问一杯咖啡多少钱。听报价，选出单价。',options:[
+     {label:'3,000 韩元',why:'你沿用了三千的读法 삼천。重听开头，三的 삼 闭唇收尾，四的 사 没有收音。回看 S38 第 2 步。'},
+     {label:'4,000 韩元',why:'对。先听到 사（四），再听到 천（千）和 원（韩元），这是单价。'},
+     {label:'5,000 韩元',why:'五千的开头应是 오，这次却能听见 ㅅ 起音。把 사 和 오 分开听，再听整笔金额。回看 S38 第 2 步。'}
+    ],correctIndex:1},
+    {id:'s47-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'你扮演王敏。美娜介绍完自己，轮到你了。哪句话既回了礼，又报出了你自己的姓名？',options:[
+     {label:'안녕하세요. 저는 왕민이에요. 만나서 반갑습니다.',why:'对。王敏写作 왕민，민 底下有 ㄴ，所以接 이에요。回看 S23 第 2 步。'},
+     {label:'안녕하세요. 저는 미나예요. 만나서 반갑습니다.',why:'你把美娜的自我介绍原样重复了。先找 저는 后面是谁的名字，再把说话人换成自己。回看 S23 第 1 步。'},
+     {label:'안녕하세요. 저는 학생이에요. 만나서 반갑습니다.',why:'학생 说的是学生身份，没说你叫什么。先找句中相当于“我是……”的位置，再看那里写的是姓名还是身份。回看 S23 第 3 步。'}
+    ],correctIndex:0,trapId:'s47-turn'},
+    {id:'s47-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'店员已走到桌边。请他给你两杯咖啡，只说点单这一句。',cue:'先自己说，再听示范。少了杯数回看 S37 第 2 步，少了礼貌请求回看 S33 第 1 步。',modelText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。'}
    ]
   },
   {
    code:'S48',unit:11,stage:0,lessonId:'s48-stage0-capstone',edition:1,isCapstone:true,
-   title:'阶段 0 螺旋入门四维结业验收',word:'감사합니다.',meaning:'阶段 0 结业',add:'',
-   goal:'不加新词。听懂约见时间，读菜单核对账单，独立拼写，再开口做一次自我介绍。',
+   title:'入门自查：听、读、写、说',word:'감사합니다.',meaning:'谢谢。',add:'',
+   goal:'分开试四件事：听约见、核对订单、写熟词、开口道谢。哪一步不熟就单独回练。',
    coreSteps:[
-    {word:'감사합니다.',title:'恭喜走到阶段 0 终点线！',body:'下面 4 题分别检验你的「听辨」「阅读与语用」「独立拼写」「开口自查」。只整块听说过的句型绝不考默写；听辨与口头自查结果各自独立记录，不混充官方等级考试。',gloss:'四维分别验收'}
+    {word:'감사합니다.',title:'熟悉的词，换个场景试试看',body:'新同学帮你找到了教室，你可以说 감사합니다.（谢谢。）下面先听约见安排，再看菜单算两杯的价钱，接着写一个学过的词，最后自己说一句。听的时候先别看文字，写的时候先别点提示。听不见可跳过，之后在螺旋目录找「待补听辨」。',gloss:'谢谢。'}
    ],
    layers:{
-    deepDive:[{title:'阶段 0 毕业后你已具备的 3 项真实能力',body:'① 听懂并回应问候、自我介绍、点单改口、询价与基础时间；② 在给出语境的前提下准确读出含核心规则的词，并知道何时查词典或翻阅专题库 R01–R18；③ 掌握 2-벌식 键盘基本输入与空格规律。'}],
-    traps:[{id:'s48-next',title:'遇到双收音或高阶音变怎么办？',body:'打开语音与正字法专题库（R01–R18），按遇到的问题找例词。先自己读一次，再听示范，最后回到原句试读。'}],
-    reference:[{kind:'topik',title:'下一步衔接路线',body:'按课程规划，阶段 1 从第 117 课开始，先学怎么判断一句话里谁在看谁。想先复习，可以回到 S28 看动作句。'}],
-    jaNote:'四维独立存证，诚实清晰地记录每一项能力的真实进展。'
+    deepDive:[{title:'怎么知道是哪一步卡住了？',body:'听不清约见，先在 S42 分清哪天、上午还是下午，再去 S41 听整点和半点。账单对不上，先在 S37 数杯，再在 S38 读价钱。能读不能打字，回 S45 对键位、S46 查空格。先独立试一次，再只补自己卡住的那一步。'}],
+    traps:[{id:'s48-next',title:'听出来了，为什么还会写错？',body:'读音会受旁边的字影响。先把熟词拆回原来的两部分，看清第一格底下写什么，再把两格连起来读。方括号里只提示声音，输入时既不打方括号，也不要照抄括号里的字。回看 S31 第 2 步。'}],
+    reference:[{kind:'faq',title:'今天做对了，明天还能用吗？',body:'明天先别翻答案，换个时间或换一杯饮品，自己说一句，再回 S43 或 S40 对照。跟读和独立说是两件事；这次合成音练习不代表已经听懂陌生人的自然语速。'},{kind:'topik',title:'下一课为什么从第 117 课开始？',body:'这是进阶课程的起始编号，不用另找 S49。先在 S28 第 2、3 步分清谁在看、看什么，再去第 117 课把两者放进同一句话里。'}],
+    jaNote:'韩语的助词和日语一样能标出名词的角色。复习 S28 时可把主语标记和「が」、宾语标记和「を」对照，再关掉提示试一次。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s48-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'结业项 1（听辨）：盲听完整约见语音，选出准确安排。',options:[{label:'今天下午两点见',why:'音频开头是 내일（明天）。'},{label:'明天下午两点见',why:'正确！完整抓出了日期、午别与钟点。'},{label:'明天上午两点半见',why:'音频是 오후 두 시（下午两点）。'}],correctIndex:1},
-    {id:'s48-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'结业项 2（读与语用）：菜单上写着「아이스 커피 2,000원」，这是每杯的价格。你要点两杯冰咖啡。哪一组的点单句和总价都对？',options:[
-     {label:'아이스 커피 두 잔 주세요. / 이천 원',why:'두 잔 的确是两杯，但 이천 원 是一杯的价钱。把菜单上的价格加两次，再核对金额。'},
-     {label:'아이스 커피 두 잔 주세요. / 사천 원',why:'두 잔 是两杯，总价是 2,000 + 2,000 = 4,000 韩元。报金额用汉字词数词：사 是四，천 是千，合起来就是 사천 원。'},
-     {label:'아이스 커피 한 잔 주세요. / 사천 원',why:'钱数算对了，点单却少了一杯。한 잔 是一杯，数两杯时 둘 在 잔 前要变成 두。'}
+    {id:'s48-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'听辨练习：同学约你什么时候见面？先听，再选日程。',options:[
+     {label:'今天下午两点见',why:'你听对了钟点，但把明天当成今天。先重听最开头，分辨 내일（明天）和 오늘（今天）。回看 S42 第 1 步。'},
+     {label:'明天下午两点见',why:'对。내일 是明天，오후 是下午，두 시 是两点。에 贴着时间，만나요 表示见面。'},
+     {label:'明天下午两点半见',why:'日期和下午都对，但你多听了半小时。重听 두 시 后面有没有表示半的 반 或三十分的 삼십 분。回看 S41 第 2 步。'}
     ],correctIndex:1},
-    {id:'s48-r1',checkSpacing:true,checkPunctuation:true,tier:'recall',strand:'language_focused',kind:'spell',prompt:'结业项 3（独立拼写）：听音独立拼出“汤汁”（记住保留原词正字，别按鼻音化读音乱改收音）。',answer:'국물',hints:['汤 국 + 水 물（ㄱ 遇 ㅁ 鼻音化读 [궁물]，写作 국물）'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
-    {id:'s48-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'结业项 4（开口自查）：向新同学问好，介绍自己，最后道谢。',cue:'示范只读道谢句。前两句可分别回到 S11 和 S23 核对。',modelText:'감사합니다.',meaning:'谢谢。'}
+    {id:'s48-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'读菜单：菜单上写着「아이스 커피 2,000원」，这是每杯的价格。你要点两杯冰咖啡。哪一组的点单句和总价都对？',options:[
+     {label:'아이스 커피 두 잔 주세요. / 이천 원',why:'두 잔 的确是两杯，但 이천 원 是一杯的价钱。把两杯各自的价格相加，再核对金额。回看 S38 第 2 步。'},
+     {label:'아이스 커피 두 잔 주세요. / 사천 원',why:'두 잔 是两杯，总价是 2,000 + 2,000 = 4,000 韩元。报金额用汉字词数词：사 是四，천 是千，合起来就是 사천 원。'},
+     {label:'아이스 커피 한 잔 주세요. / 사천 원',why:'钱数算对了，点单却少了一杯。한 잔 是一杯，数两杯时 둘 在 잔 前要变成 두。回看 S37 第 2 步。'}
+    ],correctIndex:1},
+    {id:'s48-r1',checkSpacing:true,checkPunctuation:true,tier:'recall',strand:'language_focused',kind:'spell',prompt:'写熟词：用韩文写出“汤汁”。只写两格，中间不空，不加标点。可点「听一遍」。',answer:'국물',hints:['想想这个词里，前一格指“汤”，后一格指“水”。','后一格开头的 ㅁ 会让前一格的收音读成鼻音。写的时候用“汤”原来的收音。回看 S31 第 2 步。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s48-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'开口自查：同学帮你指了路。只说一句礼貌的“谢谢”。',cue:'先不看字，自己说。听示范时留意闭唇的地方；不确定时回看 S31 第 3 步。',modelText:'감사합니다.',meaning:'谢谢。'}
    ]
   }
  ]
@@ -6147,6 +6197,199 @@ function question(i,q){
  root.HangulSpiralApp=Object.freeze({spiralHome,spiralReview,spiralLesson,clinicsHome,clinicDetail,loadSpiralSave})
 })(typeof globalThis!=='undefined'?globalThis:this);
 
+// Practice intents for a single, already verified lesson. Pass a classroom projection from createCurriculumPackets,
+// never a manifest row or raw packet. No routing, clock reads, or storage here.
+// The host must reread the versioned store before each submission and use CAS.
+function createCurriculumPractice(R,lesson,normalizeIme){
+ const slots=['d1','d4','d11']
+ const tasks=new Map(),groups=new Map()
+ const requireTask=ok=>{if(!ok)throw Error('复习题与课程包不匹配')}
+ const text=x=>typeof x==='string'&&x.trim().length>0
+ requireTask(lesson?.stage===1&&lesson.kind==='core'&&text(lesson.lessonId)&&!lesson.lessonId.includes(':')&&
+  Number.isInteger(lesson.edition)&&lesson.edition>0&&Array.isArray(lesson.exercises)&&
+  lesson.revisit?.length===3&&lesson.repairVariants?.length>=2)
+ function add(ex,id,role){
+  requireTask(ex.id===id&&!tasks.has(id)&&text(ex.targetId)&&!ex.targetId.includes(':')&&text(ex.prompt))
+  if(role==='choice'){
+   requireTask(ex.kind==='choice'&&ex.skill==='read'&&Array.isArray(ex.options)&&
+    ex.options.every(o=>text(o.label))&&Number.isInteger(ex.correctIndex)&&ex.options[ex.correctIndex])
+  }else{
+   requireTask(ex.kind==='compose'&&ex.skill==='write'&&ex.checkSpacing===true&&ex.checkPunctuation===true&&
+    Array.isArray(ex.accepted)&&ex.accepted.length&&ex.accepted.every(a=>text(a)&&normalizeIme(a).text))
+  }
+  const desc={lessonId:lesson.lessonId,pointId:ex.targetId,skill:ex.skill,edition:lesson.edition}
+  const key=R.targetKey(desc)
+  if(!groups.has(key))groups.set(key,{desc,base:[],spaced:[],variants:[]})
+  const group=groups.get(key)
+  const item={id,key,role,ex}
+  tasks.set(id,item)
+  if(role==='variant')group.variants.push(item)
+  else if(role==='spaced')group.spaced.push(item)
+  else group.base.push(item)
+ }
+ const n=lesson.exercises.length-1
+ requireTask(n>=2&&n<=4)
+ lesson.exercises.slice(0,n).forEach((e,i)=>add(e,'c'+(i+1),'choice'))
+ add(lesson.exercises[n],'p1','base')
+ lesson.revisit.forEach((e,i)=>add(e,slots[i],'spaced'))
+ lesson.repairVariants.forEach((e,i)=>add(e,'v'+(i+1),'variant'))
+
+ // Structural diagnostics, not learner-facing content. A D11 tagged for a
+ // different target must not silently count as D11 for the production skill.
+ const mainKey=tasks.get('p1').key
+ const coverage=[]
+ for(const [key,g]of groups){
+  if(!g.base.length&&(g.spaced.length||g.variants.some(q=>q.ex.use!=='independent-challenge')))coverage.push({key,reason:'no-initial-task'})
+  if(g.desc.skill!=='write'||!g.base.length)continue
+  for(const id of slots)if(tasks.get(id).key!==key)coverage.push({key,reason:'target-mismatch',id})
+  if(g.variants.length<2)coverage.push({key,reason:'short-repair-pool',count:g.variants.length})
+ }
+ // A classroom D0 miss schedules tomorrow, but the base retrieval engine
+ // does not set pendingTransfer until the first *due* miss. Preserve it even
+ // if the learner closes the page and returns after the calendar boundary.
+ function outstandingClassMiss(t){
+  const decision=t.history.findLast(h=>(h.taskId==='p1'&&h.result==='miss')||
+   ['context_transfer','condition_transfer'].includes(h.category))
+  return decision?.result==='miss'
+ }
+ function plan(state,day){
+  if(!R.isValidDay(day)||state?.schema!==R.RETRIEVAL_SCHEMA||!state.targets||Array.isArray(state.targets)||
+   !Array.isArray(state.seenSubmissions)||(state.latestDay!==null&&!R.isValidDay(state.latestDay)))throw Error('复习记录或日期无效')
+  const tickets=[],waiting=[],blocked=[],extras=[]
+  const clockWarning=Boolean(state.latestDay&&day<state.latestDay)
+  if(clockWarning)return {tickets,waiting,blocked,clockWarning,extras}
+  for(const [key,t]of Object.entries(state.targets)){
+   const group=groups.get(key)
+   if(!group){blocked.push({key,reason:'unknown-target'});continue}
+   if(R.targetKey(t)!==key||!Array.isArray(t.history)||!Array.isArray(t.exposed)||
+    (t.dueDate!==null&&!R.isValidDay(t.dueDate))||!Number.isInteger(t.round)||t.round<0||t.round>3||
+    (t.round===3?t.phase!=='maintenance':t.phase!=='active'))throw Error('复习记录不完整')
+   if(!t.dueDate)continue
+   const observed=t.history.some(h=>h&&h.category!=='invalid'&&h.category!=='correction'&&
+    R.isValidDay(h.day)&&h.day<=day&&tasks.get(h.taskId)?.key===key&&t.exposed.includes(h.taskId))
+   if(!observed||t.legacyWrittenOnly){blocked.push({key,reason:'no-observation'});continue}
+   const write=t.skill==='write',seen=new Set(t.exposed)
+   const fresh=group.variants.filter(x=>x.ex.use!=='independent-challenge'&&!seen.has(x.id))
+   const last=t.history.findLast(h=>h.category!=='invalid')
+   const retry=last?.day===day&&['miss','retry','practice_miss','assisted_retry'].includes(last.result)
+   const pending=write&&(t.pendingTransfer||outstandingClassMiss(t))
+   // Do not burn the whole pool on a successful but untagged variant.
+   // A later explicit change, however, can still supply missing evidence.
+   const passedDrill=last?.queueMode==='repair'&&['practice_ok','assisted_ok'].includes(last.result)
+   const nextRepair=passedDrill?fresh.find(v=>['condition','context'].includes(v.ex.changeType)):fresh[0]
+   const due=R.isTargetDue(t,day)
+   const slot=key===mainKey&&t.phase==='active'?slots[t.round]:null
+   let item,mode,uncovered=null
+   if(retry){
+    item=tasks.get(last.taskId)
+    mode='correction'
+   }else if(due){
+    // A late or next-day check is one retention decision, not a batch
+    // of overdue slots. Maintenance and missing slots use familiar material.
+    mode='review'
+    if(slot){
+     if(tasks.get(slot).key===key)item=tasks.get(slot)
+     else uncovered=slot
+    }
+    if(!item){
+     const familiar=[...group.spaced,...group.base,...group.variants].filter(x=>seen.has(x.id)&&
+      t.history.some(h=>h.taskId===x.id&&h.category!=='invalid'&&h.category!=='correction'))
+     item=familiar.find(x=>x.id!==last?.taskId)||familiar[0]
+    }
+   }else if(pending&&nextRepair){
+    mode='repair'
+    item=nextRepair
+   }else{
+    if(pending)waiting.push({key,dueDate:t.dueDate,label:fresh.length?'变式已练，迁移待测':'旧题巩固，迁移待测'})
+    continue
+   }
+   if(!item||item.key!==key){blocked.push({key,reason:'no-matching-task',uncovered});continue}
+   const {id,ex}=item
+   const token=JSON.stringify(['scheduled',key,day,mode,id,t.history.length,t.dueDate,t.round])
+   const ticket={key,taskId:id,token,mode,dueDate:t.dueDate,uncovered,kind:ex.kind,prompt:ex.prompt}
+   if(write)ticket.format=ex.format
+   else ticket.options=ex.options.map(o=>o.label)
+   tickets.push(ticket)
+  }
+  // Extra goals remain optional even after a perfect D0. Reserve unused
+  // same-target items unless a productive word has no other writing task.
+  const done=[...tasks.values()].filter(q=>q.role==='choice'||q.role==='base').every(q=>
+   state.targets[q.key]?.history.some(h=>h.taskId===q.id&&['correct','practice_ok','assisted_ok'].includes(h.result)))
+  if(done)for(const {id,key,role,ex} of tasks.values()){
+   if(role!=='variant'||(ex.use!=='independent-challenge'&&!ex.needsExposure))continue
+   const t=state.targets[key]
+   if(t?.exposed.includes(id)||tickets.some(q=>q.key===key)||blocked.some(q=>q.key===key))continue
+   const token=JSON.stringify(['extra',key,day,id,t?.history.length||0])
+   extras.push({key,taskId:id,mode:'extra',token,kind:ex.kind,prompt:ex.prompt,format:ex.format,
+    separate:ex.use==='independent-challenge'})
+  }
+  const priority={correction:0,repair:1,review:2}
+  tickets.sort((a,b)=>priority[a.mode]-priority[b.mode]||Number(b.key===mainKey)-Number(a.key===mainKey)||
+   a.dueDate.localeCompare(b.dueDate)||a.key.localeCompare(b.key))
+  return {tickets,waiting,blocked,clockWarning,extras}
+ }
+
+ // Save help before displaying it. A reload cannot erase the request;
+ // no attempt is scored until a complete answer is actually submitted.
+ function ask(state,token,day){
+  const q=plan(state,day).tickets.find(t=>t.token===token)
+  if(!q||q.mode!=='review'||!tasks.get(q.taskId).ex.allowHintBeforeFirst)return null
+  const next=R.importRetrieval(state)
+  next.targets[q.key].help={day,taskId:q.taskId}
+  return next
+ }
+ function submit(state,token,{day,zone,input,assisted=false,invalidReason=null,answerShown=false}){
+  const snapshot=plan(state,day)
+  const ticket=[...snapshot.tickets,...snapshot.extras].find(q=>q.token===token)
+  if(!ticket||state.seenSubmissions.includes(token))return {state,status:snapshot.clockWarning?'clock':'stale'}
+  const {key,taskId,mode}=ticket
+  const {ex,role}=tasks.get(taskId)
+  const previous=state.targets[key]||{history:[]}
+  const isCorrection=mode==='correction'
+  const choice=ex.kind==='choice'
+  let correct=false,feedback=null
+  if(!invalidReason){
+   if(choice){
+    if(!Number.isInteger(input)||!ex.options[input])return {state,status:'incomplete'}
+    correct=input===ex.correctIndex
+    if(!correct)feedback={backStep:ex.options[input].backStep,reason:ex.options[input].why}
+   }else{
+    const result=typeof input==='string'?normalizeIme(input):null
+    if(!result?.text)return {state,status:'incomplete',note:result?.note}
+    const raw=result.text
+    correct=ex.accepted.some(a=>a.normalize('NFC')===raw)
+    if(!correct){
+     const loose=s=>s.normalize('NFC').replace(/[ .,?]/gu,'')
+     const layout=ex.accepted.some(a=>loose(a)===loose(raw))
+     feedback={backStep:ex.backStep,reason:layout?'核对词块之间的空格和标点。':'先回看这一步，再试一次。'}
+    }
+   }
+  }
+  // Re-showing a transcript/answer after a skipped task is never blind recall.
+  const supported=Boolean(assisted||answerShown||(previous.help?.day===day&&previous.help.taskId===taskId)||
+   previous.history.some(h=>h.day===day&&h.taskId===taskId&&h.revealed))
+  // The tier name alone never proves that a new condition was tested.
+  const changeType=(mode==='repair'||mode==='extra')&&role==='variant'&&ex.use&&
+   ['condition','context'].includes(ex.changeType)?ex.changeType:'none'
+  const event=R.recordAttempt(state,{...groups.get(key).desc,taskId,day,zone,submissionId:token,
+   correct,invalidReason,assisted:supported,answerShown,changeType,isCorrection})
+  if(event.duplicate)return {state,status:'stale'}
+  const t=event.target,row=t.history.at(-1)
+  row.mode=choice?'recognition':'production'
+  row.queueMode=mode
+  if(ex.modality)row.modality=ex.modality
+  if(ex.use)row.use=ex.use
+  if(!invalidReason&&t.help?.taskId===taskId)delete t.help
+  if(answerShown)row.revealed=true
+  if(choice&&['retention','recall'].includes(row.category))row.category='recognition'
+  if(!choice&&!invalidReason&&((!supported&&!correct)||outstandingClassMiss(t)))t.pendingTransfer=true
+  if(choice)t.pendingTransfer=false // Recognition is never a transfer test.
+  return {state:event.state,status:invalidReason?'invalid':correct?'correct':'retry',category:row.category,
+   transfer:!isCorrection&&event.outcome.countsForTransfer===true,feedback}
+ }
+ return Object.freeze({plan,ask,submit,coverage})
+}
+
 // Interactive Stage 1-6 (Lessons 117-666) Classroom & Progress Hub
 // Loads only approved, integrity-checked schema-2 stage packets.
 // Keeps index.html lightweight and preserves 100% of v1 116-lesson & Stage 0 Spiral data.
@@ -6188,6 +6431,31 @@ function question(i,q){
   if(ex.checkSpacing===false)key=key.replaceAll(' ','')
   if(ex.checkPunctuation===false)key=key.replace(/[.,?!。？！，、]/gu,'')
   return key
+ }
+
+ // Only name a format difference if ignoring that feature is enough to
+ // match an accepted spelling. A text mismatch alone is not a diagnosis.
+ function layoutFeedback(raw,ex,accepted){
+  const matches=rules=>accepted.some(a=>composeKey(a,rules)===composeKey(raw,rules))
+  if(!matches({checkSpacing:false,checkPunctuation:false}))return ''
+  const spacing=ex.checkSpacing!==false&&matches({...ex,checkSpacing:false})
+  const punctuation=ex.checkPunctuation!==false&&matches({...ex,checkPunctuation:false})
+  if(spacing&&!punctuation)return '请核对空格的位置和个数，开头、末尾也算。'
+  if(punctuation&&!spacing)return '请核对标点的种类和位置，全角和半角也要分清。'
+  return '请对照题目核对空格和标点的位置。'
+ }
+
+ // The release checker also tests hints across lessons. Defend the current
+ // prompt here, even for an older or incomplete classroom view model.
+ function composeHints(ex){
+  if(!Array.isArray(ex.hints))return []
+  const letters=s=>String(s??'').normalize('NFC').replace(/[^가-힣]/gu,'')
+  const keys=(ex.accepted?.length?ex.accepted:[ex.modelAnswer]).map(letters).filter(Boolean)
+  return ex.hints.filter(h=>{
+   if(typeof h!=='string'||!h.trim())return false
+   const full=letters(h),plain=letters(h.replace(/\[[^\[\]\n]+\]|［[^［］\n]+］/gu,''))
+   return !keys.some(k=>full.includes(k)||plain.includes(k))
+  })
  }
 
  function composeNote(ex){
@@ -6311,7 +6579,13 @@ function question(i,q){
   if(!state||state.schema!==R.RETRIEVAL_SCHEMA||!state.targets||Array.isArray(state.targets)||!Array.isArray(state.seenSubmissions))throw Error('无法读取复习记录')
   const key=R.targetKey(desc)
   const day=R.localDayFromNow(Date.now())
-  const previous=state.targets[key]?.history||[]
+  const target=state.targets[key]
+  // Replaying the lesson must not replace a scheduled production slot.
+  if(lesson.revisit&&target&&R.isTargetDue(target,day)){
+   st.independent=false
+   return
+  }
+  const previous=target?.history||[]
   // A reload or a second click must not turn today's correction into a
   // first success. A different task on this target still gets its own audit.
   const first=previous.find(h=>h.day===day&&h.taskId===ex.id)
@@ -6325,16 +6599,23 @@ function question(i,q){
   })
   const row=event.target.history.at(-1)
   row.mode=ex.kind==='choice'?'recognition':'production'
+  if(ex.modality)row.modality=ex.modality
   if(row.mode==='recognition'&&['recall','retention'].includes(row.category))row.category='recognition'
   if(isCorrection||assisted||event.target.recheckPending)st.independent=false
   // Keep the single due date consumed by the existing hub, but never use
   // it to advance the other skills. No answer text is stored here.
-  const due=Object.values(event.state.targets).filter(t=>t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
-  store.srs[k]={...old,title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval:event.state}
+  saveRetrieval(store,lesson,event.state)
+ }
+
+ function saveRetrieval(store,lesson,retrieval){
+  const due=Object.values(retrieval.targets).filter(t=>t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
+  store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
   saveStore(store)
+  return storageSnapshot.has(store)
  }
 
  function recordLessonSrs(store,lesson,allIndependent){
+  if(lesson.revisit&&store.completed[lesson.no]?.lessonId===lesson.lessonId)return
   store.completed[String(lesson.no)]={
    lessonId:lesson.lessonId,
    stage:lesson.stage,
@@ -6346,9 +6627,11 @@ function question(i,q){
  // ---------------------------------------------------------------------------
  // Route 1: #curriculum (Full Stage 1-6 Overview & Search Hub)
  // ---------------------------------------------------------------------------
+ // Focus the persistent <main> once, before waiting. Replacing its children
+ // after a packet loads must not steal focus from the header or a retry.
  async function curriculumHome(active=()=>true){
   const store=loadStore()
-  display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,false)
+  display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,true)
   let manifest=null
   try{manifest=await fetchManifest(active)}catch{}
   if(!active())return
@@ -6379,7 +6662,7 @@ function question(i,q){
 
   const dueHtml=dueList.length?`<article class="card pad cur-due">
    <div class="line"><h3>今日到期柔性复习（${dueList.length} 课）</h3><small>1/3/7 → 30/60 天保持</small></div>
-   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" href="#lesson/${d.no}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
+   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" href="#lesson/${d.no}${openIndex.some(l=>l.no===d.no&&l.kind==='core')?'/review':''}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
   </article>`:''
 
   display(`<section class="narrow cur-hub">
@@ -6434,7 +6717,7 @@ function question(i,q){
   const n=Number(stageNo)
   const meta=STAGE_META.find(s=>s.stage===n)
   if(!meta)return curriculumHome(active)
-  display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,false)
+  display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,true)
   let data
   try{data=await fetchStage(n,active)}catch(err){
    if(!active())return
@@ -6492,11 +6775,11 @@ function question(i,q){
  // ---------------------------------------------------------------------------
  // Route 3: #lesson/:no (Interactive Lesson Classroom for Lessons 117-666)
  // ---------------------------------------------------------------------------
- async function lessonPage(lessonNo,active=()=>true){
+ async function lessonPage(lessonNo,active=()=>true,mode=''){
   const no=Number(lessonNo)
   const meta=stageForLesson(no)
   if(!meta)return curriculumHome(active)
-  display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,false)
+  display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,true)
   let stageData
   try{stageData=await fetchStage(meta.stage,active,no)}catch(err){
    if(!active())return
@@ -6509,6 +6792,13 @@ function question(i,q){
   if(!lesson)return stagePage(meta.stage,active)
 
   const store=loadStore()
+  const R=root.HangulRetrieval
+  const today=()=>R.localDayFromNow(Date.now())
+  const archive=()=>store.srs[no]?.retrieval
+  const complete=()=>store.completed[no]?.lessonId===lesson.lessonId
+  const practice=lesson.revisit?createCurriculumPractice(R,lesson,imeText):null
+  const plan=()=>practice.plan(archive(),today())
+  if(mode==='review'||/^v[1-9][0-9]*$/.test(mode))return runScheduled(mode)
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
   // Shuffle once per visit, never on redraw. Keep the verified packet intact;
   // feedback, back-step and grading travel with the same authored option.
@@ -6587,6 +6877,105 @@ function question(i,q){
    if(!step)return ''
    return '<details class="cur-backstep"><summary>回看第 '+n+' 步 · '+markKo(step.title)+'</summary>'+
     '<p>'+markKo(step.ko)+' · '+esc(step.zh)+'</p><p>'+markKo(step.note)+'</p>'+renderStepMap(step.diagram)+'</details>'
+  }
+
+  function practiceLinks(){
+   if(!practice||!archive()||!storageSnapshot.has(store))return ''
+   try{
+    const {tickets,extras,waiting,clockWarning}=plan()
+    if(clockWarning)return '<p class="bad">请核对设备日期，再打开复习。</p>'
+    const due=tickets.length?'<a class="primary" href="#lesson/'+no+'/review">继续复习与订正</a>':''
+    const more=complete()?extras.map((q,i)=>'<a class="back" data-cur-extra="'+q.taskId+'" href="#lesson/'+no+'/'+q.taskId+'">'+
+     (q.separate?'独立挑战':'换词试写')+' '+(i+1)+'</a>').join(''):''
+    return (waiting.length?'<p class="tip">'+esc(waiting[0].label)+'</p>':'')+
+     (due||more?'<div class="line actions">'+due+more+'</div>':'')
+   }catch{return '<p class="bad">复习记录不完整，原记录未更改。</p>'}
+  }
+
+  // A separate screen: no lesson cards, examples, model or other prompts
+  // before an attempt. The route is never authority to issue a task.
+  function runScheduled(request){
+   const frame=html=>display('<section class="narrow cur-classroom cur-scheduled">'+
+    '<div class="line"><a href="#curriculum" class="text">← 复习列表</a><a class="text" href="#lesson/'+no+'">返回第 '+no+' 课</a></div>'+
+    html+'</section>',false)
+   const stop=reason=>frame('<h1>暂时不能继续</h1><p class="bad" role="alert">'+reason+'</p>')
+   const stale=()=>stop('记录或日期已变，本次操作没有保存。请返回列表重新打开。')
+   if(!practice||!archive()||!storageSnapshot.has(store))return stop('没有可用的复习记录，请先回课堂练习。')
+   let schedule
+   try{schedule=plan()}catch{return stop('复习记录不完整，原记录未更改。')}
+   if(schedule.clockWarning)return stop('当前日期早于已有记录。请核对设备日期。')
+   const q=request==='review'?schedule.tickets[0]:complete()&&schedule.extras.find(e=>e.taskId===request)
+   if(!q)return frame('<h1>这项练习暂时不需要重做</h1>'+practiceLinks())
+   const ex=[...lesson.exercises,...lesson.revisit,...lesson.repairVariants].find(t=>t.id===q.taskId)
+   const labels={correction:'当场订正',review:'到期复习',repair:'换个情境再试',extra:q.separate?'独立挑战':'换词试写'}
+   const choice=ex.kind==='choice',hint=composeHints(ex)[0]
+   const help=archive().targets[q.key]?.help
+   const aided=help?.day===today()&&help.taskId===q.taskId
+   const correcting=q.mode==='correction'
+   const canAsk=q.mode==='review'&&ex.allowHintBeforeFirst&&hint&&!aided
+   const buttons=choice?shuffleZero(ex.options.map((_,i)=>i)).map(i=>'<button class="choice" data-review-choice="'+i+'">'+markKo(ex.options[i].label)+'</button>').join(''):''
+   const body=choice?'<div class="choices">'+buttons+'</div>':
+    '<label for="cur-review-answer">用韩语作答</label><p><small>'+composeNote(ex)+'</small></p>'+
+    '<input class="cur-input" id="cur-review-answer" lang="ko" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">'+
+    '<div class="line actions"><button class="primary" data-review-check>检查答案</button>'+
+    (canAsk?'<button class="back" data-review-help>看提示，改为跟练</button>':'')+'</div>'+
+    '<p data-review-status role="status"></p><div data-review-hint>'+
+    ((aided||correcting)&&hint?'<p class="tip">'+markKo(hint)+'</p>':'')+'</div>'
+   frame('<h1>第 '+no+' 课 · '+labels[q.mode]+'</h1><article class="card pad cur-ex-card" data-review-id="'+q.taskId+'">'+
+    '<h3>'+markKo(ex.prompt)+'</h3>'+body+'<div data-review-response role="status"></div></article>')
+   const response=main.querySelector('[data-review-response]')
+   let token=q.token
+   function answer(input){
+    if(!active()||!response.isConnected)return
+    let result
+    try{
+     result=practice.submit(archive(),token,{day:today(),zone:Intl.DateTimeFormat().resolvedOptions().timeZone,input})
+    }catch{return stale()}
+    if(result.status==='stale')return stale()
+    if(result.status==='clock')return stop('请核对设备日期。')
+    if(result.status==='incomplete')return
+    if(!saveRetrieval(store,lesson,result.state))return stale()
+    const next=plan()
+    if(result.status==='retry'){
+     const retry=next.tickets.find(t=>t.key===q.key&&t.mode==='correction'&&t.taskId===ex.id)
+     if(!retry)return stale()
+     token=retry.token
+     main.querySelector('[data-review-help]')?.remove()
+     const feedback=result.feedback
+     const layout=choice?'':layoutFeedback(input,ex,ex.accepted)
+     const tip=main.querySelector('[data-review-hint]')
+     if(!choice&&!layout&&hint)tip.innerHTML='<p class="tip">'+markKo(hint)+'</p>'
+     response.innerHTML='<div class="bad">'+markKo(layout||feedback.reason)+'</div>'+revisitStep(feedback.backStep)
+     return
+    }
+    const label=result.category==='correction'?'已订正，保留首次结果':result.category==='guided'?'跟练完成，明天再独立试一次':
+     choice?'辨认正确':result.transfer?'首次独立完成新情境':'独立写对了'
+    const nextDue=result.state.targets[q.key].dueDate
+    const explain=choice?ex.options[input].why:ex.explanation
+    const more=next.tickets.length?'<button class="primary" data-review-next>继续下一题</button>':''
+    frame('<h1>'+label+'</h1><article class="card pad"><p>'+markKo(explain)+'</p><p>下次复习：'+esc(nextDue)+'</p>'+
+     more+(next.tickets.length?'':practiceLinks())+'</article>')
+    const button=main.querySelector('[data-review-next]')
+    if(button)button.onclick=()=>{
+     if(location.hash==='#lesson/'+no+'/review')runScheduled('review')
+     else location.hash='lesson/'+no+'/review'
+    }
+   }
+   if(choice)main.querySelectorAll('[data-review-choice]').forEach(b=>{b.onclick=()=>answer(Number(b.dataset.reviewChoice))})
+   else{
+    const field=main.querySelector('#cur-review-answer')
+    const ime=bindIme(field,main.querySelector('[data-review-status]'))
+    ime.check(main.querySelector('[data-review-check]'),answer)
+    if(canAsk){
+     const btn=main.querySelector('[data-review-help]')
+     ime.guard(btn,()=>{
+      const state=practice.ask(archive(),token,today())
+      if(!state||!saveRetrieval(store,lesson,state))return stale()
+      main.querySelector('[data-review-hint]').innerHTML='<p class="tip">本次按跟练记录。'+markKo(hint)+'</p>'
+      btn.remove()
+     })
+    }
+   }
   }
 
   function renderExerciseCard(ex,idx){
@@ -6708,6 +7097,7 @@ function question(i,q){
     ${justFinished||savedDone?`<article class="card pad cur-complete">
      <h3>第 ${no} 课练习已完成</h3>
      <p class="prose">${reviewMessage}</p>
+     ${practiceLinks()}
      <div class="line actions">
       ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 上一课（第 ${prevNo} 课）</a>`:'<a class="back" href="#spiral">← 螺旋入门</a>'}
       ${nextNo?`<a class="primary" href="#lesson/${nextNo}">下一课：第 ${nextNo} 课${nextMeta&&nextMeta.stage!==lesson.stage?'（进入阶段 '+nextMeta.stage+'）':''} →</a>`:'<a class="primary" href="#curriculum">返回课程总览</a>'}
@@ -9137,7 +9527,7 @@ function route(){
  if(p==='clinic'&&typeof HangulSpiralApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulSpiralApp.clinicDetail(i):HangulSpiralApp.clinicsHome()
  if(p==='curriculum'&&typeof HangulCurriculumApp!=='undefined')return HangulCurriculumApp.curriculumHome(active)
  if(p==='stage'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.stagePage(i,active):HangulCurriculumApp.curriculumHome(active)
- if(p==='lesson'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.lessonPage(i,active):HangulCurriculumApp.curriculumHome(active)
+ if(p==='lesson'&&typeof HangulCurriculumApp!=='undefined')return Number.isInteger(i)&&a!==undefined?HangulCurriculumApp.lessonPage(i,active,b):HangulCurriculumApp.curriculumHome(active)
  if(p==='ear')return Number.isInteger(i)&&earPractice[i]&&known()>=i?blindPractice(i):display(review())
  if(p==='blind')return blindPool(known()).length?blindPractice():display(review())
  if(p==='gate'&&typeof HangulV2UI!=='undefined'&&known()>=2)return gatePractice()

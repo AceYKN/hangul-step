@@ -72,6 +72,13 @@ export function checkUnitTen(lessons) {
 
   // L171: -(으)러 가다/오다 (only motion verbs; ㄹ-stem direct -러!)
   assert(l171.steps.some(s => s.display === '식당에 밥을 먹으러 가요.') && l171.steps.some(s => s.display === '공원에 놀러 가요.'), 'L171: -(으)러 가다 demos')
+  // ㄹ + ㄹ is spelled in both morphemes; no ㄴ undergoes assimilation.
+  const purpose = l171.steps.find(s=>s.display==='공원에 놀러 가요.')
+  assert.match(purpose.body, /词干.*收音.*词尾.*-러/u, 'L171: explain both original ㄹ')
+  assert.doesNotMatch(purpose.body, /读作流音化|发生流音化/u)
+  assert.match(l171.steps[3].body, /之间可以放地点/u, 'L171: both word orders')
+  assert.doesNotMatch(l171.steps[3].body, /必须紧跟/u)
+  assert.match(l171.checks[2].prompt, /目的地.*过去时/u, 'L171: both cue dimensions')
   for (const t of allTasks(l171)) {
     for (const ans of t.accepted) {
       assert(!/(?:놀으러|만들으러|사으러|읽러|먹러)/.test(ans), 'L171 forbidden -(으)러 form: ' + ans)
@@ -103,5 +110,8 @@ export function testUnitTenMutations(allStage1Lessons) {
   expectFail('L168 ㄹ-stem 만들을', l => { l[51].revisit[1].accepted = ['내일 김밥을 만들을 거예요.'] })
   expectFail('L169 unspaced 할수있어요', l => { l[52].production.accepted = ['운전할수있어요.'] })
   expectFail('L170 3rd person 싶어요', l => { l[53].revisit[1].accepted = ['친구가 비빔밥을 먹고 싶어요.'] })
+  expectFail('L171 false assimilation', l => { l[54].steps[2].body += '读作流音化' })
+  expectFail('L171 false adjacency', l => { l[54].steps[3].body += '必须紧跟' })
+  expectFail('L171 ambiguous alternatives', l => { l[54].checks[2].prompt = '过去时放在哪儿？' })
   expectFail('L171 non-motion verb', l => { l[54].production.accepted = ['도서관에 책을 읽으러 앉아요.'] })
 }

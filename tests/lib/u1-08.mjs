@@ -14,6 +14,7 @@ const UNIT8_IDS = [
 
 const FIXED_READINGS = new Map([
   ['같이', '[가치]'],
+  ['녹차', '[녹차]'],
   ['젓가락', '[젇까락]'],
   ['숟가락', '[숟까락]'],
   ['출구', '[출구]'],
@@ -61,6 +62,7 @@ export function checkUnitEight(lessons) {
     }
   }
 
+  assert.equal(l157.vocabNew.find(v=>v.ko==='녹차')?.reading, FIXED_READINGS.get('녹차'))
   // L157: 도 and 만 replacement vs stacking
   assert(l157.steps.some(s => s.display === '저도 학생이에요.') && l157.steps.some(s => s.display === '학교에서만 공부해요.'), 'L157: 도/만 demos')
   for (const t of allTasks(l157)) {
@@ -121,6 +123,7 @@ export function testUnitEightMutations(allStage1Lessons) {
     assert.throws(() => checkUnitEight(copy.slice(39, 46)), 'Unit 1.8 mutation should fail: ' + name)
   }
   expectFail('L156 wrong coda 빵와', l => { l[39].production.accepted = ['빵와 우유를 사요.'] })
+  expectFail('L157 ㅊ is aspirated', l => { l[40].vocabNew.find(v=>v.ko==='녹차').reading = '[녹짜]' })
   expectFail('L157 double nominative 친구가도', l => { l[40].production.accepted = ['친구가도 한국어를 좋아해요.'] })
   expectFail('L158 inanimate 에게', l => { l[41].revisit[2].accepted = ['은행에게 전화해요.'] })
   expectFail('L159 ㄹ-coda 연필으로', l => { l[42].production.accepted = ['연필으로 써요.'] })

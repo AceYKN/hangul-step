@@ -17,7 +17,7 @@ const FIXED_READINGS = new Map([
   ['합계', '[합께]'],
   ['몇', '[멷]'],
   ['말씀', '[말씀]'],
-  ['영수증', '[영수쯩]']
+  ['영수증', '[영수증]']
 ])
 
 const allTasks = l => [l.production, ...l.revisit, ...l.repairVariants]
@@ -108,6 +108,7 @@ export function checkUnitSeven(lessons) {
     }
   }
 
+  assert.equal(l155.vocabNew.find(v=>v.ko==='영수증')?.reading, FIXED_READINGS.get('영수증'))
   // L155: Scene 3 survival rescue phrases + store/ticket counter
   assert(l155.steps.some(s => s.display === '다시 한 번 말씀해 주세요.') && l155.steps.some(s => s.display === '천천히 말해 주세요.'), 'L155: rescue phrase demos')
   for (const t of allTasks(l155)) {
@@ -130,5 +131,6 @@ export function testUnitSevenMutations(allStage1Lessons) {
   expectFail('L152 duration with 에', l => { l[35].revisit[1].accepted = ['두 시간에 운동해요.'] })
   expectFail('L153 forbidden 육월', l => { l[36].production.accepted = ['육월 십이 일이에요.'] })
   expectFail('L154 time start 에서', l => { l[37].production.accepted = ['열 시에서 열두 시까지 공부해요.'] })
+  expectFail('L155 false fortition', l => { l[38].vocabNew.find(v=>v.ko==='영수증').reading = '[영수쯩]' })
   expectFail('L155 uncontracted 표 셋 장', l => { l[38].revisit[0].accepted = ['표 셋 장 주세요.'] })
 }

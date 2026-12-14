@@ -41,6 +41,31 @@
   return key
  }
 
+ // Only name a format difference if ignoring that feature is enough to
+ // match an accepted spelling. A text mismatch alone is not a diagnosis.
+ function layoutFeedback(raw,ex,accepted){
+  const matches=rules=>accepted.some(a=>composeKey(a,rules)===composeKey(raw,rules))
+  if(!matches({checkSpacing:false,checkPunctuation:false}))return ''
+  const spacing=ex.checkSpacing!==false&&matches({...ex,checkSpacing:false})
+  const punctuation=ex.checkPunctuation!==false&&matches({...ex,checkPunctuation:false})
+  if(spacing&&!punctuation)return '请核对空格的位置和个数，开头、末尾也算。'
+  if(punctuation&&!spacing)return '请核对标点的种类和位置，全角和半角也要分清。'
+  return '请对照题目核对空格和标点的位置。'
+ }
+
+ // The release checker also tests hints across lessons. Defend the current
+ // prompt here, even for an older or incomplete classroom view model.
+ function composeHints(ex){
+  if(!Array.isArray(ex.hints))return []
+  const letters=s=>String(s??'').normalize('NFC').replace(/[^가-힣]/gu,'')
+  const keys=(ex.accepted?.length?ex.accepted:[ex.modelAnswer]).map(letters).filter(Boolean)
+  return ex.hints.filter(h=>{
+   if(typeof h!=='string'||!h.trim())return false
+   const full=letters(h),plain=letters(h.replace(/\[[^\[\]\n]+\]|［[^［］\n]+］/gu,''))
+   return !keys.some(k=>full.includes(k)||plain.includes(k))
+  })
+ }
+
  function composeNote(ex){
   const space=ex.checkSpacing===false?'空格不计':'空格也检查'
   const punct=ex.checkPunctuation===false?'标点不计':'标点按题意书写'
@@ -162,7 +187,13 @@
   if(!state||state.schema!==R.RETRIEVAL_SCHEMA||!state.targets||Array.isArray(state.targets)||!Array.isArray(state.seenSubmissions))throw Error('无法读取复习记录')
   const key=R.targetKey(desc)
   const day=R.localDayFromNow(Date.now())
-  const previous=state.targets[key]?.history||[]
+  const target=state.targets[key]
+  // Replaying the lesson must not replace a scheduled production slot.
+  if(lesson.revisit&&target&&R.isTargetDue(target,day)){
+   st.independent=false
+   return
+  }
+  const previous=target?.history||[]
   // A reload or a second click must not turn today's correction into a
   // first success. A different task on this target still gets its own audit.
   const first=previous.find(h=>h.day===day&&h.taskId===ex.id)
@@ -176,16 +207,23 @@
   })
   const row=event.target.history.at(-1)
   row.mode=ex.kind==='choice'?'recognition':'production'
+  if(ex.modality)row.modality=ex.modality
   if(row.mode==='recognition'&&['recall','retention'].includes(row.category))row.category='recognition'
   if(isCorrection||assisted||event.target.recheckPending)st.independent=false
   // Keep the single due date consumed by the existing hub, but never use
   // it to advance the other skills. No answer text is stored here.
-  const due=Object.values(event.state.targets).filter(t=>t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
-  store.srs[k]={...old,title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval:event.state}
+  saveRetrieval(store,lesson,event.state)
+ }
+
+ function saveRetrieval(store,lesson,retrieval){
+  const due=Object.values(retrieval.targets).filter(t=>t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
+  store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
   saveStore(store)
+  return storageSnapshot.has(store)
  }
 
  function recordLessonSrs(store,lesson,allIndependent){
+  if(lesson.revisit&&store.completed[lesson.no]?.lessonId===lesson.lessonId)return
   store.completed[String(lesson.no)]={
    lessonId:lesson.lessonId,
    stage:lesson.stage,
@@ -197,9 +235,11 @@
  // ---------------------------------------------------------------------------
  // Route 1: #curriculum (Full Stage 1-6 Overview & Search Hub)
  // ---------------------------------------------------------------------------
+ // Focus the persistent <main> once, before waiting. Replacing its children
+ // after a packet loads must not steal focus from the header or a retry.
  async function curriculumHome(active=()=>true){
   const store=loadStore()
-  display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,false)
+  display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,true)
   let manifest=null
   try{manifest=await fetchManifest(active)}catch{}
   if(!active())return
@@ -230,7 +270,7 @@
 
   const dueHtml=dueList.length?`<article class="card pad cur-due">
    <div class="line"><h3>今日到期柔性复习（${dueList.length} 课）</h3><small>1/3/7 → 30/60 天保持</small></div>
-   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" href="#lesson/${d.no}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
+   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" href="#lesson/${d.no}${openIndex.some(l=>l.no===d.no&&l.kind==='core')?'/review':''}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
   </article>`:''
 
   display(`<section class="narrow cur-hub">
@@ -285,7 +325,7 @@
   const n=Number(stageNo)
   const meta=STAGE_META.find(s=>s.stage===n)
   if(!meta)return curriculumHome(active)
-  display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,false)
+  display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,true)
   let data
   try{data=await fetchStage(n,active)}catch(err){
    if(!active())return
@@ -343,11 +383,11 @@
  // ---------------------------------------------------------------------------
  // Route 3: #lesson/:no (Interactive Lesson Classroom for Lessons 117-666)
  // ---------------------------------------------------------------------------
- async function lessonPage(lessonNo,active=()=>true){
+ async function lessonPage(lessonNo,active=()=>true,mode=''){
   const no=Number(lessonNo)
   const meta=stageForLesson(no)
   if(!meta)return curriculumHome(active)
-  display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,false)
+  display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,true)
   let stageData
   try{stageData=await fetchStage(meta.stage,active,no)}catch(err){
    if(!active())return
@@ -360,6 +400,13 @@
   if(!lesson)return stagePage(meta.stage,active)
 
   const store=loadStore()
+  const R=root.HangulRetrieval
+  const today=()=>R.localDayFromNow(Date.now())
+  const archive=()=>store.srs[no]?.retrieval
+  const complete=()=>store.completed[no]?.lessonId===lesson.lessonId
+  const practice=lesson.revisit?createCurriculumPractice(R,lesson,imeText):null
+  const plan=()=>practice.plan(archive(),today())
+  if(mode==='review'||/^v[1-9][0-9]*$/.test(mode))return runScheduled(mode)
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
   // Shuffle once per visit, never on redraw. Keep the verified packet intact;
   // feedback, back-step and grading travel with the same authored option.
@@ -438,6 +485,105 @@
    if(!step)return ''
    return '<details class="cur-backstep"><summary>回看第 '+n+' 步 · '+markKo(step.title)+'</summary>'+
     '<p>'+markKo(step.ko)+' · '+esc(step.zh)+'</p><p>'+markKo(step.note)+'</p>'+renderStepMap(step.diagram)+'</details>'
+  }
+
+  function practiceLinks(){
+   if(!practice||!archive()||!storageSnapshot.has(store))return ''
+   try{
+    const {tickets,extras,waiting,clockWarning}=plan()
+    if(clockWarning)return '<p class="bad">请核对设备日期，再打开复习。</p>'
+    const due=tickets.length?'<a class="primary" href="#lesson/'+no+'/review">继续复习与订正</a>':''
+    const more=complete()?extras.map((q,i)=>'<a class="back" data-cur-extra="'+q.taskId+'" href="#lesson/'+no+'/'+q.taskId+'">'+
+     (q.separate?'独立挑战':'换词试写')+' '+(i+1)+'</a>').join(''):''
+    return (waiting.length?'<p class="tip">'+esc(waiting[0].label)+'</p>':'')+
+     (due||more?'<div class="line actions">'+due+more+'</div>':'')
+   }catch{return '<p class="bad">复习记录不完整，原记录未更改。</p>'}
+  }
+
+  // A separate screen: no lesson cards, examples, model or other prompts
+  // before an attempt. The route is never authority to issue a task.
+  function runScheduled(request){
+   const frame=html=>display('<section class="narrow cur-classroom cur-scheduled">'+
+    '<div class="line"><a href="#curriculum" class="text">← 复习列表</a><a class="text" href="#lesson/'+no+'">返回第 '+no+' 课</a></div>'+
+    html+'</section>',false)
+   const stop=reason=>frame('<h1>暂时不能继续</h1><p class="bad" role="alert">'+reason+'</p>')
+   const stale=()=>stop('记录或日期已变，本次操作没有保存。请返回列表重新打开。')
+   if(!practice||!archive()||!storageSnapshot.has(store))return stop('没有可用的复习记录，请先回课堂练习。')
+   let schedule
+   try{schedule=plan()}catch{return stop('复习记录不完整，原记录未更改。')}
+   if(schedule.clockWarning)return stop('当前日期早于已有记录。请核对设备日期。')
+   const q=request==='review'?schedule.tickets[0]:complete()&&schedule.extras.find(e=>e.taskId===request)
+   if(!q)return frame('<h1>这项练习暂时不需要重做</h1>'+practiceLinks())
+   const ex=[...lesson.exercises,...lesson.revisit,...lesson.repairVariants].find(t=>t.id===q.taskId)
+   const labels={correction:'当场订正',review:'到期复习',repair:'换个情境再试',extra:q.separate?'独立挑战':'换词试写'}
+   const choice=ex.kind==='choice',hint=composeHints(ex)[0]
+   const help=archive().targets[q.key]?.help
+   const aided=help?.day===today()&&help.taskId===q.taskId
+   const correcting=q.mode==='correction'
+   const canAsk=q.mode==='review'&&ex.allowHintBeforeFirst&&hint&&!aided
+   const buttons=choice?shuffleZero(ex.options.map((_,i)=>i)).map(i=>'<button class="choice" data-review-choice="'+i+'">'+markKo(ex.options[i].label)+'</button>').join(''):''
+   const body=choice?'<div class="choices">'+buttons+'</div>':
+    '<label for="cur-review-answer">用韩语作答</label><p><small>'+composeNote(ex)+'</small></p>'+
+    '<input class="cur-input" id="cur-review-answer" lang="ko" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">'+
+    '<div class="line actions"><button class="primary" data-review-check>检查答案</button>'+
+    (canAsk?'<button class="back" data-review-help>看提示，改为跟练</button>':'')+'</div>'+
+    '<p data-review-status role="status"></p><div data-review-hint>'+
+    ((aided||correcting)&&hint?'<p class="tip">'+markKo(hint)+'</p>':'')+'</div>'
+   frame('<h1>第 '+no+' 课 · '+labels[q.mode]+'</h1><article class="card pad cur-ex-card" data-review-id="'+q.taskId+'">'+
+    '<h3>'+markKo(ex.prompt)+'</h3>'+body+'<div data-review-response role="status"></div></article>')
+   const response=main.querySelector('[data-review-response]')
+   let token=q.token
+   function answer(input){
+    if(!active()||!response.isConnected)return
+    let result
+    try{
+     result=practice.submit(archive(),token,{day:today(),zone:Intl.DateTimeFormat().resolvedOptions().timeZone,input})
+    }catch{return stale()}
+    if(result.status==='stale')return stale()
+    if(result.status==='clock')return stop('请核对设备日期。')
+    if(result.status==='incomplete')return
+    if(!saveRetrieval(store,lesson,result.state))return stale()
+    const next=plan()
+    if(result.status==='retry'){
+     const retry=next.tickets.find(t=>t.key===q.key&&t.mode==='correction'&&t.taskId===ex.id)
+     if(!retry)return stale()
+     token=retry.token
+     main.querySelector('[data-review-help]')?.remove()
+     const feedback=result.feedback
+     const layout=choice?'':layoutFeedback(input,ex,ex.accepted)
+     const tip=main.querySelector('[data-review-hint]')
+     if(!choice&&!layout&&hint)tip.innerHTML='<p class="tip">'+markKo(hint)+'</p>'
+     response.innerHTML='<div class="bad">'+markKo(layout||feedback.reason)+'</div>'+revisitStep(feedback.backStep)
+     return
+    }
+    const label=result.category==='correction'?'已订正，保留首次结果':result.category==='guided'?'跟练完成，明天再独立试一次':
+     choice?'辨认正确':result.transfer?'首次独立完成新情境':'独立写对了'
+    const nextDue=result.state.targets[q.key].dueDate
+    const explain=choice?ex.options[input].why:ex.explanation
+    const more=next.tickets.length?'<button class="primary" data-review-next>继续下一题</button>':''
+    frame('<h1>'+label+'</h1><article class="card pad"><p>'+markKo(explain)+'</p><p>下次复习：'+esc(nextDue)+'</p>'+
+     more+(next.tickets.length?'':practiceLinks())+'</article>')
+    const button=main.querySelector('[data-review-next]')
+    if(button)button.onclick=()=>{
+     if(location.hash==='#lesson/'+no+'/review')runScheduled('review')
+     else location.hash='lesson/'+no+'/review'
+    }
+   }
+   if(choice)main.querySelectorAll('[data-review-choice]').forEach(b=>{b.onclick=()=>answer(Number(b.dataset.reviewChoice))})
+   else{
+    const field=main.querySelector('#cur-review-answer')
+    const ime=bindIme(field,main.querySelector('[data-review-status]'))
+    ime.check(main.querySelector('[data-review-check]'),answer)
+    if(canAsk){
+     const btn=main.querySelector('[data-review-help]')
+     ime.guard(btn,()=>{
+      const state=practice.ask(archive(),token,today())
+      if(!state||!saveRetrieval(store,lesson,state))return stale()
+      main.querySelector('[data-review-hint]').innerHTML='<p class="tip">本次按跟练记录。'+markKo(hint)+'</p>'
+      btn.remove()
+     })
+    }
+   }
   }
 
   function renderExerciseCard(ex,idx){
@@ -559,6 +705,7 @@
     ${justFinished||savedDone?`<article class="card pad cur-complete">
      <h3>第 ${no} 课练习已完成</h3>
      <p class="prose">${reviewMessage}</p>
+     ${practiceLinks()}
      <div class="line actions">
       ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 上一课（第 ${prevNo} 课）</a>`:'<a class="back" href="#spiral">← 螺旋入门</a>'}
       ${nextNo?`<a class="primary" href="#lesson/${nextNo}">下一课：第 ${nextNo} 课${nextMeta&&nextMeta.stage!==lesson.stage?'（进入阶段 '+nextMeta.stage+'）':''} →</a>`:'<a class="primary" href="#curriculum">返回课程总览</a>'}

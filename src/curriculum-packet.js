@@ -133,8 +133,37 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    backStep:p.backStep,format:p.format,rubric:p.rubric,acceptableNotes:p.acceptableNotes,
    checkSpacing:true,checkPunctuation:true,trapId:trapFor(p)})
   exercises.push(compose(l.production,'transfer'))
-  const revisit=l.revisit.map(t=>compose(t,'spaced'))
-  const repairVariants=l.repairVariants.map(t=>compose(t,'transfer'))
+  // Scene labels and ledger links are metadata, not additional hints.
+  const p1=target(l.production)
+  const scene=t=>{
+   if(t.modality===undefined)return {}
+   requirePacket(text(t.modality)&&/^[a-z][a-z0-9-]{0,63}$/.test(t.modality))
+   return {modality:t.modality}
+  }
+  Object.assign(exercises.at(-1),scene(l.production))
+  const revisit=l.revisit.map(t=>({...compose(t,'spaced'),...scene(t),
+   allowHintBeforeFirst:t.tier==='spaced'&&t.allowHintBeforeFirst===true}))
+  const repairVariants=l.repairVariants.map(t=>{
+   const row={...compose(t,'transfer'),...scene(t)}
+   if(t.use!==undefined){
+    requirePacket(text(l.production.targetId)&&text(t.targetId)&&
+     t.use===(t.targetId===p1?'same-target-repair':'independent-challenge'))
+    row.use=t.use
+    if(t.changeType!==undefined){
+     requirePacket(['condition','context','none','speaker_only','lexical','mechanical'].includes(t.changeType))
+     row.changeType=t.changeType
+    }
+   }
+   return row
+  })
+  if(l.vocabLedger!==undefined){
+   requirePacket(Array.isArray(l.vocabLedger))
+   for(const v of l.vocabLedger)if(v.needsExposure===true){
+    const row=repairVariants.find(q=>q.id===v.firstRequired)
+    requirePacket(v.role==='productive'&&row?.use)
+    row.needsExposure=true
+   }
+  }
   requirePacket(Array.isArray(l.vocabNew)&&l.vocabNew.length&&l.faq?.length&&text(l.l1Trap)&&text(l.compareJa?.text))
   const vocabNew=l.vocabNew.map(v=>{
    requirePacket(ko(v.ko)&&text(v.zh))

@@ -51,6 +51,19 @@ for(const c of REF_CLINICS){
  assert(c.check&&Array.isArray(c.check.options)&&c.check.options.length>=2,`${c.code}: needs diagnostic check`)
 }
 
+// A movement contrast should make sense without Japanese or Chinese sound-alikes.
+const movements = codes => SPIRAL_LESSONS.filter(l=>codes.includes(l.code))
+const vowelSet = movements(['S01','S02','S05','S06'])
+assert.equal(vowelSet.length,4)
+for(const l of vowelSet){
+ const bodies = l.coreSteps.map(s=>s.body).join(' ')
+ assert.match(bodies,/舌面/u,l.code+' needs a tongue cue in the Chinese explanation')
+ assert.match(bodies,/唇/u,l.code+' needs a lip cue in the Chinese explanation')
+ assert.doesNotMatch(JSON.stringify(l),/保持牙齿轻靠|“呜”|“额”|拼音 o 那样滑成|近似日语「う」的不圆唇发法/u)
+}
+const legacyVowels = runInNewContext(readFileSync('src/course.js','utf8')+';course.slice(0,6)')
+assert.doesNotMatch(JSON.stringify(legacyVowels),/像说“[啊衣]”|比读日语「う」时更圆/u)
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
