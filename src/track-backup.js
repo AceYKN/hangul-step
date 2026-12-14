@@ -33,7 +33,7 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
  // Neither task IDs, point IDs nor activity kinds can be registered by a file.
  const aids=new Set()
  if(spiral)for(const l of lessons)if(Number(l.code.slice(1))>=45)
-  for(const e of l.exercises)if(e.kind==='spell'&&e.tier!=='guided')aids.add([l.lessonId,l.edition,e.id].join(':'))
+  for(const e of l.exercises)if(e.kind==='spell'&&e.tier!=='guided')aids.add([l.lessonId,HangulSpiralPilot.skillEdition(l,'write'),e.id].join(':'))
  const flags='pendingTransfer transferPassed recheckPending clockWarning legacyWrittenOnly'.split(' ')
  function retrieval(state,lesson){
   shape(state,'schema targets seenSubmissions clockWarning latestDay legacyMigrated')
@@ -42,7 +42,7 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
   for(const [id,t]of Object.entries(state.targets)){
    shape(t,'lessonId pointId skill edition phase round maintenanceStep lastIndependentDay dueDate consecutiveMisses exposed lastDecidedDay lastZone history '+flags.join(' '),'helpDay helpTask help')
    const l=spiral?rows.get(t.lessonId):lesson
-   guard(l&&t.lessonId===l.lessonId&&t.edition<=l.edition&&R.targetKey(t)===id)
+   guard(l&&t.lessonId===l.lessonId&&t.edition<=(spiral?HangulSpiralPilot.skillEdition(l,t.skill):l.edition)&&R.targetKey(t)===id)
    guard(uint(t.round)&&t.round<=3&&t.phase===(t.round===3?'maintenance':'active')&&[0,1].includes(t.maintenanceStep))
    guard(uint(t.consecutiveMisses)&&flags.every(k=>bool(t[k]))&&!t.legacyWrittenOnly&&zone(t.lastZone))
    guard([t.dueDate,t.lastIndependentDay,t.lastDecidedDay].every(d=>d===null||day(d)))

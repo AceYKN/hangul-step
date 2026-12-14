@@ -60,7 +60,7 @@
  // Derive untested items from the existing per-task history, without migrating
  // anyone's progress or treating an older write/read result as a listening pass.
  function pendingListening(data,lesson){
-  const key=[lesson.lessonId,'core','listen',lesson.edition].join(':')
+  const key=[lesson.lessonId,'core','listen',HangulSpiralPilot.skillEdition(lesson,'listen')].join(':')
   const history=data.retrieval?.targets?.[key]?.history
   if(!Array.isArray(history))return []
   const last=new Map(history.filter(item=>!item?.dailyReview).map(item=>[item?.taskId,item]))
@@ -82,7 +82,7 @@
   const rows=[]
   for(const [key,t]of Object.entries(data.retrieval.targets)){
    const idx=lessons.findIndex(l=>l.lessonId===t?.lessonId),l=lessons[idx]
-   if(!l||t.legacyWrittenOnly||t.edition!==l.edition||t.pointId!=='core'||!Object.hasOwn(skillNames,t.skill)||
+   if(!l||t.legacyWrittenOnly||t.edition!==HangulSpiralPilot.skillEdition(l,t.skill)||t.pointId!=='core'||!Object.hasOwn(skillNames,t.skill)||
     key!==R.targetKey(t)||!R.isValidDay(t.dueDate)||!R.isTargetDue(t,day)||
     !Array.isArray(t.history)||!Array.isArray(t.exposed)||!Number.isInteger(t.round)||t.round<0||t.round>3)continue
    const pool=l.exercises.filter(e=>e.tier!=='guided'&&t.exposed.includes(e.id)&&
@@ -366,7 +366,7 @@
     if(review)return review.record(attempt)
     const {skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null,inputMode=null}=attempt
     if(!data.retrieval||ex.tier==='guided'||unsaved)return
-    const desc={lessonId:lesson.lessonId,pointId:'core',skill,edition:lesson.edition}
+    const desc={lessonId:lesson.lessonId,pointId:'core',skill,edition:HangulSpiralPilot.skillEdition(lesson,skill)}
     const day=spiralToday(),zone=Intl.DateTimeFormat().resolvedOptions().timeZone
     // Keep unrelated changes (other review, completion, preview) but never
     // regrade an item another tab has changed since we opened this class.
@@ -562,7 +562,7 @@
    // Keep a day, never the text or an artificial attempt. Separate markers
    // cannot overwrite another tab's newer lesson record.
    const aidKey=nativeFirst&&ex.tier!=='guided'
-    ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,lesson.edition,ex.id].join(':'):null
+    ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,HangulSpiralPilot.skillEdition(lesson,'write'),ex.id].join(':'):null
    function hasAid(){
     if(!aidKey)return false
     // A restored help marker may only make an attempt assisted. Never clear
@@ -775,7 +775,7 @@
     return
    }
    if(typeof header==='function')header('home')
-   const current=skill=>data.retrieval?.targets[[lesson.lessonId,'core',skill,lesson.edition].join(':')]
+   const current=skill=>data.retrieval?.targets[[lesson.lessonId,'core',skill,HangulSpiralPilot.skillEdition(lesson,skill)].join(':')]
    const target=current('write')||current('listen')
    const status=target?HangulRetrieval.formatTargetStatus(target):'本课已完成，可随时回看或跟读。'
    display(`<section class="narrow card pad">

@@ -72,6 +72,36 @@ const plain=t=>t.normalize('NFC').replace(/[^가-힣]/gu,'')
 assert.ok(!plain(JSON.stringify(s34)).includes(plain(oldOrder)),'S34 exposes the old lesson 33 production')
 assert.equal(s34.exercises.find(e=>e.kind==='speak_selfcheck').modelText,s34.word)
 
+// The first independent combination must not have been shown earlier,
+// including an earlier lesson's answer key, an optional drawer or the goal.
+function checkSpiralExposure(lessons){
+ let seen=''
+ for(const {exercises,...body} of lessons){
+  seen+=plain(JSON.stringify(body))
+  for(const e of exercises){
+   if(e.tier==='transfer'){
+    const key=plain(e.answer||e.audioText)
+    assert(key&&!seen.includes(key),e.id+': exposed before this exercise')
+   }
+   seen+=plain(JSON.stringify(e))
+  }
+ }
+}
+checkSpiralExposure(SPIRAL_LESSONS)
+const badGoal=structuredClone(SPIRAL_LESSONS)
+badGoal[2].goal+='「노」'
+assert.throws(()=>validateV2Unit(badGoal.slice(0,4)),/leaked/)
+assert.throws(()=>checkSpiralExposure(badGoal),/s03-t1: exposed/)
+const badFaq=structuredClone(SPIRAL_LESSONS)
+badFaq[14].layers.reference[0].body+='물 이에요.'
+assert.throws(()=>checkSpiralExposure(badFaq),/s18-t1: exposed/)
+for(const lesson of SPIRAL_LESSONS){
+ const edition=vmCtx.HangulSpiralPilot.skillEdition
+ assert.equal(edition(lesson,'listen'),lesson.edition)
+ assert.equal(edition(lesson,'read'),lesson.edition)
+ assert.equal(edition(lesson,'write'),['S03','S18'].includes(lesson.code)?2:lesson.edition)
+}
+
 // S48 asks for the bill, not the menu price. Both amounts must be taught in S38.
 const bill=SPIRAL_LESSONS.find(l=>l.code==='S48').exercises.find(e=>e.id==='s48-c1')
 const prices=SPIRAL_LESSONS.find(l=>l.code==='S38').coreSteps.flatMap(s=>s.contrastPairs||[])

@@ -753,7 +753,7 @@
  if(root.HangulSpiralPilot){
   const mergedUnits=[...root.HangulSpiralPilot.SPIRAL_UNITS,...EXT_UNITS]
   const mergedLessons=[...root.HangulSpiralPilot.SPIRAL_LESSONS,...EXT_LESSONS]
-  root.HangulSpiralPilot=Object.freeze({SPIRAL_UNITS:mergedUnits,SPIRAL_LESSONS:mergedLessons})
+  root.HangulSpiralPilot=Object.freeze({...root.HangulSpiralPilot,SPIRAL_UNITS:mergedUnits,SPIRAL_LESSONS:mergedLessons})
  }
  if(typeof module!=='undefined'&&module.exports)module.exports={EXT_UNITS,EXT_LESSONS}
 })(typeof globalThis!=='undefined'?globalThis:this);

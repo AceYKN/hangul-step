@@ -16,9 +16,10 @@ function countZhChars(text){
 }
 
 function collectLessonExposureBlocks(lesson){
- const chunks=[]
+ const chunks=[lesson.title,lesson.goal,lesson.word,lesson.meaning]
  for(const step of lesson.coreSteps||[]){
   chunks.push(step.word,step.title,step.body,step.gloss)
+  for(const pair of step.contrastPairs||[])chunks.push(...pair)
  }
  const layers=lesson.layers||{}
  for(const d of layers.deepDive||[])chunks.push(d.title,d.body)

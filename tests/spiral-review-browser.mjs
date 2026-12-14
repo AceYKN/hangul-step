@@ -34,7 +34,8 @@ async function seed(page,rows){
   const R=HangulRetrieval,today=R.localDayFromNow(Date.now()),yesterday=R.addDays(today,-1)
   let state=R.createRetrievalState()
   for(const [idx,skill,taskId,correct=true]of rows){
-   const {lessonId,edition}=HangulSpiralPilot.SPIRAL_LESSONS[idx]
+   const lesson=HangulSpiralPilot.SPIRAL_LESSONS[idx]
+   const {lessonId}=lesson,edition=HangulSpiralPilot.skillEdition(lesson,skill)
    state=R.recordAttempt(state,{lessonId,edition,pointId:'core',skill,taskId,correct,day:yesterday}).state
   }
   localStorage.setItem(key,JSON.stringify({retrieval:state,completed:[],previewAll:false,unrelated:'keep'}))
@@ -342,7 +343,7 @@ try{
     if(ex.tier==='guided')continue
     const skill=ex.kind==='spell'?'write':ex.kind==='choice'?'read':ex.kind.startsWith('listen_pick_')?'listen':null
     if(!skill)continue
-    const {state}=R.recordAttempt(R.createRetrievalState(),{lessonId:l.lessonId,edition:l.edition,pointId:'core',
+    const {state}=R.recordAttempt(R.createRetrievalState(),{lessonId:l.lessonId,edition:HangulSpiralPilot.skillEdition(l,skill),pointId:'core',
      skill,taskId:ex.id,correct:true,day})
     const raw=JSON.stringify({retrieval:state,completed:[],previewAll:false})
     localStorage.setItem(key,raw)

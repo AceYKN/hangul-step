@@ -62,9 +62,9 @@
    ]
   },
   {
-   code:'S03',unit:0,stage:0,lessonId:'s03-onset-n',edition:1,
+   code:'S03',unit:0,stage:0,lessonId:'s03-onset-n',edition:1,writeEdition:2,
    title:'舌尖起音：我（熟人间）',word:'나',meaning:'我（熟人间）',add:'ㄴ',
-   goal:'学会第一个发声辅音 ㄴ，分清 아 与 나，拼出「나」并迁移拼出「노」。',
+   goal:'分清 아 与 나，拼出熟人之间说的“我”，再试着用 ㄴ 给学过的一格换个开头。',
    coreSteps:[
     {word:'나',title:'舌尖轻碰的 ㄴ',body:'ㄴ 像一个直角，形状很像舌尖抵住上牙龈的样子。用它代替占位圆圈，读作「나」，意思是熟人之间的“我”。',gloss:'我（熟人间）'},
     {word:'아',title:'对比听：아 vs 나',body:'听一遍没有辅音的 아，再听一遍带舌尖起音的 나。开头的圆圈换成 ㄴ，声音就有了起点。',gloss:'音节 a'}
@@ -361,7 +361,7 @@
    layers:{
     deepDive:[{title:'一个 ㄹ 为什么有两种手感？',body:'站在音节开头（如 보리 的 리）舌尖轻弹一下；落在格底收尾（如 물）舌尖贴住上牙龈不动，类似轻柔的 l。'}],
     traps:[{id:'s15-rl',title:'格底 ㄹ 绝不要读成中文儿化音“er”',body:'发 물 时舌尖贴住上牙龈即可，不要把舌尖向后卷起。',counterExample:'把 물 写成 무（漏收音，错）'}],
-    reference:[{kind:'faq',title:'以后遇到 ㄹ 收音在连读时怎么读？',body:'后面紧接元音助词（如 물이에요）时，格底 ㄹ 顺势滑到下一格开头，变成轻弹音！'}],
+    reference:[{kind:'faq',title:'怎么知道 ㄹ 要贴住还是轻轻弹一下？',body:'先看它在格子里的位置。单独读 물（水），ㄹ 在格底，舌尖贴住上牙龈。再读 보리（大麦），第二格 리 的 ㄹ 夹在两个元音之间，舌尖轻碰一下就离开。'}],
     jaNote:'元音间的 ㄹ 接近日语「ら行」，格底 ㄹ 则类似英语 dark/clear l 的收尾。'
    },
    vocabNew:[
@@ -429,7 +429,7 @@
    ]
   },
   {
-   code:'S18',unit:4,stage:0,lessonId:'s18-copula-closed',edition:1,
+   code:'S18',unit:4,stage:0,lessonId:'s18-copula-closed',edition:1,writeEdition:2,
    title:'说出“是门”与初步连读：문이에요 / 왕',word:'문이에요.',meaning:'是门。',add:'ㅘ',
    goal:'掌握有收音名词后接「이에요」与初步连读，学会复合元音 ㅘ 并回忆熟词「왕」（国王），迁移选择判断句尾。',
    coreSteps:[
@@ -503,7 +503,11 @@
   }
  ]
 
- const api=Object.freeze({SPIRAL_UNITS,SPIRAL_LESSONS})
+ // Fixes to previously exposed spelling tasks invalidate only that evidence.
+ // Completion, listening and other skills keep their original edition.
+ const skillEdition=(lesson,skill)=>skill==='write'&&lesson.writeEdition!=null
+  ?Math.max(lesson.edition,lesson.writeEdition):lesson.edition
+ const api=Object.freeze({SPIRAL_UNITS,SPIRAL_LESSONS,skillEdition})
  if(typeof module!=='undefined'&&module.exports)module.exports=api
  root.HangulSpiralPilot=api
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -3,7 +3,7 @@ import {createHash,webcrypto} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const src=['retrieval','spiral-pilot','spiral-ext','track-backup'].map(s=>readFileSync('src/'+s+'.js','utf8')).join('\n')
-const {createTrackBackup,R,lessons}=runInNewContext(src+'\n;({createTrackBackup,R:HangulRetrieval,lessons:HangulSpiralPilot.SPIRAL_LESSONS})',{crypto:webcrypto,TextEncoder})
+const {createTrackBackup,R,lessons,skillEdition}=runInNewContext(src+'\n;({createTrackBackup,R:HangulRetrieval,lessons:HangulSpiralPilot.SPIRAL_LESSONS,skillEdition:HangulSpiralPilot.skillEdition})',{crypto:webcrypto,TextEncoder})
 const json=JSON.stringify,copy=x=>JSON.parse(json(x))
 const values=new Map([['hangul-step.v1','unchanged legacy'],['hangul-step.v2','unchanged history']])
 const storage={
@@ -140,7 +140,7 @@ let every=R.createRetrievalState(),count=0
 for(const l of lessons)for(const e of l.exercises){
  if(e.tier==='guided'||e.kind==='speak_selfcheck')continue
  const skill=e.kind==='choice'?'read':e.kind==='spell'?'write':'listen'
- every=retrieve(every,{lessonId:l.lessonId,edition:l.edition,taskId:e.id,skill,zone,day,
+ every=retrieve(every,{lessonId:l.lessonId,edition:skillEdition(l,skill),taskId:e.id,skill,zone,day,
   correct:true,changeType:e.changeType||'none',audioSource:e.audioSource})
  count++
 }
@@ -148,4 +148,20 @@ assert(count>=121)
 values.set(sk,json({completed:lessons.map(l=>l.lessonId),retrieval:every}))
 const all=await store.open()
 assert.equal((await all.inspect(await all.backupParts())).after.attempts,count)
+// A write-only edition bump is not permission to import a future listen
+// target. Recompute both the target key and checksum to isolate this guard.
+for(const i of [2,17]){
+ const prefix=lessons[i].lessonId+':core:'
+ assert(every.targets[prefix+'write:2']&&every.targets[prefix+'listen:1'])
+ for(const [skill,n] of [['listen',1],['write',2]]){
+  const altered=change((await all.backupParts())[0],packet=>{
+   const targets=packet.data.retrieval.targets
+   const key=prefix+skill+':'+n
+   const next={...targets[key],edition:n+1}
+   delete targets[key]
+   targets[R.targetKey(next)]=next
+  })
+  await assert.rejects(all.inspect([altered]))
+ }
+}
 console.log('OK · every active Spiral activity round-tripped:',count)

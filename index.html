@@ -1594,7 +1594,7 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
  // Neither task IDs, point IDs nor activity kinds can be registered by a file.
  const aids=new Set()
  if(spiral)for(const l of lessons)if(Number(l.code.slice(1))>=45)
-  for(const e of l.exercises)if(e.kind==='spell'&&e.tier!=='guided')aids.add([l.lessonId,l.edition,e.id].join(':'))
+  for(const e of l.exercises)if(e.kind==='spell'&&e.tier!=='guided')aids.add([l.lessonId,HangulSpiralPilot.skillEdition(l,'write'),e.id].join(':'))
  const flags='pendingTransfer transferPassed recheckPending clockWarning legacyWrittenOnly'.split(' ')
  function retrieval(state,lesson){
   shape(state,'schema targets seenSubmissions clockWarning latestDay legacyMigrated')
@@ -1603,7 +1603,7 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
   for(const [id,t]of Object.entries(state.targets)){
    shape(t,'lessonId pointId skill edition phase round maintenanceStep lastIndependentDay dueDate consecutiveMisses exposed lastDecidedDay lastZone history '+flags.join(' '),'helpDay helpTask help')
    const l=spiral?rows.get(t.lessonId):lesson
-   guard(l&&t.lessonId===l.lessonId&&t.edition<=l.edition&&R.targetKey(t)===id)
+   guard(l&&t.lessonId===l.lessonId&&t.edition<=(spiral?HangulSpiralPilot.skillEdition(l,t.skill):l.edition)&&R.targetKey(t)===id)
    guard(uint(t.round)&&t.round<=3&&t.phase===(t.round===3?'maintenance':'active')&&[0,1].includes(t.maintenanceStep))
    guard(uint(t.consecutiveMisses)&&flags.every(k=>bool(t[k]))&&!t.legacyWrittenOnly&&zone(t.lastZone))
    guard([t.dueDate,t.lastIndependentDay,t.lastDecidedDay].every(d=>d===null||day(d)))
@@ -3103,9 +3103,9 @@ function question(i,q){
    ]
   },
   {
-   code:'S03',unit:0,stage:0,lessonId:'s03-onset-n',edition:1,
+   code:'S03',unit:0,stage:0,lessonId:'s03-onset-n',edition:1,writeEdition:2,
    title:'舌尖起音：我（熟人间）',word:'나',meaning:'我（熟人间）',add:'ㄴ',
-   goal:'学会第一个发声辅音 ㄴ，分清 아 与 나，拼出「나」并迁移拼出「노」。',
+   goal:'分清 아 与 나，拼出熟人之间说的“我”，再试着用 ㄴ 给学过的一格换个开头。',
    coreSteps:[
     {word:'나',title:'舌尖轻碰的 ㄴ',body:'ㄴ 像一个直角，形状很像舌尖抵住上牙龈的样子。用它代替占位圆圈，读作「나」，意思是熟人之间的“我”。',gloss:'我（熟人间）'},
     {word:'아',title:'对比听：아 vs 나',body:'听一遍没有辅音的 아，再听一遍带舌尖起音的 나。开头的圆圈换成 ㄴ，声音就有了起点。',gloss:'音节 a'}
@@ -3402,7 +3402,7 @@ function question(i,q){
    layers:{
     deepDive:[{title:'一个 ㄹ 为什么有两种手感？',body:'站在音节开头（如 보리 的 리）舌尖轻弹一下；落在格底收尾（如 물）舌尖贴住上牙龈不动，类似轻柔的 l。'}],
     traps:[{id:'s15-rl',title:'格底 ㄹ 绝不要读成中文儿化音“er”',body:'发 물 时舌尖贴住上牙龈即可，不要把舌尖向后卷起。',counterExample:'把 물 写成 무（漏收音，错）'}],
-    reference:[{kind:'faq',title:'以后遇到 ㄹ 收音在连读时怎么读？',body:'后面紧接元音助词（如 물이에요）时，格底 ㄹ 顺势滑到下一格开头，变成轻弹音！'}],
+    reference:[{kind:'faq',title:'怎么知道 ㄹ 要贴住还是轻轻弹一下？',body:'先看它在格子里的位置。单独读 물（水），ㄹ 在格底，舌尖贴住上牙龈。再读 보리（大麦），第二格 리 的 ㄹ 夹在两个元音之间，舌尖轻碰一下就离开。'}],
     jaNote:'元音间的 ㄹ 接近日语「ら行」，格底 ㄹ 则类似英语 dark/clear l 的收尾。'
    },
    vocabNew:[
@@ -3470,7 +3470,7 @@ function question(i,q){
    ]
   },
   {
-   code:'S18',unit:4,stage:0,lessonId:'s18-copula-closed',edition:1,
+   code:'S18',unit:4,stage:0,lessonId:'s18-copula-closed',edition:1,writeEdition:2,
    title:'说出“是门”与初步连读：문이에요 / 왕',word:'문이에요.',meaning:'是门。',add:'ㅘ',
    goal:'掌握有收音名词后接「이에요」与初步连读，学会复合元音 ㅘ 并回忆熟词「왕」（国王），迁移选择判断句尾。',
    coreSteps:[
@@ -3544,7 +3544,11 @@ function question(i,q){
   }
  ]
 
- const api=Object.freeze({SPIRAL_UNITS,SPIRAL_LESSONS})
+ // Fixes to previously exposed spelling tasks invalidate only that evidence.
+ // Completion, listening and other skills keep their original edition.
+ const skillEdition=(lesson,skill)=>skill==='write'&&lesson.writeEdition!=null
+  ?Math.max(lesson.edition,lesson.writeEdition):lesson.edition
+ const api=Object.freeze({SPIRAL_UNITS,SPIRAL_LESSONS,skillEdition})
  if(typeof module!=='undefined'&&module.exports)module.exports=api
  root.HangulSpiralPilot=api
 })(typeof globalThis!=='undefined'?globalThis:this);
@@ -4304,7 +4308,7 @@ function question(i,q){
  if(root.HangulSpiralPilot){
   const mergedUnits=[...root.HangulSpiralPilot.SPIRAL_UNITS,...EXT_UNITS]
   const mergedLessons=[...root.HangulSpiralPilot.SPIRAL_LESSONS,...EXT_LESSONS]
-  root.HangulSpiralPilot=Object.freeze({SPIRAL_UNITS:mergedUnits,SPIRAL_LESSONS:mergedLessons})
+  root.HangulSpiralPilot=Object.freeze({...root.HangulSpiralPilot,SPIRAL_UNITS:mergedUnits,SPIRAL_LESSONS:mergedLessons})
  }
  if(typeof module!=='undefined'&&module.exports)module.exports={EXT_UNITS,EXT_LESSONS}
 })(typeof globalThis!=='undefined'?globalThis:this);
@@ -4620,7 +4624,7 @@ function question(i,q){
  // Derive untested items from the existing per-task history, without migrating
  // anyone's progress or treating an older write/read result as a listening pass.
  function pendingListening(data,lesson){
-  const key=[lesson.lessonId,'core','listen',lesson.edition].join(':')
+  const key=[lesson.lessonId,'core','listen',HangulSpiralPilot.skillEdition(lesson,'listen')].join(':')
   const history=data.retrieval?.targets?.[key]?.history
   if(!Array.isArray(history))return []
   const last=new Map(history.filter(item=>!item?.dailyReview).map(item=>[item?.taskId,item]))
@@ -4642,7 +4646,7 @@ function question(i,q){
   const rows=[]
   for(const [key,t]of Object.entries(data.retrieval.targets)){
    const idx=lessons.findIndex(l=>l.lessonId===t?.lessonId),l=lessons[idx]
-   if(!l||t.legacyWrittenOnly||t.edition!==l.edition||t.pointId!=='core'||!Object.hasOwn(skillNames,t.skill)||
+   if(!l||t.legacyWrittenOnly||t.edition!==HangulSpiralPilot.skillEdition(l,t.skill)||t.pointId!=='core'||!Object.hasOwn(skillNames,t.skill)||
     key!==R.targetKey(t)||!R.isValidDay(t.dueDate)||!R.isTargetDue(t,day)||
     !Array.isArray(t.history)||!Array.isArray(t.exposed)||!Number.isInteger(t.round)||t.round<0||t.round>3)continue
    const pool=l.exercises.filter(e=>e.tier!=='guided'&&t.exposed.includes(e.id)&&
@@ -4926,7 +4930,7 @@ function question(i,q){
     if(review)return review.record(attempt)
     const {skill,correct,assisted=false,invalidReason=null,changeType='none',audioSource=null,inputMode=null}=attempt
     if(!data.retrieval||ex.tier==='guided'||unsaved)return
-    const desc={lessonId:lesson.lessonId,pointId:'core',skill,edition:lesson.edition}
+    const desc={lessonId:lesson.lessonId,pointId:'core',skill,edition:HangulSpiralPilot.skillEdition(lesson,skill)}
     const day=spiralToday(),zone=Intl.DateTimeFormat().resolvedOptions().timeZone
     // Keep unrelated changes (other review, completion, preview) but never
     // regrade an item another tab has changed since we opened this class.
@@ -5122,7 +5126,7 @@ function question(i,q){
    // Keep a day, never the text or an artificial attempt. Separate markers
    // cannot overwrite another tab's newer lesson record.
    const aidKey=nativeFirst&&ex.tier!=='guided'
-    ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,lesson.edition,ex.id].join(':'):null
+    ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,HangulSpiralPilot.skillEdition(lesson,'write'),ex.id].join(':'):null
    function hasAid(){
     if(!aidKey)return false
     // A restored help marker may only make an attempt assisted. Never clear
@@ -5335,7 +5339,7 @@ function question(i,q){
     return
    }
    if(typeof header==='function')header('home')
-   const current=skill=>data.retrieval?.targets[[lesson.lessonId,'core',skill,lesson.edition].join(':')]
+   const current=skill=>data.retrieval?.targets[[lesson.lessonId,'core',skill,HangulSpiralPilot.skillEdition(lesson,skill)].join(':')]
    const target=current('write')||current('listen')
    const status=target?HangulRetrieval.formatTargetStatus(target):'本课已完成，可随时回看或跟读。'
    display(`<section class="narrow card pad">
