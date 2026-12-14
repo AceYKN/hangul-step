@@ -4,6 +4,14 @@
 ;(function(root){
  const SPIRAL_KEY='hangul-step.spiral.v1'
 
+ // Draw once per question visit, outside the feedback/replay render loops.
+ // Keep each diagnosis attached to its option and leave authored data untouched.
+ function presentChoices(task){
+  if(!task.options)return task
+  const options=shuffleZero(task.options)
+  return {...task,options,correctIndex:options.indexOf(task.options[task.correctIndex])}
+ }
+
  function loadSpiralSave(){
   const fallback=()=>({
    completed:[],
@@ -179,7 +187,7 @@
    }
 
    const exIdx=pos-lesson.coreSteps.length
-   const ex=lesson.exercises[exIdx]
+   const ex=presentChoices(lesson.exercises[exIdx])
    const badge=HangulV2UI.renderScaffoldBadge(ex.tier)
    const drawers=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese})
 
@@ -632,8 +640,9 @@
  function clinicDetail(idx){
   if(typeof HangulRefClinics==='undefined')return spiralHome()
   const {REF_CLINICS}=HangulRefClinics
-  const c=REF_CLINICS[idx]
-  if(!c)return clinicsHome()
+  const source=REF_CLINICS[idx]
+  if(!source)return clinicsHome()
+  const c={...source,check:presentChoices(source.check)}
   let fbHtml=''
   function draw(){
    const exRows=c.examples.map(e=>`<div class="row"><div><strong>${ko(e.word)}</strong> <small>${mark(e.pron)}</small><p>${mark(e.note)}</p></div>${audio(e.word)}</div>`).join('')
