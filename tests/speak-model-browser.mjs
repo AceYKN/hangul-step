@@ -51,6 +51,8 @@ try{
  await page.goto(base+'#learn/0')
  await page.locator('.listen .sound').first().waitFor()
  await page.evaluate(()=>speakCheckPage(0))
+ assert.equal(await page.locator('[data-speak-source]').innerText(),'授权真人示范 · 仅供跟读自查')
+ assert.doesNotMatch(await page.locator('.speak-card').innerText(),/아이/)
  await begin()
  await page.route('**/audio/ai.mp3*',route=>route.fulfill({status:404}),{times:1})
  await listen.click()
@@ -69,6 +71,11 @@ try{
 
  await page.goto(base+'#lesson/117')
  await begin()
+ assert.equal(await page.locator('[data-speak-source]').innerText(),'预制合成音 · 仅供跟读自查')
+ assert.doesNotMatch(await page.locator('.speak-card').innerText(),/오이/)
+ const claimed=await page.evaluate(()=>HangulV2UI.createSpeakSelfCheck({modelText:'오이',audioSource:'licensed-reviewed'}).renderHtml())
+ assert.match(claimed,/预制合成音/)
+ assert.doesNotMatch(claimed,/真人|母语|오이/)
  await listen.click()
  await submit.waitFor()
  assert.match(await page.locator('.speak-checklist').innerText(),/오이/)
@@ -135,6 +142,45 @@ try{
  await expectLocked()
  await next.click()
  await page.getByRole('link',{name:/下一课 S02/}).waitFor()
+ // A successful decoder event alone cannot unlock explicitly muted media.
+ const silentCases=await page.evaluate(async()=>{
+  const RealAudio=window.Audio
+  let mode
+  window.Audio=class extends RealAudio{
+   constructor(...args){
+    super(...args)
+    if(mode==='muted')this.muted=true
+    if(mode==='zero')this.volume=0
+    if(mode==='mid')this.addEventListener('timeupdate',()=>{if(this.currentTime>.15)this.muted=true})
+   }
+  }
+  const results=[]
+  const panel=document.createElement('article')
+  document.body.append(panel)
+  try{
+   const text='빵이 커요.'
+   for(mode of ['muted','zero','mid','ordinary']){
+    const gate=HangulV2UI.createAudioGateController({
+     kind:'listen_pick_meaning',audioText:text,audioSource:'tts',
+     options:[{label:'面包很大'},{label:'面包很小'}],correctIndex:0
+    },playClip)
+    const state=await new Promise(resolve=>gate.play(s=>{if(!s.busy)resolve(s)}))
+    const result=gate.choose(0)
+    const speaker=HangulV2UI.createSpeakSelfCheck({prompt:'请自己先说一句。',modelText:text})
+    speaker.markSpokeFirst()
+    const draw=()=>{panel.innerHTML=speaker.renderHtml()}
+    draw()
+    await new Promise(resolve=>{
+     speaker.bindModel(panel,(word,rate,done)=>playClip(word,rate,ok=>{done(ok);resolve()}),draw)
+     panel.querySelector('[data-speak-step="model"]').click()
+    })
+    results.push([mode,state.plays,result.accepted,!!result.countsAsBlindListeningEvidence,panel.querySelectorAll('[data-speak-check]').length])
+   }
+   return results
+  }finally{window.Audio=RealAudio;panel.remove()}
+ })
+ assert.deepEqual(silentCases,[['muted',0,false,false,0],['zero',0,false,false,0],['mid',0,false,false,0],['ordinary',1,true,false,3]])
+ console.log('OK · muted, zero volume and muting in progress lock listening and model self-checks; normal retry works')
  assert.deepEqual(errors,[])
  console.log('OK · listening: no drawers before answer; failed and interrupted playback, skip, reload, direct retry, no accidental completion')
  console.log('OK · speak-first, no early reveal, 404 retry, native and synthetic playback, replay and mid-clip skip; legacy / spiral / stage fixture')

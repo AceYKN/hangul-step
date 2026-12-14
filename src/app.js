@@ -664,12 +664,17 @@ function playClip(text,rate,done){
  cancelClip=()=>finish(false)
  try{
   clip=currentClip=new Audio(clipPath(text))
+  // Reject explicitly silent media; a browser cannot verify device output or hearing.
+  const silent=()=>clip.muted||clip.volume===0
+  if(silent())return finish(false)
+  clip.onvolumechange=()=>{if(silent())finish(false)}
   clip.defaultPlaybackRate=clip.playbackRate=rate
   clip.preservesPitch=clip.webkitPreservesPitch=true
   clip.onerror=()=>finish(false)
-  clip.onended=()=>finish(started)
+  clip.onended=()=>finish(started&&!silent())
   clip.onplaying=()=>{
    if(!pending)return
+   if(silent())return finish(false)
    started=true
    clearTimeout(timer)
    timer=setTimeout(()=>finish(false),20000)

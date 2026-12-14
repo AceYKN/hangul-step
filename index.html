@@ -2514,6 +2514,9 @@ function question(i,q){
 
  function createSpeakSelfCheck(task){
   const mode=task.rubricMode==='rubric6'?'rubric6':'starter'
+  // Match the playback resolver, not a caller-supplied claim of review.
+  const source=task.modelText&&typeof practiceAudioSource==='function'?practiceAudioSource(task.modelText):null
+  const sourceLabel=source==='licensed-demo'?'授权真人示范':source==='tts'?'预制合成音':'音频来源待核对'
   const items=mode==='rubric6'?RUBRIC_6_DIMS:(task.checklist||STARTER_CHECKS)
   let spokeFirst=false,listenedModel=false,recordedLocally=false,replayedLocally=false
   const scores=mode==='rubric6'?items.map(()=>null):items.map(()=>false)
@@ -2533,6 +2536,7 @@ function question(i,q){
     '<button type="button" class="back" data-speak-step="spoke" aria-pressed="'+spokeFirst+'"'+(spokeFirst?' disabled':'')+'>1. 我已先开口说了一遍</button>'+
     '<button type="button" class="slow" data-speak-step="model"'+(spokeFirst?'':' disabled')+'>2. 听示范音频对照</button>'+
     '</div>'+
+    '<small data-speak-source>'+sourceLabel+' · 仅供跟读自查</small>'+
     '<small role="status" data-speak-status></small>'+
     (listenedModel?'<div class="speak-checklist">'+
       '<p class="tip">示范原文：'+markKo(task.modelText)+(task.meaning?' · '+esc(task.meaning):'')+'</p>'+
@@ -7651,12 +7655,17 @@ function playClip(text,rate,done){
  cancelClip=()=>finish(false)
  try{
   clip=currentClip=new Audio(clipPath(text))
+  // Reject explicitly silent media; a browser cannot verify device output or hearing.
+  const silent=()=>clip.muted||clip.volume===0
+  if(silent())return finish(false)
+  clip.onvolumechange=()=>{if(silent())finish(false)}
   clip.defaultPlaybackRate=clip.playbackRate=rate
   clip.preservesPitch=clip.webkitPreservesPitch=true
   clip.onerror=()=>finish(false)
-  clip.onended=()=>finish(started)
+  clip.onended=()=>finish(started&&!silent())
   clip.onplaying=()=>{
    if(!pending)return
+   if(silent())return finish(false)
    started=true
    clearTimeout(timer)
    timer=setTimeout(()=>finish(false),20000)
