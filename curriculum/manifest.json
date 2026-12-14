@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 155,
-   "count": 39,
-   "units": 7,
-   "url": "./stages/stage-1.json?v=adfdacb64210773e",
-   "sha": "adfdacb64210773e159700afc1744e16308016c738af945174d8535ec6e3271a",
-   "bytes": 559181
+   "last": 162,
+   "count": 46,
+   "units": 8,
+   "url": "./stages/stage-1.json?v=d97a1aebb1020ae0",
+   "sha": "d97a1aebb1020ae02a9d9945ac0719c58684a36dcd0f203d6926d3a3294108ac",
+   "bytes": 666905
   }
  ],
  "index": [
@@ -365,6 +365,69 @@
    "kind": "core",
    "title": "场景 3：听不清怎么办？+ 便利店与售票窗实战",
    "pattern": "先掌三大听不清救命句（다시 한 번 말씀해 주세요 / 천천히 말해 주세요 / 잘 못 들었어요），再实战便利店购物与售票窗核对数量、总价、小票"
+  },
+  {
+   "no": 156,
+   "lessonId": "l1-conj-wa-hago-rang",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "连接两个名词：책과 / 사과와 vs 하고 vs (이)랑",
+   "pattern": "三套不同语域的“和/与”（书面闭音节 책과 / 开音节 와、通用口语 하고、亲切口语 이랑/랑），以及“一起” 같이[가치] 与 함께"
+  },
+  {
+   "no": 157,
+   "lessonId": "l1-particle-do-man",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "补助词 도（也）与 만（只）的替换与叠加",
+   "pattern": "도/만 遇主格 이/가、宾格 을/를 必须替换，遇空间助词 에/에서 叠在后面（집에도 / 학교에서만），以及语义焦点贴位"
+  },
+  {
+   "no": 158,
+   "lessonId": "l1-particle-ege-hante",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "给谁与从谁那儿：에게 / 한테 / 께 与来源",
+   "pattern": "有生命对象（人/动物）用 에게(通用)/한테(口语)/께(敬语配 드리다)，来源加 서（에게서/한테서），无生命机构必用 에"
+  },
+  {
+   "no": 159,
+   "lessonId": "l1-particle-euro",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "方向、工具、交通与点餐选择：(으)로",
+   "pattern": "形态铁律（无收音与 ㄹ 收音直接接 로！其他收音接 으로）与四大核心用法：交通/工具/语言、方向、材料、点餐选择"
+  },
+  {
+   "no": 160,
+   "lessonId": "l1-particle-boda",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "比较助词 보다 与更/最（더 / 제일 / 가장）",
+   "pattern": "보다 紧贴被比下去的基准项（A보다 B가 더 ~）、比较句双语序灵活切换，以及最高级 제일（口语）/ 가장（书面）"
+  },
+  {
+   "no": 161,
+   "lessonId": "l1-scene-transport",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "场景 4：地铁、公交与出租车出行实战",
+   "pattern": "上车 을/를 타다 vs 下车 에서 내리다 vs 换乘 (으)로 갈아타다，地铁线路 호선、出口 출구、交通卡充值与 1 级前半程助词总复盘"
+  },
+  {
+   "no": 162,
+   "lessonId": "l1-midstage-fluency-bridge",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "中程流利度与泛读桥（0 新词！）",
+   "pattern": "零新词零新语法！把第 117–161 课学过的助词、否定、数词、时间与出行表达真正练顺练快，衔接「听读小馆」实景泛读"
   }
  ]
 }
