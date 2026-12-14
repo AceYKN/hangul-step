@@ -1593,7 +1593,7 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
  }
  // Neither task IDs, point IDs nor activity kinds can be registered by a file.
  const aids=new Set()
- if(spiral)for(const l of lessons)if(Number(l.code.slice(1))>=45)
+ if(spiral)for(const l of lessons)
   for(const e of l.exercises)if(e.kind==='spell'&&e.tier!=='guided')aids.add([l.lessonId,HangulSpiralPilot.skillEdition(l,'write'),e.id].join(':'))
  const flags='pendingTransfer transferPassed recheckPending clockWarning legacyWrittenOnly'.split(' ')
  function retrieval(state,lesson){
@@ -5125,7 +5125,7 @@ function question(i,q){
    // Seeing it (or requesting a hint) is help even after a swap or reload.
    // Keep a day, never the text or an artificial attempt. Separate markers
    // cannot overwrite another tab's newer lesson record.
-   const aidKey=nativeFirst&&ex.tier!=='guided'
+   const aidKey=ex.tier!=='guided'
     ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,HangulSpiralPilot.skillEdition(lesson,'write'),ex.id].join(':'):null
    function hasAid(){
     if(!aidKey)return false
@@ -5234,7 +5234,10 @@ function question(i,q){
    }
 
    function drawSpell(fbHtml=''){
-    if(!solvedEx&&!helped&&(!usingIme||scaf.hintsUsed>0))rememberAid()
+    // A regular beginner keypad is the input method, not a requested clue.
+    // Daily reviews already persist requested hints on their own target.
+    const keyedHelp=nativeFirst?(!usingIme||scaf.hintsUsed>0):(!review&&scaf.hintsUsed>0)
+    if(!solvedEx&&!helped&&keyedHelp)rememberAid()
     const activeSlot=slotMeta[cursor]
     const full=values.every(Boolean)
     const modelBox=ex.tier==='guided'&&ex.modelWord

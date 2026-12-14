@@ -32,7 +32,7 @@ function createTrackBackup(track,lessons,storage,R=HangulRetrieval){
  }
  // Neither task IDs, point IDs nor activity kinds can be registered by a file.
  const aids=new Set()
- if(spiral)for(const l of lessons)if(Number(l.code.slice(1))>=45)
+ if(spiral)for(const l of lessons)
   for(const e of l.exercises)if(e.kind==='spell'&&e.tier!=='guided')aids.add([l.lessonId,HangulSpiralPilot.skillEdition(l,'write'),e.id].join(':'))
  const flags='pendingTransfer transferPassed recheckPending clockWarning legacyWrittenOnly'.split(' ')
  function retrieval(state,lesson){

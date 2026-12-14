@@ -561,7 +561,7 @@
    // Seeing it (or requesting a hint) is help even after a swap or reload.
    // Keep a day, never the text or an artificial attempt. Separate markers
    // cannot overwrite another tab's newer lesson record.
-   const aidKey=nativeFirst&&ex.tier!=='guided'
+   const aidKey=ex.tier!=='guided'
     ?SPIRAL_KEY+'.aid.'+[lesson.lessonId,HangulSpiralPilot.skillEdition(lesson,'write'),ex.id].join(':'):null
    function hasAid(){
     if(!aidKey)return false
@@ -670,7 +670,10 @@
    }
 
    function drawSpell(fbHtml=''){
-    if(!solvedEx&&!helped&&(!usingIme||scaf.hintsUsed>0))rememberAid()
+    // A regular beginner keypad is the input method, not a requested clue.
+    // Daily reviews already persist requested hints on their own target.
+    const keyedHelp=nativeFirst?(!usingIme||scaf.hintsUsed>0):(!review&&scaf.hintsUsed>0)
+    if(!solvedEx&&!helped&&keyedHelp)rememberAid()
     const activeSlot=slotMeta[cursor]
     const full=values.every(Boolean)
     const modelBox=ex.tier==='guided'&&ex.modelWord
