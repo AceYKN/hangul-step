@@ -21,7 +21,7 @@ const make=(request=get,listing=copy(manifest))=>factory(listing,request)
 const sums=listing=>listing.map(x=>[x.stage,x.first,x.last])
 assert.deepEqual(sums(manifest.published),[['stage-0a',1,76],['stage-0b',77,N]])
 assert.deepEqual(sums(manifest.planned),[
- ['stage-1',168,206],['stage-2',207,302],['stage-3',303,402],['stage-4',403,498],
+ ['stage-1',174,206],['stage-2',207,302],['stage-3',303,402],['stage-4',403,498],
  ['stage-5',499,590],['stage-6',591,666]])
 assert(manifest.planned.every(p=>!('url'in p)))
 assert(!html.includes(read('guide'))&&!html.includes(read('course'))&&!html.includes('stage-1.json'))

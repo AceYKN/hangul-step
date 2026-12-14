@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 167,
-   "count": 51,
-   "units": 9,
-   "url": "./stages/stage-1.json?v=75487da11c567e5c",
-   "sha": "75487da11c567e5c92e5696abd6c41f44dec53bc837aeeb90efca251f569b841",
-   "bytes": 741154
+   "last": 173,
+   "count": 57,
+   "units": 10,
+   "url": "./stages/stage-1.json?v=da4b8622da0aa235",
+   "sha": "da4b8622da0aa23593220f373894f4d1f778b68142aa4e74e1e92ffaad047576",
+   "bytes": 831402
   }
  ],
  "index": [
@@ -473,6 +473,60 @@
    "kind": "core",
    "title": "写一篇自己的周末日记：句间连接与过去时串联",
    "pattern": "用句首连接副词 그리고（然后/而且）、그래서（所以）、하지만/그런데（但是/不过）把单句过去时串成连贯日记段落"
+  },
+  {
+   "no": 168,
+   "lessonId": "l1-future-eul-geoyeyo",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "将来计划与推测：-(으)ㄹ 거예요",
+   "pattern": "无收音与 ㄹ 收音直接接 -ㄹ 거예요（만들 거예요 绝不加 을！）、其他收音接 -을 거예요；거예요 正字铁律（禁 거에요/꺼예요）与计划 vs 推测"
+  },
+  {
+   "no": 169,
+   "lessonId": "l1-abil-eul-su-itta",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "客观可能与能力：-(으)ㄹ 수 있다 / 없다",
+   "pattern": "100% 复用第 168 课 -(으)ㄹ 变形 + 依存名词 수 前后必空格（할 ␣ 수 ␣ 있어요），解锁“可以刷卡吗 / 会说一点韩语”刚需表达"
+  },
+  {
+   "no": 170,
+   "lessonId": "l1-want-go-sipta",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "表达愿望：-고 싶다 与第三人称铁律 -고 싶어 하다",
+   "pattern": "动词词干 + -고 싶어요（我陈述 / 问你）、否定 -고 싶지 않아요，以及全网最经典失分点：第三人称必须换动词 -고 싶어 해요！"
+  },
+  {
+   "no": 171,
+   "lessonId": "l1-purpose-euro-gada",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "移动目的：-(으)러 가다 / 오다",
+   "pattern": "无收音与 ㄹ 收音直接接 -러（보러 / 놀러）、其他收音接 -으러（먹으러 / 읽으러）；后句严格限定为移动动词（가다/오다/다니다）"
+  },
+  {
+   "no": 172,
+   "lessonId": "l1-scene-weekend-hobby",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "场景 6：周末计划、兴趣爱好与礼貌邀约婉拒",
+   "pattern": "综合实战 -(으)ㄹ 거예요 / -(으)ㄹ 수 있어요? / -고 싶다 / -(으)러 가다，学会用“那天有日程”礼貌婉拒并改期"
+  },
+  {
+   "no": 173,
+   "lessonId": "l1-future-wish-clinic",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "诊所：愿望 vs 计划 vs 能力 vs 移动目的四连辨",
+   "pattern": "用同一个 ㄹ 收音动词 만들다 串起四种句型一次看穿接续规律，彻底清扫 거에요 / 할수 / 三称 싶어요 / 놀으러 四大雷区"
   }
  ]
 }
