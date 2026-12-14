@@ -422,9 +422,9 @@
    },
    vocabNew:[],
    exercises:[
-    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”（不含标点只拼韩文字母）。',answer:'우유예요',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”。',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
-    {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”（只拼韩文字母，不加标点）。',answer:'나무예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”。',answer:'나무예요',orthography:'나무예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'有人指着杯子问里面是什么。礼貌地回答“是牛奶”。',cue:'说成完整的一句，别只说饮品的名字。',modelText:'우유예요.',meaning:'是牛奶。'}
    ]
   },
@@ -448,7 +448,7 @@
     {id:'s18-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문이에요.',meaning:'是门。',audioSource:'tts',prompt:'先听音频，选出符合规范正字法的写法（不要按读音拆字）。',options:[{label:'문이에요.',why:'正确！原词 문 保持完整，紧贴 이에요。'},{label:'무니에요.',why:'那是连读时的听感，不是规范写法。'}],correctIndex:0,trapId:'s18-link'},
     {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['开头占位圆圈 ㅇ + 合体元音 ㅘ + 鼻音收音 ㅇ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
     // TRUE RULE TRANSFER: 물 is taught in S15 and NEVER appears in S18 coreSteps/layers!
-    {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”（只拼韩文字母，不加标点）。',answer:'물이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
+    {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”。',answer:'물이에요',orthography:'물이에요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
    ]
   },
   {
@@ -475,7 +475,7 @@
    exercises:[
     {id:'s19-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'뭐예요?',meaning:'是什么？',audioSource:'tts',prompt:'音频门控辨意：听清问句，判断对方是在“问名称”还是“猜牛奶”？',options:[{label:'在问“这是什么？”（要报名称）',why:'正确！听到 뭐예요? 就是在问名称。'},{label:'在猜“这是牛奶吗？”（答是或不是）',why:'猜牛奶会说 우유예요?，不会出现 뭐。'}],correctIndex:0,trapId:'s19-q'},
     {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格 ㅇ + ㅕ，第二格 ㄱ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”（只拼韩文字母，不加问号）。',answer:'뭐예요',audioWord:'뭐예요?',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
+    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”。',answer:'뭐예요',orthography:'뭐예요?',audioWord:'뭐예요?',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
    ]
   },
   {
@@ -496,7 +496,7 @@
    exercises:[
     {id:'s20-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유예요?',meaning:'是牛奶吗？',audioSource:'tts',prompt:'同伴指着桌上物品向你提问，先听音频判断他猜的是什么。',options:[{label:'他在猜“这是牛奶吗？”',why:'正确！우유예요? 是“这是牛奶吗？”。'},{label:'他在问“这是什么？”',why:'问“是什么”会说 뭐예요?。'},{label:'他在向你道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
     // TRUE CONTEXT TRANSFER: Companion guessed wrong about a DOOR (문), never shown in S20 text!
-    {id:'s20-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单回合情景迁移：同伴指着“门”却猜成了牛奶。请用“不是，是门”礼貌纠正（只拼韩文字母，不加逗号句号）。',answer:'아니요문이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s20-no'},
+    {id:'s20-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单回合情景迁移：同伴指着“门”却猜成了牛奶。请用“不是，是门”礼貌纠正。',answer:'아니요문이에요',orthography:'아니요, 문이에요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s20-no'},
     {id:'s20-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'前 20 课综合流利度快听：立刻识别这句话的含义。',options:[{label:'你好',why:'正确！안녕하세요. 是礼貌问候。'},{label:'谢谢',why:'谢谢是 감사합니다.。'},{label:'这里',why:'这里是 여기。'}],correctIndex:0},
     {id:'s20-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'朋友把黄瓜认成了牛奶。先说“不是”，再告诉他“是黄瓜”。',cue:'两个部分之间稍停一下，回答时保持礼貌。',modelText:'아니요, 오이예요.',meaning:'不是，是黄瓜。'}
    ]

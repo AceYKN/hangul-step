@@ -3040,9 +3040,9 @@ function question(i,q){
    },
    vocabNew:[],
    exercises:[
-    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”（不含标点只拼韩文字母）。',answer:'우유예요',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着牛奶盒，写出完整礼貌句“是牛奶。”。',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['名词 우유 紧贴 예요','유 没有收音，用 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
-    {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”（只拼韩文字母，不加标点）。',answer:'나무예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”。',answer:'나무예요',orthography:'나무예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'有人指着杯子问里面是什么。礼貌地回答“是牛奶”。',cue:'说成完整的一句，别只说饮品的名字。',modelText:'우유예요.',meaning:'是牛奶。'}
    ]
   },
@@ -3066,7 +3066,7 @@ function question(i,q){
     {id:'s18-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문이에요.',meaning:'是门。',audioSource:'tts',prompt:'先听音频，选出符合规范正字法的写法（不要按读音拆字）。',options:[{label:'문이에요.',why:'正确！原词 문 保持完整，紧贴 이에요。'},{label:'무니에요.',why:'那是连读时的听感，不是规范写法。'}],correctIndex:0,trapId:'s18-link'},
     {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['开头占位圆圈 ㅇ + 合体元音 ㅘ + 鼻音收音 ㅇ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
     // TRUE RULE TRANSFER: 물 is taught in S15 and NEVER appears in S18 coreSteps/layers!
-    {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”（只拼韩文字母，不加标点）。',answer:'물이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
+    {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”。',answer:'물이에요',orthography:'물이에요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
    ]
   },
   {
@@ -3093,7 +3093,7 @@ function question(i,q){
    exercises:[
     {id:'s19-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'뭐예요?',meaning:'是什么？',audioSource:'tts',prompt:'音频门控辨意：听清问句，判断对方是在“问名称”还是“猜牛奶”？',options:[{label:'在问“这是什么？”（要报名称）',why:'正确！听到 뭐예요? 就是在问名称。'},{label:'在猜“这是牛奶吗？”（答是或不是）',why:'猜牛奶会说 우유예요?，不会出现 뭐。'}],correctIndex:0,trapId:'s19-q'},
     {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格 ㅇ + ㅕ，第二格 ㄱ + ㅣ'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”（只拼韩文字母，不加问号）。',answer:'뭐예요',audioWord:'뭐예요?',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
+    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”。',answer:'뭐예요',orthography:'뭐예요?',audioWord:'뭐예요?',hints:['第一格 ㅁ + ㅝ，紧贴无收音判断词尾 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
    ]
   },
   {
@@ -3114,7 +3114,7 @@ function question(i,q){
    exercises:[
     {id:'s20-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유예요?',meaning:'是牛奶吗？',audioSource:'tts',prompt:'同伴指着桌上物品向你提问，先听音频判断他猜的是什么。',options:[{label:'他在猜“这是牛奶吗？”',why:'正确！우유예요? 是“这是牛奶吗？”。'},{label:'他在问“这是什么？”',why:'问“是什么”会说 뭐예요?。'},{label:'他在向你道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
     // TRUE CONTEXT TRANSFER: Companion guessed wrong about a DOOR (문), never shown in S20 text!
-    {id:'s20-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单回合情景迁移：同伴指着“门”却猜成了牛奶。请用“不是，是门”礼貌纠正（只拼韩文字母，不加逗号句号）。',answer:'아니요문이에요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s20-no'},
+    {id:'s20-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单回合情景迁移：同伴指着“门”却猜成了牛奶。请用“不是，是门”礼貌纠正。',answer:'아니요문이에요',orthography:'아니요, 문이에요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s20-no'},
     {id:'s20-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'前 20 课综合流利度快听：立刻识别这句话的含义。',options:[{label:'你好',why:'正确！안녕하세요. 是礼貌问候。'},{label:'谢谢',why:'谢谢是 감사합니다.。'},{label:'这里',why:'这里是 여기。'}],correctIndex:0},
     {id:'s20-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'朋友把黄瓜认成了牛奶。先说“不是”，再告诉他“是黄瓜”。',cue:'两个部分之间稍停一下，回答时保持礼貌。',modelText:'아니요, 오이예요.',meaning:'不是，是黄瓜。'}
    ]
@@ -3217,9 +3217,9 @@ function question(i,q){
    ],
    exercises:[
     {id:'s23-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 미나예요.',meaning:'我是美娜。',audioSource:'tts',prompt:'先听对方自我介绍，选出正确的信息。',options:[{label:'她叫美娜',why:'正确！저는 미나예요. 是“我是美娜”。'},{label:'他叫王敏',why:'王敏是 저는 왕민이에요.。'},{label:'他在道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
-    {id:'s23-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“我是美娜”（不含空格标点，只拼韩文字母）。',answer:'저는미나예요',audioWord:'저는 미나예요.',hints:['开头是 저는','미나 末格无收音，接 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
+    {id:'s23-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“我是美娜”。',answer:'저는미나예요',orthography:'저는 미나예요.',audioWord:'저는 미나예요.',hints:['开头是 저는','미나 末格无收音，接 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
     // Transfer: unexposed name '유나' (uses familiar letters only, never shown in lesson!)
-    {id:'s23-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：假设你的名字是「유나」，写出“我是 유나”（只拼韩文字母，不加空格标点）。',answer:'저는유나예요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
+    {id:'s23-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：假设你的名字是「유나」，写出“我是 유나”。',answer:'저는유나예요',orthography:'저는 유나예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
     {id:'s23-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'初次见面，先用韩语说“我是美娜”，再用自己的名字说一次。',cue:'示范用美娜的名字。换成自己的名字时，先看最后一格有没有收音。',modelText:'저는 미나예요.',meaning:'我是美娜。'}
    ]
   },
@@ -3353,7 +3353,7 @@ function question(i,q){
    exercises:[
     {id:'s28-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'想表达“看面包”（빵 有收音），应该选哪一句？',options:[{label:'빵을 봐요.',why:'正确！빵 底部有收音 ㅇ，宾语助词用 을。'},{label:'빵를 봐요.',why:'를 只跟在没有收音的名词后面。'}],correctIndex:0,trapId:'s28-obj'},
     // Transfer: unexposed '토끼가 커요' or '바지를 봐요' -> use '모자를 봐요' (모자 taught in S21, never shown in S28!)
-    {id:'s28-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用今天学的宾语标记和“看”，写出“看帽子”（只拼韩文字母，不加空格标点）。',answer:'모자를봐요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s28-obj'},
+    {id:'s28-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用今天学的宾语标记和“看”，写出“看帽子”。',answer:'모자를봐요',orthography:'모자를 봐요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s28-obj'},
     {id:'s28-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'토끼가 봐요.',meaning:'兔子在看。',audioSource:'tts',prompt:'第七单元短句快听：听完立刻选出画面意思。',options:[{label:'树很大',why:'树很大是 나무가 커요.。'},{label:'兔子在看',why:'正确！토끼가 봐요.。'},{label:'这是牛奶',why:'是牛奶是 우유예요.。'}],correctIndex:1},
     {id:'s28-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看到一棵很大的树，用一句礼貌的话说“树很大”。',cue:'用本课的说法把特点放在句末。',modelText:'나무가 커요.',meaning:'树很大。'}
    ]
@@ -3479,9 +3479,9 @@ function question(i,q){
    vocabNew:[{word:'주세요',meaning:'请给我',role:'productive'}],
    exercises:[
     {id:'s33-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'차 주세요.',meaning:'请给我茶。',audioSource:'tts',prompt:'听柜台录音，判断说话人是在介绍饮品还是在点单。',options:[{label:'顾客在点茶（请给我茶）',why:'正确！听到 주세요 就是在提出请求。'},{label:'店员在介绍“这是水”',why:'介绍饮品用 이에요/예요（물이에요.）。'}],correctIndex:0,trapId:'s33-space'},
-    {id:'s33-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'单回合演练：你现在想喝茶，写出你的点单句“请给我茶”（只拼韩文字母）。',answer:'차주세요',audioWord:'차 주세요.',hints:['茶是 차，后面接 주세요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
+    {id:'s33-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'单回合演练：你现在想喝茶，写出你的点单句“请给我茶”。',answer:'차주세요',orthography:'차 주세요.',audioWord:'차 주세요.',hints:['茶是 차，后面接 주세요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
     // Transfer: unexposed '빵주세요' (빵 taught in S26, never shown in S33 steps/layers!)
-    {id:'s33-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'柜台迁移：换到面包店，请点一份“面包”（只拼韩文字母，不加空格标点）。',answer:'빵주세요',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
+    {id:'s33-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'柜台迁移：换到面包店，请点一份“面包”。',answer:'빵주세요',orthography:'빵 주세요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s33-space'},
     {id:'s33-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'在柜台点茶。用一句礼貌的话请店员给你茶。',cue:'只点茶，不说数量。',modelText:'차 주세요.',meaning:'请给我茶。'}
    ]
   },
@@ -3583,9 +3583,9 @@ function question(i,q){
    ],
    exercises:[
     {id:'s37-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'두 잔',meaning:'两杯',audioSource:'tts',prompt:'听订单里的数量，选出正确杯数。',options:[{label:'一杯',why:'一杯是 한 잔。'},{label:'两杯',why:'正确！두 잔 是两杯。'}],correctIndex:1,trapId:'s37-order'},
-    {id:'s37-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“一杯”（只拼韩文字母，不加空格）。',answer:'한잔',audioWord:'한 잔',hints:['하나 缩成 한，杯是 잔'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
+    {id:'s37-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“一杯”。',answer:'한잔',orthography:'한 잔',audioWord:'한 잔',hints:['하나 缩成 한，杯是 잔'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
     // Transfer: unexposed '두개' (개 taught, 두 taught, never written together as 두개 without space) -> check no leak: 두 개 IS in contrastPairs! So use '세잔' (Wait 세 is in body, 잔 is in body, '세잔' is NOT in any single field!)
-    {id:'s37-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：3 的缩形是「세」，请拼出“三杯”（只拼韩文字母，不加空格）。',answer:'세잔',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
+    {id:'s37-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：3 的缩形是「세」，请拼出“三杯”。',answer:'세잔',orthography:'세 잔',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
     {id:'s37-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'向店员点两杯咖啡，用一句话说清饮品和数量。',cue:'示范只读“两杯”。注意数字放在量词前怎么变。',modelText:'두 잔',meaning:'两杯'}
    ]
   },
@@ -3612,7 +3612,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s38-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'盲听收银台报价：听完选出正确价签。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사(四) + 천(千) + 원。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1,trapId:'s38-sys'},
-    {id:'s38-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“三千韩元”（只拼韩文字母，不加空格）。',answer:'삼천원',audioWord:'삼천 원',hints:['삼(三) + 천(千) + 원(韩元)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s38-sys'},
+    {id:'s38-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“三千韩元”。',answer:'삼천원',orthography:'삼천 원',audioWord:'삼천 원',hints:['삼(三) + 천(千) + 원(韩元)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s38-sys'},
     {id:'s38-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看价签「4,000원」，用韩语报出完整价格。',cue:'数字和货币单位一起说。',modelText:'사천 원',meaning:'四千韩元'}
    ]
   },
@@ -3633,7 +3633,7 @@ function question(i,q){
    vocabNew:[{word:'얼마예요?',meaning:'多少钱？',role:'productive'}],
    exercises:[
     {id:'s39-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'要表达“买两杯、一共四千韩元”，下面哪一组数词搭配完全正确？',options:[{label:'두 잔 / 사천 원',why:'正确！杯数用固有词 두，钱数用汉字词 사천。'},{label:'이 잔 / 네천 원',why:'两套数词正好用反啦！'}],correctIndex:0,trapId:'s39-unit'},
-    {id:'s39-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“多少钱”（只拼韩文字母，不加问号）。',answer:'얼마예요',audioWord:'얼마예요?',hints:['얼(ㅇㅓㄹ) + 마(ㅁㅏ) + 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s39-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“多少钱”。',answer:'얼마예요',orthography:'얼마예요?',audioWord:'얼마예요?',hints:['얼(ㅇㅓㄹ) + 마(ㅁㅏ) + 예요'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s39-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面包旁边没有价签。指着面包，礼貌地问“这个多少钱？”',cue:'示范保留了“这个”。听听句尾的语调。',modelText:'이거 얼마예요?',meaning:'这个多少钱？'}
    ]
   },
@@ -3683,9 +3683,9 @@ function question(i,q){
    ],
    exercises:[
     {id:'s41-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'두 시 삼십 분',meaning:'两点三十分',audioSource:'tts',prompt:'先听报时音频，选出对应的钟面时间。',options:[{label:'1:00',why:'1 点是 한 시。'},{label:'2:00',why:'2 点整是 두 시。'},{label:'2:30',why:'正确！두 시 삼십 분 = 2 点 30 分。'}],correctIndex:2,trapId:'s41-time'},
-    {id:'s41-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“两点半”（只拼韩文字母，不加空格）。',answer:'두시반',audioWord:'두 시 반',hints:['두(两) + 시(点) + 반(半)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
+    {id:'s41-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“两点半”。',answer:'두시반',orthography:'두 시 반',audioWord:'두 시 반',hints:['두(两) + 시(点) + 반(半)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
     // Transfer: unexposed '한시반' (한, 시, 반 all taught, never written together as 한시반 in S41!)
-    {id:'s41-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法拼出“一点半”（只拼韩文字母，不加空格）。',answer:'한시반',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
+    {id:'s41-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法拼出“一点半”。',answer:'한시반',orthography:'한 시 반',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s41-time'},
     {id:'s41-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'钟面显示 2:30。用“几点几分”的完整说法报时。',cue:'也可以说“两点半”。这次听示范核对“三十分”的说法。',modelText:'두 시 삼십 분',meaning:'两点三十分'}
    ]
   },
@@ -3737,7 +3737,7 @@ function question(i,q){
    ],
    exercises:[
     {id:'s43-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。',audioSource:'tts',prompt:'先听朋友发来的语音，选出约好的准确时间。',options:[{label:'今天上午两点见',why:'音频说的是 내일（明天）和 오후（下午）。'},{label:'明天下午两点见',why:'正确！내일 오후 두 시에 만나요.。'},{label:'明天下午两点半见',why:'音频里没有 반 或 삼십 분。'}],correctIndex:1},
-    {id:'s43-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“去咖啡店”（只拼韩文字母，不加空格标点）。',answer:'카페에가요',audioWord:'카페에 가요.',hints:['카페(咖啡店) + 에 + 가요(去)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s43-e'},
+    {id:'s43-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“去咖啡店”。',answer:'카페에가요',orthography:'카페에 가요.',audioWord:'카페에 가요.',hints:['카페(咖啡店) + 에 + 가요(去)'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s43-e'},
     {id:'s43-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你在跟同学约时间。用韩语说“明天下午两点见”。',cue:'先说日期，再说时段和钟点，最后说约见的动作。',modelText:'내일 오후 두 시에 만나요.',meaning:'明天下午两点见。'}
    ]
   },
@@ -4426,6 +4426,7 @@ function question(i,q){
    }
 
    // Exercise Type 4: Real-Time Composing Syllable Block-Builder (CV & CVC blocks)
+   const written=ex.orthography||ex.answer
    const LETTER_CUES={
     'ㅇ':'占位圆圈 ㅇ（在开头不发音，在格底发 ng 鼻音）。',
     'ㄴ':'直角 ㄴ，舌尖轻碰上牙龈发 n。',
@@ -4578,7 +4579,7 @@ function question(i,q){
       solvedEx=true
       showTrapOnErr=null
       const tag=ex.tier==='guided'?'跟练完成！':attemptMeta.independent?'独立拼写正确！':'借助提示拼对了（已记为跟练，明天无提示再试）。'
-      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(ex.answer)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.answer)+'</div>')
+      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
       finishExercise()
      }else{
       const m=slotMeta[badIdx]

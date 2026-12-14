@@ -312,6 +312,7 @@
    }
 
    // Exercise Type 4: Real-Time Composing Syllable Block-Builder (CV & CVC blocks)
+   const written=ex.orthography||ex.answer
    const LETTER_CUES={
     'ㅇ':'占位圆圈 ㅇ（在开头不发音，在格底发 ng 鼻音）。',
     'ㄴ':'直角 ㄴ，舌尖轻碰上牙龈发 n。',
@@ -464,7 +465,7 @@
       solvedEx=true
       showTrapOnErr=null
       const tag=ex.tier==='guided'?'跟练完成！':attemptMeta.independent?'独立拼写正确！':'借助提示拼对了（已记为跟练，明天无提示再试）。'
-      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(ex.answer)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.answer)+'</div>')
+      drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
       finishExercise()
      }else{
       const m=slotMeta[badIdx]

@@ -100,7 +100,14 @@ for(const l of SPIRAL_LESSONS){
   if(ex.audioText)audioTexts.add(ex.audioText)
   if(ex.modelText)audioTexts.add(ex.modelText)
   if(ex.modelWord)audioTexts.add(ex.modelWord)
-  if(ex.kind==='spell'&&(ex.tier==='recall'||ex.tier==='guided'))audioTexts.add(ex.audioWord||ex.answer)
+  if(ex.kind==='spell'){
+   // Every solved item, including a transfer task, offers an exact audio replay.
+   const written=ex.orthography||ex.answer,spoken=ex.audioWord||written
+   assert.equal(written.replace(/[ .,?]/gu,''),ex.answer,ex.id+': spelling slots do not match the written form')
+   assert.match(written,/^[가-힣]+(?:,? [가-힣]+)*[.?]?$/u,ex.id+': not an orthographic answer')
+   assert.equal(spoken,written,ex.id+': never substitute a similar word or another sentence')
+   audioTexts.add(spoken)
+  }
  }
 }
 for(const c of REF_CLINICS){
