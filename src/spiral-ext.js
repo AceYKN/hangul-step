@@ -358,24 +358,24 @@
    ]
   },
   {
-   code:'S34',unit:8,stage:0,lessonId:'s34-order-fix',edition:1,
-   title:'店员听错了怎么礼貌改口？',word:'아니요, 커피 주세요.',meaning:'不是，请给我咖啡。',add:'',
-   goal:'先听懂店员复述的对不对，再决定说「네」确认或用「아니요, ~ 주세요.」礼貌更正。',
+   code:'S34',unit:8,stage:0,lessonId:'s34-order-fix',edition:2,
+   title:'店员听错了怎么礼貌改口？',word:'아니요, 홍차예요.',meaning:'不是，是红茶。',add:'',
+   goal:'听出店员核对的是哪种饮品。说对了就确认，说错了就告诉对方你点的是什么。',
    coreSteps:[
-    {word:'아니요, 커피 주세요.',title:'听清复述再改口',body:'如果店员确认错成「코코아예요?」（是可可吗？），别慌！先温和说「아니요」，再报出真正想点的「커피 주세요.」。',gloss:'不是，请给我咖啡。'},
-    {word:'아니요, 홍차예요.',title:'也可直接纠正饮品名',body:'对方拿错了杯子问你是不是咖啡，也可以答「아니요, 홍차예요.」（不是，是红茶）或「아니요, 홍차 주세요.」。',gloss:'不是，是红茶。'}
+    {word:'아니요, 홍차예요.',title:'先否定，再说出正确的名字',body:'你点了红茶，店员却问「코코아예요?」（是可可吗？）。先用「아니요」说“不是”，再补上“是红茶”。红茶是 홍차，最后一格 차 没有收音，所以紧接 예요。',gloss:'不是，是红茶。'},
+    {word:'물 주세요.',title:'也可以把请求再说一遍',body:'这次你要水，店员却听成了茶。先说「아니요」，再用上节的点单句「물 주세요.」。连起来就是「아니요, 물 주세요.」（不是，请给我水）。注意 물 和 주세요 中间空一格。',gloss:'请给我水。'}
    ],
    layers:{
-    deepDive:[{title:'为什么先练“听清再改口”？',body:'真实点单里最常卡壳的不是第一句，而是店员反问确认时没听清。养成“抓关键词 → 네 / 아니요”的反应即可轻松过关。'}],
-    traps:[{id:'s34-fix',title:'改口时不要只说一个冷冰冰的 아니요',body:'加上真正要的「커피 주세요.」，店员立刻就能听懂并帮你换。'}],
-    reference:[{kind:'faq',title:'如果店员复述对了怎么答？',body:'笑着答一声「네, 맞아요.」或直接答「네, 감사합니다.」就非常自然！'}],
-    jaNote:'对应日语「いいえ、コーヒーをお願いします」。'
+    deepDive:[{title:'确认名称还是提出请求？',body:'只想说明点的是哪一种，用“是……”的句尾。比如 홍차 后面接 예요，물 有收音就接 이에요。想请店员给你某样东西，直接在名称后空一格加 주세요。'}],
+    traps:[{id:'s34-fix',title:'只答 아니요，店员还不知道你要什么',body:'先对照你点的饮品和店员说的名字。两者不同，答完“不是”再说自己想要的那一种。'}],
+    reference:[{kind:'faq',title:'店员说对了呢？',body:'说「네」（对）就能确认。想顺便道谢，可以说「네, 감사합니다.」（对，谢谢）。'}],
+    jaNote:'「いいえ、紅茶です」是在纠正名称；「お水をください」是在提出请求。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s34-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'아니요, 커피 주세요.',meaning:'不是，请给我咖啡。',audioSource:'tts',prompt:'先听顾客的回应，判断顾客真正想要什么。',options:[{label:'顾客改口要咖啡',why:'正确！아니요, 커피 주세요.。'},{label:'顾客同意要可可',why:'同意会说 네。'},{label:'顾客在问价格',why:'这里没有问价。'}],correctIndex:0},
-    {id:'s34-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'你想点红茶，但店员确认问「우유예요?」（是牛奶吗？），怎么回最清楚？',options:[{label:'네, 우유 주세요.',why:'答 네 就变成真的点牛奶啦！'},{label:'아니요, 홍차 주세요.',why:'正确！先礼貌否定，再说出真正要点的红茶。'}],correctIndex:1,trapId:'s34-fix'},
-    {id:'s34-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'店员把咖啡听成了可可。先否定，再礼貌地说你要咖啡。',cue:'别只报饮品名称，记得说“请给我”。',modelText:'아니요, 커피 주세요.',meaning:'不是，请给我咖啡。'}
+    {id:'s34-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유예요?',meaning:'是牛奶吗？',audioSource:'tts',prompt:'你点了红茶。听店员核对订单，选出你听到的饮品和合适的回应。',options:[{label:'问的是红茶，直接确认。',why:'红茶开头是 홍。你听到的开头是 우，和你点的不同，不能直接确认。'},{label:'问的是牛奶，改口说你点的红茶。',why:'前两格 우유 是牛奶。先答 아니요，再说明自己点的是红茶。'},{label:'问的是可可，改口说你点的红茶。',why:'你听出要改口了。可可是三格 코코아，刚才问句里饮品名只有两格 우유。'}],correctIndex:1},
+    {id:'s34-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'你要的是水，店员却问「차예요?」（是茶吗？）。哪一句能更正订单？',options:[{label:'네, 감사합니다.',why:'네 会让店员以为你点的就是茶。先说“不是”，再说你需要水。'},{label:'아니요, 물 주세요.',why:'아니요 否定了店员的猜测，后面的请求又说明了你要的是水。'}],correctIndex:1,trapId:'s34-fix'},
+    {id:'s34-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'店员把你的红茶听成了可可。请先开口纠正，再听示范。',cue:'先说“不是”，再说“是红茶”。',modelText:'아니요, 홍차예요.',meaning:'不是，是红茶。'}
    ]
   },
   {

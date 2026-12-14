@@ -64,6 +64,14 @@ const s18=SPIRAL_LESSONS.find(x=>x.lessonId==='s18-copula-closed')
 assert.ok(s18.exercises.some(e=>e.tier==='recall'&&e.answer==='왕'))
 assert.ok(!JSON.stringify(s18).includes('뫙'))
 
+// Protect the full legacy correction even when S34 splits it across fields
+// or puts it into a feedback, cue or audio-only string.
+const s34=SPIRAL_LESSONS.find(l=>l.code==='S34')
+const oldOrder=runInNewContext(readFileSync('src/course.js','utf8')+'\n;course[32].write[1]')
+const plain=t=>t.normalize('NFC').replace(/[^가-힣]/gu,'')
+assert.ok(!plain(JSON.stringify(s34)).includes(plain(oldOrder)),'S34 exposes the old lesson 33 production')
+assert.equal(s34.exercises.find(e=>e.kind==='speak_selfcheck').modelText,s34.word)
+
 // S48 asks for the bill, not the menu price. Both amounts must be taught in S38.
 const bill=SPIRAL_LESSONS.find(l=>l.code==='S48').exercises.find(e=>e.id==='s48-c1')
 const prices=SPIRAL_LESSONS.find(l=>l.code==='S38').coreSteps.flatMap(s=>s.contrastPairs||[])

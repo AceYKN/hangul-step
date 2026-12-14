@@ -54,7 +54,11 @@
   const data=loadSpiralSave()
   const doneSet=new Set(SPIRAL_LESSONS.filter(l=>data.completed.includes(l.lessonId)).map(l=>l.lessonId))
   const today=spiralToday()
-  const dueList=data.retrieval?HangulRetrieval.dueTargets(data.retrieval,today):[]
+  // Old scenario evidence stays in storage, but playing a revised lesson
+  // cannot satisfy an earlier edition's due item.
+  const editions=new Map(SPIRAL_LESSONS.map(l=>[l.lessonId,l.edition]))
+  const dueList=data.retrieval?HangulRetrieval.dueTargets(data.retrieval,today)
+   .filter(item=>editions.has(item.lessonId)&&editions.get(item.lessonId)===item.edition):[]
   const nextIdx=SPIRAL_LESSONS.findIndex(l=>!doneSet.has(l.lessonId))
   const resumeIdx=nextIdx<0?0:nextIdx
 
@@ -566,7 +570,8 @@
    if(!data.completed.includes(lesson.lessonId))data.completed.push(lesson.lessonId)
    saveSpiral(data)
    if(typeof header==='function')header('home')
-   const target=data.retrieval?.targets[lesson.lessonId+':core:write:1']||data.retrieval?.targets[lesson.lessonId+':core:listen:1']
+   const current=skill=>data.retrieval?.targets[[lesson.lessonId,'core',skill,lesson.edition].join(':')]
+   const target=current('write')||current('listen')
    const status=target?HangulRetrieval.formatTargetStatus(target):'本课已完成，可随时回看或跟读。'
    display(`<section class="narrow card pad">
     <p class="eyebrow">${lesson.code} · 已完成</p>
