@@ -5,7 +5,7 @@ import {createHash,webcrypto} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import {validExample} from './fixtures/stage-v2-sample.mjs'
 import {projectCurriculum} from '../lib/curriculum-release.mjs'
-const source=['retrieval','ime','curriculum-packet','curriculum-practice'].map(name=>readFileSync('src/'+name+'.js','utf8')).join('\n;')
+const source=['retrieval','ime','curriculum-morphology','curriculum-notices','curriculum-packet','curriculum-practice'].map(name=>readFileSync('src/'+name+'.js','utf8')).join('\n;')
 const {R,create,load,actionable}=runInNewContext(source+'\n;({R:HangulRetrieval,create:l=>createCurriculumPractice(HangulRetrieval,l,imeText),load:createCurriculumPackets,actionable:curriculumActionableTargets})',{TextDecoder,crypto:webcrypto})
 const sha=body=>createHash('sha256').update(body).digest('hex')
 async function lesson(mutate=()=>{}){

@@ -129,6 +129,25 @@ export function lessonPanels(l){
   add([deep,tips,l.compareJa.text,l.compareJa.examples,refs],'classroom drawers + JA')
   add([deep,refs],'classroom drawers without traps')
  }
+ if(l.readingPractice){
+  assert(l.lessonNo===194&&l.lessonId==='l1-scene-phone-msg'&&l.readingPractice.version===1&&
+    l.readingPractice.kind==='notice-actions'&&l.readingPractice.officialEvidence===false&&
+    l.readingPractice.items?.length===2,fail(n,'notice reader admission'))
+  for(const t of l.readingPractice.items){
+   const stem=[t.text,t.prompt]
+   assert(Array.isArray(t.choices)&&t.choices.length===3&&Number.isInteger(t.correctIndex)&&
+    t.choices[t.correctIndex],fail(n,'notice reader choice array'))
+   const visit=(labels,left)=>{
+    if(!left.length){add([stem,labels],t.id+' notice choices');return}
+    for(const [i,o]of left.entries())visit([...labels,o.label],left.filter((_,j)=>j!==i))
+   }
+   visit([],t.choices)
+   add(t.text,t.id+' independent notice')
+   add(t.translation,t.id+' notice translation')
+   for(const o of t.choices)add([stem,o.label,t.choices[t.correctIndex].label,o.feedback,
+    t.choices[t.correctIndex].feedback,t.translation],t.id+' notice reveal')
+  }
+ }
  if(l.routePractice){
   const {grid,prompts}=l.routePractice
   const exits=[grid[1][0],grid[0][1],grid[1][2]]
@@ -138,6 +157,31 @@ export function lessonPanels(l){
    const destination=exits.find(v=>v.split(' ')[0]===p.destination)
    add([grid,exits,destination,p.script,p.explanation],'route feedback')
    for(const field of [p.script,p.explanation])add(field,'route field')
+  }
+ }
+ for(const t of l.audioPractice?.items??[]){
+  add(t.prompt,t.id+' audio prompt')
+  const visit=(labels,left)=>{
+   if(!left.length){add([t.prompt,labels],t.id+' audio choices');return}
+   for(const [i,o]of left.entries())visit([...labels,o.label],left.filter((_,j)=>j!==i))
+  }
+  assert(Array.isArray(t.choices)&&t.choices.length>=2&&t.choices.length<=4,fail(n,'dialogue choice count'))
+  visit([],t.choices)
+  for(const o of t.choices)add([t.prompt,t.choices[t.correctIndex]?.label,o.feedback,t.script,t.translation],t.id+' audio reveal')
+ }
+ if(l.morphologyPractice){
+  const m=l.morphologyPractice
+  assert(m.officialEvidence===false&&m.version===1&&m.kind==='morphology-grid'&&m.rows?.length===10&&m.columns?.length===4,
+   fail(n,'optional morphology scope'))
+  add([m.title,m.instructions,m.columns.map(c=>c.label),m.rows.map(r=>[r.lemma,r.meaning])],'morphology header and selector')
+  for(const r of m.rows){
+   const start=[r.lemma,r.meaning,r.context]
+   add(start,'morphology row cue')
+   assert(r.cells?.length===4,fail(n,'morphology row needs four cells'))
+   for(const [i,c]of r.cells.entries()){
+    assert(Number.isInteger(c.backStep)&&c.backStep>=1&&c.backStep<=l.steps.length,fail(n,'morphology backStep'))
+    add([start,m.columns[i].label,c.why,c.answer],'morphology single-cell feedback')
+   }
   }
  }
  // Even a non-scoring exercise can reveal the answer to a later test.
@@ -169,15 +213,16 @@ export function lessonPanels(l){
  }
  for(const t of tasks(l)){
   add([t.prompt,t.acceptableNotes,t.hint,t.rubric],t.id+' prompt')
-  add([t.prompt,t.hint,t.modelWhy],t.id+' feedback')
+  add([t.prompt,t.hint,t.missCue,t.modelWhy],t.id+' feedback')
  }
  return panels
 }
 
 export function checkSpoilers(lessons,prior){
- const current=[],panels=[],seen=new Set(prior.forms)
+ const current=[],panels=[],blindDialogues=[],seen=new Set(prior.forms)
  for(const l of lessons){
   panels.push(...lessonPanels(l))
+  for(const t of l.audioPractice?.items??[])blindDialogues.push({...index(l.lessonNo,t.script),id:t.id})
   for(const t of tasks(l)){
    // 与 v1 同口径：空格、标点和数字不能制造独立迁移。同题可录入经审校的分写容许式。
    const variants=new Set()
@@ -197,6 +242,11 @@ export function checkSpoilers(lessons,prior){
  }
  test(panels,[...prior.hidden,...current])
  test(prior.panels,current)
+ for(const dialogue of blindDialogues)for(const panel of [...prior.panels,...panels]){
+  // Only its own after-answer panel may show an exact dialogue.
+  if(panel.n===dialogue.owner&&panel.label===dialogue.id+' audio reveal')continue
+  assert(!contains(panel,dialogue),fail(panel.n,panel.label+' exposes blind dialogue #'+dialogue.owner+':'+dialogue.id))
+ }
  // 批改后展示的完整正答同样不能提前送出其他题的答案。一个题槽的容许式不互相计数。
  for(const h of current){
   const shown=line(h.owner,[h.answer],h.slot)
@@ -298,6 +348,23 @@ function checkLesson(l,ids,foundationIds){
    check(typeof v.correct==='boolean','answer flag')
    checkAnchor(v,l)
    if(!v.correct)check(new RegExp('回看第\\s*'+v.backStep+'\\s*步','u').test(v.why)&&v.why.split(/[。？！]/u).filter(Boolean).length>=3,'wrong option needs diagnosis, action and anchor')
+  }
+ }
+ if(l.audioPractice!==undefined){
+  const a=l.audioPractice
+  check(a?.source==='tts'&&a.evidence===false&&Array.isArray(a.items)&&a.items.length===2,'optional synthetic audio only')
+  check(new Set(a.items.map(t=>t.id)).size===2&&new Set(a.items.map(t=>compact(t.script))).size===2,'distinct audio ids and scripts')
+  for(const t of a.items){
+   check(plainKo(t.script),'dialogue orthography')
+   requireText(t.prompt,'dialogue prompt')
+   requireText(t.translation,'dialogue translation')
+   checkAnchor(t,l)
+   check(Number.isInteger(t.correctIndex)&&t.correctIndex>=0&&t.correctIndex<t.choices?.length,'dialogue choice index')
+   for(const o of t.choices){
+    requireText(o.label,'dialogue label')
+    requireText(o.feedback,'dialogue feedback')
+    if(o.backStep!==undefined)checkAnchor(o,l)
+   }
   }
  }
  check(l.revisit?.length===3&&l.repairVariants?.length>=2,'recall and repair counts')

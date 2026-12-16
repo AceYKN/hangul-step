@@ -114,6 +114,9 @@ if(args.includes('--contract-only')||(!exists(src)&&!exists(file))){
  const {checkUnitTwelve,testUnitTwelveMutations}=await import('./lib/u1-12.mjs')
  checkUnitTwelve(released.slice(63,71))
  testUnitTwelveMutations(released)
- assert.equal(released.length,71,'register and validate the next full unit before release')
- console.log('v2: stage 0 packets match sources; Stage 1 Units 1.1–1.12 contract and adversarial probes passed',stats)
+ const {checkUnitThirteen,testUnitThirteenMutations}=await import('./lib/u1-13.mjs')
+ checkUnitThirteen(released,prior)
+ testUnitThirteenMutations(released,prior)
+ assert.equal(released.length,78,'register and validate the next full unit before release')
+ console.log('v2: stage 0 packets match sources; Stage 1 Units 1.1–1.13 contract and adversarial probes passed',stats)
 }

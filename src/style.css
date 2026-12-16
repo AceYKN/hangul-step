@@ -310,9 +310,17 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .cur-route .gate-lock{margin:0}
 .cur-route .back{margin-top:12px}
 .cur-route [data-route-feedback]{margin-top:14px}
+.cur-dialogues [data-dialogue-slot]+[data-dialogue-slot]{margin-top:14px}
+.cur-dialogues .keys button{min-height:44px;min-width:44px}
+.cur-dialogues .choice,.cur-dialogues [data-dialogue-script]{overflow-wrap:anywhere}
 .cur-practice{margin-top:20px;display:flex;flex-direction:column;gap:14px}
 .cur-ex-card{display:flex;flex-direction:column;gap:10px}
 .cur-ex-passed{border-color:#9dd0b6;background:#fbfefc}
+.cur-workbook h3{margin-top:1.2em}
+.cur-workbook-criteria{min-width:0;margin:12px 0;border:1px solid #c5d6cf;border-radius:12px;padding:10px 14px}
+.cur-workbook-criteria label{display:block;font-weight:600}
+.cur-workbook-criteria p{padding-inline-start:1.4em}
+.cur-workbook-sample{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
 .cur-compose,.cur-writing{display:flex;flex-direction:column;gap:10px}
 .cur-checklist{display:flex;flex-direction:column;gap:6px}
 .cur-complete{margin-top:18px;background:#eff9f3;border-color:#a5d6bc}
@@ -325,3 +333,22 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .spiral-builder .keys button{min-width:44px;padding:6px 8px}
 .spiral-builder .line{gap:6px;flex-wrap:wrap}
 .spiral-builder #cue{font-size:15px}
+
+/* Optional text notices: no network resources, animation, or progress state. */
+.cur-notices{margin-top:20px}
+.cur-notice-item{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;overflow-wrap:anywhere}
+.cur-notice-text{line-height:1.75;padding-inline-start:.8em;border-inline-start:3px solid currentColor}
+.cur-notice-item fieldset{min-inline-size:0;margin:8px 0;padding:0;border:0}
+.cur-notice-item legend{padding:0;font-weight:650}
+.cur-notice-choice{display:flex;align-items:center;gap:.65em;min-height:44px;padding:4px 8px;cursor:pointer}
+.cur-notice-choice input{margin:0;flex:0 0 auto}
+.cur-notice-item :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cur-notice-actions{display:flex;flex-wrap:wrap;gap:.5em}
+.cur-notice-item button{min-height:44px;max-width:100%;white-space:normal}
+
+.cur-morph .cur-morph-nav{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.cur-morph-nav select{max-width:100%;min-height:44px;font:inherit}
+.cur-morph-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cur-morph-cells .cur-input{display:block;margin:10px 0;max-width:100%}
+.cur-morph-cells button{min-height:44px}
+@media(max-width:560px){.cur-morph-cells{grid-template-columns:minmax(0,1fr)}}

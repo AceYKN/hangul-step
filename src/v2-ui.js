@@ -127,7 +127,13 @@
   const maxPlays=Number.isInteger(task.maxPlays)&&task.maxPlays>0?task.maxPlays:3
   const audioSource=task.audioSource||'unknown'
   const options=task.options.map((opt,idx)=>({idx,label:opt.label,why:opt.why||''}))
-  let rate=1,plays=0,busy=false,answered=false,selectedIdx=null
+  // Preserve the original defaults. Long dialogue practice opts into the
+  // slower entry speed and clears its gate if the latest playback fails.
+  const rates=task.rates??[0.8,1,1.15]
+  if(!Array.isArray(rates)||!rates.includes(1)||new Set(rates).size!==rates.length||
+   !rates.every(value=>[0.8,0.85,1,1.15].includes(value)))throw Error('不支持的播放速度')
+  let rate=rates.includes(task.initialRate)?task.initialRate:1,plays=0,busy=false,answered=false,selectedIdx=null,lastOk=false
+  const unlocked=()=>plays>0&&(!task.requireLastPlay||lastOk)
 
   function getSnapshot(){
    const sourceTag=audioSource==='licensed-reviewed'
@@ -142,19 +148,19 @@
     rate,
     plays,
     remaining:Math.max(0,maxPlays-plays),
-    unlocked:plays>0,
+    unlocked:unlocked(),
     busy,
     answered,
     selectedIdx,
     // Expose only opaque option labels once unlocked; never leak targetKorean or correctIndex before answered!
-    options:plays>0?options.map(({idx,label})=>({idx,label})):[]
+    options:unlocked()?options.map(({idx,label})=>({idx,label})):[]
    }
   }
 
   function renderHtml(){
    const s=getSnapshot()
-   const speeds=[0.8,1,1.15].map(r=>
-    '<button type="button" data-gate-rate="'+r+'" aria-pressed="'+(r===s.rate)+'"'+(s.busy||s.answered||!s.remaining?' disabled':'')+'>'+r.toFixed(r===1.15?2:1)+'×</button>'
+   const speeds=rates.map(r=>
+    '<button type="button" data-gate-rate="'+r+'" aria-pressed="'+(r===s.rate)+'"'+(s.busy||s.answered||!s.remaining?' disabled':'')+'>'+r.toFixed(r===1.15||r===0.85?2:1)+'×</button>'
    ).join('')
    const optsHtml=s.unlocked
     ?s.options.map(o=>'<button type="button" class="choice" data-gate-choice="'+o.idx+'"'+(s.busy||s.answered?' disabled':'')+'>'+(task.kind==='listen_pick_form'?markKo(o.label):esc(o.label))+'</button>').join('')
@@ -170,7 +176,7 @@
   }
 
   function setRate(nextRate){
-   if(busy||answered||![0.8,1,1.15].includes(nextRate))return false
+   if(busy||answered||!rates.includes(nextRate))return false
    rate=nextRate
    return true
   }
@@ -181,6 +187,7 @@
    onUpdate?.(getSnapshot())
    playFn(task.audioText,rate,ok=>{
     busy=false
+    lastOk=Boolean(ok)
     if(ok)plays++
     onUpdate?.({...getSnapshot(),lastPlayOk:Boolean(ok),invalidReason:ok?null:'audio_error'})
    })
@@ -188,7 +195,7 @@
   }
 
   function choose(idx){
-   if(busy||answered||plays<1)return {accepted:false,reason:'请先听完至少一遍音频再作答。'}
+   if(busy||answered||!unlocked())return {accepted:false,reason:'请先听完至少一遍音频再作答。'}
    if(!Number.isInteger(idx)||idx<0||idx>=task.options.length)return {accepted:false,reason:'无效选项'}
    answered=true
    selectedIdx=idx

@@ -25,6 +25,7 @@ const stage1=JSON.parse(readFileSync('stages/stage-1.json','utf8'))
 for(const l of stage1.lessons){
  for(const s of l.steps)words.add(s.display)
  for(const p of l.routePractice?.prompts??[])words.add(p.script)
+ for(const p of l.audioPractice?.items??[])words.add(p.script)
 }
 const assets=new Set()
 for(const word of words){

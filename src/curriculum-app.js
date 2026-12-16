@@ -72,6 +72,134 @@
   return space+'，'+punct+'。回车只用于确认输入，拼好后点「检查答案」。'
  }
 
+ // Private scratchpad: a separate key keeps text and example exposure out
+ // of scores, reviews and the existing curriculum history.
+ function learnerWriting(ex,lessonId,active){
+  const key='hangul-step.writing-note.v1.'+lessonId+'.'+ex.id
+  const limit=3000
+  let raw=null,readable=false,draft='',exampleSeen=false
+  try{
+   raw=localStorage.getItem(key)
+   if(raw!==null){
+    const v=JSON.parse(raw)
+    if(v?.v!==1||typeof v.draft!=='string'||v.draft.length>limit||typeof v.exampleSeen!=='boolean')throw Error('draft')
+    draft=v.draft
+    exampleSeen=v.exampleSeen
+   }
+   readable=true
+  }catch{}
+  let savedDraft=draft,selfCheck=Boolean(draft.trim()),openExample=false,composing=false
+  let notice=readable?'':'本机草稿无法读取。本页仍可写，旧记录不会被覆盖。'
+  const checked=new Set()
+  const {min,max}=ex.targetLength
+  const canUse=host=>host.isConnected&&active()
+  function persist(nextDraft){
+   if(!readable)return false
+   try{
+    if(localStorage.getItem(key)!==raw)return false
+    const next=nextDraft||exampleSeen?JSON.stringify({v:1,draft:nextDraft,exampleSeen}):null
+    if(next===null)localStorage.removeItem(key)
+    else localStorage.setItem(key,next)
+    if(localStorage.getItem(key)!==next)return false
+    raw=next
+    savedDraft=nextDraft
+    return true
+   }catch{return false}
+  }
+  return host=>{
+   composing=false
+   host.innerHTML='<h2>'+markKo(ex.title)+' · 选练</h2><p class="prose">'+markKo(ex.prompt)+'</p>'+
+    '<p class="tip" id="cur-workbook-local">自己检查，不判分、不解锁。草稿只在点击保存后留在这个浏览器，不上传、不随课程进度备份。离开前请先保存，不要填写私人信息。</p>'+
+    '<div class="cur-workbook-plan"><h3>先想一想</h3><ol>'+ex.plan.map(s=>'<li>'+markKo(s)+'</li>').join('')+'</ol></div>'+
+    '<div class="cur-writing"><label for="cur-workbook-text">我的韩语草稿</label>'+
+    '<p id="cur-workbook-length">建议 '+min+'–'+max+' 个韩文字块；只计完整韩文字块，不计空格、数字和标点。<br>当前：<span data-workbook-count>0</span> 个。</p>'+
+    '<textarea id="cur-workbook-text" class="cur-textarea" rows="6" lang="ko" maxlength="'+limit+'" aria-describedby="cur-workbook-local cur-workbook-length" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>'+
+    '<div class="line"><button type="button" class="primary" data-workbook-save>保存草稿并开始自查</button>'+
+    '<button type="button" class="text" data-workbook-delete>删除草稿</button></div>'+
+    '<p data-workbook-notice role="status"></p></div><div data-workbook-review></div>'
+   const field=host.querySelector('textarea')
+   const status=host.querySelector('[data-workbook-notice]')
+   const review=host.querySelector('[data-workbook-review]')
+   const save=host.querySelector('[data-workbook-save]')
+   const remove=host.querySelector('[data-workbook-delete]')
+   field.value=draft
+   function count(){
+    host.querySelector('[data-workbook-count]').textContent=(draft.normalize('NFC').match(/[가-힣]/gu)||[]).length
+   }
+   function showNotice(s){notice=s;status.textContent=s}
+   function drawCheck(focus){
+    review.replaceChildren()
+    if(!selfCheck)return
+    review.innerHTML='<h3 tabindex="-1" data-workbook-selfcheck>逐项自查</h3><p>自己判断；勾选只用于这次修改，不计成绩。</p>'+
+     '<fieldset class="cur-workbook-criteria"><legend>我的草稿做到了吗？</legend>'+
+     ex.criteria.map(c=>'<div><label><input type="checkbox" data-workbook-criterion="'+esc(c.id)+'"'+
+      (checked.has(c.id)?' checked':'')+'> '+markKo(c.question)+'</label>'+
+      '<p>'+markKo(c.howToFix)+'</p></div>').join('')+'</fieldset>'+
+     '<button type="button" class="back" data-workbook-example aria-expanded="'+openExample+'" aria-controls="cur-workbook-example">'+
+     (openExample?'收起讲评范例':'查看讲评范例'+(exampleSeen?'（已看过）':'（会记为已看）'))+'</button>'+
+     '<section id="cur-workbook-example"'+(openExample?'':' hidden')+'></section>'
+    review.querySelectorAll('[data-workbook-criterion]').forEach(input=>input.onchange=()=>{
+     if(input.checked)checked.add(input.dataset.workbookCriterion)
+     else checked.delete(input.dataset.workbookCriterion)
+    })
+    const toggle=review.querySelector('[data-workbook-example]')
+    const sample=review.querySelector('#cur-workbook-example')
+    if(openExample){
+     const show=(heading,o)=>'<h4>'+heading+'</h4><p lang="ko" class="cur-workbook-sample">'+esc(o.text)+'</p><p>'+markKo(o.note)+'</p>'
+     sample.innerHTML='<h3 tabindex="-1" data-workbook-opened>讲评范例 · 已看过</h3>'+
+      '<p>这是修改示范，不是标准答案。看过就不再把后面的改写当成无范例帮助的第一次尝试。</p>'+
+      show('第一稿',ex.initialDraft)+'<h4>怎样修改</h4><ol>'+
+      ex.revisionNotes.map(s=>'<li>'+markKo(s)+'</li>').join('')+'</ol>'+show('改写示范',ex.example)
+    }
+    toggle.onclick=()=>{
+     if(!canUse(host)||composing)return
+     openExample=!openExample
+     if(openExample&&!exampleSeen){
+      exampleSeen=true
+      // Do not save edits here: only the prior explicitly saved text.
+      showNotice(persist(savedDraft)?'已在本机记为看过范例，不影响进度。':'已在本页标为看过，本机记录未更新。')
+     }
+     drawCheck(openExample?'[data-workbook-opened]':'[data-workbook-example]')
+    }
+    if(focus)review.querySelector(focus)?.focus()
+   }
+   const update=()=>{draft=field.value;count();remove.disabled=!draft&&!savedDraft}
+   field.oninput=update
+   field.addEventListener('compositionstart',()=>{composing=true})
+   field.addEventListener('compositionend',()=>{composing=false;update()})
+   save.onclick=()=>{
+    if(!canUse(host)||composing)return
+    update()
+    if(!draft.trim()){
+     showNotice('草稿还是空的。先写一点，再开始自查。')
+     field.focus()
+     return
+    }
+    const hadCheck=selfCheck
+    selfCheck=true
+    if(draft!==savedDraft)checked.clear()
+    showNotice(persist(draft)?'已保存草稿，只留在这个浏览器。':'本机存储不可写或已被另一页更新。本页可以自查，原记录未覆盖。')
+    drawCheck(hadCheck?null:'[data-workbook-selfcheck]')
+   }
+   remove.onclick=()=>{
+    if(!canUse(host)||composing||(!draft&&!savedDraft))return
+    if(!root.confirm('删除这项练习的草稿并重置自查？不会改变课程记录。'))return
+    draft=''
+    field.value=''
+    selfCheck=false
+    openExample=false
+    checked.clear()
+    showNotice(persist('')?'已删除草稿并重置自查。'+(exampleSeen?'保留已看范例标记。':''):'已清空本页，但无法更改本机存档。重新打开可能还会看到之前保存的草稿。')
+    update()
+    drawCheck()
+    field.focus()
+   }
+   status.textContent=notice
+   update()
+   drawCheck()
+  }
+ }
+
  function emptyStore(){
   return {version:1,completed:{},srs:{},speakLogs:{},writingDrafts:{}}
  }
@@ -474,6 +602,118 @@
   }
  }
 
+ // This optional audio drill never touches lesson completion or retrieval.
+ // Save only a choice ordinal or a skip, per item and lesson edition. A
+ // partly heard or failed attempt must replay after loading.
+ function scenarioListening(lesson,active,renderBackStep){
+  const scene=lesson.audioPractice
+  const cards=scene.items.map((item,i)=>{
+   const revision=clipPath(JSON.stringify(item)).split('/').at(-1)
+   const key='hangul-step.dialogue.v1:'+lesson.lessonId+':'+lesson.edition+':'+item.id+':'+revision
+   let choice=null,skipped=false,box,gate,error=false,token=0
+   try{
+    const saved=localStorage.getItem(key)
+    if(saved==='skip')skipped=true
+    else if(/^\d$/.test(saved??'')&&Number(saved)<item.choices.length)choice=Number(saved)
+   }catch{} // Private/busy storage does not prevent the practice.
+   const remember=value=>{
+    try{
+     if(value===null)localStorage.removeItem(key)
+     else localStorage.setItem(key,String(value))
+    }catch{}
+   }
+   const reset=()=>{
+    // Shuffle display order, not the authored index recorded on device.
+    const options=shuffleZero(item.choices.map((o,index)=>({label:o.label,index})))
+    gate=root.HangulV2UI.createAudioGateController({
+     kind:'listen_pick_meaning',audioSource:scene.source,audioText:item.script,
+     prompt:item.prompt,options,
+     correctIndex:options.findIndex(o=>o.index===item.correctIndex),
+     rates:[0.85,1],initialRate:0.85,requireLastPlay:true,maxPlays:3
+    },(text,rate,done)=>playClip(text,rate,done,{maxPlaybackMs:65000,clipSeconds:[20,45]}))
+    return options
+   }
+   let shown=reset()
+   function render(focus){
+    if(!box?.isConnected||!active())return
+    const state=gate.getSnapshot()
+    const replay='<button type="button" class="back" data-dialogue-restart>重新听这段</button>'
+    const again='<button type="button" class="back" data-dialogue-restart>隐藏原文，重新听</button>'
+    const skip='<button type="button" class="back" data-dialogue-skip>跳过本段听音</button>'
+    if(choice!==null){
+     const right=choice===item.correctIndex
+     box.innerHTML='<h3>'+esc(item.prompt)+'</h3><div class="'+(right?'good':'bad')+
+      '" tabindex="-1" data-dialogue-result><strong>'+(right?'选对了：':'先核对答案：')+
+      esc(item.choices[item.correctIndex].label)+'</strong><p>'+markKo(item.choices[choice].feedback)+'</p>'+
+      '<p><strong>韩语原文</strong></p><p lang="ko" data-dialogue-script>'+esc(item.script)+'</p>'+
+      '<p><strong>中文对照</strong></p><p>'+esc(item.translation)+'</p></div>'+
+      renderBackStep(item.choices[choice].backStep??item.backStep)+'<div class="line actions">'+again+'</div>'
+    }else if(skipped){
+     box.innerHTML='<h3>'+esc(item.prompt)+'</h3><p class="tip" tabindex="-1" data-dialogue-result>本段听力未测。你可以继续本课读写，或稍后回来补练。</p>'+
+      '<div class="line actions">'+replay+'</div>'
+    }else{
+     box.innerHTML=gate.renderHtml()+
+      (error?'<p class="bad" role="alert">音频没能完整播放，本段听力未测。请检查音量或网络后再试。</p>':'')+
+      '<div class="line actions">'+skip+'</div>'
+     const status=box.querySelector('.gate-status')
+     if(state.busy&&status){
+      status.tabIndex=-1
+      status.textContent='正在播放，请听完…'
+     }
+    }
+    if(focus)box.querySelector(focus)?.focus({preventScroll:true})
+   }
+   function handle(event){
+    const b=event.target.closest('button')
+    if(!b||b.disabled||!active())return
+    const d=b.dataset
+    if(d.dialogueRestart!==undefined){
+     token++
+     choice=null
+     skipped=error=false
+     remember(null)
+     shown=reset()
+     render('[data-gate-play]')
+    }else if(d.dialogueSkip!==undefined){
+     token++
+     skipped=true
+     if(gate.getSnapshot().busy)stopSound()
+     remember('skip')
+     render('[data-dialogue-result]')
+    }else if(d.gateRate!==undefined){
+     if(gate.setRate(Number(d.gateRate)))render('[data-gate-rate][aria-pressed="true"]')
+    }else if(d.gatePlay!==undefined){
+     const epoch=++token
+     error=false
+     gate.play(snapshot=>{
+      if(epoch!==token||skipped||!active()||!box?.isConnected)return
+      error=Boolean(snapshot.invalidReason)
+      const keep=box.contains(document.activeElement)
+      render(keep?(snapshot.busy?'.gate-status':snapshot.lastPlayOk?'[data-gate-choice]':'[data-gate-play]'):null)
+     })
+    }else if(d.gateChoice!==undefined){
+     const index=Number(d.gateChoice)
+     const outcome=gate.choose(index)
+     if(!outcome.accepted)return
+     choice=shown[index].index
+     remember(choice)
+     render('[data-dialogue-result]')
+    }
+   }
+   return host=>{
+    host.innerHTML='<p class="eyebrow">第 '+(i+1)+' 段</p><div data-dialogue-controls></div>'
+    box=host.querySelector('[data-dialogue-controls]')
+    box.onclick=handle
+    render()
+   }
+  })
+  return host=>{
+   host.innerHTML='<h2>听对话抓信息 · 选练</h2><p class="tip">预制合成音，仅作练习。两段可分开练；成绩不计真人听力，也不影响读写进度。</p>'+
+    cards.map((_,i)=>'<section class="card pad" aria-label="第 '+(i+1)+' 段听音" data-dialogue-slot="'+i+'"></section>').join('')
+   cards.forEach((mount,i)=>mount(host.querySelector('[data-dialogue-slot="'+i+'"]')))
+  }
+ }
+
  async function lessonPage(lessonNo,active=()=>true,mode=''){
   const no=Number(lessonNo)
   const meta=stageForLesson(no)
@@ -498,7 +738,14 @@
   const practice=lesson.revisit?createCurriculumPractice(R,lesson,imeText):null
   const plan=()=>practice.plan(archive(),today())
   if(mode==='review'||/^v[1-9][0-9]*$/.test(mode))return runScheduled(mode)
+  const mountMorphology=lesson.morphologyPractice?createMorphologyWorkbook(lesson,active,{esc,markKo,goBackStep:n=>{
+   const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
+   if(h){h.tabIndex=-1;h.focus()}
+  }}):null
   const mountRoute=lesson.routePractice?routePractice(lesson.routePractice,active):null
+  const mountNotices=lesson.readingPractice?createNoticePractice(lesson.readingPractice,active):null
+  const mountDialogues=lesson.audioPractice?scenarioListening(lesson,active,revisitStep):null
+  const mountWriting=lesson.writingPractice?learnerWriting(lesson.writingPractice,lesson.lessonId,active):null
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
   // Shuffle once per visit, never on redraw. Keep the verified packet intact;
   // feedback, back-step and grading travel with the same authored option.
@@ -794,10 +1041,15 @@
     ${drawersHtml}
 
     ${mountRoute?'<article class="card pad cur-route" data-cur-route></article>':''}
+    ${mountNotices?'<article class="card pad cur-notices" data-cur-notices></article>':''}
+    ${mountDialogues?'<article class="card pad cur-dialogues" data-cur-dialogues></article>':''}
+    ${mountMorphology?'<article class="card pad cur-morph" data-cur-morph></article>':''}
     <section class="cur-practice">
      <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
      ${exercises.map(renderExerciseCard).join('')}
     </section>
+
+    ${mountWriting?'<article class="card pad cur-workbook" aria-label="写作自查" data-cur-workbook></article>':''}
 
     ${justFinished||savedDone?`<article class="card pad cur-complete">
      <h3>第 ${no} 课练习已完成</h3>
@@ -814,6 +1066,9 @@
    </section>`,false)
 
    if(mountRoute)mountRoute(main.querySelector('[data-cur-route]'))
+   if(mountNotices)mountNotices(main.querySelector('[data-cur-notices]'))
+   if(mountDialogues)mountDialogues(main.querySelector('[data-cur-dialogues]'))
+   if(mountWriting)mountWriting(main.querySelector('[data-cur-workbook]'))
    // Bind example audio / copy buttons
    main.querySelectorAll('[data-cur-say]').forEach(btn=>{
     btn.onclick=()=>{
@@ -828,6 +1083,7 @@
     }
    })
 
+   if(mountMorphology)mountMorphology(main.querySelector('[data-cur-morph]'))
    // Bind choice exercises
    main.querySelectorAll('[data-cur-choice]').forEach(btn=>{
     btn.onclick=event=>{
@@ -909,8 +1165,8 @@
       activeTrapId=ex.trapId||activeTrapId
       const loose={checkSpacing:false,checkPunctuation:false}
       const layoutOnly=accepted.some(a=>composeKey(a,loose)===composeKey(raw,loose))
-      const reason=layoutOnly?'先数词块之间的空格，再核对题目要求的标点位置。':'先检查名词后面的助词，再检查句尾和收音。'
-      st.feedbackHtml=`<div class="bad"><strong>再核对一下</strong><p>你写了「${esc(raw)}」。${reason}</p></div>`
+      const reason=layoutOnly?'先数词块之间的空格，再核对题目要求的标点位置。':ex.missCue??'先检查名词后面的助词，再检查句尾和收音。'
+      st.feedbackHtml=`<div class="bad"><strong>再核对一下</strong><p>你写了「${esc(raw)}」。${esc(reason)}</p></div>`
      }
      draw()
      if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)

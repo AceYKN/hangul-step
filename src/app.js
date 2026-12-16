@@ -650,7 +650,7 @@ function stopSound(){
  cancelClip?.()
  $('#notice').textContent=persistent?'':'当前浏览器无法保存进度。'
 }
-function playClip(text,rate,done){
+function playClip(text,rate,done,{maxPlaybackMs=20000,clipSeconds=null}={}){
  stopSound()
  let timer,clip,started=false,pending=true
  function finish(ok){
@@ -674,10 +674,10 @@ function playClip(text,rate,done){
   clip.onended=()=>finish(started&&!silent())
   clip.onplaying=()=>{
    if(!pending)return
-   if(silent())return finish(false)
+   if(silent()||(clipSeconds&&(!Number.isFinite(clip.duration)||clip.duration<clipSeconds[0]||clip.duration>clipSeconds[1])))return finish(false)
    started=true
    clearTimeout(timer)
-   timer=setTimeout(()=>finish(false),20000)
+   timer=setTimeout(()=>finish(false),maxPlaybackMs)
   }
   timer=setTimeout(()=>finish(false),8000)
   clip.play()?.catch(()=>finish(false))

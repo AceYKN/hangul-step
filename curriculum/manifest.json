@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 187,
-   "count": 71,
-   "units": 12,
-   "url": "./stages/stage-1.json?v=815207faf4dd20d8",
-   "sha": "815207faf4dd20d850a76b215b2ad3cfb3556c3f6f060dba55c68da562340e79",
-   "bytes": 1066011
+   "last": 194,
+   "count": 78,
+   "units": 13,
+   "url": "./stages/stage-1.json?v=810d8bbcc726a4e9",
+   "sha": "810d8bbcc726a4e9d39f9f5f4344a977f584ccf993f028c46c9b35e0be75efe3",
+   "bytes": 1219993
   }
  ],
  "index": [
@@ -653,6 +653,69 @@
    "kind": "core",
    "title": "谁在客厅，谁在桌旁？",
    "pattern": "从说话人选亲属称谓，再把人和家具放到图里"
+  },
+  {
+   "no": 188,
+   "lessonId": "l1-irreg-b-basics",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "天气与感受：ㅂ 不规则",
+   "pattern": "已知目标词遇元音词尾变 우；-아/어 的两例变 와；辅音词尾前保留 ㅂ"
+  },
+  {
+   "no": 189,
+   "lessonId": "l1-irreg-b-counter",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "同是 ㅂ：有的词不变",
+   "pattern": "按词条比较规则与不规则 ㅂ，练穿、抓、窄、嚼、抽、折；不靠词性猜"
+  },
+  {
+   "no": 190,
+   "lessonId": "l1-scene-shopping",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "在服装店：问尺码、试穿，再问价",
+   "pattern": "服装颜色和尺码、万位韩元、试穿整块、条件换码与场合适切的议价"
+  },
+  {
+   "no": 191,
+   "lessonId": "l1-irreg-d-basics",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "听、走、问：什么时候换掉 ㄷ",
+   "pattern": "按意思认词；元音开头时部分 ㄷ 词干换 ㄹ，辅音前保留。区分同形的 묻다。"
+  },
+  {
+   "no": 192,
+   "lessonId": "l1-irreg-review-stage1",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "词尾先行：活用四步复查",
+   "pattern": "现、过、条件、预测四栏逐项判断；先定词尾首音，再按词干与词义分流。"
+  },
+  {
+   "no": 193,
+   "lessonId": "l1-weather-food-describe",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "用韩语写喜欢的季节和食物",
+   "pattern": "分开写天气、本人衣着和一道食物的口味；把句子组织成能读懂的一段。"
+  },
+  {
+   "no": 194,
+   "lessonId": "l1-scene-phone-msg",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "接电话、读通知：只抓下一步",
+   "pattern": "区分电话开场、确认找谁、听不清求助、号码拨错；提取通知的人、时间、地点和动作。"
   }
  ]
 }

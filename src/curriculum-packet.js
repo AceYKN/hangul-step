@@ -34,7 +34,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-09',title:'过去时、进行态、场景 5 与周末日记',first:163,last:167},
   {code:'u1-10',title:'将来计划、能力可能、愿望目的与场景 6',first:168,last:173},
   {code:'u1-11',title:'核心连接词尾与条件选择',first:174,last:179},
-  {code:'u1-12',title:'礼貌请求、主语敬语与场景 7–9',first:180,last:187}
+  {code:'u1-12',title:'礼貌请求、主语敬语与场景 7–9',first:180,last:187},
+  {code:'u1-13',title:'高频不规则活用与购物、电话场景',first:188,last:194}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)
@@ -86,9 +87,112 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   return {grid:r.grid.map(row=>row.slice()),prompts,source:'tts',evidence:false}
  }
 
+ // Original synthetic dialogues only. No external URLs, audio snippets,
+ // HTML, raw keys or claims of evidence enter the projected classroom.
+ function scenarioAudio(r,anchor){
+  const only=(v,keys)=>v!==null&&typeof v==='object'&&
+   Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k))
+  const plain=(v,max)=>text(v)&&v===v.trim().normalize('NFC')&&v.length<=max&&!/[<>&\p{Cc}\p{Cf}]/u.test(v)
+  const chinese=(v,max)=>plain(v,max)&&/\p{Script=Han}/u.test(v)&&!/[가-힣ㄱ-ㆎ]/u.test(v)
+  const key=v=>v.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+  requirePacket(only(r,['source','evidence','items'])&&r.source==='tts'&&r.evidence===false&&
+   Array.isArray(r.items)&&r.items.length===2)
+  const ids=new Set(),scripts=new Set()
+  const items=r.items.map(t=>{
+   requirePacket(only(t,['id','prompt','script','translation','choices','correctIndex','backStep'])&&
+    /^[a-z][a-z0-9-]{2,23}$/.test(t.id)&&!ids.has(t.id)&&anchor(t.backStep)&&
+    chinese(t.prompt,160)&&ko(t.script)&&plain(t.script,650)&&
+    !scripts.has(key(t.script))&&chinese(t.translation,850)&&
+    Array.isArray(t.choices)&&t.choices.length>=2&&t.choices.length<=4&&
+    Number.isInteger(t.correctIndex)&&t.correctIndex>=0&&t.correctIndex<t.choices.length)
+   ids.add(t.id)
+   scripts.add(key(t.script))
+   const labels=new Set()
+   const choices=t.choices.map(o=>{
+    requirePacket((only(o,['label','feedback'])||(only(o,['label','feedback','backStep'])&&anchor(o.backStep)))&&
+     chinese(o.label,70)&&plain(o.feedback,260)&&
+     !labels.has(key(o.label))&&!key(t.prompt).includes(key(o.label)))
+    labels.add(key(o.label))
+    return {label:o.label,feedback:o.feedback,...(o.backStep?{backStep:o.backStep}:{})}
+   })
+   return {id:t.id,prompt:t.prompt,script:t.script,translation:t.translation,choices,correctIndex:t.correctIndex,backStep:t.backStep}
+  })
+  return {source:'tts',evidence:false,items}
+ }
+
+
+ // Optional personal writing has its own projection, distinct from marked
+ // exercises. No authored grade, unlocking rule, HTML or URLs enter this path.
+ function workbook(w){
+  const only=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&
+   Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k))
+  const plain=(v,max)=>text(v)&&v===v.trim().normalize('NFC')&&v.length<=max&&!/[<>&\p{Cc}\p{Cf}]/u.test(v)
+  const label=(v,max)=>plain(v,max)&&/\p{Script=Han}/u.test(v)
+  const list=(a,min,max,limit)=>Array.isArray(a)&&a.length>=min&&a.length<=max&&
+   new Set(a).size===a.length&&a.every(v=>label(v,limit))
+  const sample=o=>only(o,['text','note'])&&text(o.text)&&o.text===o.text.trim().normalize('NFC')&&
+   o.text.length<=480&&/^[가-힣0-9 .,?!\n]+$/u.test(o.text)&&/[가-힣]/u.test(o.text)&&label(o.note,600)
+  requirePacket(only(w,['version','id','title','prompt','targetLength','plan','criteria','initialDraft','example','revisionNotes','officialEvidence'])&&
+   /^[a-z][a-z0-9-]{2,63}$/u.test(w.id)&&w.version===1&&w.officialEvidence===false&&label(w.title,96)&&label(w.prompt,500)&&
+   only(w.targetLength,['min','max','unit'])&&w.targetLength.unit==='hangul-syllables'&&
+   Number.isSafeInteger(w.targetLength.min)&&Number.isSafeInteger(w.targetLength.max)&&
+   w.targetLength.min>0&&w.targetLength.max>w.targetLength.min&&w.targetLength.max<=300&&
+   list(w.plan,2,8,240)&&list(w.revisionNotes,1,8,400)&&
+   Array.isArray(w.criteria)&&w.criteria.length>=3&&w.criteria.length<=8&&
+   sample(w.initialDraft)&&sample(w.example)&&w.example.text!==w.initialDraft.text)
+  const ids=new Set()
+  const criteria=w.criteria.map(c=>{
+   requirePacket(only(c,['id','question','howToFix'])&&/^[a-z][a-z0-9-]{1,63}$/u.test(c.id)&&
+    !ids.has(c.id)&&label(c.question,180)&&label(c.howToFix,400))
+   ids.add(c.id)
+   return {id:c.id,question:c.question,howToFix:c.howToFix}
+  })
+  const count=(w.example.text.match(/[가-힣]/gu)||[]).length
+  requirePacket(count>=w.targetLength.min&&count<=w.targetLength.max)
+  return {version:1,id:w.id,title:w.title,prompt:w.prompt,targetLength:{...w.targetLength},
+   plan:[...w.plan],criteria,initialDraft:{...w.initialDraft},example:{...w.example},
+   revisionNotes:[...w.revisionNotes],officialEvidence:false}
+ }
+
  // Explicit projection: neither raw HTML nor alternate exercises supplied by
  // the packet may override the reviewed steps and diagnostics. Keep review
  // and repair slots off the classroom screen until their own prompt.
+ function morphologyGrid(w,anchor){
+  const names=['present','past','condition','prediction']
+  const only=(v,fields)=>v&&typeof v==='object'&&Object.keys(v).length===fields.length&&fields.every(k=>Object.hasOwn(v,k))
+  const plain=(v,max)=>text(v)&&v===v.trim().normalize('NFC')&&v.length<=max&&!/[<>&\p{Cc}\p{Cf}]/u.test(v)
+  const isolate=v=>v.replace(/[^가-힣]/gu,'')
+  requirePacket(only(w,['version','kind','title','officialEvidence','instructions','columns','rows'])&&w.version===1&&
+   w.kind==='morphology-grid'&&w.officialEvidence===false&&plain(w.title,65)&&plain(w.instructions,270)&&
+   Array.isArray(w.columns)&&w.columns.length===names.length&&Array.isArray(w.rows)&&w.rows.length===10)
+  const ids=new Set(),models=new Set(),visible=[w.title,w.instructions]
+  const columns=w.columns.map((c,i)=>{
+   requirePacket(only(c,['id','label'])&&names[i]===c.id&&plain(c.label,74))
+   visible.push(c.label)
+   return {id:c.id,label:c.label}
+  })
+  const rows=w.rows.map(r=>{
+   requirePacket(only(r,['id','lemma','meaning','context','backStep','cells'])&&
+    /^[a-z][a-z0-9-]{2,24}$/.test(r.id)&&!ids.has(r.id)&&/^[가-힣]+다$/u.test(r.lemma)&&
+    plain(r.meaning,65)&&plain(r.context,170)&&anchor(r.backStep)&&Array.isArray(r.cells)&&r.cells.length===4)
+   ids.add(r.id)
+   visible.push(r.lemma,r.meaning,r.context)
+   const cells=r.cells.map((c,i)=>{
+    requirePacket(only(c,['columnId','answer','why','backStep'])&&names[i]===c.columnId&&
+     (i===3?/^[가-힣]+ 거예요$/u:i===2?/^[가-힣]+면$/u:/^[가-힣]+요$/u).test(c.answer)&&
+     c.answer.length<=35&&!models.has(c.answer)&&plain(c.why,190)&&anchor(c.backStep))
+    models.add(c.answer)
+    return {columnId:c.columnId,answer:c.answer,why:c.why,backStep:c.backStep}
+   })
+   return {id:r.id,lemma:r.lemma,meaning:r.meaning,context:r.context,backStep:r.backStep,cells}
+  })
+  for(const model of models)requirePacket(!visible.some(v=>isolate(v).includes(isolate(model))))
+  for(const r of rows)for(const c of r.cells)for(const model of models){
+   if(model!==c.answer)requirePacket(!isolate(c.why).includes(isolate(model)))
+  }
+  return {version:1,kind:'morphology-grid',title:w.title,officialEvidence:false,instructions:w.instructions,columns,rows}
+ }
+
  function classroom(l,row,seen){
   requirePacket(l.lessonNo===row.no&&l.lessonId===row.lessonId&&l.unitId===row.unit&&
    l.stage==='topik1-1'&&l.title===row.title&&l.focus===row.pattern&&text(l.goal)&&
@@ -153,10 +257,16 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   }
   // Preserve distinct authored targets. In the original schema, unassigned
   // writing slots share p1's target but never its task ID or exposure record.
+  const composeMissCue=p=>{
+   if(p.missCue===undefined)return {}
+   requirePacket(text(p.missCue)&&p.missCue===p.missCue.trim()&&p.missCue.length<=160&&
+    /\p{Script=Han}/u.test(p.missCue)&&!/[<>&가-힣ㄱ-ㆎ\p{Cc}\p{Cf}]/u.test(p.missCue))
+   return {missCue:p.missCue}
+  }
   const compose=(p,tier)=>({id:p.id,targetId:p.targetId===undefined?target(l.production):target(p),kind:'compose',tier,allowHintBeforeFirst:false,
    skill:p.skill,prompt:p.prompt,accepted:p.accepted,hints:[p.hint],explanation:p.modelWhy,
    backStep:p.backStep,format:p.format,rubric:p.rubric,acceptableNotes:p.acceptableNotes,
-   checkSpacing:true,checkPunctuation:true,trapId:trapFor(p)})
+   ...composeMissCue(p),checkSpacing:true,checkPunctuation:true,trapId:trapFor(p)})
   exercises.push(compose(l.production,'transfer'))
   // Scene labels and ledger links are metadata, not additional hints.
   const p1=target(l.production)
@@ -203,7 +313,11 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    layers:{...(deepDive.length?{deepDive:deepDive.map(entry)}:{}),
     ...(items.length?{trapIntro:l.l1Trap,traps:items}:{traps:[{id:'l1',body:l.l1Trap}]}),reference,
     jaNote:[l.compareJa.text,...l.compareJa.examples.map(p=>p.join(' / '))].join(' ')},
+   ...(l.writingPractice===undefined?{}:{writingPractice:workbook(l.writingPractice)}),
    ...(l.routePractice===undefined?{}:{routePractice:routeMap(l.routePractice)}),
+   ...(l.readingPractice===undefined?{}:{readingPractice:projectNoticePractice(l.readingPractice,l,requirePacket)}),
+   ...(l.audioPractice===undefined?{}:{audioPractice:scenarioAudio(l.audioPractice,anchor)}),
+   ...(l.morphologyPractice===undefined?{}:{morphologyPractice:morphologyGrid(l.morphologyPractice,anchor)}),
    vocabNew,exercises,revisit,repairVariants}
  }
  async function stage(manifest,n){

@@ -22505,5 +22505,6197 @@ export const lessons = [
         "observedRevisit": []
       }
     ]
+  },
+
+  // Unit 1.13: common irregulars, integrated shopping and phone practice
+  // Lesson 188 · l1-irreg-b-basics
+  {
+    "lessonNo": 188,
+    "lessonId": "l1-irreg-b-basics",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "天气与感受：ㅂ 不规则",
+    "focus": "已知目标词遇元音词尾变 우；-아/어 的两例变 와；辅音词尾前保留 ㅂ",
+    "goal": "能从词典形推导六个词的现在、过去、条件与将来；用这个办法说天气、口味和感受。",
+    "prerequisites": [
+      "l1-haeyo-eoyo",
+      "l1-past-verb-adj",
+      "l1-cond-eumyeon"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "听到“热”，先别急着加礼貌词尾",
+        "display": "오늘은 덥습니다.",
+        "gloss": "今天很热。（正式场合）",
+        "body": "词典里写 덥다。去掉词典形的 다，留下 덥，叫词干，格底下的 ㅂ 叫收音。这里的 -습니다 从辅音 ㅅ 开始，所以保留 ㅂ。如果改成从元音开头的日常礼貌词尾，就要先把 ㅂ 换成 우；下步用“躺下”慢慢推。",
+        "diagram": [
+          "parts",
+          "词典形拆成词干与词尾",
+          [
+            "查词",
+            "덥다",
+            "去掉 다"
+          ],
+          [
+            "词尾从辅音开始",
+            "덥＋습니다 → 덥습니다",
+            "此处留着 ㅂ"
+          ],
+          [
+            "词尾从元音开始",
+            "덥 → 더우",
+            "先去 ㅂ 再加 우"
+          ],
+          [
+            "接词尾",
+            "우 + 어 → 워",
+            "把这一步用到下图的礼貌形"
+          ]
+        ],
+        "audio": {
+          "text": "오늘은 덥습니다.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "morphology",
+        "title": "用同一个中间形推四种结尾",
+        "display": "잠깐 누워요.",
+        "gloss": "躺一会儿。",
+        "body": "看右边是什么：拿旧词“躺下”（눕다）练一遍：开头要接元音，就把 눕 换成 누우。条件直接接 면；将来把 ㄹ 放在 우 的底下，再空一格写 거예요。复述：先改词干，才接词尾。",
+        "diagram": [
+          "matrix",
+          "以“躺下”走四条路",
+          [
+            "现在",
+            "누우＋어요 → 누워요",
+            "우＋어 合成 워"
+          ],
+          [
+            "过去",
+            "누우＋었어요 → 누웠어요",
+            "在 워 底下放 ㅆ"
+          ],
+          [
+            "条件",
+            "누우＋면 → 누우면",
+            "现在无收音，不再加 으"
+          ],
+          [
+            "将来",
+            "누우＋ㄹ → 누울",
+            "再空一格接 거예요"
+          ]
+        ],
+        "audio": {
+          "text": "잠깐 누워요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "contrast",
+        "title": "辅音开头时把 ㅂ 留下",
+        "display": "어렵지만 재미있어요.",
+        "gloss": "虽然难，但很有趣。",
+        "body": "要接 -고、-지만、-습니다 时，先听出词尾从辅音开始，不改原来的 ㅂ。쉽다 是容易，맵다 是辣，무겁다 是重，춥다 是冷。说物体温度高用 뜨겁다，说环境热用 덥다；例子是水、天气。都先判词尾。",
+        "diagram": [
+          "matrix",
+          "同词干，换词尾对比",
+          [
+            "难",
+            "어렵지만 / 어려워요",
+            "但/现在"
+          ],
+          [
+            "容易",
+            "쉽고 / 쉽습니다",
+            "并且／正式"
+          ],
+          [
+            "辣",
+            "맵지만 / 맵습니다",
+            "但／正式"
+          ]
+        ],
+        "audio": {
+          "text": "어렵지만 재미있어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "两条例外只在这一处拐弯",
+        "display": "친구를 도와요.",
+        "gloss": "帮朋友。",
+        "body": "“帮助” 돕다、“美、秀丽” 곱다，接 -아 或含 -아 的过去结尾用 오，得到 와；接条件、将来等仍走 우。它们只要求认读；下课才比对遇元音也保留 ㅂ 的词。",
+        "diagram": [
+          "matrix",
+          "돕다 和 곱다 要看是哪一种元音词尾",
+          [
+            "现在与过去",
+            "도와요 / 도왔어요",
+            "도오＋아／았"
+          ],
+          [
+            "条件与预测",
+            "도우면 / 도울 거예요",
+            "先改成 도우"
+          ],
+          [
+            "另一条例外",
+            "고와요 / 고우면",
+            "该义项指美、秀丽"
+          ]
+        ],
+        "audio": {
+          "text": "친구를 도와요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "为什么不是加完 으 再换 ㅂ？",
+          "body": "第 178 课先按一般词干选条件词尾。这里先要识别为不规则：덥 → 더우。换完以后末格 우 无收音，所以直接接 면。再加一个 으 就有两个中介元音。第 168 课的将来式同理：把 ㄹ 放进无收音的 우，词尾块和 거예요 分开写。",
+          "backStep": 2
+        },
+        {
+          "title": "现在、过去不同，嘴形合并动作相同",
+          "body": "第 123 课将 어 接在词干后。第 163 课的过去是 -었어요；两者都能把 우 与 어 合成 워。过去多一个 ㅆ，不是给已经说完的 -요 再加过去。图中以“躺下”演示过去和现在；合成后的整个音节还要核对收音。",
+          "backStep": 2
+        },
+        {
+          "title": "一声变化是不是因为连音？",
+          "body": "不是。워 需要双元音 ㅝ，正字就写 워。磨耳朵时，把 우 与 어 慢慢连起来，然后一次读完 워；把最后收音也带进下一格，是另一条发音规则，不能拿来解释这里的活用。旧课的 ㅝ 拼读忘了，就看右边图的两个元音。",
+          "backStep": 1
+        },
+        {
+          "title": "场景和听者",
+          "body": "跟店员确认是不是辣、跟同学谈昨天冷不冷，都可以用日常礼貌体；做正式报告时可以听见 -습니다。不要只从末尾有没有 ㅂ 猜对听者的态度。",
+          "backStep": 3
+        },
+        {
+          "title": "口头自查：先说，后回看",
+          "body": "看到“现在很难”的中文，用本课的礼貌结尾先说；然后回看第 3 步检查。再重复一次，改说转折“虽然很难”，感受两次是否都保留 ㅂ。这个自查不存为口语或听辨分数。",
+          "backStep": 3
+        }
+      ],
+      "traps": [
+        {
+          "id": "b-vowel",
+          "title": "先改词干再接词尾",
+          "body": "活用不是在词典形去掉 다 后直接拼完所有词尾。先查本词属于哪类，再看环境。",
+          "counterExample": "把条件写成 더우으면，或把将来写成 더우을，都是看到旧收音后多选了一个 으。",
+          "backStep": 2
+        },
+        {
+          "id": "b-consonant",
+          "title": "辅音词尾不换干",
+          "body": "确认词尾的第一个声音，-지만 的 ㅈ 是辅音。",
+          "counterExample": "不能把 어려워요 里的 워 搬到 -지만 前。",
+          "backStep": 3
+        },
+        {
+          "id": "b-wa",
+          "title": "와 不代表总换成 오",
+          "body": "例外跟具体的词和词尾一起记。",
+          "counterExample": "도와요 成立，条件却不能从 도와 加 면。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "是不是看到 ㅂ 都换 우？",
+        "a": "不是。本课先圈出词典已标不规则的词；下一课比较“穿、窄”等反例。"
+      },
+      {
+        "q": "中文里都说“很”，韩语也一定写一个“很”吗？",
+        "a": "不必。在口味、温度和难易的回答里，直接说谓词就可表达当前感受。要加强程度时才另外加程度词。"
+      },
+      {
+        "q": "돕다 的过去也读 와 吗？",
+        "a": "接 -았어요，오 与 아 合成 와，过去标记 ㅆ 在下面。接条件词尾不是这个接法。"
+      },
+      {
+        "q": "怎样区分“重”和“难”？",
+        "a": "形容包的重量用 무겁다；说任务难做用 어렵다；不要用中文“很费劲”把两词合成一个。"
+      }
+    ],
+    "l1Trap": "中文不靠形容词词尾区分过去、条件和预测，韩语每一栏都要先判词干，再接词尾；不是加“昨天”就够。",
+    "compareJa": {
+      "text": "日本語可以用时态词尾区分冷与以前冷；韩语还要区分这个词干是否先改写。不懂日语不影响步骤。",
+      "examples": [
+        [
+          "ちょっと横になります。",
+          "잠깐 누워요."
+        ],
+        [
+          "今日は暑いです。",
+          "오늘은 덥습니다."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "b-four-forms",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "b-vowel",
+        "prompt": "想说“如果辣”。词干已经改成两格，末格是无收音的 우。只挑词尾，先不把它与词干拼起来。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "-면",
+            "correct": true,
+            "why": "改写后末格无收音，直接接 면。",
+            "backStep": 2
+          },
+          {
+            "text": "-으면",
+            "correct": false,
+            "why": "你还按原来的有收音词干来选词尾。看末格已没有收音。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "-지만",
+            "correct": false,
+            "why": "你选的是“虽然”，不是“如果”。先区分条件与转折在做什么。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "b-consonant",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "b-consonant",
+        "prompt": "说“虽然这道菜辣”，只选“虽然辣”的部分。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "맵지만",
+            "correct": true,
+            "why": "-지만 从 ㅈ 开始，保留 맵。",
+            "backStep": 3
+          },
+          {
+            "text": "매우지만",
+            "correct": false,
+            "why": "你在辅音词尾前提前改变了 ㅂ。圈出 -지만 开头的 ㅈ。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "맵습니다",
+            "correct": false,
+            "why": "这句正式地说辣，没有“虽然”的接续。先选表示转折的词尾再接。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "b-wa",
+        "skill": "grammar",
+        "backStep": 4,
+        "trapId": "b-wa",
+        "prompt": "“帮助”要改成“如果帮”，哪一项符合图里的词尾环境？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "도우면",
+            "correct": true,
+            "why": "条件形改成 도우，再接 면。",
+            "backStep": 4
+          },
+          {
+            "text": "도와면",
+            "correct": false,
+            "why": "你把现在礼貌形的 와 带进了条件形。回到词干，不从 -아요 那一列推。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "돕으면",
+            "correct": false,
+            "why": "你没有给这个词改干。先判 돕다 属于哪类再接条件。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "b-four-forms",
+      "trapId": "b-vowel",
+      "backStep": 2,
+      "format": "label",
+      "prompt": "词典形：무겁다（重）。四栏从左至右：现在、过去、条件（只写到“如果……”）、将来预测。依此顺序写，不加标点；栏间空一格，将来形内部照常留空。四栏不补主语。",
+      "accepted": [
+        "무거워요 무거웠어요 무거우면 무거울 거예요"
+      ],
+      "hint": "先判断跟在词干后面的是哪一类词尾。变到最后一栏时，把“会……”的独立词块留在后面。",
+      "modelWhy": "这里形容包的重量；무거우 是四种形态共同的出发点。",
+      "acceptableNotes": "四栏顺序固定，考词形不是组句；正式체或省略将来结尾不符合本题要求。",
+      "rubric": [
+        "把四种接续各推一次，而不是把礼貌现在式直接接到另外三种词尾上。",
+        "将来预测的辅助词块前留一格。"
+      ],
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "missCue": "依次核对现在、过去、条件、将来四格是否写齐。预测项的两词之间要留一格。"
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "b-four-forms",
+        "trapId": "b-vowel",
+        "backStep": 2,
+        "format": "label",
+        "prompt": "词典形：춥다（冷）。四栏从左至右：现在、过去、条件（只写到“如果……”）、将来预测。依此顺序写，不加标点；栏间空一格，将来形内部照常留空。四栏不补主语。",
+        "accepted": [
+          "추워요 추웠어요 추우면 추울 거예요"
+        ],
+        "hint": "先判断跟在词干后面的是哪一类词尾。变到最后一栏时，把“会……”的独立词块留在后面。",
+        "modelWhy": "四栏从同一 추우 出发。回看第 2 步另一词的推导，注意将来栏的独立词块。",
+        "acceptableNotes": "四栏顺序固定，考词形不是组句；正式체或省略将来结尾不符合本题要求。",
+        "rubric": [
+          "把四种接续各推一次，而不是把礼貌现在式直接接到另外三种词尾上。",
+          "将来预测的辅助词块前留一格。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d4",
+        "targetId": "b-four-forms",
+        "trapId": "b-vowel",
+        "backStep": 3,
+        "format": "label",
+        "prompt": "词典形：뜨겁다（烫；说水等物体温度高）。四栏从左至右：现在、过去、条件（只写到“如果……”）、将来预测。依此顺序写，不加标点；栏间空一格，将来形内部照常留空。四栏不补主语。",
+        "accepted": [
+          "뜨거워요 뜨거웠어요 뜨거우면 뜨거울 거예요"
+        ],
+        "hint": "先判断跟在词干后面的是哪一类词尾。变到最后一栏时，把“会……”的独立词块留在后面。",
+        "modelWhy": "뜨겁先换干为 뜨거우，再接四种词尾。对“水烫”不使用描述环境气温的词。",
+        "acceptableNotes": "四栏顺序固定，考词形不是组句；正式체或省略将来结尾不符合本题要求。",
+        "rubric": [
+          "把四种接续各推一次，而不是把礼貌现在式直接接到另外三种词尾上。",
+          "将来预测的辅助词块前留一格。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d11",
+        "targetId": "b-four-forms",
+        "trapId": "b-vowel",
+        "backStep": 3,
+        "format": "label",
+        "prompt": "词典形：맵다（辣）。四栏从左至右：现在、过去、条件（只写到“如果……”）、将来预测。依此顺序写，不加标点；栏间空一格，将来形内部照常留空。四栏不补主语。",
+        "accepted": [
+          "매워요 매웠어요 매우면 매울 거예요"
+        ],
+        "hint": "先判断跟在词干后面的是哪一类词尾。变到最后一栏时，把“会……”的独立词块留在后面。",
+        "modelWhy": "料理辣，说现在和过去用 워；不是把条件词尾接在 워 后。",
+        "acceptableNotes": "四栏顺序固定，考词形不是组句；正式체或省略将来结尾不符合本题要求。",
+        "rubric": [
+          "把四种接续各推一次，而不是把礼貌现在式直接接到另外三种词尾上。",
+          "将来预测的辅助词块前留一格。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "b-four-forms",
+        "trapId": "b-vowel",
+        "backStep": 2,
+        "format": "label",
+        "prompt": "词典形：쉽다（容易）。四栏从左至右：现在、过去、条件（只写到“如果……”）、将来预测。依此顺序写，不加标点；栏间空一格，将来形内部照常留空。四栏不补主语。",
+        "accepted": [
+          "쉬워요 쉬웠어요 쉬우면 쉬울 거예요"
+        ],
+        "hint": "先判断跟在词干后面的是哪一类词尾。变到最后一栏时，把“会……”的独立词块留在后面。",
+        "modelWhy": "쉽先换为 쉬우，再选择四种结尾。",
+        "acceptableNotes": "四栏顺序固定，考词形不是组句；正式체或省略将来结尾不符合本题要求。",
+        "rubric": [
+          "把四种接续各推一次，而不是把礼貌现在式直接接到另外三种词尾上。",
+          "将来预测的辅助词块前留一格。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "b-four-forms",
+        "trapId": "b-vowel",
+        "backStep": 2,
+        "format": "label",
+        "prompt": "词典形：덥다（热）。四栏从左至右：现在、过去、条件（只写到“如果……”）、将来预测。依此顺序写，不加标点；栏间空一格，将来形内部照常留空。四栏不补主语。",
+        "accepted": [
+          "더워요 더웠어요 더우면 더울 거예요"
+        ],
+        "hint": "先判断跟在词干后面的是哪一类词尾。变到最后一栏时，把“会……”的独立词块留在后面。",
+        "modelWhy": "덥先换成 더우；过去在合出来的 워 上加 ㅆ，条件不再加 으，将来加 ㄹ。",
+        "acceptableNotes": "四栏顺序固定，考词形不是组句；正式체或省略将来结尾不符合本题要求。",
+        "rubric": [
+          "把四种接续各推一次，而不是把礼貌现在式直接接到另外三种词尾上。",
+          "将来预测的辅助词块前留一格。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "原创 TOPIK I 阅读语境：时间与条件的词尾线索",
+        "站内书写巩固，不是 TOPIK I 写作题"
+      ]
+    },
+    "vocabNew": [
+      {
+        "ko": "덥다",
+        "zh": "热；指环境使人感觉热，不是物体烫",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "춥다",
+        "zh": "冷；人因环境觉得冷",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "어렵다",
+        "zh": "难；不容易；已学词，本课作为演示对照",
+        "pos": "形容词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-neg-frequency"
+      },
+      {
+        "ko": "뜨겁다",
+        "zh": "烫；此处指物体温度高",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "맵다",
+        "zh": "辣；说食物味道",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "쉽다",
+        "zh": "容易；说事情容易做到",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "무겁다",
+        "zh": "重；说重量",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "돕다",
+        "zh": "帮助；见 도와요 和 도우면 两路即可",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "곱다",
+        "zh": "美、秀丽；这里只教这一义项",
+        "pos": "形容词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "눕다",
+        "zh": "躺下；这里是四格示范，不作独立必答词",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-e-vs-eseo-faq"
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-irreg-b-basics-덥다",
+        "ko": "덥다",
+        "zh": "热；指环境使人感觉热，不是物体烫",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "v2",
+        "collocation": "날씨가 덥다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-four-forms",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192,
+          193
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-irreg-b-basics-춥다",
+        "ko": "춥다",
+        "zh": "冷；人因环境觉得冷",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d1",
+        "collocation": "날씨가 춥다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-four-forms",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192,
+          193
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-어렵다",
+        "ko": "어렵다",
+        "zh": "难；不容易；已学词，本课作为演示对照",
+        "pos": "形容词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "어렵지만",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": null,
+        "reviewOf": "l1-neg-frequency",
+        "plannedRevisit": [
+          192
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-뜨겁다",
+        "ko": "뜨겁다",
+        "zh": "烫；此处指物体温度高",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "물이 뜨겁다",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》 词条 66027",
+        "targetId": "b-four-forms",
+        "reviewOf": null,
+        "plannedRevisit": [
+          193
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-맵다",
+        "ko": "맵다",
+        "zh": "辣；说食物味道",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d11",
+        "collocation": "음식이 맵다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-four-forms",
+        "reviewOf": null,
+        "plannedRevisit": [
+          193
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-쉽다",
+        "ko": "쉽다",
+        "zh": "容易；说事情容易做到",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "v1",
+        "collocation": "쉬워요",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-four-forms",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-irreg-b-basics-무겁다",
+        "ko": "무겁다",
+        "zh": "重；说重量",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "가방이 무겁다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-four-forms",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-돕다",
+        "ko": "돕다",
+        "zh": "帮助；见 도와요 和 도우면 两路即可",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "친구를 돕다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": null,
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-곱다",
+        "ko": "곱다",
+        "zh": "美、秀丽；这里只教这一义项",
+        "pos": "形容词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "고와요",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": null,
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-basics-눕다",
+        "ko": "눕다",
+        "zh": "躺下；这里是四格示范，不作独立必答词",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "누워요",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": null,
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      }
+    ]
+  },
+  // Lesson 189 · l1-irreg-b-counter
+  {
+    "lessonNo": 189,
+    "lessonId": "l1-irreg-b-counter",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "同是 ㅂ：有的词不变",
+    "focus": "按词条比较规则与不规则 ㅂ，练穿、抓、窄、嚼、抽、折；不靠词性猜",
+    "goal": "走进试衣前，能判断哪些词保留 ㅂ；在八个口语小场景读写正确形式。",
+    "prerequisites": [
+      "l1-irreg-b-basics"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "“穿衣服”和“天气热”不是一回事",
+        "display": "이 옷을 입고 있어요.",
+        "gloss": "我正穿着这件衣服。",
+        "body": "입다 是穿衣服。你已见过它接 -고。现在去掉 다，留着含收音的第一格：词典说它是规则词，接元音也留着 ㅂ。口中会连成 [이버요]；动笔还是写 입어요。对比天气热的 덥다，在元音词尾之前，末格的 ㅂ 会先换成 우。",
+        "diagram": [
+          "matrix",
+          "先判词条再拼词尾",
+          [
+            "穿",
+            "입다 → 입어요",
+            "保留收音"
+          ],
+          [
+            "热",
+            "덥 → 더우",
+            "先改写词干，再决定结尾"
+          ]
+        ],
+        "audio": {
+          "text": "이 옷을 입고 있어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "抓或握、窄、嚼",
+        "display": "이 방은 좁아요.",
+        "gloss": "这个房间很窄。",
+        "body": "좁다 说横向空间小，不等于泛指“小”的 작다。잡다 是抓或握；씹다 是用牙齿嚼。三个词的元音接续都留 ㅂ。图里读音和正字分开写。",
+        "diagram": [
+          "matrix",
+          "三个不能换成 우 的词",
+          [
+            "握住手",
+            "손을 잡아요",
+            "손 手"
+          ],
+          [
+            "很窄",
+            "좁아요",
+            "读 [조바요]"
+          ],
+          [
+            "嚼口香糖",
+            "껌을 씹어요",
+            "껌 口香糖"
+          ]
+        ],
+        "audio": {
+          "text": "이 방은 좁아요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "morphology",
+        "title": "抽号码、折纸都保留 ㅂ",
+        "display": "종이를 접고 있어요.",
+        "gloss": "正在折纸。",
+        "body": "뽑다 可指抽取，例如从纸条里抽号码；也可指把东西拔出来。접다 在这里是折纸。它们接过去词尾也一样留 ㅂ。",
+        "diagram": [
+          "matrix",
+          "两个动作 → 各自的过去式",
+          [
+            "抽到纸条上的号码",
+            "번호 / 뽑았어요",
+            "不去 ㅂ"
+          ],
+          [
+            "折",
+            "접＋었어요 → 접었어요",
+            "不去 ㅂ"
+          ]
+        ],
+        "audio": {
+          "text": "종이를 접고 있어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "词性不是捷径",
+        "display": "기숙사가 좁았어요.",
+        "gloss": "宿舍以前很窄。",
+        "body": "“窄”是形容词，仍保留 ㅂ；“帮”是动词，却会改。遇生词先看可靠词条示例；站内题只用已经讲过的词。单看变形后写出来的收音，不能倒推原词干。",
+        "diagram": [
+          "flow",
+          "自查三个问题",
+          [
+            "先",
+            "读词头和语义",
+            "别只看末格"
+          ],
+          [
+            "然后",
+            "查本词是否换干",
+            "规则留 ㅂ"
+          ],
+          [
+            "最后",
+            "接指定词尾",
+            "读音与拼写分开"
+          ]
+        ],
+        "audio": {
+          "text": "기숙사가 좁았어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "听着像移走了，为什么字还在？",
+          "body": "词干后接的元音字母以 ㅇ 起头，前面 ㅂ 的读音会接过去。连音描述怎么读，不把 입어요 改写成 이버요。将两格分别指给自己看：不要把 입다 的第一格改掉。",
+          "backStep": 1
+        },
+        {
+          "title": "已学动词怎么迁移？",
+          "body": "说空间“窄”用 좁다；对店员说“偏小”，用 작다 指合身大小。本课先说空间横向窄，下课再用大、小讨论衣服尺码。",
+          "backStep": 2
+        },
+        {
+          "title": "用中文想像动作之后，立刻换成韩语",
+          "body": "拿手示意握住，再示意折纸，先分别说出动词词头，查图核对。供应店员笔记时可用礼貌体，题目跟入门主线一样用 해요체。",
+          "backStep": 3
+        }
+      ],
+      "traps": [
+        {
+          "id": "b-regular",
+          "title": "不是所有 ㅂ 都删除",
+          "body": "入词典的每个词有自己的接续，先记高频规则反例。",
+          "counterExample": "입으면 保留 ㅂ；이우면 不是它的条件。",
+          "backStep": 1
+        },
+        {
+          "id": "b-pronunciation",
+          "title": "耳朵听见的辅音挪位，不等于字要挪",
+          "body": "把形态变化和连音分两步检查。",
+          "counterExample": "좁아요 的台阶是 좁＋아요，不是写 조바요。",
+          "backStep": 2
+        },
+        {
+          "id": "b-misclass",
+          "title": "动作或性质都不是分类尺",
+          "body": "能不能变换要看该动词或形容词的规范形态。",
+          "counterExample": "좁다 是形容词仍是规则，돕다 是动词却不规则。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "为什么“窄”不能写 조워요？",
+        "a": "좁다 不是 ㅂ 不规则。闭合的 ㅂ 留在 좁，接 -아요。读起来可能像放下一格，写时不动。"
+      },
+      {
+        "q": "뽑다 是不是只能说抽奖？",
+        "a": "不是。本课用抽纸条上的号码；它也可说拔东西。先根据动作找对词，不把抽烟等所有中文“抽”都译成这个词。"
+      },
+      {
+        "q": "먹다 和 씹다 一样吗？",
+        "a": "不一样。前者说吃，后者只说牙齿嚼这一动作，比如口香糖并不会吞下去。"
+      },
+      {
+        "q": "去买衣服说“宽松”可直接用 좁다 吗？",
+        "a": "比如试衣间窄（좁아요）不表示这件衣服小。说衣服整体尺寸偏小，初学先用 작다；不要把“空间窄”和“衣服小”的词相互替换。"
+      }
+    ],
+    "l1Trap": "不能只凭中文的“穿／抓”等词性能否区分规则，也不能照 [이버요] 抄写为 이버요。",
+    "compareJa": {
+      "text": "日语也不是只看动作意义就能判断所有活用；韩语这里查该词的词干末尾是否写作 ㅂ。",
+      "examples": [
+        [
+          "この部屋は狭いです。",
+          "이 방은 좁아요."
+        ],
+        [
+          "この服を着ています。",
+          "이 옷을 입고 있어요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "b-keeps",
+        "skill": "grammar",
+        "backStep": 1,
+        "trapId": "b-regular",
+        "prompt": "“如果穿”，只要穿衣的词干加条件尾，不加其他内容。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "입으면",
+            "correct": true,
+            "why": "词干保留 ㅂ，普通收音接 -으면。",
+            "backStep": 1
+          },
+          {
+            "text": "이우면",
+            "correct": false,
+            "why": "你把穿衣动词当成了遇元音要换干的词。先看词干的 ㅂ 是否是规则。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "입면",
+            "correct": false,
+            "why": "你保留了 ㅂ，却错选了条件词尾。看到普通收音后要选带 으 的一型。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "b-pronunciation",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "b-pronunciation",
+        "prompt": "听见形容“窄”的读法 [조바요]，正字选哪项？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "좁아요",
+            "correct": true,
+            "why": "좁다 保留 ㅂ，接 -아요，读时连音。",
+            "backStep": 2
+          },
+          {
+            "text": "조바요",
+            "correct": false,
+            "why": "你直接把读音抄进了正字。回到词头找到 좁 的末收音。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "조워요",
+            "correct": false,
+            "why": "你套用了另一类 ㅂ 不规则词。先查本词是窄，留收音。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "b-misclass",
+        "skill": "grammar",
+        "backStep": 4,
+        "trapId": "b-misclass",
+        "prompt": "准备说“窄”和“帮”的日常现在形，哪组搭配对？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "좁아요 / 도와요",
+            "correct": true,
+            "why": "“窄”保留 ㅂ，“帮”接 -아 时用 와。",
+            "backStep": 4
+          },
+          {
+            "text": "조워요 / 돕아요",
+            "correct": false,
+            "why": "你两边都用词性猜结果。分别从词条判断窄和帮。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "좁아요 / 도워요",
+            "correct": false,
+            "why": "你把帮和一般变 우 的词套在一起。查“帮助”在 -아 前的特别接续。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "b-keeps",
+      "trapId": "b-regular",
+      "backStep": 1,
+      "format": "pair",
+      "prompt": "按此顺序写两句：（1）这件衣服，冬天穿。词块顺序为冬天＋地点/时间助词，这件衣服＋宾格，穿（现在）。（2）昨天房间很窄。顺序为昨天＋房间主格＋窄（过去）。",
+      "accepted": [
+        "겨울에 이 옷을 입어요. 어제 방이 좁았어요."
+      ],
+      "hint": "两个动词或形容词都从词头去掉 다。",
+      "modelWhy": "衣服用 입다；房间的宽度用 좁。两句都应保留收音。",
+      "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+      "rubric": [
+        "保留题目指定称谓、物品、时间与场所。",
+        "检查该词条是否保留 ㅂ，再检查词尾和助词。"
+      ],
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "b-keeps",
+        "trapId": "b-regular",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "陪小孩过街：请他现在握住手。只写“现在＋手（宾格）＋握”三块；标准日常礼貌现在式，不加请求词尾。",
+        "accepted": [
+          "지금 손을 잡아요."
+        ],
+        "hint": "握在手上的动作是规则词。",
+        "modelWhy": "잡 的末格有 ㅂ，前面的 ㅏ 决定接 -아요。",
+        "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+        "rubric": [
+          "保留题目指定称谓、物品、时间与场所。",
+          "检查该词条是否保留 ㅂ，再检查词尾和助词。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d4",
+        "targetId": "b-keeps",
+        "trapId": "b-regular",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "告诉同伴：昨天嚼了口香糖。顺序是昨天＋口香糖宾格＋嚼。口语礼貌过去式。",
+        "accepted": [
+          "어제 껌을 씹었어요."
+        ],
+        "hint": "词尾用过去形式。",
+        "modelWhy": "씹的 ㅂ 保留，词干元音为 ㅣ，用 -었어요。",
+        "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+        "rubric": [
+          "保留题目指定称谓、物品、时间与场所。",
+          "检查该词条是否保留 ㅂ，再检查词尾和助词。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d11",
+        "targetId": "b-keeps",
+        "trapId": "b-regular",
+        "backStep": 3,
+        "format": "sentence",
+        "prompt": "抽签后报告：我抽了号码。只用主格缩约的“我”＋号码宾格＋抽，礼貌过去式。 号码这一词在这里给出：번호。",
+        "accepted": [
+          "제가 번호를 뽑았어요."
+        ],
+        "hint": "抽纸条号码是第 3 步的动作。",
+        "modelWhy": "뽑不丢 ㅂ，ㅗ 对应 -았어요；번호 接 를。",
+        "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+        "rubric": [
+          "保留题目指定称谓、物品、时间与场所。",
+          "检查该词条是否保留 ㅂ，再检查词尾和助词。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "b-keeps",
+        "trapId": "b-regular",
+        "backStep": 3,
+        "format": "sentence",
+        "prompt": "要按要求做一个纸标记。告诉搭档“现在折纸”。按顺序写现在＋纸（宾格）＋折（礼貌现在）。 纸这一词在这里给出：종이。",
+        "accepted": [
+          "지금 종이를 접어요."
+        ],
+        "hint": "先找折纸的词头。接词尾时还要保留收音。",
+        "modelWhy": "接 -어요 时保留 접 的 ㅂ；종이 无收音。",
+        "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+        "rubric": [
+          "保留题目指定称谓、物品、时间与场所。",
+          "检查该词条是否保留 ㅂ，再检查词尾和助词。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "context"
+      },
+      {
+        "id": "v2",
+        "targetId": "b-keeps",
+        "trapId": "b-regular",
+        "backStep": 4,
+        "format": "pair",
+        "prompt": "给同伴两句宿舍体验：我们的（우리）房间（主格）窄；打扫（名词 청소，主格）很难。按照这两个情境次序写礼貌现在式。两条都判断该不该换 ㅂ。",
+        "accepted": [
+          "우리 방이 좁아요. 청소가 어려워요."
+        ],
+        "hint": "“窄”与“难”虽都为性质，接续类别不同。",
+        "modelWhy": "第一句的“窄”保留 ㅂ；第二句的“难”要先把词干换成无收音形式。",
+        "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+        "rubric": [
+          "保留题目指定称谓、物品、时间与场所。",
+          "检查该词条是否保留 ㅂ，再检查词尾和助词。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "context"
+      },
+      {
+        "id": "v3",
+        "targetId": "b-consonant-contrast",
+        "trapId": "b-regular",
+        "backStep": 4,
+        "format": "sentence",
+        "prompt": "向同伴描述：“包虽然重，但好看。”用包＋主格助词；重（무겁다）后接已学的转折尾，再说好看（예쁘다）的日常礼貌式。",
+        "accepted": [
+          "가방이 무겁지만 예뻐요."
+        ],
+        "hint": "第 175 课的转折尾从辅音开始；先判断重的词干要不要变。",
+        "modelWhy": "接辅音开头的转折尾时，重的词干保留 ㅂ。后一句用好看的礼貌现在式。",
+        "acceptableNotes": "按题面指定动作和词项写完整日常礼貌句；词块间空一格，句末半角句号。",
+        "rubric": [
+          "保留“包重”和“好看”两个相反评价。",
+          "核对辅音前的 ㅂ、空格与半角句号。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "independent-challenge",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "原创 TOPIK I 阅读：按语义与词尾选形",
+        "站内写作：听写正字不照搬读音"
+      ]
+    },
+    "vocabNew": [
+      {
+        "ko": "입다",
+        "zh": "穿衣服；不指鞋帽",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-progressive-go-itta"
+      },
+      {
+        "ko": "좁다",
+        "zh": "窄；空间宽度小",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "잡다",
+        "zh": "抓、握、牵",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "씹다",
+        "zh": "嚼",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "뽑다",
+        "zh": "抽取；本课用抽签抽号码",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "접다",
+        "zh": "折；本课只说折纸",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "손",
+        "zh": "手",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "껌",
+        "zh": "口香糖",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "번호",
+        "zh": "号码；抽签纸条上标的号码（已给定韩语）",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "종이",
+        "zh": "纸；折纸用的纸已在题面给出",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-irreg-b-counter-입다",
+        "ko": "입다",
+        "zh": "穿衣服；不指鞋帽",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "이 옷을 입다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-keeps",
+        "reviewOf": "l1-progressive-go-itta",
+        "plannedRevisit": [
+          190,
+          193
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-좁다",
+        "ko": "좁다",
+        "zh": "窄；空间宽度小",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "방이 좁다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [
+          190,
+          192
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-잡다",
+        "ko": "잡다",
+        "zh": "抓、握、牵",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d1",
+        "collocation": "손을 잡다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-씹다",
+        "ko": "씹다",
+        "zh": "嚼",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d4",
+        "collocation": "껌을 씹다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-뽑다",
+        "ko": "뽑다",
+        "zh": "抽取；本课用抽签抽号码",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d11",
+        "collocation": "번호를 뽑다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-접다",
+        "ko": "접다",
+        "zh": "折；本课只说折纸",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "v1",
+        "collocation": "종이를 접다",
+        "register": "해요체",
+        "source": "国立国语院《韩文正字法》第18项第6款（korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001）",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-irreg-b-counter-손",
+        "ko": "손",
+        "zh": "手",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d1",
+        "collocation": "손을 잡다",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-껌",
+        "ko": "껌",
+        "zh": "口香糖",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d4",
+        "collocation": "껌을 씹다",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "b-keeps",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-번호",
+        "ko": "번호",
+        "zh": "号码；抽签纸条上标的号码（已给定韩语）",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "번호를 뽑다",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": null,
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-b-counter-종이",
+        "ko": "종이",
+        "zh": "纸；折纸用的纸已在题面给出",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "종이를 접다",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": null,
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      }
+    ]
+  },
+  // Lesson 190 · l1-scene-shopping
+  {
+    "lessonNo": 190,
+    "lessonId": "l1-scene-shopping",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "在服装店：问尺码、试穿，再问价",
+    "focus": "服装颜色和尺码、万位韩元、试穿整块、条件换码与场合适切的议价",
+    "goal": "先确认店员讲的是哪件、哪个尺码和多少钱，再用一句话询价、换码或表示购买。",
+    "prerequisites": [
+      "l1-sino-large-money",
+      "l1-particle-boda",
+      "l1-cond-eumyeon",
+      "l1-irreg-b-counter"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "先指商品，再问尺码或试穿",
+        "display": "입어 봐도 돼요?",
+        "gloss": "可以试穿一下吗？",
+        "body": "指着衣服问这整句。입어 提醒你在说“穿”，最后是“可不可以”。整句先会用，不拆新语法。试穿问许可，不是请对方穿。文中空格采用基本写法。",
+        "diagram": [
+          "flow",
+          "顾客在镜前，和店员说哪一块",
+          [
+            "先指",
+            "你要试的衣服",
+            "避免店员猜错件"
+          ],
+          [
+            "开口",
+            "礼貌询问试穿",
+            "不要只下命令"
+          ],
+          [
+            "等答复",
+            "听到 네 才行动",
+            "按门店安排试穿"
+          ]
+        ],
+        "audio": {
+          "text": "입어 봐도 돼요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "decompose",
+        "title": "颜色和尺码是两张不同标签",
+        "display": "이 바지가 크면 다른 사이즈도 있어요?",
+        "gloss": "这条裤子如果偏大，还有别的尺码吗？",
+        "body": "바지 是裤子，치마 是裙子。先说 빨간색（红色）或 파란색（蓝色），再说商品名。这里 크면 是“如果大”，크 无收音直接接 면；若偏小，用 작으면。다른 사이즈 是“别的尺码”。",
+        "diagram": [
+          "parts",
+          "先看两张标签，再提条件",
+          [
+            "颜色",
+            "빨간색 / 파란색",
+            "红 / 蓝"
+          ],
+          [
+            "尺码",
+            "큰 사이즈 / 작은 사이즈",
+            "大码 / 小码，只先认整块"
+          ],
+          [
+            "转成提问",
+            "크면 / 작으면",
+            "选合适的条件和商品"
+          ]
+        ],
+        "audio": {
+          "text": "이 바지가 크면 다른 사이즈도 있어요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "decompose",
+        "title": "万位价格：先攒到万，再加零头",
+        "display": "이 빨간색 모자는 이만 사천 원이에요.",
+        "gloss": "这顶红帽 24,000 韩元。",
+        "body": "얼마예요? 是问多少钱。이만 사천 是 2×10,000＋4×1,000。数字读完再听 원。两个数字都没记住，先请店员重复，不凭其中一个音猜总数；비싸요 则是“贵”，不表示任何固定金额。",
+        "diagram": [
+          "parts",
+          "听到 万 / 千 / 圆的先后",
+          [
+            "이만",
+            "2 × 10,000",
+            "万这一块"
+          ],
+          [
+            "사천",
+            "4 × 1,000",
+            "剩下的千这一块"
+          ],
+          [
+            "원",
+            "单位：韩元",
+            "写金额后留一格再写单位"
+          ]
+        ],
+        "audio": {
+          "text": "이 빨간색 모자는 이만 사천 원이에요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "register_switch",
+        "title": "市场先问能不能便宜，标价店别先砍价",
+        "display": "좀 깎아 주세요.",
+        "gloss": "能便宜一点吗？",
+        "body": "좀 把请求放软；这里 깎다 是减一点价，깎아 주세요 是礼貌请求。传统市场并不是所有摊位都可议价；听见不同意就接受或不买。百货商店和便利店一般按标价，优惠直接问店员。",
+        "diagram": [
+          "register",
+          "同一句不放在每个地方说",
+          [
+            "摊主愿谈",
+            "先问价，低声问能否少一点",
+            "对方拒绝就不继续压价"
+          ],
+          [
+            "标价商店",
+            "问金额或有无优惠",
+            "不把议价当作规矩"
+          ]
+        ],
+        "audio": {
+          "text": "좀 깎아 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "试穿和买下是两件事",
+          "body": "第 1 步是试穿许可，后续想买才说买。这里的 봐 属于“试着做”的整块，不是第 160 课比较基准 보다；问许可的后半块暂时只认用，不独立换新动词。第 123 课已有 돼요 写法，所以绝不把末尾写成 되요。",
+          "backStep": 1
+        },
+        {
+          "title": "纸牌上不一定印大或小",
+          "body": "큰 사이즈 / 작은 사이즈 只是大码与小码的固定标签，门店也可能写 S/M/L 或数字。标签顺序不是跨品牌通用的身体尺寸。想说“另一码”用 다른 사이즈；此处 다른 也整个学，不推出所有形容词修饰结构。",
+          "backStep": 2
+        },
+        {
+          "title": "听价格时留出两格",
+          "body": "先在心里放“万位 / 余数”，听见 원 才把它们合为同一个价格。如果店员说前一条再纠正，先区分哪个是原价、哪个是现在价；不把两个局部数字拼成一个。可以说 다시 말해 주세요.（请再说一次。），本课作为整块提示，不考它的拆解。",
+          "backStep": 3
+        },
+        {
+          "title": "分写与听辨不能互相替代",
+          "body": "把口语的 입어 봐도 돼요?、깎아 주세요 分开写最易看出词。作助动词时规范也可允许接写，如 깎아주세요；先示范基本分写，不当作唯一合法形式。会按完书面题不代表分辨出店员说几万韩元。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "shop-color-size",
+          "title": "不是两个颜色就有两个尺码",
+          "body": "先看商品和颜色，再另问大小。",
+          "counterExample": "想换尺码不要把蓝色换成红色。",
+          "backStep": 2
+        },
+        {
+          "id": "shop-money",
+          "title": "“万”和“千”不是挨着拼数字",
+          "body": "听到 만 先乘一万，听见 천 则是额外的若干千。",
+          "counterExample": "이만 사천 不是 2,400，也不是 42,000。",
+          "backStep": 3
+        },
+        {
+          "id": "shop-channel",
+          "title": "同一礼貌语气不等于到处都适用",
+          "body": "先确认场合是否能议价。",
+          "counterExample": "便利店标价，不直接用市场的议价请求压价。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "试穿就是请店员帮我穿吗？",
+        "a": "不是。你自己试穿，句子问的是许可。这里学固定请求，不需要分析新的语法。"
+      },
+      {
+        "q": "可以说 사이즈 大和小之外的号码吗？",
+        "a": "可以。不同门店用字母或数字标尺码；跟店员比较两个选项时先读店家的标签，不自行换算。"
+      },
+      {
+        "q": "穿上去“小”和“窄”一样吗？",
+        "a": "买衣服时先用 작다 问是否尺码偏小。좁다 更直白说某个空间横向窄，本课不是所有带“小”的地方都替成 좁다。"
+      },
+      {
+        "q": "合成示范听懂了，就能算真人盲听过关吗？",
+        "a": "不能。真实语速、口音、店内噪声与合成练习是不同条件。正式证据须来源清楚且单独完成。"
+      }
+    ],
+    "l1Trap": "华语能只指一样东西说“换一个”，店员可能理解为换颜色。先保留商品与颜色，明确改的是尺码。",
+    "compareJa": {
+      "text": "試着、サイズ、値段是三个请求；韩语也要区分。日文可关闭，词序和金额已用中文解释。",
+      "examples": [
+        [
+          "試着してもいいですか。",
+          "입어 봐도 돼요?"
+        ],
+        [
+          "サイズはほかにありますか。",
+          "다른 사이즈도 있어요?"
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "shop-size-condition",
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "shop-color-size",
+        "prompt": "买蓝色款，偏小；店员先问你想改变哪一项。哪句话问的是“另一码”？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "다른 사이즈도 있어요?",
+            "correct": true,
+            "why": "先明确换的是尺码，而不是改颜色。",
+            "backStep": 2
+          },
+          {
+            "text": "빨간색도 있어요?",
+            "correct": false,
+            "why": "你说的是另一种颜色，不是另一个尺码。先保留蓝色再圈尺码标签。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "얼마예요?",
+            "correct": false,
+            "why": "你问了价格，而不是尺寸。确认问题是在找另一码。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "shop-price",
+        "skill": "read",
+        "backStep": 3,
+        "trapId": "shop-money",
+        "prompt": "小票上的价格写 삼만 오천 원。数值是哪一个？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "35,000 韩元",
+            "correct": true,
+            "why": "三万加五千，合三万五千。",
+            "backStep": 3
+          },
+          {
+            "text": "3,500 韩元",
+            "correct": false,
+            "why": "你小看了万位的单位。先算三乘一万，再加五千。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "30,500 韩元",
+            "correct": false,
+            "why": "你把五千听成了五百。先对照纸牌上的 천。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "shop-market",
+        "skill": "register",
+        "backStep": 4,
+        "trapId": "shop-channel",
+        "prompt": "便利店只有标价，没有议价标识。你还不知道这件多少钱。先怎么说？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "얼마예요?",
+            "correct": true,
+            "why": "先礼貌确认标价，不默认可以议价。",
+            "backStep": 4
+          },
+          {
+            "text": "좀 깎아 주세요.",
+            "correct": false,
+            "why": "你直接采用了市场议价的请求。先看店铺是否有标价与议价说明。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "입어 봐도 돼요?",
+            "correct": false,
+            "why": "你问试穿，没问价格。先确定自己缺的是金额。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "shop-size-condition",
+      "trapId": "shop-color-size",
+      "backStep": 2,
+      "format": "sentence",
+      "prompt": "面向店员问：这条蓝裤子如果偏小，还有其他尺码吗？顺序：这条（이）＋蓝色＋裤子主格＋如果小＋别的尺码加 도＋有吗。只写这一个问句。",
+      "accepted": [
+        "이 파란색 바지가 작으면 다른 사이즈도 있어요?"
+      ],
+      "hint": "这款的条件不是偏大；按小的词干末格决定带不带 으。",
+      "modelWhy": "作条件时作小的词头 작 有收音接 -으면；用 사이즈 问尺码。",
+      "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+      "rubric": [
+        "先核对正在指的商品、颜色或金额。",
+        "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+      ],
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "shop-size-condition",
+        "trapId": "shop-color-size",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "你如果觉得这件红衣服偏大，问店员还有别的尺码吗？按 이＋红色＋衣服主格＋如果大＋别的尺码加 도＋有吗。",
+        "accepted": [
+          "이 빨간색 옷이 크면 다른 사이즈도 있어요?"
+        ],
+        "hint": "衣服作条件句的主语。换码问题要保留红色。",
+        "modelWhy": "크无收音接 면；别的尺码作询问对象。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d4",
+        "targetId": "shop-size-condition",
+        "trapId": "shop-color-size",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "换到裙子柜台。如果蓝裙偏小，问还有别的尺码吗？顺序是蓝色＋裙子主格＋如果小＋别的尺码加 도＋有吗。不加“这”。",
+        "accepted": [
+          "파란색 치마가 작으면 다른 사이즈도 있어요?"
+        ],
+        "hint": "先写裙子的颜色，不要先给这件衣物加指示词。",
+        "modelWhy": "치마接 가；작有收音用 -으면。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d11",
+        "targetId": "shop-size-condition",
+        "trapId": "shop-color-size",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "给同伴说你的购物打算：如果裤子偏大，我就买另一码。顺序：裤子主格＋如果大＋别的尺码（按第 159 课把 로/으로 用为“另选一种”；看 사이즈 末格）＋买的将来形。不加“我”。",
+        "accepted": [
+          "바지가 크면 다른 사이즈로 살 거예요."
+        ],
+        "hint": "前半先说问题，后半不是再问有没有，是选哪一个来买。",
+        "modelWhy": "사이즈末格无收音，选择助词为 로；사的将来形分写 거예요。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "shop-size-condition",
+        "trapId": "shop-color-size",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "红裙如果偏大，还有别的尺码吗？顺序：红色＋裙子主格＋如果大＋别的尺码加 도＋有吗。不加“这”。",
+        "accepted": [
+          "빨간색 치마가 크면 다른 사이즈도 있어요?"
+        ],
+        "hint": "保留红裙；不要用“小”的词干。",
+        "modelWhy": "크 无收音直接接 면，问的是尺码，不是换颜色。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "shop-size-condition",
+        "trapId": "shop-color-size",
+        "backStep": 2,
+        "format": "sentence",
+        "prompt": "店员可能没有另一码，把下一步告诉同伴：“如果没有别的尺码，我就不买这条裙子。”顺序：别的尺码主格＋如果没有＋이＋裙子话题＋短否定＋买的现在礼貌形。",
+        "accepted": [
+          "다른 사이즈가 없으면 이 치마는 안 사요."
+        ],
+        "hint": "另一码是有无的主语；条件不成立的是库存，不是大小。",
+        "modelWhy": "用 없으면 说缺货；后半把决定改为不买。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "condition"
+      },
+      {
+        "id": "v3",
+        "targetId": "shop-price",
+        "trapId": "shop-money",
+        "backStep": 3,
+        "format": "sentence",
+        "prompt": "给同伴确认“这条裤子 32,000 韩元”。顺序：이＋裤子话题助词＋韩文数词＋韩元＋是。数词用韩文，不写阿拉伯数字。",
+        "accepted": [
+          "이 바지는 삼만 이천 원이에요."
+        ],
+        "hint": "32,000 切成万位和多出来的千。",
+        "modelWhy": "삼만 是三万，이천 是两千，单位 원 前分写。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "independent-challenge",
+        "changeType": "context"
+      },
+      {
+        "id": "v4",
+        "targetId": "shop-market",
+        "trapId": "shop-channel",
+        "backStep": 4,
+        "format": "sentence",
+        "prompt": "传统市场的摊主表示愿意谈价。看中这条裙子，就说“这条裙子请便宜一点”。顺序：이＋裙子话题＋柔化请求用词＋降价请求。",
+        "accepted": [
+          "이 치마는 좀 깎아 주세요.",
+          "이 치마는 좀 깎아주세요."
+        ],
+        "hint": "先指出哪件，再给柔和的请求。",
+        "modelWhy": "对方表示可以议价才用这个请求；辅助用言写法允许分写和该处的连写。",
+        "acceptableNotes": "写给店员的日常礼貌体短句，照题目规定的词块和次序；句末用半角问号或句号。",
+        "rubric": [
+          "先核对正在指的商品、颜色或金额。",
+          "词内不要拆开，韩元单位前留空格；市场议价与标价付款不同。"
+        ],
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "independent-challenge",
+        "changeType": "context"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "原创 TOPIK I 阅读：价签与衣物条件",
+        "听力练习源稿独立待接入；未验收，不计真人听力成绩"
+      ]
+    },
+    "vocabNew": [
+      {
+        "ko": "빨간색",
+        "zh": "红色",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "파란색",
+        "zh": "蓝色",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "바지",
+        "zh": "裤子",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "치마",
+        "zh": "裙子",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "사이즈",
+        "zh": "尺码；此处指衣物标签",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "다른",
+        "zh": "别的；本课只在 다른 사이즈 里使用，不考变形",
+        "pos": "固定搭配片段",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "깎다",
+        "zh": "减价、往下减一点；此处指降价",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "좀",
+        "zh": "一点；也用来放软请求",
+        "pos": "副词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-scene-shopping-빨간색",
+        "ko": "빨간색",
+        "zh": "红色",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d1",
+        "collocation": "빨간색 옷",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-size-condition",
+        "reviewOf": null,
+        "plannedRevisit": [
+          199
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-shopping-파란색",
+        "ko": "파란색",
+        "zh": "蓝色",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "파란색 바지",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-size-condition",
+        "reviewOf": null,
+        "plannedRevisit": [
+          199
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-shopping-바지",
+        "ko": "바지",
+        "zh": "裤子",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "이 바지",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-size-condition",
+        "reviewOf": null,
+        "plannedRevisit": [
+          193
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-shopping-치마",
+        "ko": "치마",
+        "zh": "裙子",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d4",
+        "collocation": "파란색 치마",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-size-condition",
+        "reviewOf": null,
+        "plannedRevisit": [
+          193
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-shopping-사이즈",
+        "ko": "사이즈",
+        "zh": "尺码；此处指衣物标签",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "다른 사이즈",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-size-condition",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-shopping-다른",
+        "ko": "다른",
+        "zh": "别的；本课只在 다른 사이즈 里使用，不考变形",
+        "pos": "固定搭配片段",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "다른 사이즈",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-size-condition",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-shopping-깎다",
+        "ko": "깎다",
+        "zh": "减价、往下减一点；此处指降价",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 4,
+        "firstRequired": "v4",
+        "collocation": "깎아 주세요",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》；국립국어원《한글 맞춤법》第47项",
+        "targetId": "shop-market",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-scene-shopping-좀",
+        "ko": "좀",
+        "zh": "一点；也用来放软请求",
+        "pos": "副词",
+        "role": "productive",
+        "firstDemo": 4,
+        "firstRequired": "v4",
+        "collocation": "좀 깎다",
+        "register": "해요체",
+        "source": "国立国语院《韩国语基础词典》",
+        "targetId": "shop-market",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "needsExposure": true
+      }
+    ],
+    "audioPractice": {
+      "source": "tts",
+      "evidence": false,
+      "items": [
+        {
+          "id": "shop-1",
+          "prompt": "听完对话，根据店员最后确认的颜色、尺码和价格，选商品牌。只看选项还不能决定。",
+          "script": "파란색 바지도 있어요? 네. 파란색 바지는 작은 사이즈가 있어요. 이 바지를 입어 봐도 돼요? 네. 이 바지는 작은 사이즈예요. 큰 사이즈는 없어요. 네, 괜찮아요. 작은 사이즈는 얼마예요? 삼만 원이에요. 빨간색 바지는 이만 원이에요. 파란색 바지를 살 거예요.",
+          "translation": "顾客：也有蓝色裤子吗？店员：有，蓝色裤子有小码。顾客：我可以试穿这条裤子吗？店员：可以。这条是小码，没有大码。顾客：好，没事。小码多少钱？店员：三万韩元，红色裤子两万韩元。顾客：我要买蓝色的。",
+          "choices": [
+            {
+              "label": "蓝裤子 · 大码 · 30,000 韩元",
+              "feedback": "价格和颜色对了，尺码与店员确认的不符。先单独听尺码标签。回看第 2 步。"
+            },
+            {
+              "label": "蓝裤子 · 小码 · 30,000 韩元",
+              "feedback": "顾客最后保留蓝色；店员替蓝色款给出小码及三万的价。"
+            },
+            {
+              "label": "红裤子 · 小码 · 20,000 韩元",
+              "feedback": "这是对照款，不是顾客最后决定买的颜色。先分清两人的回合。回看第 2 步。"
+            },
+            {
+              "label": "红裤子 · 大码 · 20,000 韩元",
+              "feedback": "店员用红色价格作对照，并未按这个颜色和尺码成交。重新听确认的顺序。回看第 3 步。"
+            }
+          ],
+          "correctIndex": 1,
+          "backStep": 3
+        },
+        {
+          "id": "shop-2",
+          "prompt": "在允许议价的市场买裙子。听店员最后同意收多少，别把原价当作结账价。",
+          "script": "이 치마는 얼마예요? 파란색 치마는 이만 팔천 원입니다. 빨간색 치마는 삼만 원이에요. 파란색이요. 좀 깎아 주세요. 네. 파란색 치마는 이만 칠천 원이에요. 카드로 계산할 수 있어요? 네. 카드도 돼요. 네. 파란색 치마를 주세요.",
+          "translation": "顾客：这条裙子多少钱？店员：蓝色两万八千，红色三万。顾客：蓝的，请便宜一点。店员：好，蓝色两万七千。顾客：可以刷卡付吗？店员：可以，也能刷卡。顾客：好，请给我蓝色裙子。",
+          "choices": [
+            {
+              "label": "28,000 韩元",
+              "feedback": "这一价是蓝裙的原价。把同意降价后的价格另记一格。回看第 3 步。"
+            },
+            {
+              "label": "30,000 韩元",
+              "feedback": "这一价属于红裙。不要把不同颜色并成同一笔交易。回看第 4 步。"
+            },
+            {
+              "label": "27,000 韩元",
+              "feedback": "店员在议价后确认二万七千，这是最后成交价格。"
+            }
+          ],
+          "correctIndex": 2,
+          "backStep": 4
+        }
+      ]
+    }
+  },
+  // Lesson 191 · l1-irreg-d-basics
+  {
+    "lessonNo": 191,
+    "lessonId": "l1-irreg-d-basics",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "听、走、问：什么时候换掉 ㄷ",
+    "focus": "按意思认词；元音开头时部分 ㄷ 词干换 ㄹ，辅音前保留。区分同形的 묻다。",
+    "goal": "能在听音乐、步行、问路、关门和收礼物五种场景中选择词并改对词尾。",
+    "prerequisites": [
+      "l1-haeyo-eoyo",
+      "l1-irreg-b-basics"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "TOPIK I 基础语汇、语法和语境理解",
+        "课内书写为自练，不计 TOPIK I 笔试分数"
+      ]
+    },
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "“听”不是照着词典形直接拼",
+        "display": "아침마다 음악을 들어요.",
+        "gloss": "每天早晨听音乐。",
+        "body": "듣다 是听。去掉 다，得到词干 듣。接 어요 时，先把下面的 ㄷ 换成 ㄹ：듣 → 들，再接 어요。接辅音开头的 고 时则写 듣고。发音是另一层：들어 的 ㄹ 顺到下一格，写法仍是 들어。",
+        "diagram": [
+          "flow",
+          "先找词尾的第一个音",
+          [
+            "元音前",
+            "듣 + 어요 → 들어요",
+            "先换底部收音"
+          ],
+          [
+            "辅音前",
+            "듣 + 고 → 듣고",
+            "不换底部收音"
+          ]
+        ],
+        "audio": {
+          "text": "아침마다 음악을 들어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "morphology",
+        "title": "“走路”也变；过去和条件从词干重来",
+        "display": "강 옆에서 걸어요.",
+        "gloss": "在河边走路。",
+        "body": "걷다 在这里指步行。걷 换成 걸，接 어요。过去用 었어요；条件用 으면；预测用 을 거예요。虽然换成 ㄹ，后两种仍从 ㄷ 不规则的有收音接法出发，不套原生 ㄹ。싣다（装车）和 깨닫다（领悟）也会变，本课只认。",
+        "diagram": [
+          "matrix",
+          "把“听”从词干推四次",
+          [
+            "现在",
+            "들 + 어요 → 들어요",
+            "日常活动"
+          ],
+          [
+            "过去",
+            "들 + 었어요 → 들었어요",
+            "已经听了"
+          ],
+          [
+            "条件",
+            "들 + 으면 → 들으면",
+            "如果听"
+          ],
+          [
+            "将来",
+            "들 + 을 거예요 → 들을 거예요",
+            "准备听"
+          ],
+          [
+            "认读",
+            "실어요 / 깨달아요",
+            "装车／领悟"
+          ]
+        ],
+        "audio": {
+          "text": "강 옆에서 걸어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "contrast",
+        "title": "同写 묻다，先看动作再拼",
+        "display": "길을 물어요.",
+        "gloss": "问路。",
+        "body": "问路是“向人问”，묻 换成 물，再接 어요。把东西埋进土里，或衣服沾上污渍，则保留 묻。先圈动作和对象。问路也常听见 물어봐요；先认作整块，本课用简单的“问”。",
+        "diagram": [
+          "matrix",
+          "同形三义，用对象分组",
+          [
+            "问",
+            "길을 물어요",
+            "向人询问信息"
+          ],
+          [
+            "埋",
+            "땅에 묻어요",
+            "东西被土盖住"
+          ],
+          [
+            "沾",
+            "옷에 묻었어요",
+            "污渍已经附在衣服上"
+          ]
+        ],
+        "audio": {
+          "text": "길을 물어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "关门、收东西都不换",
+        "display": "가게 문을 닫아요.",
+        "gloss": "关上店门。",
+        "body": "닫다 是关，받다 是收：直接接 아요。相信 믿다、得到 얻다，也保留 ㄷ，本课只认。선물 是礼物。记法不是见 ㄷ 就改，而是记住这个词的这个意思会不会改。",
+        "diagram": [
+          "matrix",
+          "别被同一个收音骗到",
+          [
+            "关／收",
+            "닫 + 아요 / 받 + 아요",
+            "保留原写法"
+          ],
+          [
+            "相信／得到",
+            "믿어요 / 얻어요",
+            "同样不改"
+          ],
+          [
+            "听／走",
+            "들어요 / 걸어요",
+            "这一组换 ㄹ"
+          ]
+        ],
+        "audio": {
+          "text": "가게 문을 닫아요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "把听写拆开看",
+          "body": "들어 的规范读音在词典按 [드러] 标示。ㄹ 接到下一元音发音是一回事；듣 先变为 들 是词形变化，属于另一回事。写词时做两次判断：换不换底、声音如何接到下一格。",
+          "backStep": 1
+        },
+        {
+          "title": "为什么 들으면 有 으？",
+          "body": "第 178 课有一般词尾选择。这里的听，字典形是 듣다，不是一个原生词干以 ㄹ 结尾的词。“听”换成 들 后，本来属于这一类的 으 仍保留；所以条件是 들으면，将来是 들을 거예요。对照原生的 살다：살면／살 거예요。",
+          "backStep": 2
+        },
+        {
+          "title": "试着先说、再看图",
+          "body": "用自己的日常生活造一句“听音乐”；先说出口再看第 1 步检查有没有把 ㄷ 换掉。再只替换为“已经听了”，用第 2 步确认词尾。自查不计真人口语。",
+          "backStep": 2
+        },
+        {
+          "title": "装进车里 vs 一直带着",
+          "body": "싣다 指把货物载上车、船等；和衣服或礼物直接“拿着”不同。깨닫다 是从不明白到领悟，不是从听觉上听见。两词先认读，不在本课要求写。",
+          "backStep": 2
+        }
+      ],
+      "traps": [
+        {
+          "id": "d-stem",
+          "title": "看到 ㄷ 时先问是哪一个词",
+          "body": "只在“这个词义属于 ㄷ 不规则”且“词尾从元音开始”时改。",
+          "counterExample": "묻다 问才换；埋或沾不换。",
+          "backStep": 3
+        },
+        {
+          "id": "d-original-l",
+          "title": "变成 ㄹ 不等于原生 ㄹ",
+          "body": "换完词干还要记得自己从哪个词条出发。",
+          "counterExample": "条件不能把 들으면 写成 들면。",
+          "backStep": 2
+        },
+        {
+          "id": "d-syllable",
+          "title": "留在辅音前",
+          "body": "发音与改字分开。先查结尾，再读整词。",
+          "counterExample": "听音乐正在进行时是 듣고 있어요，不能把 ㄷ 先换了。",
+          "backStep": 1
+        }
+      ],
+      "reference": [
+        {
+          "title": "可核查的原始规范",
+          "body": "国立国语院《韩文正字法》第 18 项第 5 款及解说：https://www.korean.go.kr/kornorms/m/m_regltn.do。步行、问、埋、装载各自的词典条目标在词库来源，异义分开登记。",
+          "backStep": 3
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "걷다 只可能表示走吗？",
+        "a": "本课的“走”指步行。另有同形的“卷起、收起”等词，其活用不一定相同。先从对象判断；本课不要求写那些义项。词典对照：https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=29667、https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15920"
+      },
+      {
+        "q": "“问路”一定要带 봐요 吗？",
+        "a": "不用。第 3 步短句是基本问法。加 봐요 的用法本课只听懂，不要求拼接。"
+      },
+      {
+        "q": "预测句里能不能省掉 거예요 前的空格？",
+        "a": "本课按第 168 课正式分写：词干加预测接续是一块，거예요 另起一块。"
+      }
+    ],
+    "l1Trap": "不能按中文意思自行改韩文收音；遇到同形词，把“问人”“埋物”“沾上”分别认出来。",
+    "compareJa": {
+      "text": "日语「聞く、歩く、尋ねる」是不同动词。这里「尋ねる」与「埋める」在韩语词典可同写 묻다，但接词尾的动作不同。",
+      "examples": [
+        [
+          "道を尋ねます。",
+          "길을 물어요."
+        ],
+        [
+          "土に埋めます。",
+          "땅에 묻어요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "d-consonant-keeps",
+        "skill": "grammar",
+        "backStep": 1,
+        "trapId": "d-syllable",
+        "prompt": "想说“正在听”，只选“听”的 -고 形式。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "듣고",
+            "correct": true,
+            "why": "这是接辅音 ㄱ 的情形，所以留下原收音。",
+            "backStep": 1
+          },
+          {
+            "text": "들고",
+            "correct": false,
+            "why": "你把元音前的改字搬到这里。找出后缀开头的 ㄱ 再判断。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "들어",
+            "correct": false,
+            "why": "你用了元音词尾的接法。圈出题目明确指定的 -고。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "d-contact-meaning",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "d-stem",
+        "prompt": "“这滴油已经沾到衣服上了”，只选谓词的过去礼貌形。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "묻었어요",
+            "correct": true,
+            "why": "沾上是另一义，保留 ㄷ。",
+            "backStep": 3
+          },
+          {
+            "text": "물었어요",
+            "correct": false,
+            "why": "你按“询问”这一义改了收音。这次没有人向另一人询问信息。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "묻어요",
+            "correct": false,
+            "why": "你辨对词义却用了现在。找中文里的“已经”，用过去词尾。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "d-vowel-changes",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "d-original-l",
+        "prompt": "选出“如果听”的条件形。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "들으면",
+            "correct": true,
+            "why": "先把 듣 改成 들，再接 -으면。",
+            "backStep": 2
+          },
+          {
+            "text": "듣으면",
+            "correct": false,
+            "why": "你缺了一步 ㄷ 不规则。在元音 으 前先变底部收音。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "들면",
+            "correct": false,
+            "why": "你把这个词当作原生 ㄹ。从词典形 듣다 判断类别，而不是只看改完后的收音。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "d-stem",
+      "trapId": "d-stem",
+      "backStep": 2,
+      "prompt": "对同学说“周日我在公园走路”。用 일요일에、공원에서 与 걷다，省略主语，写礼貌现在式陈述句。",
+      "accepted": [
+        "일요일에 공원에서 걸어요."
+      ],
+      "format": "sentence",
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "hint": "保留题面指定的词义和时态。若卡住，可回看第 2 步的另一组例子，再作答。",
+      "modelWhy": "步行是这一义。不规则词遇元音，词干从 걷 变 걸。",
+      "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+      "rubric": [
+        "保持题干指定的人物和动作。",
+        "核对接续或事实；按正常词界分写。"
+      ]
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "d-stem",
+        "trapId": "d-stem",
+        "backStep": 1,
+        "prompt": "把“我在房间听音乐”说成过去：用 방에서、음악을、듣다，省略主语，日常礼貌陈述。",
+        "accepted": [
+          "방에서 음악을 들었어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+        "modelWhy": "不仅要标过去，还要先检查过去结尾的第一个音是元音。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "d-stem",
+        "trapId": "d-stem",
+        "backStep": 3,
+        "prompt": "“我在学校问路”，用 학교에서、길을、묻다，礼貌过去、不要加 봐요，只写地点加动作。",
+        "accepted": [
+          "학교에서 길을 물었어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "题中是询问，先换收音；动作已经发生，用过去。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "d-stem",
+        "trapId": "d-stem",
+        "backStep": 4,
+        "prompt": "“我今天晚上关教室的门。”用 오늘 저녁에、교실 문을、닫다，礼貌现在、不写主语。",
+        "accepted": [
+          "오늘 저녁에 교실 문을 닫아요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 4 步的另一组例子，再作答。",
+        "modelWhy": "关门这一义保留原收音。最后音节的元音决定用 -아요。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "d-stem",
+        "trapId": "d-stem",
+        "backStep": 4,
+        "prompt": "“我明天收礼物。”用 내일、선물을、받다；固定复习第 168 课的 -(으)ㄹ 거예요，省略主语。",
+        "accepted": [
+          "내일 선물을 받을 거예요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 4 步的另一组例子，再作答。",
+        "modelWhy": "받 保留收音；有收音，用 을，再另写 거예요。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "d-stem",
+        "trapId": "d-stem",
+        "backStep": 3,
+        "prompt": "“我昨天在车站问路。”用 어제、역에서、길을、묻다，礼貌过去，只用“问”这个动词。",
+        "accepted": [
+          "어제 역에서 길을 물었어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "先分辨“问”，再加过去；词义不是埋或沾。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-irreg-d-basics-lex-01",
+        "ko": "듣다",
+        "zh": "听",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "d1",
+        "collocation": "음악을 듣다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-progressive-go-itta",
+        "plannedRevisit": [
+          192,
+          194,
+          199
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-02",
+        "ko": "걷다",
+        "zh": "步行、散步；不是同形的收起",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "공원에서 걷다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=29667",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192,
+          193,
+          198
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-03",
+        "ko": "묻다",
+        "zh": "询问",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "길을 묻다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=69471",
+        "reviewOf": null,
+        "plannedRevisit": [
+          192,
+          195,
+          198
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-04",
+        "ko": "묻다",
+        "zh": "埋；把物放进去盖住",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "땅에 묻다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15722",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-05",
+        "ko": "묻다",
+        "zh": "沾上；污渍等附着",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "옷에 묻다",
+        "register": "해요체",
+        "source": "https://www.korean.go.kr/kornorms/m/m_regltn.do",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-06",
+        "ko": "싣다",
+        "zh": "装载到交通工具",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "차에 싣다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=58173",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-07",
+        "ko": "깨닫다",
+        "zh": "领悟到；认读词",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "뜻을 깨닫다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-08",
+        "ko": "닫다",
+        "zh": "关上",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 4,
+        "firstRequired": "d11",
+        "collocation": "문을 닫다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-ayo",
+        "plannedRevisit": [
+          192,
+          194,
+          198
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-09",
+        "ko": "받다",
+        "zh": "接收",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 4,
+        "firstRequired": "v1",
+        "collocation": "선물을 받다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-ayo",
+        "plannedRevisit": [
+          192,
+          194,
+          198
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-10",
+        "ko": "믿다",
+        "zh": "信、相信",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "친구를 믿다",
+        "register": "해요체",
+        "source": "https://www.korean.go.kr/kornorms/m/m_regltn.do",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-11",
+        "ko": "얻다",
+        "zh": "获得、得到",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "도움을 얻다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-d-basics-lex-12",
+        "ko": "선물",
+        "zh": "礼物",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 4,
+        "firstRequired": "v1",
+        "collocation": "선물을 받다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          193,
+          194,
+          196
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "듣다",
+        "zh": "听",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-progressive-go-itta"
+      },
+      {
+        "ko": "걷다",
+        "zh": "步行、散步；不是同形的收起",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "묻다",
+        "zh": "询问",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "묻다",
+        "zh": "埋；把物放进去盖住",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "묻다",
+        "zh": "沾上；污渍等附着",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "싣다",
+        "zh": "装载到交通工具",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "깨닫다",
+        "zh": "领悟到；认读词",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "닫다",
+        "zh": "关上",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-haeyo-ayo"
+      },
+      {
+        "ko": "받다",
+        "zh": "接收",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-haeyo-ayo"
+      },
+      {
+        "ko": "믿다",
+        "zh": "信、相信",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "얻다",
+        "zh": "获得、得到",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "선물",
+        "zh": "礼物",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ]
+  },
+  // Lesson 192 · l1-irreg-review-stage1
+  {
+    "lessonNo": 192,
+    "lessonId": "l1-irreg-review-stage1",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "词尾先行：活用四步复查",
+    "focus": "现、过、条件、预测四栏逐项判断；先定词尾首音，再按词干与词义分流。",
+    "goal": "把同一张四步卡用于新的词形组合，逐格纠正而不猜整行。",
+    "prerequisites": [
+      "l1-haeyo-eu-drop",
+      "l1-formal-question-l-drop",
+      "l1-irreg-b-counter",
+      "l1-irreg-d-basics"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "TOPIK I 基础语汇、语法和语境理解",
+        "课内书写为自练，不计 TOPIK I 笔试分数"
+      ]
+    },
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "先决定你到底要说哪一栏",
+        "display": "아침에는 신문을 읽어요.",
+        "gloss": "早上读报纸。",
+        "body": "写之前先圈意图：日常现在、已发生、如果、预测。回忆四种词尾；先标开头是元音还是辅音，再看词干最后一格。一般词只是选词尾。比如读报纸用的是 읽다，底部不换。",
+        "diagram": [
+          "matrix",
+          "现在、过去、条件、将来各有各的词尾",
+          [
+            "现在",
+            "-아요 / -어요",
+            "听者是同学时用日常礼貌"
+          ],
+          [
+            "过去",
+            "-았어요 / -었어요",
+            "有 ㅆ"
+          ],
+          [
+            "条件",
+            "-(으)면",
+            "不单独标过去"
+          ],
+          [
+            "预测",
+            "-(으)ㄹ 거예요",
+            "前后有空格"
+          ]
+        ],
+        "audio": {
+          "text": "아침에는 신문을 읽어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "morphology",
+        "title": "两种丢收音与一种丢元音，不走同一条路",
+        "display": "비가 오면 우산을 써요.",
+        "gloss": "下雨的话就打伞。",
+        "body": "ㅡ 词在 -아/어 及对应过去形前，去掉末格的 ㅡ，看前一格元音；没有前一格时多用 어。条件与预测不这样换。原本带 ㄹ 的 살다 用 살면、살 거예요；碰某些词尾的 ㄴ、ㅂ、ㅅ 才另判脱落，如 삽니다。",
+        "diagram": [
+          "tree",
+          "末格碰到哪类词尾",
+          [
+            "ㅡ，撑伞 쓰다",
+            "써요 / 썼어요；쓰면 / 쓸 거예요",
+            "只在 아/어 这一支去 ㅡ"
+          ],
+          [
+            "原生 ㄹ，居住 살다",
+            "살아요 / 살았어요；살면 / 살 거예요",
+            "保留 ㄹ，不重复"
+          ],
+          [
+            "原生 ㄹ，正式句",
+            "삽니다",
+            "遇 ㅂ 时可见脱落"
+          ]
+        ],
+        "audio": {
+          "text": "비가 오면 우산을 써요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "contrast",
+        "title": "看到 ㅂ/ㄷ，再核词意和反例",
+        "display": "오래 걸으면 다리가 아파요.",
+        "gloss": "走久了腿会疼。",
+        "body": "同样写 ㅂ：춥다 的词干改成 추우，입다 的词干不变。ㄷ 先问意思：看动作：向人问才换成 물，埋东西不换。直到确定词条，才做 워 等缩合。",
+        "diagram": [
+          "matrix",
+          "不同词干，按结果选择词尾",
+          [
+            "不规则 ㅂ",
+            "춥 → 추우",
+            "우＋어 合成 워"
+          ],
+          [
+            "规则 ㅂ",
+            "입다 → 입어요",
+            "继续按有收音接"
+          ],
+          [
+            "不规则 ㄷ",
+            "묻（问） → 물",
+            "仍保留应有的 으"
+          ],
+          [
+            "规则 ㄷ",
+            "묻（埋） → 묻",
+            "收音不改"
+          ]
+        ],
+        "audio": {
+          "text": "오래 걸으면 다리가 아파요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "text_analysis",
+        "title": "缩合放在最后，错哪一步只改那一步",
+        "display": "바람이 불면 외투를 입고 걸어요.",
+        "gloss": "刮风时穿外套走路。",
+        "body": "看“穿”和“走”分开：入句前者接 고，后者接 어요。练习卡每一行有四格，先点明词义，再逐格写；订正时先问错的是词干还是词尾，不必重背整行。",
+        "diagram": [
+          "flow",
+          "四步卡",
+          [
+            "一、定词尾",
+            "现在／过去／条件／预测",
+            "圈开头辅音或元音"
+          ],
+          [
+            "二、认词干",
+            "规则／ㅡ／原生 ㄹ／ㅂ／ㄷ",
+            "不要离开词典形"
+          ],
+          [
+            "三、问词义",
+            "对照词的反例",
+            "看当前动作"
+          ],
+          [
+            "四、才缩合",
+            "워、어요、았／었",
+            "最后查空格"
+          ]
+        ],
+        "audio": {
+          "text": "바람이 불면 외투를 입고 걸어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "为什么过去要从词典形重来？",
+          "body": "先找到词干，再接 -았어요 或 -었어요，不能把已经带着礼貌 -요 的句子塞进过去词尾。遇到 ㅡ，先看前一格；遇到 ㅂ，先判会不会变成 우。",
+          "backStep": 2
+        },
+        {
+          "title": "同写一个 ㄹ，来源不同",
+          "body": "살면 的 ㄹ 原本就在词干。들으면 的 ㄹ 是“听”的 ㄷ 变来，接条件保留 으。在脑子里一起保留词典形和义项，不看孤零零一个末格。",
+          "backStep": 2
+        },
+        {
+          "title": "说出来再给自己看四格",
+          "body": "挑一行，闭上题面先用现在形说一遍，再用过去说一遍；打开其中两格，只记你分错了词干还是词尾。不把这种跟读算真人口语。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "mix-stem",
+          "title": "词尾类别优先，词条义项第二",
+          "body": "先识别哪个词尾，再找特殊规则；越像的词越要看意思。",
+          "counterExample": "입다 与 춥다 都写 ㅂ，但同一个礼貌词尾下行为不同。",
+          "backStep": 3
+        },
+        {
+          "id": "mix-eu",
+          "title": "不是凡遇元音就去 ㅡ",
+          "body": "这个词干改写适用 -아/-어 及带这些成分的过去形，不搬到条件。",
+          "counterExample": "써 与 쓰면 来自同一个 쓰다。",
+          "backStep": 2
+        },
+        {
+          "id": "mix-time",
+          "title": "别从已经带 -요 的式子出发",
+          "body": "要写条件或将来，就回到词典形；不同栏的末尾不能叠起来。",
+          "counterExample": "写预测时不在现在式后再加 거예요。",
+          "backStep": 4
+        }
+      ],
+      "reference": [
+        {
+          "title": "正字法核对",
+          "body": "国立国语院《韩文正字法》第 18 项及其解说：https://www.korean.go.kr/kornorms/m/m_regltn.do。与写进度分开：四栏检验形态，不能证明对话口语。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "四步都要写在纸上吗？",
+        "a": "刚练时把它们写出来。熟练后只在拿不准时画箭头；速度不用于卡住学习。"
+      },
+      {
+        "q": "为什么题面偶尔给词典形？",
+        "a": "这轮只检验你怎么活用，而不是测你能否从中文回忆词头。开放表达另有练习。"
+      },
+      {
+        "q": "一个表走完就不用复习了？",
+        "a": "第一次独立写对只说明当时会。间隔几天仍能从词典形推回来，才算保持证据；新的场景另测。"
+      }
+    ],
+    "l1Trap": "中文“如果”和“会”可另放在句子里；韩语中同一个词干会因为词尾而改写，顺序不能倒。",
+    "compareJa": {
+      "text": "日语也区分动词接续，但不能把五段动词变化搬来当韩语规则。先找韩语词条，再检查右边词尾。",
+      "examples": [
+        [
+          "雨が降れば傘をさします。",
+          "비가 오면 우산을 써요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "mix-eu-condition",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "mix-eu",
+        "prompt": "“撑伞”用 쓰다。若只选“如果撑”的形式，应选哪个？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "쓰면",
+            "correct": true,
+            "why": "条件直接接 -면，这里 ㅡ 保留。",
+            "backStep": 2
+          },
+          {
+            "text": "써면",
+            "correct": false,
+            "why": "你从礼貌现在的 써 出发。退回词典形并圈条件词尾。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "쓰으면",
+            "correct": false,
+            "why": "把无收音词当成有收音。看 쓰 下方是空的，再选形态。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "mix-l-future",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "mix-stem",
+        "prompt": "用 살다 表达“将住”；不要补人名，只选谓词。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "살 거예요",
+            "correct": true,
+            "why": "原生 ㄹ 已经在词干末尾，不再叠。",
+            "backStep": 2
+          },
+          {
+            "text": "살을 거예요",
+            "correct": false,
+            "why": "给原生 ㄹ 又重复一次有收音预测形。从第 2 步的预测格核对。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "사 거예요",
+            "correct": false,
+            "why": "把 ㄹ 在部分辅音前的脱落搬到预测。这个场景不是接正式체 ㅂ。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "mix-b-clothing",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "mix-stem",
+        "prompt": "对朋友说外套“容易穿”，只选“穿”的现在礼貌形式。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "입어요",
+            "correct": true,
+            "why": "入词前先识别 입다 是规则词，所以保留。",
+            "backStep": 3
+          },
+          {
+            "text": "이워요",
+            "correct": false,
+            "why": "你把形似的换写规则套到“穿”。检查第 3 步中同为 ㅂ 的两类。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "입었어요",
+            "correct": false,
+            "why": "你保留了词干却用成过去。读中文“穿”的现在指令，用无 ㅆ 的词尾。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "mix-stem",
+      "trapId": "mix-stem",
+      "backStep": 3,
+      "prompt": "“明天我会在家听音乐。”用 내일、집에서、음악을、듣다。用预测结尾，不写主语。",
+      "accepted": [
+        "내일 집에서 음악을 들을 거예요."
+      ],
+      "format": "sentence",
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+      "modelWhy": "换成 ㄹ 后还是按这个 ㄷ 不规则动词的预测接续，不套原生 ㄹ。",
+      "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+      "rubric": [
+        "保持题干指定的人物和动作。",
+        "核对接续或事实；按正常词界分写。"
+      ],
+      "missCue": "先定位词干，再按题目顺序核对现在、过去、条件、将来。别把条件和将来写成同一格。"
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "mix-stem",
+        "trapId": "mix-stem",
+        "backStep": 2,
+        "prompt": "柜台回答“我住在大田”，用 대전에、살다，不写主语。请用正式体 -ㅂ니다/습니다。",
+        "accepted": [
+          "대전에 삽니다."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 2 步的另一组例子，再作答。",
+        "modelWhy": "原生 ㄹ 在这类 ㅂ 前脱落；此处不是条件和预测。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "mix-stem",
+        "trapId": "mix-stem",
+        "backStep": 3,
+        "prompt": "“上周的课很难。”用 지난주、수업이（课）、어렵다，礼貌过去，不另写程度副词。",
+        "accepted": [
+          "지난주 수업이 어려웠어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "先判难这个词条会改干，元音随后接；最后一格用过去，不从现在词尾出发。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "mix-stem",
+        "trapId": "mix-stem",
+        "backStep": 2,
+        "prompt": "“昨天我打了伞。”用 어제、우산을、쓰다，礼貌过去，不写主语。",
+        "accepted": [
+          "어제 우산을 썼어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 2 步的另一组例子，再作答。",
+        "modelWhy": "末格没有可参考的前一格；先去 ㅡ，再用 어 那组的过去结尾。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "mix-stem",
+        "trapId": "mix-stem",
+        "backStep": 3,
+        "prompt": "“星期六我穿冬衣。”用 토요일에、겨울옷을、입다，礼貌现在，不写主语。겨울옷 就是冬衣。",
+        "accepted": [
+          "토요일에 겨울옷을 입어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "词典义是着衣，规则 ㅂ 在元音词尾前不换。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "mix-stem",
+        "trapId": "mix-stem",
+        "backStep": 2,
+        "prompt": "“我星期一撑伞。”用 월요일에、우산을、쓰다，礼貌现在，不写主语。",
+        "accepted": [
+          "월요일에 우산을 써요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 2 步的另一组例子，再作答。",
+        "modelWhy": "末格 ㅡ 的调整跟过去相似，这次不要放 ㅆ。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-irreg-review-stage1-lex-01",
+        "ko": "읽다",
+        "zh": "读",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "책을 읽다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-eoyo",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-review-stage1-lex-02",
+        "ko": "쓰다",
+        "zh": "打伞；复查 ㅡ，不增新义",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d11",
+        "collocation": "우산을 쓰다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-progressive-go-itta",
+        "plannedRevisit": [
+          193,
+          197,
+          198
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-review-stage1-lex-03",
+        "ko": "살다",
+        "zh": "居住",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d1",
+        "collocation": "부산에 살다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-ayo",
+        "plannedRevisit": [
+          193,
+          195,
+          198
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-review-stage1-lex-04",
+        "ko": "어렵다",
+        "zh": "困难",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "수업이 어렵다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-irreg-b-basics",
+        "plannedRevisit": [
+          193,
+          195,
+          198
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-irreg-review-stage1-lex-05",
+        "ko": "입다",
+        "zh": "穿衣",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "v1",
+        "collocation": "옷을 입다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-irreg-b-counter",
+        "plannedRevisit": [
+          193,
+          195,
+          198
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-irreg-review-stage1-lex-06",
+        "ko": "듣다",
+        "zh": "听",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 4,
+        "firstRequired": "p1",
+        "collocation": "음악을 듣다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-irreg-d-basics",
+        "plannedRevisit": [
+          194,
+          198,
+          199
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "읽다",
+        "zh": "读",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-haeyo-eoyo"
+      },
+      {
+        "ko": "쓰다",
+        "zh": "打伞；复查 ㅡ，不增新义",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-progressive-go-itta"
+      },
+      {
+        "ko": "살다",
+        "zh": "居住",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-haeyo-ayo"
+      },
+      {
+        "ko": "어렵다",
+        "zh": "困难",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-irreg-b-basics"
+      },
+      {
+        "ko": "입다",
+        "zh": "穿衣",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-irreg-b-counter"
+      },
+      {
+        "ko": "듣다",
+        "zh": "听",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-irreg-d-basics"
+      }
+    ],
+    "morphologyPractice": {
+      "version": 1,
+      "kind": "morphology-grid",
+      "title": "同一个词干写四次",
+      "officialEvidence": false,
+      "instructions": "照每行的意思推四种词尾，写完一格再看反馈。别把右边答案拿来抄左边。不同于整句独立迁移，这是一组已知单词的组合自练。",
+      "columns": [
+        {
+          "id": "present",
+          "label": "现在礼貌体"
+        },
+        {
+          "id": "past",
+          "label": "过去礼貌体"
+        },
+        {
+          "id": "condition",
+          "label": "条件（只写“如果……”）"
+        },
+        {
+          "id": "prediction",
+          "label": "预测（含 거예요）"
+        }
+      ],
+      "rows": [
+        {
+          "id": "regular-verb",
+          "lemma": "읽다",
+          "meaning": "阅读",
+          "context": "朋友读书；只改动词。",
+          "backStep": 1,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "읽어요",
+              "why": "这个词干末尾有收音；现在依最后一个元音选词尾。",
+              "backStep": 1
+            },
+            {
+              "columnId": "past",
+              "answer": "읽었어요",
+              "why": "这个规则词不改收音；过去在该词的 어 组词尾上加过去标记。",
+              "backStep": 1
+            },
+            {
+              "columnId": "condition",
+              "answer": "읽으면",
+              "why": "条件看词尾开头；规则词不改词干。",
+              "backStep": 1
+            },
+            {
+              "columnId": "prediction",
+              "answer": "읽을 거예요",
+              "why": "预测要分开词干部分与句尾；这个词末尾有收音。",
+              "backStep": 1
+            }
+          ]
+        },
+        {
+          "id": "eu-large",
+          "lemma": "크다",
+          "meaning": "大",
+          "context": "朋友比较衣物尺码。",
+          "backStep": 2,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "커요",
+              "why": "从 크 去掉 ㅡ 只发生在 -어 和相应过去形；另两格留着 ㅡ。",
+              "backStep": 2
+            },
+            {
+              "columnId": "past",
+              "answer": "컸어요",
+              "why": "从 크 去掉 ㅡ 只发生在 -어 和相应过去形；另两格留着 ㅡ。",
+              "backStep": 2
+            },
+            {
+              "columnId": "condition",
+              "answer": "크면",
+              "why": "从 크 去掉 ㅡ 只发生在 -어 和相应过去形；另两格留着 ㅡ。",
+              "backStep": 2
+            },
+            {
+              "columnId": "prediction",
+              "answer": "클 거예요",
+              "why": "从 크 去掉 ㅡ 只发生在 -어 和相应过去形；另两格留着 ㅡ。",
+              "backStep": 2
+            }
+          ]
+        },
+        {
+          "id": "eu-expensive",
+          "lemma": "비싸다",
+          "meaning": "贵",
+          "context": "比较价格；并非 ㅡ 删除，检验反例。",
+          "backStep": 1,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "비싸요",
+              "why": "末格是 ㅏ，不是 ㅡ；前两格按一般元音词干处理。",
+              "backStep": 1
+            },
+            {
+              "columnId": "past",
+              "answer": "비쌌어요",
+              "why": "末格是 ㅏ，不是 ㅡ；前两格按一般元音词干处理。",
+              "backStep": 1
+            },
+            {
+              "columnId": "condition",
+              "answer": "비싸면",
+              "why": "末格是 ㅏ，不是 ㅡ；前两格按一般元音词干处理。",
+              "backStep": 1
+            },
+            {
+              "columnId": "prediction",
+              "answer": "비쌀 거예요",
+              "why": "末格是 ㅏ，不是 ㅡ；前两格按一般元音词干处理。",
+              "backStep": 1
+            }
+          ]
+        },
+        {
+          "id": "l-long",
+          "lemma": "길다",
+          "meaning": "长",
+          "context": "比较两条路的长度。",
+          "backStep": 2,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "길어요",
+              "why": "原本的 ㄹ 在条件和预测保持，不能重复添加。",
+              "backStep": 2
+            },
+            {
+              "columnId": "past",
+              "answer": "길었어요",
+              "why": "原本的 ㄹ 在条件和预测保持，不能重复添加。",
+              "backStep": 2
+            },
+            {
+              "columnId": "condition",
+              "answer": "길면",
+              "why": "原本的 ㄹ 在条件和预测保持，不能重复添加。",
+              "backStep": 2
+            },
+            {
+              "columnId": "prediction",
+              "answer": "길 거예요",
+              "why": "原本的 ㄹ 在条件和预测保持，不能重复添加。",
+              "backStep": 2
+            }
+          ]
+        },
+        {
+          "id": "b-pleasant",
+          "lemma": "반갑다",
+          "meaning": "高兴；见面时",
+          "context": "见到老朋友很高兴。",
+          "backStep": 3,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "반가워요",
+              "why": "先换成 반가우。现在和过去有 워；条件和预测走 우。",
+              "backStep": 3
+            },
+            {
+              "columnId": "past",
+              "answer": "반가웠어요",
+              "why": "先换成 반가우。现在和过去有 워；条件和预测走 우。",
+              "backStep": 3
+            },
+            {
+              "columnId": "condition",
+              "answer": "반가우면",
+              "why": "先换成 반가우。现在和过去有 워；条件和预测走 우。",
+              "backStep": 3
+            },
+            {
+              "columnId": "prediction",
+              "answer": "반가울 거예요",
+              "why": "先换成 반가우。现在和过去有 워；条件和预测走 우。",
+              "backStep": 3
+            }
+          ]
+        },
+        {
+          "id": "b-pick",
+          "lemma": "뽑다",
+          "meaning": "抽、拔出",
+          "context": "从若干号码里抽取一个。",
+          "backStep": 3,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "뽑아요",
+              "why": "它是规则 ㅂ。这四种词尾都留下原收音。",
+              "backStep": 3
+            },
+            {
+              "columnId": "past",
+              "answer": "뽑았어요",
+              "why": "它是规则 ㅂ。这四种词尾都留下原收音。",
+              "backStep": 3
+            },
+            {
+              "columnId": "condition",
+              "answer": "뽑으면",
+              "why": "它是规则 ㅂ。这四种词尾都留下原收音。",
+              "backStep": 3
+            },
+            {
+              "columnId": "prediction",
+              "answer": "뽑을 거예요",
+              "why": "它是规则 ㅂ。这四种词尾都留下原收音。",
+              "backStep": 3
+            }
+          ]
+        },
+        {
+          "id": "d-walk",
+          "lemma": "걷다",
+          "meaning": "步行",
+          "context": "描述走路；不是收东西。",
+          "backStep": 3,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "걸어요",
+              "why": "走路义的 ㄷ 先变 ㄹ；后两格保留接续需要的 으。",
+              "backStep": 3
+            },
+            {
+              "columnId": "past",
+              "answer": "걸었어요",
+              "why": "走路义的 ㄷ 先变 ㄹ；后两格保留接续需要的 으。",
+              "backStep": 3
+            },
+            {
+              "columnId": "condition",
+              "answer": "걸으면",
+              "why": "走路义的 ㄷ 先变 ㄹ；后两格保留接续需要的 으。",
+              "backStep": 3
+            },
+            {
+              "columnId": "prediction",
+              "answer": "걸을 거예요",
+              "why": "走路义的 ㄷ 先变 ㄹ；后两格保留接续需要的 으。",
+              "backStep": 3
+            }
+          ]
+        },
+        {
+          "id": "d-ask",
+          "lemma": "묻다",
+          "meaning": "询问",
+          "context": "向店员问营业时间。",
+          "backStep": 3,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "물어요",
+              "why": "是问人才换。确认是这一义后，再按各格选择。",
+              "backStep": 3
+            },
+            {
+              "columnId": "past",
+              "answer": "물었어요",
+              "why": "是问人才换。确认是这一义后，再按各格选择。",
+              "backStep": 3
+            },
+            {
+              "columnId": "condition",
+              "answer": "물으면",
+              "why": "是问人才换。确认是这一义后，再按各格选择。",
+              "backStep": 3
+            },
+            {
+              "columnId": "prediction",
+              "answer": "물을 거예요",
+              "why": "是问人才换。确认是这一义后，再按各格选择。",
+              "backStep": 3
+            }
+          ]
+        },
+        {
+          "id": "d-bury",
+          "lemma": "묻다",
+          "meaning": "埋",
+          "context": "把东西埋进土中。",
+          "backStep": 3,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "묻어요",
+              "why": "是埋东西，不换；四种结尾只改变词尾。",
+              "backStep": 3
+            },
+            {
+              "columnId": "past",
+              "answer": "묻었어요",
+              "why": "是埋东西，不换；四种结尾只改变词尾。",
+              "backStep": 3
+            },
+            {
+              "columnId": "condition",
+              "answer": "묻으면",
+              "why": "是埋东西，不换；四种结尾只改变词尾。",
+              "backStep": 3
+            },
+            {
+              "columnId": "prediction",
+              "answer": "묻을 거예요",
+              "why": "是埋东西，不换；四种结尾只改变词尾。",
+              "backStep": 3
+            }
+          ]
+        },
+        {
+          "id": "d-close",
+          "lemma": "닫다",
+          "meaning": "关",
+          "context": "店主关门。",
+          "backStep": 3,
+          "cells": [
+            {
+              "columnId": "present",
+              "answer": "닫아요",
+              "why": "“关”属于规则 ㄷ，所有四格保留原收音。",
+              "backStep": 3
+            },
+            {
+              "columnId": "past",
+              "answer": "닫았어요",
+              "why": "“关”属于规则 ㄷ，所有四格保留原收音。",
+              "backStep": 3
+            },
+            {
+              "columnId": "condition",
+              "answer": "닫으면",
+              "why": "“关”属于规则 ㄷ，所有四格保留原收音。",
+              "backStep": 3
+            },
+            {
+              "columnId": "prediction",
+              "answer": "닫을 거예요",
+              "why": "“关”属于规则 ㄷ，所有四格保留原收音。",
+              "backStep": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  // Lesson 193 · l1-weather-food-describe
+  {
+    "lessonNo": 193,
+    "lessonId": "l1-weather-food-describe",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "用韩语写喜欢的季节和食物",
+    "focus": "分开写天气、本人衣着和一道食物的口味；把句子组织成能读懂的一段。",
+    "goal": "能写自己的约 80 字短文，并用内容、接续、措辞、分写量表改稿。",
+    "prerequisites": [
+      "l1-progressive-go-itta",
+      "l1-irreg-review-stage1"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "TOPIK I 基础语汇、语法和语境理解",
+        "课内书写为自练，不计 TOPIK I 笔试分数"
+      ]
+    },
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "先选季节，再说你看到的天气",
+        "display": "봄에는 바람이 불어요.",
+        "gloss": "春天会刮风。",
+        "body": "봄 春、여름 夏、가을 秋、겨울 冬。先说季节，再说能观察到的天气：春天有风、夏天热、冬天下雪。눈이 오다 是“下雪”；눈 在这里指雪。季节后用 에，想把它设为话题可加 는。날씨 是天气，덥다 和 춥다 的变形回忆第 188 课。",
+        "diagram": [
+          "matrix",
+          "天气写一句",
+          [
+            "话题",
+            "봄에는",
+            "春天这个时候"
+          ],
+          [
+            "观察",
+            "바람이 불어요",
+            "刮风"
+          ],
+          [
+            "更换季节",
+            "여름／가을／겨울",
+            "换季节后检查天气描述是否合适"
+          ]
+        ],
+        "audio": {
+          "text": "봄에는 바람이 불어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "衣服不和鞋帽用同一个动词",
+        "display": "겨울에는 외투를 입어요.",
+        "gloss": "冬天穿外套。",
+        "body": "衣服用 입다，例如外套 외투；鞋袜用 신다；帽、眼镜、用伞用 쓰다。手套和戒指常用 끼다，领带和围巾常用 매다，背包用 메다。先看物件再选动词；后三组只在图上辨认，不抽查名词拼写。",
+        "diagram": [
+          "matrix",
+          "从物件走到动词",
+          [
+            "옷 衣服",
+            "입다",
+            "规则 ㅂ，不换"
+          ],
+          [
+            "신발／양말 鞋／袜",
+            "신다",
+            "穿在脚上"
+          ],
+          [
+            "모자／안경／우산 帽／眼镜／伞",
+            "쓰다",
+            "现在 써요"
+          ],
+          [
+            "장갑／반지 手套／戒指",
+            "끼다",
+            "戴在手上"
+          ],
+          [
+            "넥타이／목도리 领带／围巾",
+            "매다",
+            "系在身上"
+          ],
+          [
+            "배낭 背包",
+            "메다",
+            "把带子搭到肩上"
+          ]
+        ],
+        "audio": {
+          "text": "겨울에는 외투를 입어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "decompose",
+        "title": "“味道”后面可以说甜、咸或淡",
+        "display": "커피가 조금 써요.",
+        "gloss": "咖啡有点苦。",
+        "body": "맛 是味道；식혜 是甜米饮，김치 是泡菜，국 是汤。달다 甜、짜다 咸、싱겁다 淡、쓰다 苦、시다 酸、맵다 辣。淡的 ㅂ 改成 우，再并成 워；苦的 쓰다 和写字同形，都接成 써요，不同含义看主语。",
+        "diagram": [
+          "matrix",
+          "先指一道食物，后描述一味",
+          [
+            "甜／咸／淡",
+            "달아요／짜요／싱거워요",
+            "觉得淡不等于没味觉"
+          ],
+          [
+            "苦／酸／辣",
+            "써요／셔요／매 + 워 + 요",
+            "食物的实际感受"
+          ],
+          [
+            "少量",
+            "조금",
+            "在谓语前说“有点”"
+          ]
+        ],
+        "audio": {
+          "text": "커피가 조금 써요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "text_analysis",
+        "title": "四句就能写成一小段",
+        "display": "저는 가을을 좋아해요.",
+        "gloss": "我喜欢秋天。",
+        "body": "先写最喜欢的季节；接天气；写自己穿戴或做什么；挑一种食物说味道。想补内容，用听音乐或走路。写完再逐句核对，别先背范文。普通礼貌句末尾用句号，词界按学过的规则留空。",
+        "diagram": [
+          "flow",
+          "先列提纲再写正文",
+          [
+            "主意",
+            "喜欢哪个季节",
+            "只选一个"
+          ],
+          [
+            "画面",
+            "天气 + 穿戴或活动",
+            "用能想象的动作"
+          ],
+          [
+            "味道",
+            "一道食物 + 一种口味",
+            "可加程度词"
+          ],
+          [
+            "落笔后",
+            "检查词干、时态、空格",
+            "修改后再读一遍"
+          ]
+        ],
+        "audio": {
+          "text": "저는 가을을 좋아해요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "形容词也能走条件形",
+          "body": "像第 188 课一样，춥 改写为 추우，后面接 면；它不是现在结尾“冷呢”后再拼 면。用于写“天冷时我做什么”的一句，不要求每段都用条件。",
+          "backStep": 2
+        },
+        {
+          "title": "甜、淡和“不咸”差在哪",
+          "body": "说 싱겁다 是说味道偏淡，有时暗示不够味。안 짜요 只否认咸度太高；如果你只是想礼貌地说不咸，不必把两句话当作同义。日语对照可关。",
+          "backStep": 3
+        },
+        {
+          "title": "自己念一遍找断裂",
+          "body": "念时把衣着和口味分成两句。一口气念不顺，检查是不是把两句挤成一串。先要内容清楚，再追求顺口。不记录为口语评分。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "weather-food",
+          "title": "同一个中文“穿/戴”，先看物件",
+          "body": "衣服、鞋袜、帽眼镜各有常用动词。选择行动时把物件和动词作为一个搭配回想。",
+          "counterExample": "신발을 신다，不把鞋的动词换成穿衣用的 입다。",
+          "backStep": 2
+        },
+        {
+          "id": "taste-eu",
+          "title": "苦与酸不要被读音牵着走",
+          "body": "写“苦”想到字典形 쓰다，去 ㅡ 后接 어；“酸”是 시다，ㅣ 与 어 合为 ㅕ。",
+          "counterExample": "苦 써요；酸 셔요。",
+          "backStep": 3
+        },
+        {
+          "id": "weather-essay",
+          "title": "短文不用复制标准答案",
+          "body": "每句负责不同的信息。先让另一个人看懂你喜欢什么、穿什么，再自查词尾。",
+          "counterExample": "只反复说天气，读者仍不知道喜欢的食物。",
+          "backStep": 4
+        }
+      ],
+      "reference": [
+        {
+          "title": "这些搭配可查词典",
+          "body": "国立国语院《韩国语基础词典》按义项区分 쓰다（苦／戴／打伞）、매다（系）和 메다（背）：https://krdict.korean.go.kr/。课内开放自评不是 TOPIK I 作文分数。",
+          "backStep": 3
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "“戴围巾”只能用 매다 吗？",
+        "a": "系围巾可以说 목도리를 매다；日常也常说 목도리를 하다。图里列的是剪裁清楚、容易分开的搭配，不把其他自然说法统统判错。"
+      },
+      {
+        "q": "我不喜欢范文中的季节，可以改吗？",
+        "a": "开放短文由你选季节、衣服和食物。只需要把意思写清楚，固定词形小题才给指定素材。"
+      },
+      {
+        "q": "80 字怎么数？",
+        "a": "开放练习约 80 个韩文字母组合成的音节方块，不计空格和标点；70–90 是复查提醒，不是自动判分。"
+      }
+    ],
+    "l1Trap": "不要用同一个动词翻译全部“穿、戴”，也不要把“味淡”直接当作“没有味道”。",
+    "compareJa": {
+      "text": "日语穿衣和鞋区分「着る／履く」。韩语同样分，但戴眼镜和撑伞在这里都用 쓰다，不强行一对一对照。",
+      "examples": [
+        [
+          "冬にはコートを着ます。",
+          "두꺼운 옷을 입어요."
+        ],
+        [
+          "コーヒーが少し苦いです。",
+          "커피가 조금 써요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "describe-shoes",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "weather-food",
+        "prompt": "“穿鞋”在给同龄朋友的日常回答里选哪句？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "신발을 신어요.",
+            "correct": true,
+            "why": "鞋子跟脚上的动作搭配。",
+            "backStep": 2
+          },
+          {
+            "text": "신발을 입어요.",
+            "correct": false,
+            "why": "你把汉语的同一个“穿”照搬了。先看穿在哪个部位。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "신발을 써요.",
+            "correct": false,
+            "why": "你用成戴帽或用伞的动词。先找图里脚上物件的一行。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "describe-soup",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "taste-eu",
+        "prompt": "哪一句报告“汤有点淡”，不是咸或辣？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "국이 조금 싱거워요.",
+            "correct": true,
+            "why": "싱겁다 表示味道淡，并在元音词尾前变成 워。",
+            "backStep": 3
+          },
+          {
+            "text": "국이 조금 짜요.",
+            "correct": false,
+            "why": "你选成了偏咸。对照咸与淡是两个词。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "국이 조금 달아요.",
+            "correct": false,
+            "why": "你选成了有甜味。不要把味道的强弱等成甜不甜。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "describe-food-content",
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "weather-essay",
+        "prompt": "一段介绍已写“我喜欢冬天。冬天很冷。天冷穿厚衣服。”还能补哪类事实，才交代食物？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "我喜欢喝某种饮料，它有点甜。",
+            "correct": true,
+            "why": "补了食物和具体味道，不重复天气。",
+            "backStep": 4
+          },
+          {
+            "text": "冬天我喜欢穿厚衣服。",
+            "correct": false,
+            "why": "你重复了衣服这一点。把最后一句写给食物。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "冬天因为热所以穿厚衣服。",
+            "correct": false,
+            "why": "你改变了前文的天气事实。保留原事实，然后写新信息。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "weather-food",
+      "trapId": "weather-food",
+      "backStep": 3,
+      "prompt": "只写一个口味句：“泡菜又辣又咸。”用 김치가，从 맵다 用 -고 接后面的 짜다；末句礼貌现在。",
+      "accepted": [
+        "김치가 맵고 짜요."
+      ],
+      "format": "sentence",
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+      "modelWhy": "-고 前保留“辣”的词干；句末的“咸”本来没有收音，直接变成礼貌形。",
+      "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+      "rubric": [
+        "保持题干指定的人物和动作。",
+        "核对接续或事实；按正常词界分写。"
+      ]
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "weather-food",
+        "trapId": "weather-food",
+        "backStep": 2,
+        "prompt": "“夏天我戴眼镜。”用 여름에는、안경을、쓰다，礼貌现在，不写主语。",
+        "accepted": [
+          "여름에는 안경을 써요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 2 步的另一组例子，再作答。",
+        "modelWhy": "不是穿衣的 입다。“戴”用 쓰다，写礼貌形时先按 ㅡ 处理。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "weather-food",
+        "trapId": "weather-food",
+        "backStep": 3,
+        "prompt": "“今天的汤有点酸。”用 오늘은、국이、조금、시다，省略其他成分，写礼貌现在句。",
+        "accepted": [
+          "오늘은 국이 조금 셔요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "酸是 시다。ㅣ 加 어 缩成 ㅕ；不是表苦的 쓰다。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "weather-food",
+        "trapId": "weather-food",
+        "backStep": 2,
+        "prompt": "“冬天我穿袜子。”用 겨울에는、양말을、신다，礼貌现在，不另写主语。",
+        "accepted": [
+          "겨울에는 양말을 신어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 2 步的另一组例子，再作答。",
+        "modelWhy": "袜子也属于脚上穿的东西，和鞋一样跟 신다。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "weather-food",
+        "trapId": "weather-food",
+        "backStep": 3,
+        "prompt": "“昨天的咖啡有点苦。”用 어제、커피가、조금、쓰다，写礼貌过去。",
+        "accepted": [
+          "어제 커피가 조금 썼어요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "先辨认口味义，再用 ㅡ 的过去做法。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "weather-food",
+        "trapId": "weather-food",
+        "backStep": 3,
+        "prompt": "“米饮很甜。”用 식혜가、아주（很）、달다，写礼貌现在。",
+        "accepted": [
+          "식혜가 아주 달아요."
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 3 步的另一组例子，再作答。",
+        "modelWhy": "食物甜这一义是 달다。-아요 是元音开头，此处不要把原生 ㄹ 丢掉。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-weather-food-describe-lex-01",
+        "ko": "봄",
+        "zh": "春天",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "봄에",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-02",
+        "ko": "여름",
+        "zh": "夏天",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "d1",
+        "collocation": "여름에는",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-particle-boda",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-03",
+        "ko": "가을",
+        "zh": "秋天",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "가을을 좋아하다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-04",
+        "ko": "겨울",
+        "zh": "冬天",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "d11",
+        "collocation": "겨울에는",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-particle-boda",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-05",
+        "ko": "입다",
+        "zh": "穿衣物",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "옷을 입다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-progressive-go-itta",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-06",
+        "ko": "신다",
+        "zh": "穿鞋袜",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d11",
+        "collocation": "양말을 신다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-progressive-go-itta",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-07",
+        "ko": "쓰다",
+        "zh": "戴帽或眼镜、打伞",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 2,
+        "firstRequired": "d1",
+        "collocation": "모자를 쓰다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-progressive-go-itta",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-08",
+        "ko": "끼다",
+        "zh": "戴手套或戒指",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "장갑을 끼다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-09",
+        "ko": "매다",
+        "zh": "系领带或围巾",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "넥타이를 매다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-10",
+        "ko": "메다",
+        "zh": "背，肩上挎",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "배낭을 메다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-11",
+        "ko": "외투",
+        "zh": "外套",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "외투를 입다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-12",
+        "ko": "국",
+        "zh": "汤",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "국이 시다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          202
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-13",
+        "ko": "김치",
+        "zh": "泡菜",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "김치가 맵다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-14",
+        "ko": "식혜",
+        "zh": "甜米饮",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "v2",
+        "collocation": "식혜가 달다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          202
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-weather-food-describe-lex-15",
+        "ko": "달다",
+        "zh": "甜",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "v2",
+        "collocation": "음료가 달다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-formal-question-l-drop",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-weather-food-describe-lex-16",
+        "ko": "짜다",
+        "zh": "咸",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "맛이 짜다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-17",
+        "ko": "싱겁다",
+        "zh": "淡，不够咸或不够有味",
+        "pos": "形容词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "국이 싱겁다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-18",
+        "ko": "쓰다",
+        "zh": "苦（口味新义）",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "v1",
+        "collocation": "커피가 쓰다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          202
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-weather-food-describe-lex-19",
+        "ko": "시다",
+        "zh": "酸（口味）",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "맛이 시다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          202
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-weather-food-describe-lex-20",
+        "ko": "맵다",
+        "zh": "辣",
+        "pos": "形容词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "김치가 맵다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-irreg-b-basics",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "봄",
+        "zh": "春天",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "여름",
+        "zh": "夏天",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-particle-boda"
+      },
+      {
+        "ko": "가을",
+        "zh": "秋天",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "겨울",
+        "zh": "冬天",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-particle-boda"
+      },
+      {
+        "ko": "입다",
+        "zh": "穿衣物",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-progressive-go-itta"
+      },
+      {
+        "ko": "신다",
+        "zh": "穿鞋袜",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-progressive-go-itta"
+      },
+      {
+        "ko": "쓰다",
+        "zh": "戴帽或眼镜、打伞",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-progressive-go-itta"
+      },
+      {
+        "ko": "끼다",
+        "zh": "戴手套或戒指",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "매다",
+        "zh": "系领带或围巾",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "메다",
+        "zh": "背，肩上挎",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "외투",
+        "zh": "外套",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "국",
+        "zh": "汤",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "김치",
+        "zh": "泡菜",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "식혜",
+        "zh": "甜米饮",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "달다",
+        "zh": "甜",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-formal-question-l-drop"
+      },
+      {
+        "ko": "짜다",
+        "zh": "咸",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "싱겁다",
+        "zh": "淡，不够咸或不够有味",
+        "pos": "形容词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "쓰다",
+        "zh": "苦（口味新义）",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "시다",
+        "zh": "酸（口味）",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "맵다",
+        "zh": "辣",
+        "pos": "形容词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-irreg-b-basics"
+      }
+    ],
+    "writingPractice": {
+      "version": 1,
+      "id": "weather-diary",
+      "title": "我最喜欢的季节和食物",
+      "officialEvidence": false,
+      "targetLength": {
+        "min": 70,
+        "max": 90,
+        "unit": "hangul-syllables"
+      },
+      "prompt": "用韩语写一段约 80 个韩文字块的短文。自己选季节和食物，写下亲身观察：天气怎样，你穿什么或做什么，食物是什么、味道怎样。不能只抄例句。",
+      "plan": [
+        "先选一个季节，再选一道喜欢吃或喝的东西。",
+        "列四格：喜欢的季节、当时的天气、我的穿戴或活动、食物及味道。",
+        "挑自己会用的词。可在开着第 3 步词表时起草，但还未看范文。",
+        "写 4–6 句，写不够时补一个真实的时间、地点、动作或感觉。"
+      ],
+      "criteria": [
+        {
+          "id": "content",
+          "question": "没有看题的读者能说出你的季节和一道食物吗？",
+          "howToFix": "最后补食物名称和味道，不重复写天气。"
+        },
+        {
+          "id": "pairing",
+          "question": "鞋、衣服、帽子与各自的动词配对了吗？",
+          "howToFix": "圈物件，再看第 2 步搭配；如果你写活动而没写衣着，此项略过。"
+        },
+        {
+          "id": "forms",
+          "question": "描述天气或口味时，先找对了词干再接词尾吗？",
+          "howToFix": "给每句最后一个词画线，用第 192 课四步检查。"
+        },
+        {
+          "id": "spacing",
+          "question": "助词贴着前词，词之间留空、句末加句号了吗？",
+          "howToFix": "把话题词、时间短语和谓语各圈出来。按“词＋助词、空格、下一个词”的顺序自查。"
+        },
+        {
+          "id": "reader",
+          "question": "每句有清楚的停顿，句子之间不互相矛盾吗？",
+          "howToFix": "逐句读给自己听。若改了季节，连带检查天气、衣着和时段。"
+        }
+      ],
+      "initialDraft": {
+        "text": "저는 겨울을 좋아해요. 날씨가 차다. 모자를 입어요. 커피를 마셔요.",
+        "note": "这里明确了季节，却没交代食物味道；天气一句还留在词典形，帽子也不能用穿衣动词。初稿供订正，不是标准拼写示范。"
+      },
+      "example": {
+        "text": "저는 겨울을 좋아해요. 겨울에는 눈이 자주 와요. 모자를 쓰고 외투를 입어요. 저녁에는 집에서 음악을 듣고 커피를 마셔요. 커피는 조금 쓰지만 좋아해요. 토요일에는 집 앞에서 친구와 걸어요.",
+        "note": "范例只展示怎样让四类事实都清楚。你可以写另一个季节，更换动作和食物，无须与这段相同。"
+      },
+      "revisionNotes": [
+        "第 2 句：把天气写成具体场景。“下雪”示范了能看见的情况。若改写“冷”，应从 춥 先变为 추우 再接礼貌词尾。",
+        "第 3 句：帽子用 쓰다；厚衣服再用入衣的动词。",
+        "最后：补咖啡的味道和真实生活细节，而不是靠重复来凑字数。",
+        "看过范例就标为已看；可以据此改稿，但不能把仿写标为独立首稿。"
+      ]
+    }
+  },
+  // Lesson 194 · l1-scene-phone-msg
+  {
+    "lessonNo": 194,
+    "lessonId": "l1-scene-phone-msg",
+    "stage": "topik1-1",
+    "unitId": "u1-13",
+    "edition": 1,
+    "title": "接电话、读通知：只抓下一步",
+    "focus": "区分电话开场、确认找谁、听不清求助、号码拨错；提取通知的人、时间、地点和动作。",
+    "goal": "独立听两段留言并完成两条通知的行动判断，不依赖从中文题面猜录音。",
+    "prerequisites": [
+      "l1-numbers-clinic",
+      "l1-honorific-vocab",
+      "l1-irreg-d-basics"
+    ],
+    "register": [
+      "해요체",
+      "합니다체"
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "TOPIK I 基础语汇、语法和语境理解",
+        "课内书写为自练，不计 TOPIK I 笔试分数"
+      ]
+    },
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "开头听糊了，先确定对方找谁",
+        "display": "여보세요? 은지 씨 계세요?",
+        "gloss": "喂？恩智在吗？",
+        "body": "接电话说 여보세요?。名字后加 씨，是这类同事或成年熟人间的称呼。问这位尊敬的人在不在，用 계세요?。如果对方是老师，地址栏写职业也可当面称 선생님，不给老师套 씨。",
+        "diagram": [
+          "parts",
+          "电话两步",
+          [
+            "开场",
+            "여보세요?",
+            "只在通话场景练"
+          ],
+          [
+            "找人",
+            "名字＋씨＋계세요?",
+            "本课姓名按题签给出"
+          ]
+        ],
+        "audio": {
+          "text": "여보세요? 은지 씨 계세요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "boundary",
+        "title": "听不清和打错号，是两件事",
+        "display": "잘 안 들려요.",
+        "gloss": "不太听得清。",
+        "body": "听不清，用 잘 안 들려요。可以再请对方说慢些：다시 천천히 말해 주세요。接到打错的号码，可以说 전화 잘못 거셨습니다。它是礼貌提醒“您拨错电话了”，只认整句，不拆来造新词形。",
+        "diagram": [
+          "register",
+          "遇见哪种障碍，选哪句话",
+          [
+            "声音不清楚",
+            "잘 안 들려요.",
+            "再请对方重复"
+          ],
+          [
+            "拨错对方",
+            "전화 잘못 거셨습니다.",
+            "提醒对方核号码"
+          ],
+          [
+            "声音断续",
+            "先重复听人名、时间、地点",
+            "不要猜开头吞掉的音"
+          ]
+        ],
+        "audio": {
+          "text": "잘 안 들려요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "text_analysis",
+        "title": "读营业时间，只找什么时候能去",
+        "display": "가게는 오전 열 시부터 오후 여섯 시까지 열어요.",
+        "gloss": "商店上午十点开门，下午六点关门。",
+        "body": "오전 上午，오후 下午。부터 起点，까지 终点。公告先看哪天有效，再看开门和结束时间。점심시간 是午休，문을 닫다 是关门。不要把示范里的时段当成所有商店的规则。",
+        "diagram": [
+          "timeline",
+          "把时间摆出来",
+          [
+            "开始",
+            "오전 열 시부터",
+            "从上午十点起"
+          ],
+          [
+            "结束",
+            "오후 여섯 시까지",
+            "到下午六点"
+          ],
+          [
+            "行动",
+            "先找当天有没有例外",
+            "再找真正开放的时段"
+          ]
+        ],
+        "audio": {
+          "text": "가게는 오전 열 시부터 오후 여섯 시까지 열어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "text_analysis",
+        "title": "包裹和聚会：把自己要做的事圈出来",
+        "display": "소포는 내일 오전에 받아요.",
+        "gloss": "包裹明天上午收。",
+        "body": "소포 是邮寄包裹；문 앞 是门前；연락하다 是联系。读到时间地点后再问动作：去碰面、签收，还是打电话？听留言也按四栏记。没有说清一栏就先空着，别用常识补。",
+        "diagram": [
+          "matrix",
+          "用一张便条存四个信息",
+          [
+            "人",
+            "谁留话、在找谁",
+            "专名不拿来猜性别"
+          ],
+          [
+            "时间／地点",
+            "什么时候，在哪里",
+            "上午与下午别对调"
+          ],
+          [
+            "行动",
+            "要接、等、去还是回复",
+            "只填材料真的说了的动作"
+          ]
+        ],
+        "audio": {
+          "text": "소포는 내일 오전에 받아요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "听不清不等于不会听",
+          "body": "电话把声音变窄，可能漏掉开头的一点音。第一遍只记“是什么事”，第二遍核时间地点，再把空的那项写成“想问的事”。无法播放时做书面通知，不算听力通过。",
+          "backStep": 2
+        },
+        {
+          "title": "听和听得见不是一个动词",
+          "body": "第 191 课的 듣다 是听；此处 들리다 表示听得见。잘 안 들려요 先作为求助句来用，不要求把它还原成 듣다 再变。",
+          "backStep": 2
+        },
+        {
+          "title": "朗读自查不等于电话实战",
+          "body": "把题面给的对方名字换成自己熟悉的名字，自己说开场与找人句，再播放第 1 步音频检查。合成语音可以练，不冒充真人。",
+          "backStep": 1
+        }
+      ],
+      "traps": [
+        {
+          "id": "phone-notice",
+          "title": "只填文本或录音真的给出的信息",
+          "body": "听到数字不等于知道是上午还是下午；找明确的 오전 或 오후，再归入一栏。",
+          "counterExample": "晚上五点不能当成上午五点。",
+          "backStep": 3
+        },
+        {
+          "id": "phone-audio",
+          "title": "听不清，不先说打错",
+          "body": "用求重复的句子。号码确实属于别人时，才用拨错提醒。",
+          "counterExample": "잘 안 들려요 不等于您打错电话。",
+          "backStep": 2
+        },
+        {
+          "id": "phone-package",
+          "title": "地点不是接收动作",
+          "body": "문 앞 是放置地点；받다 是接收。看要求当面接还是事后查看。",
+          "counterExample": "没有接收时间就不要给自己补一个。",
+          "backStep": 4
+        }
+      ],
+      "reference": [
+        {
+          "title": "素材与考试边界",
+          "body": "本课原创电话和通知；短句听辨对应 TOPIK I 听意思、读公告找事实。合成材料不计真人盲听验收；原稿需母语者听审。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "为什么打招呼不用问对方身体好吗？",
+        "a": "电话里的 여보세요 是确认通话和引起对方注意，不等于当面见面问好。"
+      },
+      {
+        "q": "能直接叫老师“名字＋씨”吗？",
+        "a": "本课跟同辈确认名字可用 씨。对老师用职位称呼更稳妥。"
+      },
+      {
+        "q": "계셔요 也是对的吗？",
+        "a": "是，国立国语院把 시어요 缩成 셔요 与 세요 都认可。本课展示常见的 계세요，也接受同一问题用 계셔요。"
+      },
+      {
+        "q": "资料写“上午六点”可以理解成晚上吗？",
+        "a": "不能。先把上午和下午圈出来，再抄数字。十点等时间用固有数词，复习第 155 课。"
+      }
+    ],
+    "l1Trap": "不能因为中文通知习惯先交代原因就凭原因猜行动。把人、时间、地点、动词分别核对。",
+    "compareJa": {
+      "text": "日语「もしもし」和韩语 여보세요 都是电话场景；韩语称呼对方与礼貌词尾还要按人物关系判断。",
+      "examples": [
+        [
+          "もしもし、ウンジさんはいらっしゃいますか。",
+          "여보세요? 은지 씨 계세요?"
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "phone-person-present",
+        "skill": "grammar",
+        "backStep": 1,
+        "trapId": "phone-notice",
+        "prompt": "你拨给同龄同事，接通后只想问“恩智在吗？”哪项合适？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "은지 씨 계세요?",
+            "correct": true,
+            "why": "名字明确，询问的是受尊重的人在不在。",
+            "backStep": 1
+          },
+          {
+            "text": "은지 씨 잘못 거셨습니다.",
+            "correct": false,
+            "why": "你把询问对象换成了提醒拨错。这个场景没有号码错误。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "은지 씨 있어요?",
+            "correct": false,
+            "why": "你在找人时没有用本题要求的尊敬称呼。先看人物使用 계시 的条件。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "phone-audio-problem",
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "phone-audio",
+        "prompt": "你确认找对人了，但通话断断续续，哪句说明声音问题？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "잘 안 들려요.",
+            "correct": true,
+            "why": "说明听不清，请对方再说一次。",
+            "backStep": 2
+          },
+          {
+            "text": "전화 잘못 거셨습니다.",
+            "correct": false,
+            "why": "你说成号码打错。先区分号码和声音两种问题。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "다시 전화하지 마세요.",
+            "correct": false,
+            "why": "你变成阻止对方再联系。这个场景需要继续听，不是请停止通话。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "notice-delivery-time",
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "phone-package",
+        "prompt": "읽기 文字缩印：소포는 오늘 오후에 와요. 오전에는 집에 안 와요. 题面要求自己在送达时接件，应选哪个时段？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "今天下午",
+            "correct": true,
+            "why": "按 첫句的 오늘 오후 安排；第二句否认上午。",
+            "backStep": 4
+          },
+          {
+            "text": "今天上午",
+            "correct": false,
+            "why": "你漏看时间前的 오전에 在否定句里。先圈 안，再读两句的时间。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "明天下午",
+            "correct": false,
+            "why": "你认对时段但读错日期。比较 오늘 和 내일。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "phone-notice",
+      "trapId": "phone-notice",
+      "backStep": 1,
+      "prompt": "你电话里找同龄人“志秀”，用 지수 씨 和 계시다。只写实际询问对方在不在的话，采用日常礼貌尊称，末尾写问号。",
+      "accepted": [
+        "지수 씨 계세요?",
+        "지수 씨 계셔요?"
+      ],
+      "format": "sentence",
+      "skill": "write",
+      "inputMode": "ime",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+      "modelWhy": "人称接 씨，问的是人的在场情况；用尊称存在词。",
+      "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+      "rubric": [
+        "保持题干指定的人物和动作。",
+        "核对接续或事实；按正常词界分写。"
+      ]
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "phone-notice",
+        "trapId": "phone-notice",
+        "backStep": 1,
+        "prompt": "给学校打电话，问“金老师现在在学校吗？”用 김 선생님、지금、학교에、계시다，写日常礼貌尊称问句。",
+        "accepted": [
+          "김 선생님 지금 학교에 계세요?",
+          "김 선생님 지금 학교에 계셔요?"
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+        "modelWhy": "问人的在场情况；用职位称呼老师，不套 씨。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "phone-notice",
+        "trapId": "phone-notice",
+        "backStep": 1,
+        "prompt": "打电话找同事，问“秀英今天下午在公司吗？”用 수영 씨、오늘 오후에、회사에、계시다，只写一个日常礼貌尊称问句。",
+        "accepted": [
+          "수영 씨 오늘 오후에 회사에 계세요?",
+          "수영 씨 오늘 오후에 회사에 계셔요?"
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+        "modelWhy": "确认的是在不在公司，用人的尊称词；不要把存在地点写成动作地点。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "phone-notice",
+        "trapId": "phone-notice",
+        "backStep": 1,
+        "prompt": "接通电话后，你问“敏秀在办公室吗？”只写问句，给定 민수 씨、사무실에（在办公室）、계시다。日常礼貌尊称。",
+        "accepted": [
+          "민수 씨 사무실에 계세요?",
+          "민수 씨 사무실에 계셔요?"
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+        "modelWhy": "问人的位置，不是拥有物品。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "phone-notice",
+        "trapId": "phone-notice",
+        "backStep": 1,
+        "prompt": "电话接通后问“秀珍在家吗？”给定 수진 씨、집에 和 계시다，日常礼貌尊称，只写一个问句。",
+        "accepted": [
+          "수진 씨 집에 계세요?",
+          "수진 씨 집에 계셔요?"
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+        "modelWhy": "词尾同时顾到被问的人和话语礼貌。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "phone-notice",
+        "trapId": "phone-notice",
+        "backStep": 1,
+        "prompt": "致电学习小组联系人，问“仁浩在图书馆吗？”用 인호 씨、도서관에、계시다。只写日常礼貌尊称问句。",
+        "accepted": [
+          "인호 씨 도서관에 계세요?",
+          "인호 씨 도서관에 계셔요?"
+        ],
+        "format": "sentence",
+        "skill": "write",
+        "inputMode": "ime",
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "hint": "保留题面指定的词义和时态。若卡住，可回看第 1 步的另一组例子，再作答。",
+        "modelWhy": "地点后写静态 에，句尾使用日常礼貌尊称。",
+        "acceptableNotes": "写本题指定的礼貌体与时态；本槽检查指定词形或信息，不评价其他自然说法。",
+        "rubric": [
+          "保持题干指定的人物和动作。",
+          "核对接续或事实；按正常词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-scene-phone-msg-lex-01",
+        "ko": "여보세요",
+        "zh": "喂？电话开场",
+        "pos": "整块",
+        "role": "chunk_only",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "여보세요?",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-02",
+        "ko": "계시다",
+        "zh": "受尊敬的人在某处",
+        "pos": "动词",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "이름＋씨＋계세요?",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-honorific-vocab",
+        "plannedRevisit": [
+          195,
+          199,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-03",
+        "ko": "씨",
+        "zh": "放在成人同辈姓名后的称呼",
+        "pos": "称谓",
+        "role": "productive",
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "이름＋씨",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-pronouns-names",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-04",
+        "ko": "잘 안 들려요",
+        "zh": "听不清",
+        "pos": "整块",
+        "role": "chunk_only",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "잘 안 들려요.",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-05",
+        "ko": "전화 잘못 거셨습니다",
+        "zh": "您拨错电话了",
+        "pos": "整块",
+        "role": "chunk_only",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "전화 잘못 거셨습니다.",
+        "register": "합니다체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-06",
+        "ko": "오전",
+        "zh": "上午",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "오전 아홉 시",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-telling-time",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-07",
+        "ko": "오후",
+        "zh": "下午",
+        "pos": "名词",
+        "role": "productive",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "오후 다섯 시",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-telling-time",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-08",
+        "ko": "점심시간",
+        "zh": "午餐时间；午休",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "점심시간에 닫다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-09",
+        "ko": "열다",
+        "zh": "开门",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "가게가 열다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-formal-question-l-drop",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-10",
+        "ko": "소포",
+        "zh": "邮寄包裹",
+        "pos": "名词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "소포를 받다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49257",
+        "reviewOf": null,
+        "plannedRevisit": [
+          195,
+          199,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-11",
+        "ko": "문 앞",
+        "zh": "门前",
+        "pos": "方位",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "문 앞에",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-position-nouns",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-12",
+        "ko": "연락하다",
+        "zh": "联系",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "전화로 연락하다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": null,
+        "plannedRevisit": [],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-phone-msg-lex-13",
+        "ko": "받다",
+        "zh": "接收",
+        "pos": "动词",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "소포를 받다",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-ayo",
+        "plannedRevisit": [],
+        "observedRevisit": []
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "여보세요",
+        "zh": "喂？电话开场",
+        "pos": "整块",
+        "role": "chunk_only",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "계시다",
+        "zh": "受尊敬的人在某处",
+        "pos": "动词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-honorific-vocab"
+      },
+      {
+        "ko": "씨",
+        "zh": "放在成人同辈姓名后的称呼",
+        "pos": "称谓",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-pronouns-names"
+      },
+      {
+        "ko": "잘 안 들려요",
+        "zh": "听不清",
+        "pos": "整块",
+        "role": "chunk_only",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "전화 잘못 거셨습니다",
+        "zh": "您拨错电话了",
+        "pos": "整块",
+        "role": "chunk_only",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "오전",
+        "zh": "上午",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-telling-time"
+      },
+      {
+        "ko": "오후",
+        "zh": "下午",
+        "pos": "名词",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-telling-time"
+      },
+      {
+        "ko": "점심시간",
+        "zh": "午餐时间；午休",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "열다",
+        "zh": "开门",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-formal-question-l-drop"
+      },
+      {
+        "ko": "소포",
+        "zh": "邮寄包裹",
+        "pos": "名词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "문 앞",
+        "zh": "门前",
+        "pos": "方位",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-position-nouns"
+      },
+      {
+        "ko": "연락하다",
+        "zh": "联系",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "받다",
+        "zh": "接收",
+        "pos": "动词",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-haeyo-ayo"
+      }
+    ],
+    "audioPractice": {
+      "source": "tts",
+      "evidence": false,
+      "items": [
+        {
+          "id": "phone-1",
+          "backStep": 2,
+          "prompt": "留言 A：听一整段。选择与留言相符的便条：什么时候、在哪里、接下来做什么？",
+          "script": "여보세요? 저는 민지예요. 오늘 오후에는 못 만나요. 오늘은 학교에 있어요. 내일 오후 세 시에 도서관 앞에서 만나요. 오늘은 도서관에 가지 마세요. 내일은 도서관 앞에 오세요. 세 시에 만나요. 이 말을 들으면 저한테 전화해 주세요.",
+          "translation": "喂？我是敏智。今天下午见不了。我今天在学校。明天下午三点在图书馆门前见。今天不用去；明天到门前来，三点见。听到这条留言后请给我打电话。",
+          "choices": [
+            {
+              "label": "明天下午三点／图书馆门前／回电话",
+              "feedback": "听到新时间是“明天”，见面的地点在图书馆门前，另有回电话的请求。"
+            },
+            {
+              "label": "今天下午三点／图书馆门前／回电话",
+              "feedback": "开头说今天不能见面；重听两次提到“三点”的位置。"
+            },
+            {
+              "label": "明天下午三点／图书馆里面／回电话",
+              "feedback": "地点是“门前”，不是“里面”；重听地名后面的方位词。"
+            },
+            {
+              "label": "明天下午三点／图书馆门前／发短信",
+              "feedback": "最后说的是打电话；不要用自己偏好的回复方式填答案。"
+            }
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "phone-2",
+          "backStep": 4,
+          "prompt": "留言 B：听一整段。选择与留言相符的便条：什么时候、在哪里、接下来做什么？",
+          "script": "여보세요? 소포가 있어요. 오늘 오전에 집에 갔어요. 집에 아무도 없었어요. 오늘 오후 다섯 시에 다시 갈 거예요. 집 앞에서 만나요. 오후 다섯 시에 집 앞에서 소포를 받으세요. 다섯 시에 집에 없으면 저한테 전화해 주세요. 고맙습니다.",
+          "translation": "喂？有您的邮寄包裹。今天上午到过您家，当时家里没人。我今天下午五点再去。我们在家门口碰面，下午五点请在家门口接邮寄包裹。五点不在家的话，请给我打电话。谢谢。",
+          "choices": [
+            {
+              "label": "今天上午五点／家门口／当面接件",
+              "feedback": "上午是上一次尝试送达。第二次送来的时间是今天下午。"
+            },
+            {
+              "label": "今天下午五点／家里／现场收件",
+              "feedback": "碰面的地点说了两遍；是在家门口，不是室内。"
+            },
+            {
+              "label": "今天下午五点／家门口／当面接件",
+              "feedback": "听到了再次送的时间、会合地点和交接动作。只有不在家才需要打电话。"
+            },
+            {
+              "label": "今天下午五点／家门口／直接先打电话",
+              "feedback": "打电话有条件：如果五点不在家。人在家的下一步是按时收件。"
+            }
+          ],
+          "correctIndex": 2
+        }
+      ]
+    },
+    "readingPractice": {
+      "version": 1,
+      "kind": "notice-actions",
+      "officialEvidence": false,
+      "items": [
+        {
+          "id": "notice-shop",
+          "backStep": 3,
+          "prompt": "星期六想去买东西，哪一个时间可以进店？",
+          "text": "가게 안내. 토요일에는 오전 열한 시에 문을 열어요. 오후 네 시에 문을 닫아요. 열두 시부터 한 시까지 점심시간이에요. 점심시간에는 문을 닫아요.",
+          "translation": "商店公告：周六上午十一点开门，下午四点关门；十二点到一点午休，午休关门。",
+          "choices": [
+            {
+              "label": "上午十点半",
+              "feedback": "开门是十一点，十点半还没到。"
+            },
+            {
+              "label": "中午十二点半",
+              "feedback": "仍在明确关闭的午休时段。"
+            },
+            {
+              "label": "下午两点",
+              "feedback": "已过午休，又还没达到关门时间。"
+            }
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "notice-parcel",
+          "backStep": 4,
+          "prompt": "读送件通知。收件人回家后先去哪里？",
+          "text": "안녕하세요? 소포는 문 앞에 없어요. 오늘 오후 여섯 시까지 가게에 있어요. 집에 오면 가게에 오세요. 여기에서 받으세요.",
+          "translation": "您好。邮寄包裹不在门前。今天下午六点前在店里。回家后请到店里来，在这里取件。",
+          "choices": [
+            {
+              "label": "到店里取",
+              "feedback": "末句让你在“这里”收件，上一句的地点就是商店。"
+            },
+            {
+              "label": "回家后只查大门外",
+              "feedback": "第一句已经否认门前有邮寄包裹。"
+            },
+            {
+              "label": "等过下午六点后再去店里",
+              "feedback": "下午六点是能取件的终点，不是开始时间。"
+            }
+          ],
+          "correctIndex": 0
+        }
+      ]
+    }
   }
 ]
