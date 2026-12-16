@@ -169,6 +169,17 @@ export function lessonPanels(l){
   visit([],t.choices)
   for(const o of t.choices)add([t.prompt,t.choices[t.correctIndex]?.label,o.feedback,t.script,t.translation],t.id+' audio reveal')
  }
+ if(l.longListeningPractice){
+  const p=l.longListeningPractice
+  assert([201,203].includes(n)&&p.schema===1&&p.items?.length===2,fail(n,'long listening admission'))
+  for(const q of p.items){
+   const script=q.audio.script.map(t=>t.text).join(' ')
+   add([p.title,p.intro,q.prompt],q.id+' long listen opening')
+   for(const order of orders)add([q.prompt,order.map(j=>q.choices[j].label)],q.id+' long listen choices')
+   for(const o of q.choices)add([q.prompt,o.feedback,q.choices[q.correctIndex].label,
+    q.choices.map(v=>[v.label,v.feedback]),script,q.translation,q.evidence.map(e=>[e.start,e.meaning])],q.id+' audio reveal')
+  }
+ }
  if(l.assessmentPractice){
   const b=l.assessmentPractice
   assert([201,202,203].includes(n)&&b.lessonNo===n&&b.officialEvidence===false,fail(n,'assessment admission'))
@@ -260,6 +271,12 @@ export function checkSpoilers(lessons,prior){
    const source=compact(raw(q.audio?.script??q.text??q.table).join(''))
    assert(source&&!assessmentMaterials.has(source),fail(l.lessonNo,'duplicate assessment material '+q.id))
    assessmentMaterials.add(source)
+  }
+  for(const q of l.longListeningPractice?.items??[]){
+   const script=q.audio.script.map(t=>t.text).join(' '),source=compact(script)
+   assert(source&&!assessmentMaterials.has(source),fail(l.lessonNo,'duplicate long listening '+q.id))
+   assessmentMaterials.add(source)
+   blindDialogues.push({...index(l.lessonNo,script),id:q.id})
   }
   for(const t of l.audioPractice?.items??[])blindDialogues.push({...index(l.lessonNo,t.script),id:t.id})
   for(const t of tasks(l)){

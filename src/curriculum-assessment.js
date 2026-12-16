@@ -182,7 +182,7 @@ function createAssessmentSession(section,mock,storage,key){
  return {get:()=>s,entry,save,update,finish,expire,start,commit,restart,metrics}
 }
 
-function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,goBackStep,practicePreview=false}){
+function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,goBackStep,practicePreview=false,onTrackPhase}){
  const bank=lesson.assessmentPractice
  const labels={reply:'选下句',place:'辨场所',theme:'找主题',picture:'听音选图',blank:'选词填空',notice:'读图表/告示',detail:'核对细节'}
  const shapes={
@@ -323,6 +323,7 @@ function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,go
      host.querySelector('[data-assess-commit]').disabled=false
     }
    }
+   onTrackPhase?.(skill,s.phase)
    host.querySelector(focus||'[data-assess-focus-placeholder]')?.focus({preventScroll:true})
   }
   function expire(){

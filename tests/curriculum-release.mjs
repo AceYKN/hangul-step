@@ -14,8 +14,25 @@ assert.deepEqual(live.index.map(i=>i.no),Array.from({length:90},(_,k)=>117+k))
 assert.deepEqual(live.index.filter(row=>row.unit==='u1-14').map(row=>row.no),[195,196,197,198,199,200])
 assert.deepEqual(live.index.filter(row=>row.unit==='u1-15').map(row=>row.no),[201,202,203,204,205,206])
 assert(!live.index.some(row=>row.no>=207),'Stage 2 must not be discoverable as a classroom')
-assert.doesNotMatch(JSON.stringify(live),/repairPractice|extensivePractice|audioPractice|readingPractice|assessmentPractice|capstoneWriting|capstoneSpeaking|readinessTrial|afterAnswer|correctIndex/u)
+assert.doesNotMatch(JSON.stringify(live),/repairPractice|extensivePractice|audioPractice|readingPractice|assessmentPractice|capstoneWriting|capstoneSpeaking|readinessTrial|longListeningPractice|afterAnswer|correctIndex/u)
 assert.doesNotMatch(JSON.stringify(live),/accepted|production|revisit|repairVariants/u)
+
+// The browser contract checks binding and playback, but can opt out in a
+// pre-release tree. A production packet must carry both independent pairs.
+const stage1=JSON.parse(site.packets['stage-1.json']).lessons
+assert.deepEqual(stage1.filter(l=>l.longListeningPractice).map(l=>l.lessonNo),[201,203],
+ 'both long listening pairs must ship, only in lessons 201 and 203')
+// Snapshot the three approved assessment banks from 31c4afc. A pair of
+// optional long clips must not replace any questions, prompts or results.
+for(const [no,expected] of [
+ [201,'42b3effca81878761ef4d81bc72b3f5f8ceb485005cf1d9b0a9553f92e2c8496'],
+ [202,'cbf0d53a248e6e5f61286f9970952f174f23aaee2d8d47d7c9eb3015e383ceb6'],
+ [203,'be705087e6c1344f6ce2c0a1c459a4ce1b50ef9f3edfd5939f1ddba568abad8f']
+]){
+ const bank=stage1.find(l=>l.lessonNo===no).assessmentPractice
+ assert.equal(createHash('sha256').update(JSON.stringify(bank)).digest('hex'),expected,
+  'long listening must not change original assessment bank '+no)
+}
 
 const fixture=()=>{
  const lessons=Array.from({length:5},(_,i)=>({

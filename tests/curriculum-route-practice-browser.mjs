@@ -43,7 +43,7 @@ for(const p of route.prompts){
 }
 // Re-pin each malformed packet. Integrity alone must not accept a spoofed
 // source, non-orthographic script or a destination that isn't on this map.
-const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
+const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-long-listen','curriculum-capstone','curriculum-readiness','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
  lesson.routePractice=structuredClone(route)
  change(lesson.routePractice)

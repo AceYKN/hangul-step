@@ -19,7 +19,7 @@ export function checkPackagedUnitFifteen(released){
   'keep previously released lessons on their own workspaces')
  // Use the actual packet loader so missing runtime integration cannot be
  // treated as a passing content-only test. No write, microphone or storage.
- const mods=['curriculum-capstone','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-readiness','curriculum-packet']
+ const mods=['curriculum-capstone','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-long-listen','curriculum-readiness','curriculum-packet']
  const text=mods.map(n=>readFileSync(new URL('../../src/'+n+'.js',import.meta.url),'utf8')).join('\n;')
  const hook='return Object.freeze({catalog,stage})'
  assert.equal(text.split(hook).length,2,'public loader test hook')
@@ -33,6 +33,11 @@ export function checkPackagedUnitFifteen(released){
   assert(view[key],'cannot publish an unreachable workspace '+l.lessonNo)
   return view
  })
+ const long=classrooms.filter(l=>l.longListeningPractice)
+ if(long.length){
+  assert.deepEqual(long.map(l=>l.no),[201,203],'only two supplemental listening entries')
+  assert.deepEqual(long.map(l=>l.longListeningPractice.items.length),[2,2])
+ }
  const quizzes=classrooms.slice(0,3).map(l=>l.assessmentPractice)
  assert(quizzes.every(q=>q.officialEvidence===false),'original assessment practice cannot earn formal credit')
  assert.deepEqual(plain(quizzes.map(q=>q.sections.map(s=>[s.skill,s.items.length]))),

@@ -37,7 +37,7 @@ function repin(packet){
 }
 const {body,index,shell}=repin(stage)
 if(live.length){assert.equal(shell,html);assert.equal(index,catalogText)}
-const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
+const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-long-listen','curriculum-capstone','curriculum-readiness','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
  const packet=structuredClone(stage),row=packet.lessons.find(l=>l.lessonNo===lesson.lessonNo)
  change(row.audioPractice)

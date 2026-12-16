@@ -32,6 +32,7 @@ for(const l of stage1.lessons){
 const assessmentCounts=new Map([[201,10],[202,0],[203,15]])
 const assessmentScripts=new Set()
 for(const l of stage1.lessons){
+ for(const q of l.longListeningPractice?.items??[])words.add(q.audio.script.map(v=>v.text).join(' '))
  const w=l.assessmentPractice
  if(!w)continue
  assert(assessmentCounts.has(l.lessonNo),'unexpected assessment audio bank '+l.lessonNo)

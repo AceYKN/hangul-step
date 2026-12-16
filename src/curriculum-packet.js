@@ -354,6 +354,7 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    ...(l.repairPractice===undefined?{}:{repairPractice:projectRepairPractice(l.repairPractice,l,requirePacket)}),
    ...(l.morphologyPractice===undefined?{}:{morphologyPractice:morphologyGrid(l.morphologyPractice,anchor)}),
    ...(l.assessmentPractice===undefined?{}:{assessmentPractice:projectAssessmentPractice(l.assessmentPractice,l,requirePacket)}),
+   ...(l.longListeningPractice===undefined?{}:{longListeningPractice:projectLongListeningPractice(l.longListeningPractice,l,requirePacket)}),
    vocabNew,exercises,revisit,repairVariants}
  }
  async function stage(manifest,n){

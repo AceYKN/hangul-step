@@ -780,7 +780,23 @@
    const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
    if(h){h.tabIndex=-1;h.focus()}
   }}):null
-  const mountAssessment=lesson.assessmentPractice?mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,goBackStep:n=>{
+  const followup=lesson.longListeningPractice?mountLongListening(lesson.longListeningPractice,active,{
+   esc,playClip,stopSound,makeGate:root.HangulV2UI.createAudioGateController,shuffle:shuffleZero
+  }):null
+  const syncFollowup=(skill,phase)=>{
+   if(!followup||lesson.no!==203||skill!=='listen')return
+   const host=main.querySelector('[data-cur-long-listening]')
+   if(!host)return
+   if(phase==='submitted'&&host.hidden){
+    host.hidden=false
+    followup.mount(host)
+   }else if(phase!=='submitted'&&!host.hidden){
+    host.hidden=true
+    followup.clear(host)
+   }
+  }
+  const mountAssessment=lesson.assessmentPractice?mountAssessmentPractice(lesson,active,{
+   esc,markKo,playClip,stopSound,onTrackPhase:syncFollowup,goBackStep:n=>{
    const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
    if(h){h.tabIndex=-1;h.focus()}
   }}):null
@@ -1103,6 +1119,7 @@
      ${exercises.map(renderExerciseCard).join('')}
     </section>
 
+    ${followup?'<article class="card pad" data-cur-long-listening'+(no===203?' hidden':'')+'></article>':''}
     ${mountWriting?'<article class="card pad cur-workbook" aria-label="写作自查" data-cur-workbook></article>':''}
 
     ${mountCapWriting?'<article class="card pad cur-capstone" aria-label="写作改稿" data-cap-writing></article>':''}
@@ -1147,6 +1164,7 @@
 
    if(mountMorphology)mountMorphology(main.querySelector('[data-cur-morph]'))
    if(mountRepair)mountRepair(main.querySelector('[data-cur-repair]'))
+   if(followup&&no===201)followup.mount(main.querySelector('[data-cur-long-listening]'))
    if(mountAssessment)mountAssessment(main.querySelector('[data-cur-assessment]'))
    // Bind choice exercises
    main.querySelectorAll('[data-cur-choice]').forEach(btn=>{
