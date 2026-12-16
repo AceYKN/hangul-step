@@ -169,6 +169,17 @@ export function lessonPanels(l){
   visit([],t.choices)
   for(const o of t.choices)add([t.prompt,t.choices[t.correctIndex]?.label,o.feedback,t.script,t.translation],t.id+' audio reveal')
  }
+ if(l.assessmentPractice){
+  const b=l.assessmentPractice
+  assert([201,202,203].includes(n)&&b.lessonNo===n&&b.officialEvidence===false,fail(n,'assessment admission'))
+  const items=b.items??b.sections?.flatMap(x=>x.items)
+  assert(Array.isArray(items)&&items.length===({201:10,202:12,203:35})[n],fail(n,'assessment counts'))
+  for(const q of items){
+   assert(q.options?.length===4,fail(n,'four authored assessment choices'))
+   add([q.prompt,q.text??q.table,q.options.map(o=>o.label)],q.id+' assessment prompt')
+   for(const feedback of q.distractors)add([q.afterSubmit?.chinesePrompt,q.why,feedback,q.audio?.script,q.audio?.translation],q.id+' assessment reveal')
+  }
+ }
  if(l.repairPractice){
   const r=l.repairPractice
   assert(n===197&&l.lessonId==='l1-clinic-negation-hon'&&r.version===1&&r.kind==='eight-repair-cues'&&
@@ -241,9 +252,15 @@ export function lessonPanels(l){
 }
 
 export function checkSpoilers(lessons,prior){
+ const assessmentMaterials=new Set()
  const current=[],panels=[],blindDialogues=[],seen=new Set(prior.forms)
  for(const l of lessons){
   panels.push(...lessonPanels(l))
+  for(const q of l.assessmentPractice?.items??l.assessmentPractice?.sections?.flatMap(x=>x.items)??[]){
+   const source=compact(raw(q.audio?.script??q.text??q.table).join(''))
+   assert(source&&!assessmentMaterials.has(source),fail(l.lessonNo,'duplicate assessment material '+q.id))
+   assessmentMaterials.add(source)
+  }
   for(const t of l.audioPractice?.items??[])blindDialogues.push({...index(l.lessonNo,t.script),id:t.id})
   for(const t of tasks(l)){
    // 与 v1 同口径：空格、标点和数字不能制造独立迁移。同题可录入经审校的分写容许式。

@@ -321,6 +321,11 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .cur-workbook-criteria label{display:block;font-weight:600}
 .cur-workbook-criteria p{padding-inline-start:1.4em}
 .cur-workbook-sample{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.cur-capstone h3{margin-top:1.2em}
+.cur-capstone select,.cur-capstone audio{max-width:100%;margin:8px 0}
+.cur-cap-criterion{min-width:0;margin:12px 0;border:1px solid #c5d6cf;border-radius:12px;padding:10px 14px}
+.cur-cap-criterion label{display:block;margin:.4em 0}
+.cur-cap-model{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
 .cur-compose,.cur-writing{display:flex;flex-direction:column;gap:10px}
 .cur-checklist{display:flex;flex-direction:column;gap:6px}
 .cur-complete{margin-top:18px;background:#eff9f3;border-color:#a5d6bc}
@@ -357,3 +362,14 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .cur-repair-line .cur-input{display:block;margin-top:8px;max-width:100%}
 .cur-repair-line .actions{flex-wrap:wrap;row-gap:8px}
 .cur-repair-line button{min-height:44px}
+
+.assess-track{margin-top:16px;overflow-wrap:anywhere}
+.assess-actions{flex-wrap:wrap;row-gap:8px}
+.assess-track button,.assess-track select{min-height:44px}
+.assess-track fieldset{min-inline-size:0}
+.assess-option{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:8px;min-height:44px;padding:6px;margin:2px 0}
+.assess-option input{margin-top:.42em}
+.assess-drawing{grid-column:2;width:min(100%,180px);background:var(--paper,#fff);border:1px solid currentColor;border-radius:8px}
+.assess-table{width:100%;border-collapse:collapse;margin:12px 0}
+.assess-table caption{font-weight:700;margin-bottom:4px;text-align:left}
+.assess-table th,.assess-table td{padding:.35em .25em;text-align:left;vertical-align:top;border:1px solid currentColor}

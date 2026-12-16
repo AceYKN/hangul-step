@@ -780,6 +780,10 @@
    const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
    if(h){h.tabIndex=-1;h.focus()}
   }}):null
+  const mountAssessment=lesson.assessmentPractice?mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,goBackStep:n=>{
+   const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
+   if(h){h.tabIndex=-1;h.focus()}
+  }}):null
   const mountRoute=lesson.routePractice?routePractice(lesson.routePractice,active):null
   const mountRepair=lesson.repairPractice?createRepairPractice(lesson,active,{esc,markKo,goBackStep:n=>{
    const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
@@ -788,6 +792,12 @@
   const mountNotices=lesson.readingPractice?createNoticePractice(lesson.readingPractice,active):null
   const mountDialogues=lesson.audioPractice?scenarioListening(lesson,active,revisitStep):null
   const mountWriting=lesson.writingPractice?learnerWriting(lesson.writingPractice,lesson.lessonId,active):null
+  const mountCapWriting=lesson.capstoneWriting?root.HangulCapstone.createWriting(lesson.capstoneWriting,active):null
+  const mountCapSpeaking=lesson.capstoneSpeaking?root.HangulCapstone.createSpeaking(lesson.capstoneSpeaking,active):null
+  const mountReadiness=lesson.readinessTrial?root.HangulReadiness.createMount(lesson,active,{esc,markKo,goBackStep:n=>{
+   const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
+   if(h){h.tabIndex=-1;h.focus()}
+  }}):null
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
   // Shuffle once per visit, never on redraw. Keep the verified packet intact;
   // feedback, back-step and grading travel with the same authored option.
@@ -1087,12 +1097,18 @@
     ${mountDialogues?'<article class="card pad cur-dialogues" data-cur-dialogues></article>':''}
     ${mountMorphology?'<article class="card pad cur-morph" data-cur-morph></article>':''}
     ${mountRepair?'<article class="card pad cur-repair" data-cur-repair></article>':''}
+    ${mountAssessment?'<article class="card pad cur-assessment" data-cur-assessment></article>':''}
     <section class="cur-practice">
      <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
      ${exercises.map(renderExerciseCard).join('')}
     </section>
 
     ${mountWriting?'<article class="card pad cur-workbook" aria-label="写作自查" data-cur-workbook></article>':''}
+
+    ${mountCapWriting?'<article class="card pad cur-capstone" aria-label="写作改稿" data-cap-writing></article>':''}
+    ${mountCapSpeaking?'<article class="card pad cur-capstone" aria-label="口语自查" data-cap-speaking></article>':''}
+
+    ${mountReadiness?'<article class="card pad" aria-label="阶段1三项试练" data-cur-readiness></article>':''}
 
     ${justFinished||savedDone?`<article class="card pad cur-complete">
      <h3>第 ${no} 课练习已完成</h3>
@@ -1112,6 +1128,9 @@
    if(mountNotices)mountNotices(main.querySelector('[data-cur-notices]'))
    if(mountDialogues)mountDialogues(main.querySelector('[data-cur-dialogues]'))
    if(mountWriting)mountWriting(main.querySelector('[data-cur-workbook]'))
+   if(mountCapWriting)mountCapWriting(main.querySelector('[data-cap-writing]'))
+   if(mountCapSpeaking)mountCapSpeaking(main.querySelector('[data-cap-speaking]'))
+   if(mountReadiness)mountReadiness(main.querySelector('[data-cur-readiness]'))
    // Bind example audio / copy buttons
    main.querySelectorAll('[data-cur-say]').forEach(btn=>{
     btn.onclick=()=>{
@@ -1128,6 +1147,7 @@
 
    if(mountMorphology)mountMorphology(main.querySelector('[data-cur-morph]'))
    if(mountRepair)mountRepair(main.querySelector('[data-cur-repair]'))
+   if(mountAssessment)mountAssessment(main.querySelector('[data-cur-assessment]'))
    // Bind choice exercises
    main.querySelectorAll('[data-cur-choice]').forEach(btn=>{
     btn.onclick=event=>{

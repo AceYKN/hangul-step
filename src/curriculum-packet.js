@@ -36,7 +36,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-11',title:'核心连接词尾与条件选择',first:174,last:179},
   {code:'u1-12',title:'礼貌请求、主语敬语与场景 7–9',first:180,last:187},
   {code:'u1-13',title:'高频不规则活用与购物、电话场景',first:188,last:194},
-  {code:'u1-14',title:'语法诊所与读听流利度桥',first:195,last:200}
+  {code:'u1-14',title:'语法诊所与读听流利度桥',first:195,last:200},
+  {code:'u1-15',title:'TOPIK I · 1 级题型与结业试练',first:201,last:206}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)
@@ -342,6 +343,9 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    layers:{...(deepDive.length?{deepDive:deepDive.map(entry)}:{}),
     ...(items.length?{trapIntro:l.l1Trap,traps:items}:{traps:[{id:'l1',body:l.l1Trap}]}),reference,
     jaNote:[l.compareJa.text,...l.compareJa.examples.map(p=>p.join(' / '))].join(' ')},
+   ...(l.readinessTrial===undefined?{}:{readinessTrial:HangulReadiness.project(l.readinessTrial,l,requirePacket)}),
+   ...(l.capstoneWriting===undefined?{}:{capstoneWriting:HangulCapstone.projectWriting(l.capstoneWriting,l,requirePacket)}),
+   ...(l.capstoneSpeaking===undefined?{}:{capstoneSpeaking:HangulCapstone.projectSpeaking(l.capstoneSpeaking,l,requirePacket)}),
    ...(l.writingPractice===undefined?{}:{writingPractice:workbook(l.writingPractice)}),
    ...(l.routePractice===undefined?{}:{routePractice:routeMap(l.routePractice)}),
    ...(l.readingPractice===undefined?{}:{readingPractice:projectNoticePractice(l.readingPractice,l,requirePacket)}),
@@ -349,6 +353,7 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    ...(l.extensivePractice===undefined?{}:{extensivePractice:retellPlan(l.extensivePractice,l)}),
    ...(l.repairPractice===undefined?{}:{repairPractice:projectRepairPractice(l.repairPractice,l,requirePacket)}),
    ...(l.morphologyPractice===undefined?{}:{morphologyPractice:morphologyGrid(l.morphologyPractice,anchor)}),
+   ...(l.assessmentPractice===undefined?{}:{assessmentPractice:projectAssessmentPractice(l.assessmentPractice,l,requirePacket)}),
    vocabNew,exercises,revisit,repairVariants}
  }
  async function stage(manifest,n){

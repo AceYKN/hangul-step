@@ -27,6 +27,34 @@ for(const l of stage1.lessons){
  for(const p of l.routePractice?.prompts??[])words.add(p.script)
  for(const p of l.audioPractice?.items??[])words.add(p.script)
 }
+// Count tasks before inserting scripts into the shared Set; letting the Set
+// deduplicate would hide recycled assessment audio and a short listening bank.
+const assessmentCounts=new Map([[201,10],[202,0],[203,15]])
+const assessmentScripts=new Set()
+for(const l of stage1.lessons){
+ const w=l.assessmentPractice
+ if(!w)continue
+ assert(assessmentCounts.has(l.lessonNo),'unexpected assessment audio bank '+l.lessonNo)
+ const items=w.items??w.sections.flatMap(s=>s.items)
+ const heard=items.filter(item=>item.skill==='listen')
+ assert.equal(heard.length,assessmentCounts.get(l.lessonNo),'assessment listening count '+l.lessonNo)
+ assert(items.every(item=>item.skill==='listen'||!item.audio),'reading cannot supply listening audio')
+ for(const item of heard){
+  const {source,evidence,script}=item.audio??{}
+  assert(source==='tts'&&evidence===false&&Array.isArray(script)&&script.length&&
+   script.every(turn=>typeof turn.text==='string'&&turn.text.length),item.id+' missing synthetic practice script')
+  const word=script.map(turn=>turn.text).join(' ')
+  const key=word.normalize('NFC').replace(/[^가-힣]/gu,'')
+  assert(key&&!assessmentScripts.has(key),item.id+' recycled assessment script')
+  assessmentScripts.add(key)
+  words.add(word)
+ }
+ assessmentCounts.delete(l.lessonNo)
+}
+assert.equal(assessmentCounts.size,0,'missing a Stage 1 assessment bank')
+assert.equal(assessmentScripts.size,25,'exercise audio assets cover all independent scripts')
+const readiness=stage1.lessons.find(l=>l.lessonNo===206)?.readinessTrial
+assert.deepEqual(readiness?.listening,{status:'unmeasured',plannedItems:5},'no #206 listening scripts or assets are released')
 const assets=new Set()
 for(const word of words){
  const path=clipPath(word).split('?')[0]

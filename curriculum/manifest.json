@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 200,
-   "count": 84,
-   "units": 14,
-   "url": "./stages/stage-1.json?v=ff0520a3f02dfcb9",
-   "sha": "ff0520a3f02dfcb93c13123962b288ff1b1d9d800f88a1fe34ea104c8a981f5a",
-   "bytes": 1335760
+   "last": 206,
+   "count": 90,
+   "units": 15,
+   "url": "./stages/stage-1.json?v=70cf1e7d2c9ad138",
+   "sha": "70cf1e7d2c9ad1388b35684a1de35e21ad76be729ba8c670d09f1ffa6b8790a4",
+   "bytes": 1493116
   }
  ],
  "index": [
@@ -770,6 +770,60 @@
    "kind": "core",
    "title": "速读与常速聆听，分别查漏",
    "pattern": "分别抓不同文本或录音里的时间、地点、人物、原因和行动；不从阅读猜听力。"
+  },
+  {
+   "no": 201,
+   "lessonId": "l1-topik-listen-intro",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "听力初探：先知道要听哪一类线索",
+   "pattern": "听对话选合适下句、场所、中心内容、图画。先预测需听的线索，听完后再选。"
+  },
+  {
+   "no": 202,
+   "lessonId": "l1-topik-read-intro",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "阅读初探：主题、空格、告示与事实",
+   "pattern": "由多句共同指向找主题；在空格两侧找制约；读告示日期、费用和地点；逐条核细节。"
+  },
+  {
+   "no": 203,
+   "lessonId": "l1-topik-mini-mock",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "原创诊断小测：发现听读各自卡点",
+   "pattern": "韩文题面的原创半量诊断：可定时或无时限的 15 听＋20 读；做完才分轨核对薄弱项和回看课号。"
+  },
+  {
+   "no": 204,
+   "lessonId": "l1-write-capstone",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "写一段能让新同伴读懂的自我介绍",
+   "pattern": "写出 80–120 个韩文字块；安排人物与日常，分开过去和将来，再自查改稿"
+  },
+  {
+   "no": 205,
+   "lessonId": "l1-speak-capstone",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "三次开口：点单、问路、自我介绍",
+   "pattern": "先说再听、三类新情境、四项口语自查、完全可不录音"
+  },
+  {
+   "no": 206,
+   "lessonId": "stage1-capstone",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "把读、听、写分开自查",
+   "pattern": "全阶段结业设计：陌生阅读、遮字听辨、独立书写，分别给证据和补救"
   }
  ]
 }

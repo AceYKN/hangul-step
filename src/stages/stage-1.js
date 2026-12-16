@@ -33020,3 +33020,7676 @@ export const lessons = [
   }
 }
 ]
+
+// Unit 1.15: independent TOPIK I rehearsal and capstone trials.
+lessons.push(...[
+  {
+    "lessonNo": 201,
+    "lessonId": "l1-topik-listen-intro",
+    "stage": "topik1-1",
+    "unitId": "u1-15",
+    "edition": 1,
+    "title": "听力初探：先知道要听哪一类线索",
+    "focus": "听对话选合适下句、场所、中心内容、图画。先预测需听的线索，听完后再选。",
+    "goal": "十道带中文辅助的原创无时限练习，能分别解释为什么某个回答、地点、主题或图画合适。",
+    "prerequisites": [
+      "l1-clinic-numbers-time",
+      "l1-reading-listening-bridge"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "选下句：先听对方要你说什么",
+        "display": "지금 어디에 있어요?",
+        "gloss": "现在在哪儿？",
+        "body": "“잘 들으세요”请认真听，“그다음 말은 뭐예요? 고르세요”选接下来的话。先扫下面三个跟做选项，分别圈地点、时间、动作。再听示范：어디 问地点，所以找地点那行。언제 问时间，뭐 问什么。跟做不计成绩。",
+        "diagram": [
+          "matrix",
+          "猜该听哪一栏",
+          [
+            "어디",
+            "何处",
+            "回答地点"
+          ],
+          [
+            "언제",
+            "何时",
+            "回答时间"
+          ],
+          [
+            "뭐",
+            "什么",
+            "回答物品或活动"
+          ],
+          [
+            "地点",
+            "지금은 역 앞에 있어요.",
+            "现在在车站前"
+          ],
+          [
+            "时间",
+            "저녁 여덟 시에 가요.",
+            "晚上八点去"
+          ],
+          [
+            "动作",
+            "주말에는 차를 자주 마셔요.",
+            "周末常喝茶"
+          ]
+        ],
+        "audio": {
+          "text": "지금 어디에 있어요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "场所听两个线索，不听一个词就猜",
+        "display": "책 두 권을 주세요.",
+        "gloss": "请给我两本书。",
+        "body": "“어디예요?”问在哪儿。两本书只告诉你物品；再听人在买、借、读还是还。问价格就找付钱的场合；提到书不一定在图书馆。不要把中文选项当作录音里的字。",
+        "diagram": [
+          "parts",
+          "场所至少两点在同一处",
+          [
+            "先抓物件",
+            "书",
+            "物件可在多种地方出现"
+          ],
+          [
+            "再查行动",
+            "具体动作",
+            "决定哪种场所更可能"
+          ]
+        ],
+        "audio": {
+          "text": "책 두 권을 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "text_analysis",
+        "title": "中心内容不是随口提到的细节",
+        "display": "비가 와서 집에서 쉬었어요.",
+        "gloss": "因为下雨，我在家休息了。",
+        "body": "“무슨 이야기예요?”问讲的是什么。先找共通话题，再听因果和改计划。重复过某一数字也不能定结论：旧的时段可能已被否定，后面才是实际行动。",
+        "diagram": [
+          "timeline",
+          "旧安排与新事实",
+          [
+            "开始",
+            "不等于最后选择",
+            "继续听"
+          ],
+          [
+            "转折后",
+            "实际做的事情",
+            "核时间或数量"
+          ]
+        ],
+        "audio": {
+          "text": "비가 와서 집에서 쉬었어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "看图：先记差异，再听后对照",
+        "display": "가방이 의자 옆에 있어요.",
+        "gloss": "包在椅子旁边。",
+        "body": "“맞는 그림을 고르세요”选符合的图。先看图差在哪里：方向、数量、位置还是动作。只听那个关系，再回图核对。示范已经见文字；新题文字要等答完才开。合成练习不等于真人听力。",
+        "diagram": [
+          "flow",
+          "由差异找线索",
+          [
+            "看",
+            "四个图只差哪两个部分",
+            "记短标签"
+          ],
+          [
+            "听",
+            "听完整段",
+            "把线索和事物对上"
+          ],
+          [
+            "选",
+            "只选与全部线索相符的图",
+            "不是只凭图猜"
+          ]
+        ],
+        "audio": {
+          "text": "가방이 의자 옆에 있어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "一条示范怎样做完整",
+          "body": "见第 1 步：先认 어디 属于问地点。听到 에 있어요，再判断是问在不在某处。下一题逐渐撤掉“地点”提示，先答，后看说话者为何这样问。",
+          "backStep": 1
+        },
+        {
+          "title": "没听到不等于答错",
+          "body": "无声、播放中断或浏览器无资源，应记为未测。阅读全文后可以做语义复查，不回算盲听。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "listen-decision",
+          "title": "不要靠一个词决定答案",
+          "body": "找问句的指向，再找场景的动作、最终时间或图上变化。",
+          "counterExample": "听见“下午”并不等于最终安排就在下午。",
+          "backStep": 3
+        },
+        {
+          "id": "listen-picture",
+          "title": "一处相同不够",
+          "body": "看图时给相同部分暂打勾，再核真正有区别的部分。",
+          "counterExample": "在椅子边上的包，不等于在桌子下面的包。",
+          "backStep": 4
+        }
+      ],
+      "reference": [
+        {
+          "title": "出处与证据",
+          "body": "NIIED 当前考试概览 https://www.niied.go.kr/web/niied/contents/niied_topik；公开样题仅核对任务形式 https://www.topik.go.kr/TWSTDY/TWSTDY0090.do?sGrade=1&sNo=91&sType=h。无原题文本或选项复用。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "四类就等于整份考试吗？",
+        "a": "不是。这里选基本的四种能力开始，题量和界面均是本课练习。"
+      },
+      {
+        "q": "备考选纸笔还是机考？",
+        "a": "题量、计时和界面不同；此处教共通做题动作，不用练习题数换算考试分数。"
+      },
+      {
+        "q": "为什么示范能先看选项，新题却先听？",
+        "a": "先扫可见示范是在学找线索。这批站内独立听力先完整播放、再显示选项，防止不听也答；正式考试的题面与操作按当期官方说明。"
+      }
+    ],
+    "compareJa": {
+      "text": "两种语言的问句都要先确定所问信息，韩语的疑问词不必机械套日语位置。",
+      "examples": [
+        [
+          "今どこにいますか。",
+          "지금 어디에 있어요?"
+        ]
+      ]
+    },
+    "l1Trap": "找问句的指向，再找场景的动作、最终时间或图上变化。",
+    "vocabLedger": [
+      {
+        "id": "l1-topik-listen-intro-review-0",
+        "ko": "책",
+        "zh": "书",
+        "pos": "名词",
+        "firstDemo": 2,
+        "firstRequired": "c2",
+        "collocation": "책을 사다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-itta-eopta-exist",
+        "plannedRevisit": [
+          202,
+          203
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-topik-listen-intro-review-1",
+        "ko": "언제",
+        "zh": "什么时候",
+        "pos": "疑问词",
+        "firstDemo": 1,
+        "firstRequired": "v2",
+        "collocation": "언제 만나다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-question-meaning",
+        "plannedRevisit": [
+          203,
+          205
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      },
+      {
+        "id": "l1-topik-listen-intro-review-2",
+        "ko": "차",
+        "zh": "茶",
+        "pos": "名词",
+        "firstDemo": 2,
+        "firstRequired": "d11",
+        "collocation": "차 한 잔",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-topic-eun-neun",
+        "plannedRevisit": [
+          203
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-topik-listen-intro-review-3",
+        "ko": "오후",
+        "zh": "下午",
+        "pos": "名词",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "오후에",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-telling-time",
+        "plannedRevisit": [
+          203,
+          204
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "책",
+        "zh": "书",
+        "pos": "名词",
+        "role": "productive",
+        "reviewOf": "l1-itta-eopta-exist",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "언제",
+        "zh": "什么时候",
+        "pos": "疑问词",
+        "role": "productive",
+        "reviewOf": "l1-haeyo-question-meaning",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "차",
+        "zh": "茶",
+        "pos": "名词",
+        "role": "productive",
+        "reviewOf": "l1-topic-eun-neun",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "오후",
+        "zh": "下午",
+        "pos": "名词",
+        "role": "productive",
+        "reviewOf": "l1-telling-time",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "checks": [
+      {
+        "id": "c1",
+        "targetId": "listen-decision-read-1",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 1,
+        "trapId": "listen-decision",
+        "prompt": "文字示范：问题是“什么时候来”。哪个回答能直接补上缺失的一栏？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "说明几点来。",
+            "correct": true,
+            "why": "原问缺的是时间。",
+            "backStep": 1
+          },
+          {
+            "text": "说所在地点。",
+            "correct": false,
+            "why": "你答了位置。先分清什么时候和在哪里。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "说买了几份。",
+            "correct": false,
+            "why": "你选成数量。回到原问的疑问词。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "listen-decision-read-2",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "listen-decision",
+        "prompt": "文字示范：对话提到书，又问一共多少钱。好办法是哪项？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "结合买卖动作，再推场所。",
+            "correct": true,
+            "why": "书与钱两项同向。",
+            "backStep": 2
+          },
+          {
+            "text": "看到书就选图书馆。",
+            "correct": false,
+            "why": "只拿物件决定。找另一条动作线索。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "只看最长选项。",
+            "correct": false,
+            "why": "选项长短不是证据。从对话本身找价格关系。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "targetId": "listen-decision-read-3",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "listen-picture",
+        "prompt": "文字示范：四幅图都是一张椅子和一个包，只是位置不同。初听要注意哪类词？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "包相对于椅子的位置。",
+            "correct": true,
+            "why": "四图变量是方位，不是数量。",
+            "backStep": 4
+          },
+          {
+            "text": "椅子颜色。",
+            "correct": false,
+            "why": "颜色在题面没变化。把不同图的相同部分先排开。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "包的价钱。",
+            "correct": false,
+            "why": "图没提供价钱变量。定位真正区别的两件物品。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "listen-decision",
+      "skill": "write",
+      "tier": "transfer",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "listen-decision",
+      "backStep": 1,
+      "prompt": "文字回看卡：用 내일 오후에、도서관에、있다，把“明天下午我在图书馆”写成礼貌现在句，省略主语。",
+      "accepted": [
+        "내일 오후에 도서관에 있어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+      "modelWhy": "时间与在场地点都保留；存在地点接 에。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "listen-decision",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "listen-decision",
+        "backStep": 1,
+        "prompt": "文字回看卡：问“星期六在哪里见？”用 토요일에、어디에서、만나다，礼貌现在问句。",
+        "accepted": [
+          "토요일에 어디에서 만나요?"
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+        "modelWhy": "疑问词指见面地点，用动作地点形式。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "listen-decision",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "listen-decision",
+        "backStep": 3,
+        "prompt": "文字回看卡：把“晚上我会坐地铁去商店”写成礼貌预测。用 저녁에、지하철로、가게에、가다。",
+        "accepted": [
+          "저녁에 지하철로 가게에 갈 거예요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+        "modelWhy": "工具和去向不是同一种信息。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "listen-decision",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "listen-decision",
+        "backStep": 2,
+        "prompt": "文字回看卡：昨天在店里买了一杯茶。用 어제、가게에서、차 한 잔을、사다，礼貌过去。",
+        "accepted": [
+          "어제 가게에서 차 한 잔을 샀어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+        "modelWhy": "核对对象和单位以后才写过去。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "listen-decision",
+        "skill": "write",
+        "tier": "recall",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "listen-decision",
+        "backStep": 4,
+        "prompt": "文字回看卡：椅子在门前，不是旁边。用 의자가、문 앞에、있다 写一个礼貌陈述句。",
+        "accepted": [
+          "의자가 문 앞에 있어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 4 步的另一例。",
+        "modelWhy": "前面是要写出的方位，不把另一个位置带入。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "listen-decision",
+        "skill": "write",
+        "tier": "recall",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "listen-decision",
+        "backStep": 1,
+        "prompt": "文字回看卡：问老师“什么时候在办公室？”用 선생님、언제、사무실에、계시다，日常礼貌尊称，用示范的 세요 形式。",
+        "accepted": [
+          "선생님 언제 사무실에 계세요?"
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+        "modelWhy": "询问时段，对老师用尊称。另一个规范缩合 셔요 在早期课已说明。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "四类 TOPIK I 入门平行任务：下句、场所、内容与图",
+        "原创训练，合成语音不作正式验收"
+      ]
+    },
+    "assessmentPractice": {
+      "lessonNo": 201,
+      "id": "topik-intro-listen",
+      "mode": "untimed",
+      "surfaceLanguage": "zh-ko",
+      "scaffold": "Chinese-supported topic training",
+      "media": "pending",
+      "officialEvidence": false,
+      "items": [
+        {
+          "id": "l201-01",
+          "type": "reply",
+          "skill": "listen",
+          "topic": "听懂问句或请求后选下句",
+          "backStep": 1,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "오늘 몇 시에 만나요?"
+              }
+            ],
+            "translation": "今天几点见？"
+          },
+          "prompt": "听完后选最合适的下一句。",
+          "options": [
+            {
+              "label": "은행 앞에서 봐요.",
+              "id": "l201-01-opt-1"
+            },
+            {
+              "label": "오후 두 시에 만나요.",
+              "id": "l201-01-opt-2"
+            },
+            {
+              "label": "친구하고 만나요.",
+              "id": "l201-01-opt-3"
+            },
+            {
+              "label": "네, 학교에 있어요.",
+              "id": "l201-01-opt-4"
+            }
+          ],
+          "correctIndex": 1,
+          "why": "몇 시 问钟点。核对给出时段和时刻的回答。",
+          "distractors": [
+            "你给了会面地点。",
+            "你给了会面时间。",
+            "你给了会面同伴。",
+            "你回答了在场，没有给时刻。"
+          ],
+          "review": [
+            126,
+            194,
+            201
+          ]
+        },
+        {
+          "id": "l201-02",
+          "type": "reply",
+          "skill": "listen",
+          "topic": "听懂问句或请求后选下句",
+          "backStep": 1,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "뭐 마실 거예요?"
+              }
+            ],
+            "translation": "你想喝什么？"
+          },
+          "prompt": "听完后选最合适的下一句。",
+          "options": [
+            {
+              "label": "집으로 갈 거예요.",
+              "id": "l201-02-opt-2"
+            },
+            {
+              "label": "아홉 시에 갈 거예요.",
+              "id": "l201-02-opt-3"
+            },
+            {
+              "label": "형하고 갈 거예요.",
+              "id": "l201-02-opt-4"
+            },
+            {
+              "label": "물을 마실 거예요.",
+              "id": "l201-02-opt-1"
+            }
+          ],
+          "correctIndex": 3,
+          "why": "问题问喝什么，不是问去哪里、几点或跟谁。",
+          "distractors": [
+            "说回家，不说明饮品。",
+            "说几点去。",
+            "说同谁去。",
+            "是喝的东西。"
+          ],
+          "review": [
+            126,
+            194,
+            201
+          ]
+        },
+        {
+          "id": "l201-03",
+          "type": "reply",
+          "skill": "listen",
+          "topic": "听懂问句或请求后选下句",
+          "backStep": 1,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "오늘 학교에 누구하고 가요?"
+              }
+            ],
+            "translation": "今天和谁一起去学校？"
+          },
+          "prompt": "听完后选最合适的下一句。",
+          "options": [
+            {
+              "label": "오후 세 시에 가요.",
+              "id": "l201-03-opt-1"
+            },
+            {
+              "label": "학교가 멀어요.",
+              "id": "l201-03-opt-2"
+            },
+            {
+              "label": "동생하고 가요.",
+              "id": "l201-03-opt-3"
+            },
+            {
+              "label": "버스로 가요.",
+              "id": "l201-03-opt-4"
+            }
+          ],
+          "correctIndex": 2,
+          "why": "누구하고 问跟谁一起；只有同伴能回答。",
+          "distractors": [
+            "给了时间，不是同行人。",
+            "说远近，不是同行人。",
+            "弟妹是同伴。",
+            "给了交通工具。"
+          ],
+          "review": [
+            126,
+            194,
+            201
+          ]
+        },
+        {
+          "id": "l201-04",
+          "type": "place",
+          "skill": "listen",
+          "topic": "联合物件和动作推断场所",
+          "backStep": 2,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "김치볶음밥하고 물을 주세요."
+              },
+              {
+                "speaker": "B",
+                "text": "네, 여기 물이 있어요."
+              }
+            ],
+            "translation": "请给我泡菜炒饭和水。好的，水在这里。"
+          },
+          "prompt": "听完后选最可能的场所。",
+          "options": [
+            {
+              "label": "餐馆",
+              "id": "l201-04-opt-2"
+            },
+            {
+              "label": "银行",
+              "id": "l201-04-opt-1"
+            },
+            {
+              "label": "学校教室",
+              "id": "l201-04-opt-3"
+            },
+            {
+              "label": "车站",
+              "id": "l201-04-opt-4"
+            }
+          ],
+          "correctIndex": 0,
+          "why": "一位在点具体饭菜和水，另一位应答，是吃饭场所。",
+          "distractors": [
+            "点餐与服务共同指向。",
+            "没问钱或柜台事务。",
+            "没在讨论学习。",
+            "没有乘车线索。"
+          ],
+          "review": [
+            137,
+            183,
+            201
+          ]
+        },
+        {
+          "id": "l201-05",
+          "type": "place",
+          "skill": "listen",
+          "topic": "联合物件和动作推断场所",
+          "backStep": 2,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "서울까지 표 한 장 주세요."
+              },
+              {
+                "speaker": "B",
+                "text": "네, 여기 표가 있습니다."
+              }
+            ],
+            "translation": "请给我一张到首尔的票。好，这里是票。"
+          },
+          "prompt": "听完后选最可能的场所。",
+          "options": [
+            {
+              "label": "商店鞋区",
+              "id": "l201-05-opt-1"
+            },
+            {
+              "label": "车站售票处",
+              "id": "l201-05-opt-3"
+            },
+            {
+              "label": "图书馆",
+              "id": "l201-05-opt-2"
+            },
+            {
+              "label": "餐馆",
+              "id": "l201-05-opt-4"
+            }
+          ],
+          "correctIndex": 1,
+          "why": "说去首尔并买一张票，是售票处的组合线索。",
+          "distractors": [
+            "商品不是鞋。",
+            "去向加一张票。",
+            "书和图书馆动作都没出现。",
+            "没有点餐。"
+          ],
+          "review": [
+            137,
+            183,
+            201
+          ]
+        },
+        {
+          "id": "l201-06",
+          "type": "theme",
+          "skill": "listen",
+          "topic": "抓主线、转折和最终行动",
+          "backStep": 3,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "지금 공원에 갈까요?"
+              },
+              {
+                "speaker": "B",
+                "text": "비가 와요. 집에서 차를 마실까요?"
+              },
+              {
+                "speaker": "A",
+                "text": "좋아요. 집에서 만나요."
+              }
+            ],
+            "translation": "现在去公园怎么样？下雨了，在家喝茶怎么样？好，在家见。"
+          },
+          "prompt": "听完后选最符合这段大意的一项。",
+          "options": [
+            {
+              "label": "两人到了公园。",
+              "id": "l201-06-opt-2"
+            },
+            {
+              "label": "两人讨论怎么买雨伞。",
+              "id": "l201-06-opt-3"
+            },
+            {
+              "label": "因为下雨，改在家见面喝茶。",
+              "id": "l201-06-opt-1"
+            },
+            {
+              "label": "因为没茶，所以改去餐馆。",
+              "id": "l201-06-opt-4"
+            }
+          ],
+          "correctIndex": 2,
+          "why": "听最后的同意：不去公园，约在家。",
+          "distractors": [
+            "忽略了下雨后改计划。",
+            "听见下雨但材料没买伞。",
+            "保住原因和新行动。",
+            "没有缺茶或餐馆的线索。"
+          ],
+          "review": [
+            194,
+            200,
+            201
+          ]
+        },
+        {
+          "id": "l201-07",
+          "type": "theme",
+          "skill": "listen",
+          "topic": "抓主线、转折和最终行动",
+          "backStep": 3,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "지하철로 학교에 가요?"
+              },
+              {
+                "speaker": "B",
+                "text": "오늘은 친구하고 걸어요. 학교가 가까워요."
+              }
+            ],
+            "translation": "坐地铁去学校吗？我今天跟朋友走路去，学校很近。"
+          },
+          "prompt": "听完后选最符合这段大意的一项。",
+          "options": [
+            {
+              "label": "讨论买什么礼物。",
+              "id": "l201-07-opt-1"
+            },
+            {
+              "label": "朋友今天不去学校。",
+              "id": "l201-07-opt-2"
+            },
+            {
+              "label": "讨论学校几点关门。",
+              "id": "l201-07-opt-4"
+            },
+            {
+              "label": "谈今天怎样去学校。",
+              "id": "l201-07-opt-3"
+            }
+          ],
+          "correctIndex": 3,
+          "why": "两人都在说怎么到学校，地铁只是问法，步行是答案。",
+          "distractors": [
+            "没出现礼物。",
+            "他们仍要去学校。",
+            "没有营业时段。",
+            "去学校的方式是共同主题。"
+          ],
+          "review": [
+            194,
+            200,
+            201
+          ]
+        },
+        {
+          "id": "l201-08",
+          "type": "picture",
+          "skill": "listen",
+          "topic": "用音频辨别方位、数量或人物动作",
+          "backStep": 4,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "책이 가방 오른쪽에 있어요."
+              }
+            ],
+            "translation": "书在包右边。"
+          },
+          "prompt": "听完整段，再选符合的图。",
+          "options": [
+            {
+              "label": "书在包右边",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "book",
+                    "x": 73,
+                    "y": 38
+                  },
+                  {
+                    "token": "bag",
+                    "x": 39,
+                    "y": 38
+                  }
+                ]
+              },
+              "id": "l201-08-opt-2"
+            },
+            {
+              "label": "书在包左边",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "book",
+                    "x": 27,
+                    "y": 38
+                  },
+                  {
+                    "token": "bag",
+                    "x": 61,
+                    "y": 38
+                  }
+                ]
+              },
+              "id": "l201-08-opt-1"
+            },
+            {
+              "label": "书在包上方",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "book",
+                    "x": 49,
+                    "y": 17
+                  },
+                  {
+                    "token": "bag",
+                    "x": 49,
+                    "y": 49
+                  }
+                ]
+              },
+              "id": "l201-08-opt-3"
+            },
+            {
+              "label": "书在包下方",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "book",
+                    "x": 49,
+                    "y": 55
+                  },
+                  {
+                    "token": "bag",
+                    "x": 49,
+                    "y": 23
+                  }
+                ]
+              },
+              "id": "l201-08-opt-4"
+            }
+          ],
+          "correctIndex": 0,
+          "why": "오른쪽 是右边，定位包为参照物。",
+          "distractors": [
+            "书位于包的右边。",
+            "左右方向反了。",
+            "录音没有上下关系。",
+            "录音没有上下关系。"
+          ],
+          "review": [
+            138,
+            151,
+            201
+          ],
+          "visualDimension": "position"
+        },
+        {
+          "id": "l201-09",
+          "type": "picture",
+          "skill": "listen",
+          "topic": "用音频辨别方位、数量或人物动作",
+          "backStep": 4,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "물 두 병을 주세요."
+              }
+            ],
+            "translation": "请给我两瓶水。"
+          },
+          "prompt": "听完整段，再选符合的图。",
+          "options": [
+            {
+              "label": "水瓶1个",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "bottle",
+                    "x": 50,
+                    "y": 39
+                  }
+                ]
+              },
+              "id": "l201-09-opt-1"
+            },
+            {
+              "label": "水瓶2个",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "bottle",
+                    "x": 24,
+                    "y": 39
+                  },
+                  {
+                    "token": "bottle",
+                    "x": 76,
+                    "y": 39
+                  }
+                ]
+              },
+              "id": "l201-09-opt-2"
+            },
+            {
+              "label": "水瓶3个",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "bottle",
+                    "x": 24,
+                    "y": 39
+                  },
+                  {
+                    "token": "bottle",
+                    "x": 50,
+                    "y": 39
+                  },
+                  {
+                    "token": "bottle",
+                    "x": 76,
+                    "y": 39
+                  }
+                ]
+              },
+              "id": "l201-09-opt-3"
+            },
+            {
+              "label": "水瓶4个",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "bottle",
+                    "x": 24,
+                    "y": 39
+                  },
+                  {
+                    "token": "bottle",
+                    "x": 41,
+                    "y": 39
+                  },
+                  {
+                    "token": "bottle",
+                    "x": 59,
+                    "y": 39
+                  },
+                  {
+                    "token": "bottle",
+                    "x": 76,
+                    "y": 39
+                  }
+                ]
+              },
+              "id": "l201-09-opt-4"
+            }
+          ],
+          "correctIndex": 1,
+          "why": "두 병 就是两瓶，不按价格或其他量词猜。",
+          "distractors": [
+            "数成一瓶。",
+            "两瓶正确。",
+            "数成三瓶。",
+            "数成四瓶。"
+          ],
+          "review": [
+            138,
+            151,
+            201
+          ],
+          "visualDimension": "quantity"
+        },
+        {
+          "id": "l201-10",
+          "type": "picture",
+          "skill": "listen",
+          "topic": "用音频辨别方位、数量或人物动作",
+          "backStep": 4,
+          "audio": {
+            "source": "tts",
+            "evidence": false,
+            "script": [
+              {
+                "speaker": "A",
+                "text": "컵이 책 밑에 있어요."
+              }
+            ],
+            "translation": "杯子在书下方。"
+          },
+          "prompt": "听完整段，再选符合的图。",
+          "options": [
+            {
+              "label": "杯子在书下方",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "cup",
+                    "x": 49,
+                    "y": 55
+                  },
+                  {
+                    "token": "book",
+                    "x": 49,
+                    "y": 23
+                  }
+                ]
+              },
+              "id": "l201-10-opt-4"
+            },
+            {
+              "label": "杯子在书左边",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "cup",
+                    "x": 27,
+                    "y": 38
+                  },
+                  {
+                    "token": "book",
+                    "x": 61,
+                    "y": 38
+                  }
+                ]
+              },
+              "id": "l201-10-opt-1"
+            },
+            {
+              "label": "杯子在书右边",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "cup",
+                    "x": 73,
+                    "y": 38
+                  },
+                  {
+                    "token": "book",
+                    "x": 39,
+                    "y": 38
+                  }
+                ]
+              },
+              "id": "l201-10-opt-2"
+            },
+            {
+              "label": "杯子在书上方",
+              "visual": {
+                "viewBox": [
+                  100,
+                  72
+                ],
+                "objects": [
+                  {
+                    "token": "cup",
+                    "x": 49,
+                    "y": 17
+                  },
+                  {
+                    "token": "book",
+                    "x": 49,
+                    "y": 49
+                  }
+                ]
+              },
+              "id": "l201-10-opt-3"
+            }
+          ],
+          "correctIndex": 0,
+          "why": "밑 是下方；比两件物品的上下，不读左右。",
+          "distractors": [
+            "杯子在书下方。",
+            "选成左方。",
+            "选成右方。",
+            "上下颠倒。"
+          ],
+          "review": [
+            138,
+            151,
+            201
+          ],
+          "visualDimension": "position"
+        }
+      ]
+    }
+  },
+  {
+    "lessonNo": 202,
+    "lessonId": "l1-topik-read-intro",
+    "stage": "topik1-1",
+    "unitId": "u1-15",
+    "edition": 1,
+    "title": "阅读初探：主题、空格、告示与事实",
+    "focus": "由多句共同指向找主题；在空格两侧找制约；读告示日期、费用和地点；逐条核细节。",
+    "goal": "十二道带中文辅助的原创无时限题，每题能指到一句证据，知道自己被哪个信息误导。",
+    "prerequisites": [
+      "l1-reading-listening-bridge"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "全段主题不是某一句的小物件",
+        "display": "아침에 집에서 운동해요.",
+        "gloss": "早晨在家锻炼。",
+        "body": "“다음을 읽으세요”请读下文，“무슨 이야기예요?”问讲什么。若还说下午运动，多句都指向运动。主题选能罩住多数句的词，不挑只是出现过的地点或物件。",
+        "diagram": [
+          "matrix",
+          "从一句走向整段",
+          [
+            "提起地点",
+            "집",
+            "可能只是背景"
+          ],
+          [
+            "反复动作",
+            "운동해요",
+            "常提示主题"
+          ],
+          [
+            "再核其他句",
+            "找共同点",
+            "不凭第一句猜完"
+          ]
+        ],
+        "audio": {
+          "text": "아침에 집에서 운동해요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "decompose",
+        "title": "填空看前后两个方向",
+        "display": "주말에는 문을 닫아요.",
+        "gloss": "周末关门。",
+        "body": "“빈칸에 맞는 말을 고르세요”选能放进空格的词。先看空格意思，再核后面的助词与词尾。前面说“周末”，后面说“关门”，能否放“营业”不看字眼熟不熟，看意思是否相反。",
+        "diagram": [
+          "flow",
+          "一空两个方向",
+          [
+            "往前",
+            "哪件事、什么时间",
+            "确定语境"
+          ],
+          [
+            "往后",
+            "句尾和助词需要什么类型",
+            "排不合适的词"
+          ],
+          [
+            "放回去",
+            "整句能不能讲通",
+            "再确认"
+          ]
+        ],
+        "audio": {
+          "text": "주말에는 문을 닫아요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "text_analysis",
+        "title": "告示把同一行的信息配对",
+        "display": "오전 열 시부터 오후 네 시까지 가게 문을 열어요.",
+        "gloss": "店上午十点开门，下午四点关门。",
+        "body": "“표를 보고 물음에 답하세요”看表回答。先扫日期地点，再找费用、开放和例外；음료 是饮品，如茶、水、咖啡。看见两个时间，不把结束读成开始；每张表都把例外条件留在它那一行。",
+        "diagram": [
+          "matrix",
+          "读告示先记四栏",
+          [
+            "日期",
+            "哪天生效",
+            "特殊日单看"
+          ],
+          [
+            "时段",
+            "开始到结束",
+            "别交换"
+          ],
+          [
+            "费用／地点",
+            "同一行对应",
+            "别抄到隔壁行"
+          ]
+        ],
+        "audio": {
+          "text": "오전 열 시부터 오후 네 시까지 가게 문을 열어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "一致的选项可以换一种说法",
+        "display": "지하철로 이십 분 걸려요.",
+        "gloss": "坐地铁要二十分钟。",
+        "body": "두 시 是两点，不是两小时；二十分钟也不等于两点二十。“맞는 문장을 고르세요”选符合原文的一句；逐项核人、时、地、动作。若全句换了词，只要事实没换也成立。",
+        "diagram": [
+          "flow",
+          "逐事实打勾",
+          [
+            "人和动作",
+            "谁做什么",
+            "避免换主语"
+          ],
+          [
+            "时间和单位",
+            "几点／多久",
+            "避免换单位"
+          ],
+          [
+            "再读全句",
+            "否定、例外",
+            "看清是否合适"
+          ]
+        ],
+        "audio": {
+          "text": "지하철로 이십 분 걸려요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "先做一个再撤提示",
+          "body": "用第 3 步示范分别圈起止，再试新告示，不显示“开始”“结束”的中文标签。答完指出两处韩文词块，不靠猜。",
+          "backStep": 3
+        },
+        {
+          "title": "选了熟字也可能和全文相反",
+          "body": "읽다 与 쓰다 都可能出现在学习情境；先确认原文最终说的是看还是写，再选。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "read-evidence",
+          "title": "出现过不代表就是对的",
+          "body": "主题看多数句；查细节只核有依据的事实；空格把词放回全文。",
+          "counterExample": "一句里出现“周末”，不表明周末一定开放。",
+          "backStep": 2
+        },
+        {
+          "id": "read-units",
+          "title": "分清开始、终止与花多久",
+          "body": "找 시간 或 분 这样的计量词，和时钟时点分开。",
+          "counterExample": "“二十分钟”不是“下午二点”。",
+          "backStep": 4
+        }
+      ],
+      "reference": [
+        {
+          "title": "出处与证据",
+          "body": "考试形式可与 NIIED 当前说明核对 https://www.niied.go.kr/web/niied/contents/niied_topik；所有短文、表格和干扰项均是原创。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "需要翻成中文才能答吗？",
+        "a": "不用。先定位句子、核对事实，碰到影响判断才做局部解释。"
+      },
+      {
+        "q": "同义换写也算一致吗？",
+        "a": "事实不变可以；把否定改肯定、把前后对象交换，不算。"
+      }
+    ],
+    "compareJa": {
+      "text": "日语告示也常省词；韩语按同一行对齐日期、地点和费用，别期待一一对译。",
+      "examples": [
+        [
+          "地下鉄で二十分かかります。",
+          "지하철로 이십 분 걸려요."
+        ]
+      ]
+    },
+    "l1Trap": "主题看多数句；查细节只核有依据的事实；空格把词放回全文。",
+    "vocabLedger": [
+      {
+        "id": "l1-topik-read-intro-review-0",
+        "ko": "가게",
+        "zh": "商店",
+        "pos": "名词",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "가게 문을 닫다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-formal-question-l-drop",
+        "plannedRevisit": [
+          203
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-topik-read-intro-review-1",
+        "ko": "걸리다",
+        "zh": "花费时间",
+        "pos": "动词",
+        "firstDemo": 4,
+        "firstRequired": "d1",
+        "collocation": "이십 분 걸리다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-duration-from-to",
+        "plannedRevisit": [
+          203
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-topik-read-intro-review-2",
+        "ko": "운동하다",
+        "zh": "锻炼",
+        "pos": "动词",
+        "firstDemo": 1,
+        "firstRequired": "v2",
+        "collocation": "집에서 운동하다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-haeyo-haeyo",
+        "plannedRevisit": [
+          203,
+          204
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "가게",
+        "zh": "商店",
+        "pos": "名词",
+        "role": "productive",
+        "reviewOf": "l1-formal-question-l-drop",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "걸리다",
+        "zh": "花费时间",
+        "pos": "动词",
+        "role": "productive",
+        "reviewOf": "l1-duration-from-to",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "운동하다",
+        "zh": "锻炼",
+        "pos": "动词",
+        "role": "productive",
+        "reviewOf": "l1-haeyo-haeyo",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "checks": [
+      {
+        "id": "c1",
+        "targetId": "read-evidence-read-1",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 1,
+        "trapId": "read-evidence",
+        "prompt": "三句话都讲运动，只一句提到在家。段落主题该选哪个？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "运动",
+            "correct": true,
+            "why": "不同句的动作有共同点。",
+            "backStep": 1
+          },
+          {
+            "text": "住房",
+            "correct": false,
+            "why": "你抓了一个地点。找三句重复关联的动作。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "购物",
+            "correct": false,
+            "why": "你引入原文没有的动作。先确认总话题在原文里。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "read-evidence-read-2",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 3,
+        "trapId": "read-evidence",
+        "prompt": "公告先说周六九点开门，后说周日关闭。想周日上午去，按哪一处判断？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "周日关闭。",
+            "correct": true,
+            "why": "特殊日期要单核。",
+            "backStep": 3
+          },
+          {
+            "text": "拿周六时间套周日。",
+            "correct": false,
+            "why": "你调换了日期。圈出唯一对应周日的一行。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "按平日的营业信息。",
+            "correct": false,
+            "why": "你忽略了例外。先找具体日期再看时段。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "targetId": "read-evidence-read-3",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "read-units",
+        "prompt": "阅读写“十分钟”。哪个选项没有改变信息？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "用十分钟。",
+            "correct": true,
+            "why": "数字和时间单位不变。",
+            "backStep": 4
+          },
+          {
+            "text": "十点到。",
+            "correct": false,
+            "why": "你把花多久换成几点。先找量词和时钟词的区别。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "需要一个小时。",
+            "correct": false,
+            "why": "你把数字和单位都换了。回指原文里的十和分钟。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "read-evidence",
+      "skill": "write",
+      "tier": "transfer",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "read-evidence",
+      "backStep": 3,
+      "prompt": "公告仿写：“周二，商店下午三点关门。”用 화요일에는、가게가、오후 세 시에、문을 닫다，礼貌现在。",
+      "accepted": [
+        "화요일에는 가게가 오후 세 시에 문을 닫아요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "周二、三点和关门动作不能掉。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "read-evidence",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "read-evidence",
+        "backStep": 4,
+        "prompt": "事实回看：“到学校坐公交要二十分钟。”用 학교까지、버스로、이십 분、걸리다，按顺序写礼貌现在。",
+        "accepted": [
+          "학교까지 버스로 이십 분 걸려요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 4 步的另一例。",
+        "modelWhy": "分钟表示历时，不写成时刻。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "read-evidence",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "read-evidence",
+        "backStep": 3,
+        "prompt": "通知仿写：我周末上午九点在银行门前见朋友。用 주말 오전 아홉 시에、은행 앞에서、친구를 만나다，礼貌预测。",
+        "accepted": [
+          "주말 오전 아홉 시에 은행 앞에서 친구를 만날 거예요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+        "modelWhy": "把时间与地点分条记录后再组合。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "read-evidence",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "read-evidence",
+        "backStep": 1,
+        "prompt": "事实回看：星期三下午在图书馆看报纸。用 수요일 오후에、도서관에서、신문을 읽다，礼貌过去。",
+        "accepted": [
+          "수요일 오후에 도서관에서 신문을 읽었어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+        "modelWhy": "不丢日期和动作，末尾标过去。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "read-evidence",
+        "skill": "write",
+        "tier": "recall",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "read-evidence",
+        "backStep": 3,
+        "prompt": "告示改写：下午四点到六点在店里工作。用 오후 네 시부터 여섯 시까지、가게에서 일하다，礼貌现在。",
+        "accepted": [
+          "오후 네 시부터 여섯 시까지 가게에서 일해요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+        "modelWhy": "부터 标起点，까지 保留终点。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "read-evidence",
+        "skill": "write",
+        "tier": "recall",
+        "inputMode": "ime",
+        "format": "pair",
+        "trapId": "read-evidence",
+        "backStep": 4,
+        "prompt": "主题缩句：昨晚不是锻炼，是在家休息。用 어제 저녁에는、운동하지 않다、집에서 쉬다，用两句礼貌过去，不写主语。",
+        "accepted": [
+          "어제 저녁에는 운동하지 않았어요. 집에서 쉬었어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 4 步的另一例。",
+        "modelWhy": "先否定最容易错记的动作，再写实际做的事。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "TOPIK I 阅读：主题、选词空格、表格告示、内容一致",
+        "无时限原创练习"
+      ]
+    },
+    "assessmentPractice": {
+      "lessonNo": 202,
+      "id": "topik-intro-read",
+      "mode": "untimed",
+      "surfaceLanguage": "zh-ko",
+      "scaffold": "Chinese-supported topic training",
+      "media": "none",
+      "officialEvidence": false,
+      "items": [
+        {
+          "id": "r202-01",
+          "type": "theme",
+          "skill": "read",
+          "topic": "归纳多句共同说什么",
+          "backStep": 1,
+          "prompt": "读这一段，选共同主题。",
+          "text": "오늘 아침에 강 옆에서 걸었어요. 저녁에는 친구하고 공원에서 걸을 거예요. 저는 자주 걸어요.",
+          "options": [
+            {
+              "label": "朋友的学校",
+              "id": "r202-01-opt-2"
+            },
+            {
+              "label": "河边的商店",
+              "id": "r202-01-opt-3"
+            },
+            {
+              "label": "散步习惯",
+              "id": "r202-01-opt-1"
+            },
+            {
+              "label": "坐地铁的方式",
+              "id": "r202-01-opt-4"
+            }
+          ],
+          "correctIndex": 2,
+          "why": "早晚多句都围绕走路。",
+          "distractors": [
+            "朋友只是一同活动的人。",
+            "河边不是商店。",
+            "走路贯穿每句。",
+            "没有地铁。"
+          ],
+          "review": [
+            199,
+            200,
+            202
+          ]
+        },
+        {
+          "id": "r202-02",
+          "type": "theme",
+          "skill": "read",
+          "topic": "归纳多句共同说什么",
+          "backStep": 1,
+          "prompt": "读这一段，选共同主题。",
+          "text": "저는 커피를 자주 마셔요. 아버지는 차를 좋아해요. 어머니는 물을 많이 마셔요.",
+          "options": [
+            {
+              "label": "家人喝什么",
+              "id": "r202-02-opt-2"
+            },
+            {
+              "label": "一天的时刻",
+              "id": "r202-02-opt-1"
+            },
+            {
+              "label": "家人穿什么",
+              "id": "r202-02-opt-3"
+            },
+            {
+              "label": "家里的地点",
+              "id": "r202-02-opt-4"
+            }
+          ],
+          "correctIndex": 0,
+          "why": "每人动作都与饮品有关。",
+          "distractors": [
+            "全段都谈喝的东西。",
+            "没有按时刻排列。",
+            "没有服饰。",
+            "不是介绍房间位置。"
+          ],
+          "review": [
+            199,
+            200,
+            202
+          ]
+        },
+        {
+          "id": "r202-03",
+          "type": "theme",
+          "skill": "read",
+          "topic": "归纳多句共同说什么",
+          "backStep": 1,
+          "prompt": "读这一段，选共同主题。",
+          "text": "아침에 한국어를 같이 공부해요. 오후에는 도서관에서 한국어 책을 봐요. 친구와 한국어로 자주 말해요.",
+          "options": [
+            {
+              "label": "旅行交通",
+              "id": "r202-03-opt-1"
+            },
+            {
+              "label": "买书价格",
+              "id": "r202-03-opt-3"
+            },
+            {
+              "label": "给朋友打电话",
+              "id": "r202-03-opt-4"
+            },
+            {
+              "label": "学习韩语",
+              "id": "r202-03-opt-2"
+            }
+          ],
+          "correctIndex": 3,
+          "why": "学习、读、说都标了韩语。",
+          "distractors": [
+            "无交通。",
+            "没有买卖和价格。",
+            "没提电话。",
+            "三条动作都指向韩语。"
+          ],
+          "review": [
+            199,
+            200,
+            202
+          ]
+        },
+        {
+          "id": "r202-04",
+          "type": "blank",
+          "skill": "read",
+          "topic": "看空格前后的句义和形态",
+          "backStep": 2,
+          "prompt": "读完上下文，选最适合空格的一项。",
+          "text": "아침부터 비가 와요. 우산이 있어요. 학교에 가요. 밖에서 우산을 __.",
+          "options": [
+            {
+              "label": "신어요",
+              "id": "r202-04-opt-2"
+            },
+            {
+              "label": "써요",
+              "id": "r202-04-opt-1"
+            },
+            {
+              "label": "입어요",
+              "id": "r202-04-opt-3"
+            },
+            {
+              "label": "받아요",
+              "id": "r202-04-opt-4"
+            }
+          ],
+          "correctIndex": 1,
+          "why": "下雨出门用伞，搭配 쓰다。",
+          "distractors": [
+            "鞋袜的动作。",
+            "用伞正确。",
+            "衣服的动作。",
+            "收取不是使用。"
+          ],
+          "review": [
+            123,
+            178,
+            202
+          ]
+        },
+        {
+          "id": "r202-05",
+          "type": "blank",
+          "skill": "read",
+          "topic": "看空格前后的句义和形态",
+          "backStep": 2,
+          "prompt": "读完上下文，选最适合空格的一项。",
+          "text": "저녁에 도서관에 가고 싶었어요. 하지만 오늘은 시간이 없어서 __.",
+          "options": [
+            {
+              "label": "못 가요",
+              "id": "r202-05-opt-3"
+            },
+            {
+              "label": "갔어요",
+              "id": "r202-05-opt-1"
+            },
+            {
+              "label": "비가 왔어요",
+              "id": "r202-05-opt-2"
+            },
+            {
+              "label": "많이 읽어요",
+              "id": "r202-05-opt-4"
+            }
+          ],
+          "correctIndex": 0,
+          "why": "“没时间”给出不能去的原因。",
+          "distractors": [
+            "时间限制下去不了。",
+            "与后句的受限不符。",
+            "描述天气，不接因果。",
+            "读很多不回答能否过去。"
+          ],
+          "review": [
+            123,
+            178,
+            202
+          ]
+        },
+        {
+          "id": "r202-06",
+          "type": "blank",
+          "skill": "read",
+          "topic": "看空格前后的句义和形态",
+          "backStep": 2,
+          "prompt": "读完上下文，选最适合空格的一项。",
+          "text": "토요일에 학교에 안 가요. 친구는 학교 앞에 없어요. 우리는 은행 앞에서 __.",
+          "options": [
+            {
+              "label": "닫아요",
+              "id": "r202-06-opt-2"
+            },
+            {
+              "label": "마셔요",
+              "id": "r202-06-opt-3"
+            },
+            {
+              "label": "들어요",
+              "id": "r202-06-opt-4"
+            },
+            {
+              "label": "만나요",
+              "id": "r202-06-opt-1"
+            }
+          ],
+          "correctIndex": 3,
+          "why": "两人的代替会面点是银行前。",
+          "distractors": [
+            "关什么没有宾语。",
+            "没有说饮品。",
+            "没有说听的内容。",
+            "新地点用来会面。"
+          ],
+          "review": [
+            123,
+            178,
+            202
+          ]
+        },
+        {
+          "id": "r202-07",
+          "type": "notice",
+          "skill": "read",
+          "topic": "按行读日期、价格和例外",
+          "backStep": 3,
+          "prompt": "想在星期六进店，选可行的时刻。",
+          "table": {
+            "title": "가게 시간",
+            "columns": [
+              "요일",
+              "문을 열어요",
+              "문을 닫아요"
+            ],
+            "rows": [
+              [
+                "월요일",
+                "오전 아홉 시",
+                "오후 네 시"
+              ],
+              [
+                "토요일",
+                "오후 한 시",
+                "오후 다섯 시"
+              ],
+              [
+                "일요일",
+                "문을 안 열어요",
+                "문을 안 열어요"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "label": "周六上午九点",
+              "id": "r202-07-opt-1"
+            },
+            {
+              "label": "周日下午两点",
+              "id": "r202-07-opt-3"
+            },
+            {
+              "label": "周六下午两点",
+              "id": "r202-07-opt-2"
+            },
+            {
+              "label": "周六下午六点",
+              "id": "r202-07-opt-4"
+            }
+          ],
+          "correctIndex": 2,
+          "why": "周六一点到五点，下午两点符合。",
+          "distractors": [
+            "把周一套周六。",
+            "周日不开。",
+            "当天开放。",
+            "已关门。"
+          ],
+          "review": [
+            149,
+            155,
+            202
+          ]
+        },
+        {
+          "id": "r202-08",
+          "type": "notice",
+          "skill": "read",
+          "topic": "按行读日期、价格和例外",
+          "backStep": 3,
+          "prompt": "只买一杯茶，付多少？",
+          "table": {
+            "title": "차, 커피, 물",
+            "columns": [
+              "이름",
+              "가격"
+            ],
+            "rows": [
+              [
+                "커피",
+                "사천 원"
+              ],
+              [
+                "차",
+                "이천오백 원"
+              ],
+              [
+                "물",
+                "천 원"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "label": "1000 韩元",
+              "id": "r202-08-opt-1"
+            },
+            {
+              "label": "2500 韩元",
+              "id": "r202-08-opt-3"
+            },
+            {
+              "label": "2000 韩元",
+              "id": "r202-08-opt-2"
+            },
+            {
+              "label": "4000 韩元",
+              "id": "r202-08-opt-4"
+            }
+          ],
+          "correctIndex": 1,
+          "why": "沿着茶的一行看，不拿水或咖啡价。",
+          "distractors": [
+            "水价。",
+            "茶价。",
+            "漏掉五百。",
+            "咖啡价。"
+          ],
+          "review": [
+            149,
+            155,
+            202
+          ]
+        },
+        {
+          "id": "r202-09",
+          "type": "notice",
+          "skill": "read",
+          "topic": "按行读日期、价格和例外",
+          "backStep": 3,
+          "prompt": "请选择秀珍的会合地点与时间。",
+          "table": {
+            "title": "오늘 만나요",
+            "columns": [
+              "사람",
+              "어디",
+              "시간"
+            ],
+            "rows": [
+              [
+                "민수",
+                "은행 앞",
+                "오후 세 시"
+              ],
+              [
+                "수진",
+                "학교 앞",
+                "오후 네 시"
+              ],
+              [
+                "은지",
+                "공원 앞",
+                "오전 열 시"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "label": "银行前三点",
+              "id": "r202-09-opt-1"
+            },
+            {
+              "label": "公园前十点",
+              "id": "r202-09-opt-3"
+            },
+            {
+              "label": "银行前四点",
+              "id": "r202-09-opt-4"
+            },
+            {
+              "label": "校园前四点",
+              "id": "r202-09-opt-2"
+            }
+          ],
+          "correctIndex": 3,
+          "why": "故事问秀珍，不误用民秀那一行。",
+          "distractors": [
+            "是民秀的。",
+            "是恩智的。",
+            "拼了两行。",
+            "秀珍在学校前。"
+          ],
+          "review": [
+            149,
+            155,
+            202
+          ]
+        },
+        {
+          "id": "r202-10",
+          "type": "detail",
+          "skill": "read",
+          "topic": "核对时间、地点、人物和动作",
+          "backStep": 4,
+          "prompt": "读后选与材料一致的一项。",
+          "text": "민수는 아침에 신문을 봤어요. 저녁에는 친구하고 식당에서 밥을 먹었어요. 친구는 버스로 집에 갔어요.",
+          "options": [
+            {
+              "label": "民秀早晨坐公交回家。",
+              "id": "r202-10-opt-2"
+            },
+            {
+              "label": "朋友晚上在学校吃饭。",
+              "id": "r202-10-opt-3"
+            },
+            {
+              "label": "民秀晚上与朋友吃饭。",
+              "id": "r202-10-opt-1"
+            },
+            {
+              "label": "两人上午就在餐馆。",
+              "id": "r202-10-opt-4"
+            }
+          ],
+          "correctIndex": 2,
+          "why": "晚饭是民秀和朋友；公交是朋友最后的动作。",
+          "distractors": [
+            "换了人和时段。",
+            "换地点。",
+            "时间与人物均对。",
+            "换时段。"
+          ],
+          "review": [
+            162,
+            200,
+            202
+          ]
+        },
+        {
+          "id": "r202-11",
+          "type": "detail",
+          "skill": "read",
+          "topic": "核对时间、地点、人物和动作",
+          "backStep": 4,
+          "prompt": "读后选与材料一致的一项。",
+          "text": "어제는 바빠서 공원에 못 갔어요. 오늘 오후에 공원에서 친구와 같이 걸을 거예요. 오전에는 학교에 가요.",
+          "options": [
+            {
+              "label": "昨天去了公园。",
+              "id": "r202-11-opt-1"
+            },
+            {
+              "label": "今天下午会和朋友在公园走路。",
+              "id": "r202-11-opt-3"
+            },
+            {
+              "label": "今天上午在公园。",
+              "id": "r202-11-opt-2"
+            },
+            {
+              "label": "今天不用去学校。",
+              "id": "r202-11-opt-4"
+            }
+          ],
+          "correctIndex": 1,
+          "why": "上午学校，下午公园；昨天有事没去。",
+          "distractors": [
+            "否定读反。",
+            "时间与动作均对。",
+            "把下午换成上午。",
+            "原文说上午去学校。"
+          ],
+          "review": [
+            162,
+            200,
+            202
+          ]
+        },
+        {
+          "id": "r202-12",
+          "type": "detail",
+          "skill": "read",
+          "topic": "核对时间、地点、人物和动作",
+          "backStep": 4,
+          "prompt": "读后选与材料一致的一项。",
+          "text": "저녁 여섯 시에 가게 문을 닫아요. 오늘은 오후 다섯 시에 문을 닫아요. 내일은 다시 여섯 시까지 열어요.",
+          "options": [
+            {
+              "label": "今天五点关门。",
+              "id": "r202-12-opt-2"
+            },
+            {
+              "label": "平时五点关门。",
+              "id": "r202-12-opt-1"
+            },
+            {
+              "label": "明天五点关门。",
+              "id": "r202-12-opt-3"
+            },
+            {
+              "label": "今天六点才关门。",
+              "id": "r202-12-opt-4"
+            }
+          ],
+          "correctIndex": 0,
+          "why": "今天的例外是五点；明天又回到六点。",
+          "distractors": [
+            "只保留今天。",
+            "平时与例外反了。",
+            "把今天时间套明天。",
+            "没读例外。"
+          ],
+          "review": [
+            162,
+            200,
+            202
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "lessonNo": 203,
+    "lessonId": "l1-topik-mini-mock",
+    "stage": "topik1-1",
+    "unitId": "u1-15",
+    "edition": 1,
+    "title": "原创诊断小测：发现听读各自卡点",
+    "focus": "韩文题面的原创半量诊断：可定时或无时限的 15 听＋20 读；做完才分轨核对薄弱项和回看课号。",
+    "goal": "留下本地状态，知道哪一类知识该回练；不据本课换算官方成绩，也不单凭合成声音解锁。",
+    "prerequisites": [
+      "l1-topik-listen-intro",
+      "l1-topik-read-intro"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "题目变多，还是按一条事实确认",
+        "display": "오늘은 못 가요. 내일 오후에 가요.",
+        "gloss": "今天去不了，明天下午去。",
+        "body": "按刚学过的韩文指令做题，中文解释交卷后才出现。这不是官方 TOPIK，听与读分开。看到今天和明天，要找哪个被否定，再标最后会做的事。示范不入分，正式题不早给答案。",
+        "diagram": [
+          "matrix",
+          "对照两种时段",
+          [
+            "今天",
+            "못 가요",
+            "有阻碍，没去"
+          ],
+          [
+            "明天",
+            "오후에 가요",
+            "新行动，记住时段"
+          ]
+        ],
+        "audio": {
+          "text": "오늘은 못 가요. 내일 오후에 가요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "boundary",
+        "title": "开始前先检查声音和计时模式",
+        "display": "소리가 잘 안 들려요.",
+        "gloss": "声音听不太清。",
+        "body": "先试听，不计题。可用本站限时练习，也可延长或取消计时。模式在开始前选；计时只显示剩余时间，不每秒朗读。没录音或被打断就标未测，不用阅读成绩代替。",
+        "diagram": [
+          "flow",
+          "开始前做三件事",
+          [
+            "试听",
+            "能完整播放",
+            "失败先别启动听力计时"
+          ],
+          [
+            "计时",
+            "标准自练／延时／无时限",
+            "不换算官方分数"
+          ],
+          [
+            "开始",
+            "听轨和读轨分开",
+            "未测有自己的状态"
+          ]
+        ],
+        "audio": {
+          "text": "소리가 잘 안 들려요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "text_analysis",
+        "title": "交卷后看错在何处",
+        "display": "가게에서 물을 두 병 샀어요.",
+        "gloss": "在商店买了两瓶水。",
+        "body": "错误可能是数字、否定、错换人物，或把图上前后看反。提交后回看错误标签和对应课程。空题单记，不把它说成不会；错一题，也不代表整类都不会。",
+        "diagram": [
+          "matrix",
+          "抓到具体错因",
+          [
+            "数量和量词",
+            "두 병",
+            "查二与两瓶"
+          ],
+          [
+            "人物和动作",
+            "在商店买",
+            "不要写成别人买"
+          ],
+          [
+            "现场复练",
+            "回看指定课",
+            "不用背错题答案"
+          ]
+        ],
+        "audio": {
+          "text": "가게에서 물을 두 병 샀어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "contrast",
+        "title": "先回补最明确的一类",
+        "display": "토요일에는 다시 공부할 거예요.",
+        "gloss": "周六还会学习。",
+        "body": "先选一类反复出错的知识点，复查一例再做不同的新题。答对若有先见稿、试听或重复帮助，只记为练习。不会把本次时长和总对题数换算成官方等级。",
+        "diagram": [
+          "timeline",
+          "先弄清再提速",
+          [
+            "现在",
+            "找自己确实错的一栏",
+            "一次修一件事"
+          ],
+          [
+            "下一次",
+            "用新材料重测",
+            "保持还是迁移另计"
+          ]
+        ],
+        "audio": {
+          "text": "토요일에는 다시 공부할 거예요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "同一错因也有不同来源",
+          "body": "读题失误可能是把单位读错，也可能是只看了表的另一行；听力也可能因为音频故障。反馈保留“错”“未答”“音频不可用”区别。",
+          "backStep": 3
+        },
+        {
+          "title": "第一次模拟不需要追分",
+          "body": "限时是练分配精力，先找到能改的动作。看过讲解的同一套后续参与自练，不再标为首次独立模拟。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "mock-review",
+          "title": "不能把这次模拟直接当正式分数",
+          "body": "结果只用于课内复盘，PBT/iBT 的分值、题量、条件另有官方规则。",
+          "counterExample": "15 听＋20 读不是一个官方分钟数。",
+          "backStep": 2
+        },
+        {
+          "id": "mock-evidence",
+          "title": "音频不可用不算某类答错",
+          "body": "先分未播放、超时未答和已作答。",
+          "counterExample": "没有音轨不能生成可比总分。",
+          "backStep": 3
+        }
+      ],
+      "reference": [
+        {
+          "title": "出处与证据",
+          "body": "NIIED 官方考试说明 https://www.niied.go.kr/web/niied/contents/niied_topik。本题库不发生真实报名、考试或认证；未测状态不拿来算等级。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "无时限也能做吗？",
+        "a": "可以作为练习，结果明确标档。不把需要无障碍支持的人误判成没达到级别。"
+      },
+      {
+        "q": "我暂停可以吗？",
+        "a": "先在开始前选适合的模式；没听的题保留未测。恢复后不回填已经看过的答案。"
+      }
+    ],
+    "compareJa": {
+      "text": "有作答记录不等于达到考试级别。韩语词形不因平台计时改变。",
+      "examples": [
+        [
+          "明日の午後に行きます。",
+          "내일 오후에 가요."
+        ]
+      ]
+    },
+    "l1Trap": "结果只用于课内复盘，PBT/iBT 的分值、题量、条件另有官方规则。",
+    "vocabLedger": [
+      {
+        "id": "l1-topik-mini-mock-review-0",
+        "ko": "잔",
+        "zh": "杯",
+        "pos": "量词",
+        "firstDemo": 3,
+        "firstRequired": "d1",
+        "collocation": "차 세 잔",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-counters-contraction",
+        "plannedRevisit": [
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-topik-mini-mock-review-1",
+        "ko": "시간",
+        "zh": "时间",
+        "pos": "名词",
+        "firstDemo": 1,
+        "firstRequired": "d4",
+        "collocation": "시간이 없다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-telling-time",
+        "plannedRevisit": [
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-topik-mini-mock-review-2",
+        "ko": "걷다",
+        "zh": "步行",
+        "pos": "动词",
+        "firstDemo": 3,
+        "firstRequired": "v1",
+        "collocation": "공원에서 걷다",
+        "role": "productive",
+        "register": "해요체",
+        "source": "https://krdict.korean.go.kr/",
+        "reviewOf": "l1-irreg-d-basics",
+        "plannedRevisit": [
+          204,
+          205
+        ],
+        "observedRevisit": [],
+        "needsExposure": true
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "잔",
+        "zh": "杯",
+        "pos": "量词",
+        "role": "productive",
+        "reviewOf": "l1-counters-contraction",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "시간",
+        "zh": "时间",
+        "pos": "名词",
+        "role": "productive",
+        "reviewOf": "l1-telling-time",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "걷다",
+        "zh": "步行",
+        "pos": "动词",
+        "role": "productive",
+        "reviewOf": "l1-irreg-d-basics",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "checks": [
+      {
+        "id": "c1",
+        "targetId": "mock-review-read-1",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "mock-evidence",
+        "prompt": "试听一直失败，正确的记录是什么？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "听力未测，可单独做阅读。",
+            "correct": true,
+            "why": "媒体故障不等于语言理解错。",
+            "backStep": 2
+          },
+          {
+            "text": "听力算全部答错。",
+            "correct": false,
+            "why": "你混淆了状态。先查哪些题真的提交。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "阅读全对，就补听力全对。",
+            "correct": false,
+            "why": "你混用了分项证据。听读分别记录。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "mock-review-read-2",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 3,
+        "trapId": "mock-review",
+        "prompt": "一题把“两瓶”错选成“两个”；最好先回练什么？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "数量和量词配对。",
+            "correct": true,
+            "why": "错因落在具体可回补的知识点。",
+            "backStep": 3
+          },
+          {
+            "text": "全部重学。",
+            "correct": false,
+            "why": "一处错误不能说明所有点都不会。先核最小可改的线索。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "只记这题答案字母。",
+            "correct": false,
+            "why": "这对新题没有帮助。找另一个数量与单位实例。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "targetId": "mock-review-read-3",
+        "tier": "recall",
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "mock-review",
+        "prompt": "今天已看过同一套答案，再答全部正确；如何登记？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "记复习成功，不算首次独立测。",
+            "correct": true,
+            "why": "见过答案会改变证据类型。",
+            "backStep": 4
+          },
+          {
+            "text": "覆盖首次模拟。",
+            "correct": false,
+            "why": "你丢掉了首次状态。分别记练习和首次证据。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "当成官方通过。",
+            "correct": false,
+            "why": "你扩大了本课用途。遵守课内反馈边界。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "mock-review",
+      "skill": "write",
+      "tier": "transfer",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "mock-review",
+      "backStep": 3,
+      "prompt": "错题事实重写：星期六下午四点到家。用 토요일 오후 네 시에、집에、오다，礼貌预测，省略主语。",
+      "accepted": [
+        "토요일 오후 네 시에 집에 올 거예요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "把星期、时段、钟点各写一层。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "mock-review",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "mock-review",
+        "backStep": 3,
+        "prompt": "错题复盘：“昨天上午在家喝了三杯茶。”用 어제 오전에、집에서、차 세 잔을、마시다，礼貌过去。",
+        "accepted": [
+          "어제 오전에 집에서 차 세 잔을 마셨어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+        "modelWhy": "核对时间和数量单位。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      },
+      {
+        "id": "d4",
+        "targetId": "mock-review",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "mock-review",
+        "backStep": 1,
+        "prompt": "改写受限：“我今天没时间，所以去不了银行。”用 오늘 시간이 없다、은행에 못 가다，礼貌现在。",
+        "accepted": [
+          "오늘 시간이 없어서 은행에 못 가요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+        "modelWhy": "去不了是因今天没时间，不提前猜之后会怎样。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      },
+      {
+        "id": "d11",
+        "targetId": "mock-review",
+        "skill": "write",
+        "tier": "spaced",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "mock-review",
+        "backStep": 3,
+        "prompt": "计划复查：星期日上午十点在学校门前见弟弟或妹妹。用 일요일 오전 열 시에、학교 앞에서、동생을 만나다，礼貌预测。",
+        "accepted": [
+          "일요일 오전 열 시에 학교 앞에서 동생을 만날 거예요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+        "modelWhy": "人与动作对应，时间不是时长。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ]
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "mock-review",
+        "skill": "write",
+        "tier": "recall",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "mock-review",
+        "backStep": 3,
+        "prompt": "把卡片写成礼貌过去句：“昨天在公园里走了三十分钟。”用 어제、공원에서、삼십 분、걷다。",
+        "accepted": [
+          "어제 공원에서 삼십 분 걸었어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+        "modelWhy": "三十分钟是历时，不是钟点；走的 ㄷ 变为 ㄹ。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "mock-review",
+        "skill": "write",
+        "tier": "recall",
+        "inputMode": "ime",
+        "format": "sentence",
+        "trapId": "mock-review",
+        "backStep": 1,
+        "prompt": "用日常礼貌现在写：周三，店下午一点开门。用 수요일에는、가게가、오후 한 시에、문을 열다。",
+        "accepted": [
+          "수요일에는 가게가 오후 한 시에 문을 열어요."
+        ],
+        "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+        "modelWhy": "具体日期不能被平常的时间表替代。",
+        "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+        "rubric": [
+          "保留题面给定的关系与内容。",
+          "核对词干、词尾、半角标点和词界分写。"
+        ],
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "原创半量诊断：听15、读20，练习计时不等于官方时间",
+        "合成语音仅作练习，结果按技能分开"
+      ]
+    },
+    "assessmentPractice": {
+      "lessonNo": 203,
+      "id": "topik-mini-mock",
+      "mode": "local-practice",
+      "surfaceLanguage": "ko",
+      "feedbackLanguage": "zh",
+      "officialEvidence": false,
+      "timer": {
+        "defaultSeconds": {
+          "listen": 720,
+          "read": 1080
+        },
+        "choices": [
+          "untimed",
+          "extended",
+          "timed-practice"
+        ],
+        "extendedMultiplier": 1.5,
+        "officialEquivalence": false
+      },
+      "media": "pending",
+      "evidencePolicy": {
+        "unfinished": "unanswered",
+        "audioMissing": "unmeasured",
+        "replayedOrRevealed": "practice-only",
+        "combineUnavailable": false,
+        "allowStageUnlock": false
+      },
+      "completion": "after-track-submit-only",
+      "sections": [
+        {
+          "skill": "listen",
+          "count": 15,
+          "items": [
+            {
+              "id": "l203-01",
+              "type": "reply",
+              "skill": "listen",
+              "topic": "听懂问句或请求后选下句",
+              "backStep": 1,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "주말에 어디에서 운동해요?"
+                  }
+                ],
+                "translation": "周末在哪里锻炼？"
+              },
+              "prompt": "잘 듣고 그다음 말은 뭐예요? 고르세요.",
+              "options": [
+                {
+                  "label": "오후에 해요.",
+                  "id": "l203-01-opt-1"
+                },
+                {
+                  "label": "공원에서 운동해요.",
+                  "id": "l203-01-opt-2"
+                },
+                {
+                  "label": "친구도 해요.",
+                  "id": "l203-01-opt-3"
+                },
+                {
+                  "label": "운동이 좋아요.",
+                  "id": "l203-01-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "어디에서 问动作发生地点；公园是提供的地点。",
+              "distractors": [
+                "回答了时段。",
+                "给了动作地点。",
+                "回答还有谁。",
+                "回答喜好。"
+              ],
+              "review": [
+                126,
+                194,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最合适的下一句。",
+                "topic": "听懂问句或请求后选下句",
+                "explanation": "어디에서 问动作发生地点；公园是提供的地点。",
+                "perOption": [
+                  "回答了时段。",
+                  "给了动作地点。",
+                  "回答还有谁。",
+                  "回答喜好。"
+                ],
+                "typeLabel": "下句"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-02",
+              "type": "reply",
+              "skill": "listen",
+              "topic": "听懂问句或请求后选下句",
+              "backStep": 1,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "오늘 수업이 몇 시에 끝나요?"
+                  }
+                ],
+                "translation": "今天的课几点结束？"
+              },
+              "prompt": "잘 듣고 그다음 말은 뭐예요? 고르세요.",
+              "options": [
+                {
+                  "label": "오전에 같이 공부해요.",
+                  "id": "l203-02-opt-1"
+                },
+                {
+                  "label": "거기에서 수업을 해요.",
+                  "id": "l203-02-opt-2"
+                },
+                {
+                  "label": "동생도 수업을 들어요.",
+                  "id": "l203-02-opt-4"
+                },
+                {
+                  "label": "오후 네 시에 끝나요.",
+                  "id": "l203-02-opt-3"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "问的是结束钟点，不是开始、场所或别人也上课。",
+              "distractors": [
+                "只说明上午的活动。",
+                "只给地点。",
+                "只给人物。",
+                "结束钟点准确。"
+              ],
+              "review": [
+                126,
+                194,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最合适的下一句。",
+                "topic": "听懂问句或请求后选下句",
+                "explanation": "问的是结束钟点，不是开始、场所或别人也上课。",
+                "perOption": [
+                  "只说明上午的活动。",
+                  "只给地点。",
+                  "只给人物。",
+                  "结束钟点准确。"
+                ],
+                "typeLabel": "下句"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-03",
+              "type": "reply",
+              "skill": "listen",
+              "topic": "听懂问句或请求后选下句",
+              "backStep": 1,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "가방이 너무 커요. 가방이 더 있어요?"
+                  }
+                ],
+                "translation": "这个包大。还有其他包吗？"
+              },
+              "prompt": "잘 듣고 그다음 말은 뭐예요? 고르세요.",
+              "options": [
+                {
+                  "label": "네, 여기 가방이 더 있어요.",
+                  "id": "l203-03-opt-1"
+                },
+                {
+                  "label": "네, 여기에서 먹어요.",
+                  "id": "l203-03-opt-2"
+                },
+                {
+                  "label": "네, 네 시에 만나요.",
+                  "id": "l203-03-opt-3"
+                },
+                {
+                  "label": "네, 저는 바빠요.",
+                  "id": "l203-03-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "对方问还有没有其他包，正确回答说有，也在这里。",
+              "distractors": [
+                "回应对方问的还有没有别的包。",
+                "改成吃的动作。",
+                "改成见面的安排。",
+                "与物品存在无关。"
+              ],
+              "review": [
+                126,
+                194,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最合适的下一句。",
+                "topic": "听懂问句或请求后选下句",
+                "explanation": "对方问还有没有其他包，正确回答说有，也在这里。",
+                "perOption": [
+                  "回应对方问的还有没有别的包。",
+                  "改成吃的动作。",
+                  "改成见面的安排。",
+                  "与物品存在无关。"
+                ],
+                "typeLabel": "下句"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-04",
+              "type": "reply",
+              "skill": "listen",
+              "topic": "听懂问句或请求后选下句",
+              "backStep": 1,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "토요일에 같이 도서관에 갈까요?"
+                  }
+                ],
+                "translation": "星期六一起去图书馆怎么样？"
+              },
+              "prompt": "잘 듣고 그다음 말은 뭐예요? 고르세요.",
+              "options": [
+                {
+                  "label": "학교가 가까워요.",
+                  "id": "l203-04-opt-1"
+                },
+                {
+                  "label": "책을 두 권 사요.",
+                  "id": "l203-04-opt-2"
+                },
+                {
+                  "label": "좋아요. 같이 가요.",
+                  "id": "l203-04-opt-4"
+                },
+                {
+                  "label": "일요일에 일이 많아요.",
+                  "id": "l203-04-opt-3"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "-(으)ㄹ까요 是这一次一起去的提议；正确回答明确接受同行。",
+              "distractors": [
+                "说明近远，不承诺同行。",
+                "说买几本并非回复邀约。",
+                "明确接受提议。",
+                "只说周日忙，没回答周六邀约。"
+              ],
+              "review": [
+                126,
+                194,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最合适的下一句。",
+                "topic": "听懂问句或请求后选下句",
+                "explanation": "-(으)ㄹ까요 是这一次一起去的提议；正确回答明确接受同行。",
+                "perOption": [
+                  "说明近远，不承诺同行。",
+                  "说买几本并非回复邀约。",
+                  "明确接受提议。",
+                  "只说周日忙，没回答周六邀约。"
+                ],
+                "typeLabel": "下句"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-05",
+              "type": "place",
+              "skill": "listen",
+              "topic": "联合物件和动作推断场所",
+              "backStep": 2,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "비빔밥 두 개하고 차 한 잔 주세요."
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "네, 잠깐 기다리세요."
+                  }
+                ],
+                "translation": "请给两份拌饭和一杯茶。好，请稍等。"
+              },
+              "prompt": "잘 들으세요. 어디예요?",
+              "options": [
+                {
+                  "label": "병원",
+                  "id": "l203-05-opt-1"
+                },
+                {
+                  "label": "식당",
+                  "id": "l203-05-opt-3"
+                },
+                {
+                  "label": "도서관",
+                  "id": "l203-05-opt-2"
+                },
+                {
+                  "label": "학교",
+                  "id": "l203-05-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "份数是点餐的证据，同时说到拌饭、茶和店员应答。",
+              "distractors": [
+                "没有就医活动。",
+                "当场点饭与饮品。",
+                "没有借书。",
+                "没有课程。"
+              ],
+              "review": [
+                137,
+                183,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最可能的场所。",
+                "topic": "联合物件和动作推断场所",
+                "explanation": "份数是点餐的证据，同时说到拌饭、茶和店员应答。",
+                "perOption": [
+                  "没有就医活动。",
+                  "当场点饭与饮品。",
+                  "没有借书。",
+                  "没有课程。"
+                ],
+                "typeLabel": "场所"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-06",
+              "type": "place",
+              "skill": "listen",
+              "topic": "联合物件和动作推断场所",
+              "backStep": 2,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "이 신발은 너무 작아요. 더 큰 사이즈가 있어요?"
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "네, 다른 사이즈도 있어요."
+                  }
+                ],
+                "translation": "这双鞋太小。有更大的尺码吗？有，也有别的尺码。"
+              },
+              "prompt": "잘 들으세요. 어디예요?",
+              "options": [
+                {
+                  "label": "신발 가게",
+                  "id": "l203-06-opt-1"
+                },
+                {
+                  "label": "도서관",
+                  "id": "l203-06-opt-2"
+                },
+                {
+                  "label": "역",
+                  "id": "l203-06-opt-3"
+                },
+                {
+                  "label": "은행",
+                  "id": "l203-06-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "鞋、鞋码和更换商品是鞋店的组合线索。",
+              "distractors": [
+                "物件与行动对应。",
+                "不谈读书。",
+                "没有票、方向或车辆。",
+                "无存取业务。"
+              ],
+              "review": [
+                137,
+                183,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最可能的场所。",
+                "topic": "联合物件和动作推断场所",
+                "explanation": "鞋、鞋码和更换商品是鞋店的组合线索。",
+                "perOption": [
+                  "物件与行动对应。",
+                  "不谈读书。",
+                  "没有票、方向或车辆。",
+                  "无存取业务。"
+                ],
+                "typeLabel": "场所"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-07",
+              "type": "place",
+              "skill": "listen",
+              "topic": "联合物件和动作推断场所",
+              "backStep": 2,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "학생이 어디에 있어요?"
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "학생은 교실에 있어요. 한국어 수업이 있어요."
+                  }
+                ],
+                "translation": "学生在哪里？在教室，有韩语课。"
+              },
+              "prompt": "잘 들으세요. 어디예요?",
+              "options": [
+                {
+                  "label": "가게",
+                  "id": "l203-07-opt-1"
+                },
+                {
+                  "label": "공원",
+                  "id": "l203-07-opt-3"
+                },
+                {
+                  "label": "식당",
+                  "id": "l203-07-opt-4"
+                },
+                {
+                  "label": "학교",
+                  "id": "l203-07-opt-2"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "教室与韩语课均指向学校。",
+              "distractors": [
+                "没有买什么或价格。",
+                "无户外活动。",
+                "无餐食。",
+                "教室与课一致。"
+              ],
+              "review": [
+                137,
+                183,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最可能的场所。",
+                "topic": "联合物件和动作推断场所",
+                "explanation": "教室与韩语课均指向学校。",
+                "perOption": [
+                  "没有买什么或价格。",
+                  "无户外活动。",
+                  "无餐食。",
+                  "教室与课一致。"
+                ],
+                "typeLabel": "场所"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-08",
+              "type": "theme",
+              "skill": "listen",
+              "topic": "抓主线、转折和最终行动",
+              "backStep": 3,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "오늘 아침에 공원에서 걸을 거예요?"
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "아니요. 비가 와요. 집에 가서 한국어 책을 조금 읽어요."
+                  }
+                ],
+                "translation": "今早打算在公园走路吗？不，下雨了，我回家读一点韩语书。"
+              },
+              "prompt": "잘 들으세요. 무슨 이야기예요?",
+              "options": [
+                {
+                  "label": "아침에 공원에서 걸었어요.",
+                  "id": "l203-08-opt-1"
+                },
+                {
+                  "label": "오늘 공원에서 친구하고 만나요.",
+                  "id": "l203-08-opt-2"
+                },
+                {
+                  "label": "오늘은 집에서 한국어 책을 봐요.",
+                  "id": "l203-08-opt-4"
+                },
+                {
+                  "label": "두 사람이 저녁에 식당에서 차를 마실 거예요.",
+                  "id": "l203-08-opt-3"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "先否定公园的安排，后句交代实际行动。",
+              "distractors": [
+                "把打算当已发生。",
+                "漏掉否定。",
+                "保留变更。",
+                "没有谈食物。"
+              ],
+              "review": [
+                194,
+                200,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最符合这段大意的一项。",
+                "topic": "抓主线、转折和最终行动",
+                "explanation": "先否定公园的安排，后句交代实际行动。",
+                "perOption": [
+                  "把打算当已发生。",
+                  "漏掉否定。",
+                  "保留变更。",
+                  "没有谈食物。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-09",
+              "type": "theme",
+              "skill": "listen",
+              "topic": "抓主线、转折和最终行动",
+              "backStep": 3,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "아침에 커피를 마셨어요?"
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "아니요. 집에서는 물을 마셨어요. 저녁에는 어머니하고 차를 마실 거예요."
+                  }
+                ],
+                "translation": "早上喝咖啡了吗？没有，在家喝了水。晚上计划和妈妈喝茶。"
+              },
+              "prompt": "잘 들으세요. 무슨 이야기예요?",
+              "options": [
+                {
+                  "label": "아침에는 물을 마셨어요. 저녁에는 차를 마실 거예요.",
+                  "id": "l203-09-opt-1"
+                },
+                {
+                  "label": "아침에는 커피를 마시고 오후에는 차를 살 거예요.",
+                  "id": "l203-09-opt-2"
+                },
+                {
+                  "label": "저녁에는 물만 마실 거예요.",
+                  "id": "l203-09-opt-3"
+                },
+                {
+                  "label": "가게에서 어머니와 물을 마셨어요.",
+                  "id": "l203-09-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "喝过和将喝分开，水与茶不要对调。",
+              "distractors": [
+                "实际动作和计划均对。",
+                "忽略否定并自添买茶。",
+                "不符合晚上计划。",
+                "错地点且错人物动作。"
+              ],
+              "review": [
+                194,
+                200,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最符合这段大意的一项。",
+                "topic": "抓主线、转折和最终行动",
+                "explanation": "喝过和将喝分开，水与茶不要对调。",
+                "perOption": [
+                  "实际动作和计划均对。",
+                  "忽略否定并自添买茶。",
+                  "不符合晚上计划。",
+                  "错地点且错人物动作。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-10",
+              "type": "theme",
+              "skill": "listen",
+              "topic": "抓主线、转折和最终行动",
+              "backStep": 3,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "오전에 친구를 만날 거예요?"
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "아니요, 오전에는 일해요. 오후 두 시에 박물관 앞에서 만날 거예요."
+                  }
+                ],
+                "translation": "打算上午见朋友吗？不，上午我要工作。下午两点在博物馆门前见。"
+              },
+              "prompt": "잘 들으세요. 무슨 이야기예요?",
+              "options": [
+                {
+                  "label": "오전에 박물관 앞에서 만날 거예요.",
+                  "id": "l203-10-opt-1"
+                },
+                {
+                  "label": "오후 두 시에 박물관 앞에서 만날 거예요.",
+                  "id": "l203-10-opt-2"
+                },
+                {
+                  "label": "오후에 집에서 공부할 거예요.",
+                  "id": "l203-10-opt-3"
+                },
+                {
+                  "label": "오늘은 친구를 만날 수 없어요.",
+                  "id": "l203-10-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "上午工作是限制，最终见面在下午两点。",
+              "distractors": [
+                "把否定的时段拿来见面。",
+                "时刻与地点均对。",
+                "写成其他动作。",
+                "有新的会面安排。"
+              ],
+              "review": [
+                194,
+                200,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最符合这段大意的一项。",
+                "topic": "抓主线、转折和最终行动",
+                "explanation": "上午工作是限制，最终见面在下午两点。",
+                "perOption": [
+                  "把否定的时段拿来见面。",
+                  "时刻与地点均对。",
+                  "写成其他动作。",
+                  "有新的会面安排。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-11",
+              "type": "theme",
+              "skill": "listen",
+              "topic": "抓主线、转折和最终行动",
+              "backStep": 3,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "월요일에 가게에 가요?"
+                  },
+                  {
+                    "speaker": "B",
+                    "text": "월요일에는 가게 문을 안 열어요. 화요일에 다시 가요."
+                  }
+                ],
+                "translation": "周一去商店吗？周一关门，周二再去。"
+              },
+              "prompt": "잘 들으세요. 무슨 이야기예요?",
+              "options": [
+                {
+                  "label": "월요일에 우유를 샀어요.",
+                  "id": "l203-11-opt-1"
+                },
+                {
+                  "label": "월요일과 화요일에 가게 문을 안 열어요.",
+                  "id": "l203-11-opt-2"
+                },
+                {
+                  "label": "월요일에는 못 가고 화요일에 가요.",
+                  "id": "l203-11-opt-3"
+                },
+                {
+                  "label": "화요일에도 가게 문을 닫아요.",
+                  "id": "l203-11-opt-4"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "周一关闭，周二才是新去向。",
+              "distractors": [
+                "原文没有购买。",
+                "第二天关不关未这么说。",
+                "两天的用途没混淆。",
+                "不是周二也关门；说话人明确打算周二去。"
+              ],
+              "review": [
+                194,
+                200,
+                201
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "听完后选最符合这段大意的一项。",
+                "topic": "抓主线、转折和最终行动",
+                "explanation": "周一关闭，周二才是新去向。",
+                "perOption": [
+                  "原文没有购买。",
+                  "第二天关不关未这么说。",
+                  "两天的用途没混淆。",
+                  "不是周二也关门；说话人明确打算周二去。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-12",
+              "type": "picture",
+              "skill": "listen",
+              "topic": "用音频辨别方位、数量或人物动作",
+              "backStep": 4,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "연필이 책 위에 있어요."
+                  }
+                ],
+                "translation": "铅笔在书上方。"
+              },
+              "prompt": "잘 듣고 맞는 그림을 고르세요.",
+              "options": [
+                {
+                  "label": "책 위에 연필",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "pencil",
+                        "x": 49,
+                        "y": 17
+                      },
+                      {
+                        "token": "book",
+                        "x": 49,
+                        "y": 49
+                      }
+                    ]
+                  },
+                  "id": "l203-12-opt-3"
+                },
+                {
+                  "label": "책 왼쪽에 연필",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "pencil",
+                        "x": 27,
+                        "y": 38
+                      },
+                      {
+                        "token": "book",
+                        "x": 61,
+                        "y": 38
+                      }
+                    ]
+                  },
+                  "id": "l203-12-opt-1"
+                },
+                {
+                  "label": "책 오른쪽에 연필",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "pencil",
+                        "x": 73,
+                        "y": 38
+                      },
+                      {
+                        "token": "book",
+                        "x": 39,
+                        "y": 38
+                      }
+                    ]
+                  },
+                  "id": "l203-12-opt-2"
+                },
+                {
+                  "label": "책 밑에 연필",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "pencil",
+                        "x": 49,
+                        "y": 55
+                      },
+                      {
+                        "token": "book",
+                        "x": 49,
+                        "y": 23
+                      }
+                    ]
+                  },
+                  "id": "l203-12-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "위 指相对书的上方。",
+              "distractors": [
+                "上方是要区分的信息。",
+                "错成左边。",
+                "错成右边。",
+                "上下颠倒。"
+              ],
+              "review": [
+                138,
+                151,
+                201
+              ],
+              "visualDimension": "position",
+              "afterSubmit": {
+                "chinesePrompt": "听完整段，再选符合的图。",
+                "topic": "用音频辨别方位、数量或人物动作",
+                "explanation": "위 指相对书的上方。",
+                "perOption": [
+                  "上方是要区分的信息。",
+                  "错成左边。",
+                  "错成右边。",
+                  "上下颠倒。"
+                ],
+                "typeLabel": "图画"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-13",
+              "type": "picture",
+              "skill": "listen",
+              "topic": "用音频辨别方位、数量或人物动作",
+              "backStep": 4,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "사과 세 개 주세요."
+                  }
+                ],
+                "translation": "请给我三个苹果。"
+              },
+              "prompt": "잘 듣고 맞는 그림을 고르세요.",
+              "options": [
+                {
+                  "label": "사과 한 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "apple",
+                        "x": 50,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-13-opt-1"
+                },
+                {
+                  "label": "사과 두 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "apple",
+                        "x": 24,
+                        "y": 39
+                      },
+                      {
+                        "token": "apple",
+                        "x": 76,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-13-opt-2"
+                },
+                {
+                  "label": "사과 네 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "apple",
+                        "x": 24,
+                        "y": 39
+                      },
+                      {
+                        "token": "apple",
+                        "x": 41,
+                        "y": 39
+                      },
+                      {
+                        "token": "apple",
+                        "x": 59,
+                        "y": 39
+                      },
+                      {
+                        "token": "apple",
+                        "x": 76,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-13-opt-4"
+                },
+                {
+                  "label": "사과 세 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "apple",
+                        "x": 24,
+                        "y": 39
+                      },
+                      {
+                        "token": "apple",
+                        "x": 50,
+                        "y": 39
+                      },
+                      {
+                        "token": "apple",
+                        "x": 76,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-13-opt-3"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "세 개 是三个。",
+              "distractors": [
+                "少两个。",
+                "少一个。",
+                "多一个。",
+                "三个。"
+              ],
+              "review": [
+                138,
+                151,
+                201
+              ],
+              "visualDimension": "quantity",
+              "afterSubmit": {
+                "chinesePrompt": "听完整段，再选符合的图。",
+                "topic": "用音频辨别方位、数量或人物动作",
+                "explanation": "세 개 是三个。",
+                "perOption": [
+                  "少两个。",
+                  "少一个。",
+                  "多一个。",
+                  "三个。"
+                ],
+                "typeLabel": "图画"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-14",
+              "type": "picture",
+              "skill": "listen",
+              "topic": "用音频辨别方位、数量或人物动作",
+              "backStep": 4,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "가방이 문 왼쪽에 있어요."
+                  }
+                ],
+                "translation": "包在门的左边。"
+              },
+              "prompt": "잘 듣고 맞는 그림을 고르세요.",
+              "options": [
+                {
+                  "label": "문 오른쪽에 가방",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "bag",
+                        "x": 73,
+                        "y": 38
+                      },
+                      {
+                        "token": "door",
+                        "x": 39,
+                        "y": 38
+                      }
+                    ]
+                  },
+                  "id": "l203-14-opt-2"
+                },
+                {
+                  "label": "문 왼쪽에 가방",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "bag",
+                        "x": 27,
+                        "y": 38
+                      },
+                      {
+                        "token": "door",
+                        "x": 61,
+                        "y": 38
+                      }
+                    ]
+                  },
+                  "id": "l203-14-opt-1"
+                },
+                {
+                  "label": "문 위에 가방",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "bag",
+                        "x": 49,
+                        "y": 17
+                      },
+                      {
+                        "token": "door",
+                        "x": 49,
+                        "y": 49
+                      }
+                    ]
+                  },
+                  "id": "l203-14-opt-3"
+                },
+                {
+                  "label": "문 밑에 가방",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "bag",
+                        "x": 49,
+                        "y": 55
+                      },
+                      {
+                        "token": "door",
+                        "x": 49,
+                        "y": 23
+                      }
+                    ]
+                  },
+                  "id": "l203-14-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "参照物是门，왼쪽 是左边。",
+              "distractors": [
+                "方向反了。",
+                "包在左边。",
+                "不是上下方位。",
+                "不是上下方位。"
+              ],
+              "review": [
+                138,
+                151,
+                201
+              ],
+              "visualDimension": "position",
+              "afterSubmit": {
+                "chinesePrompt": "听完整段，再选符合的图。",
+                "topic": "用音频辨别方位、数量或人物动作",
+                "explanation": "参照物是门，왼쪽 是左边。",
+                "perOption": [
+                  "方向反了。",
+                  "包在左边。",
+                  "不是上下方位。",
+                  "不是上下方位。"
+                ],
+                "typeLabel": "图画"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "l203-15",
+              "type": "picture",
+              "skill": "listen",
+              "topic": "用音频辨别方位、数量或人物动作",
+              "backStep": 4,
+              "audio": {
+                "source": "tts",
+                "evidence": false,
+                "script": [
+                  {
+                    "speaker": "A",
+                    "text": "커피 네 잔 주세요."
+                  }
+                ],
+                "translation": "请给我四杯咖啡。"
+              },
+              "prompt": "잘 듣고 맞는 그림을 고르세요.",
+              "options": [
+                {
+                  "label": "컵 한 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "cup",
+                        "x": 50,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-15-opt-1"
+                },
+                {
+                  "label": "컵 두 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "cup",
+                        "x": 24,
+                        "y": 39
+                      },
+                      {
+                        "token": "cup",
+                        "x": 76,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-15-opt-2"
+                },
+                {
+                  "label": "컵 네 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "cup",
+                        "x": 24,
+                        "y": 39
+                      },
+                      {
+                        "token": "cup",
+                        "x": 41,
+                        "y": 39
+                      },
+                      {
+                        "token": "cup",
+                        "x": 59,
+                        "y": 39
+                      },
+                      {
+                        "token": "cup",
+                        "x": 76,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-15-opt-4"
+                },
+                {
+                  "label": "컵 세 개",
+                  "visual": {
+                    "viewBox": [
+                      100,
+                      72
+                    ],
+                    "objects": [
+                      {
+                        "token": "cup",
+                        "x": 24,
+                        "y": 39
+                      },
+                      {
+                        "token": "cup",
+                        "x": 50,
+                        "y": 39
+                      },
+                      {
+                        "token": "cup",
+                        "x": 76,
+                        "y": 39
+                      }
+                    ]
+                  },
+                  "id": "l203-15-opt-3"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "네 잔 说了杯数，以四个杯子表示。",
+              "distractors": [
+                "一杯。",
+                "两杯。",
+                "四杯。",
+                "三杯。"
+              ],
+              "review": [
+                138,
+                151,
+                201
+              ],
+              "visualDimension": "quantity",
+              "afterSubmit": {
+                "chinesePrompt": "听完整段，再选符合的图。",
+                "topic": "用音频辨别方位、数量或人物动作",
+                "explanation": "네 잔 说了杯数，以四个杯子表示。",
+                "perOption": [
+                  "一杯。",
+                  "两杯。",
+                  "四杯。",
+                  "三杯。"
+                ],
+                "typeLabel": "图画"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            }
+          ]
+        },
+        {
+          "skill": "read",
+          "count": 20,
+          "items": [
+            {
+              "id": "r203-01",
+              "type": "theme",
+              "skill": "read",
+              "topic": "归纳多句共同说什么",
+              "backStep": 1,
+              "prompt": "다음을 읽으세요. 무슨 이야기예요?",
+              "text": "저는 매일 공원에 가요. 아침에는 공원에서 운동해요. 일요일에는 친구하고 공원에서 걸어요.",
+              "options": [
+                {
+                  "label": "가게와 가격",
+                  "id": "r203-01-opt-2"
+                },
+                {
+                  "label": "학교와 공부",
+                  "id": "r203-01-opt-3"
+                },
+                {
+                  "label": "공원과 운동",
+                  "id": "r203-01-opt-1"
+                },
+                {
+                  "label": "도서관과 시간",
+                  "id": "r203-01-opt-4"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "时间变化但地点与活动同在公园。",
+              "distractors": [
+                "不涉及价格。",
+                "不是学习。",
+                "三句主线。",
+                "无闭馆信息。"
+              ],
+              "review": [
+                199,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读这一段，选共同主题。",
+                "topic": "归纳多句共同说什么",
+                "explanation": "时间变化但地点与活动同在公园。",
+                "perOption": [
+                  "不涉及价格。",
+                  "不是学习。",
+                  "三句主线。",
+                  "无闭馆信息。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-02",
+              "type": "theme",
+              "skill": "read",
+              "topic": "归纳多句共同说什么",
+              "backStep": 1,
+              "prompt": "다음을 읽으세요. 무슨 이야기예요?",
+              "text": "저는 겨울을 좋아해요. 집 앞에 눈이 와요. 겨울에는 외투를 입어요. 집에서 차를 마셔요.",
+              "options": [
+                {
+                  "label": "겨울과 날씨",
+                  "id": "r203-02-opt-2"
+                },
+                {
+                  "label": "가게와 옷",
+                  "id": "r203-02-opt-1"
+                },
+                {
+                  "label": "차와 가격",
+                  "id": "r203-02-opt-3"
+                },
+                {
+                  "label": "버스와 지하철",
+                  "id": "r203-02-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "冬天、雪、衣物与热茶都支撑喜欢冬天。",
+              "distractors": [
+                "季节统领各句。",
+                "外套是季节细节。",
+                "没说价格。",
+                "没说交通。"
+              ],
+              "review": [
+                199,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读这一段，选共同主题。",
+                "topic": "归纳多句共同说什么",
+                "explanation": "冬天、雪、衣物与热茶都支撑喜欢冬天。",
+                "perOption": [
+                  "季节统领各句。",
+                  "外套是季节细节。",
+                  "没说价格。",
+                  "没说交通。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-03",
+              "type": "theme",
+              "skill": "read",
+              "topic": "归纳多句共同说什么",
+              "backStep": 1,
+              "prompt": "다음을 읽으세요. 무슨 이야기예요?",
+              "text": "저는 도서관에 자주 가요. 도서관에서 신문을 조금 읽어요. 친구는 도서관에서 한국어 수업을 들어요.",
+              "options": [
+                {
+                  "label": "가게와 가격",
+                  "id": "r203-03-opt-2"
+                },
+                {
+                  "label": "학교 수업 시간",
+                  "id": "r203-03-opt-3"
+                },
+                {
+                  "label": "버스와 역",
+                  "id": "r203-03-opt-4"
+                },
+                {
+                  "label": "도서관과 공부",
+                  "id": "r203-03-opt-1"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "三句围绕图书馆的各自活动。",
+              "distractors": [
+                "没有商店和物价。",
+                "没有介绍课程。",
+                "没有交通。",
+                "场所和行为都涵盖。"
+              ],
+              "review": [
+                199,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读这一段，选共同主题。",
+                "topic": "归纳多句共同说什么",
+                "explanation": "三句围绕图书馆的各自活动。",
+                "perOption": [
+                  "没有商店和物价。",
+                  "没有介绍课程。",
+                  "没有交通。",
+                  "场所和行为都涵盖。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-04",
+              "type": "theme",
+              "skill": "read",
+              "topic": "归纳多句共同说什么",
+              "backStep": 1,
+              "prompt": "다음을 읽으세요. 무슨 이야기예요?",
+              "text": "저는 차 한 잔을 샀어요. 동생은 우유를 사요. 어머니는 커피를 사요.",
+              "options": [
+                {
+                  "label": "가족은 어디에 가요?",
+                  "id": "r203-04-opt-2"
+                },
+                {
+                  "label": "가족은 뭐 사요?",
+                  "id": "r203-04-opt-1"
+                },
+                {
+                  "label": "가족은 몇 시에 운동해요?",
+                  "id": "r203-04-opt-3"
+                },
+                {
+                  "label": "가족은 뭐 입어요?",
+                  "id": "r203-04-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "共通对象是饮品。",
+              "distractors": [
+                "没有说去了哪里。",
+                "每句都说买什么。",
+                "没有说锻炼和时刻。",
+                "没有说穿衣。"
+              ],
+              "review": [
+                199,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读这一段，选共同主题。",
+                "topic": "归纳多句共同说什么",
+                "explanation": "共通对象是饮品。",
+                "perOption": [
+                  "没有说去了哪里。",
+                  "每句都说买什么。",
+                  "没有说锻炼和时刻。",
+                  "没有说穿衣。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-05",
+              "type": "theme",
+              "skill": "read",
+              "topic": "归纳多句共同说什么",
+              "backStep": 1,
+              "prompt": "다음을 읽으세요. 무슨 이야기예요?",
+              "text": "월요일에는 학교까지 버스로 가요. 화요일에는 지하철로 가요. 수요일에는 친구와 걸어요.",
+              "options": [
+                {
+                  "label": "친구는 뭐 마셔요?",
+                  "id": "r203-05-opt-2"
+                },
+                {
+                  "label": "수업이 몇 개 있어요?",
+                  "id": "r203-05-opt-3"
+                },
+                {
+                  "label": "학교에 어떻게 가요?",
+                  "id": "r203-05-opt-1"
+                },
+                {
+                  "label": "주말에 어디에 가요?",
+                  "id": "r203-05-opt-4"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "三句反复区别怎么去。",
+              "distractors": [
+                "没有饮品。",
+                "没有课程内容。",
+                "交通方式是主线。",
+                "不是放假评价。"
+              ],
+              "review": [
+                199,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读这一段，选共同主题。",
+                "topic": "归纳多句共同说什么",
+                "explanation": "三句反复区别怎么去。",
+                "perOption": [
+                  "没有饮品。",
+                  "没有课程内容。",
+                  "交通方式是主线。",
+                  "不是放假评价。"
+                ],
+                "typeLabel": "主题"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-06",
+              "type": "blank",
+              "skill": "read",
+              "topic": "看空格前后的句义和形态",
+              "backStep": 2,
+              "prompt": "다음을 읽고 빈칸에 맞는 말을 고르세요.",
+              "text": "저는 아침에 도서관에서 공부해요. 지금은 집으로 가요. 집에서는 신문을 __.",
+              "options": [
+                {
+                  "label": "입어요",
+                  "id": "r203-06-opt-1"
+                },
+                {
+                  "label": "읽어요",
+                  "id": "r203-06-opt-2"
+                },
+                {
+                  "label": "닫아요",
+                  "id": "r203-06-opt-3"
+                },
+                {
+                  "label": "신어요",
+                  "id": "r203-06-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "报纸与阅读搭配。",
+              "distractors": [
+                "穿衣物。",
+                "阅读报纸。",
+                "关门为本阶段常用；这里上下文是学习。",
+                "穿鞋袜。"
+              ],
+              "review": [
+                123,
+                178,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读完上下文，选最适合空格的一项。",
+                "topic": "看空格前后的句义和形态",
+                "explanation": "报纸与阅读搭配。",
+                "perOption": [
+                  "穿衣物。",
+                  "阅读报纸。",
+                  "关门为本阶段常用；这里上下文是学习。",
+                  "穿鞋袜。"
+                ],
+                "typeLabel": "填空"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-07",
+              "type": "blank",
+              "skill": "read",
+              "topic": "看空格前后的句义和形态",
+              "backStep": 2,
+              "prompt": "다음을 읽고 빈칸에 맞는 말을 고르세요.",
+              "text": "지금 비가 와요. 저는 외투를 입어요. 밖에서 친구하고 __ 거예요.",
+              "options": [
+                {
+                  "label": "걸어요",
+                  "id": "r203-07-opt-2"
+                },
+                {
+                  "label": "걸었어요",
+                  "id": "r203-07-opt-3"
+                },
+                {
+                  "label": "걷고",
+                  "id": "r203-07-opt-4"
+                },
+                {
+                  "label": "걸을",
+                  "id": "r203-07-opt-1"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "后面已给 거예요。“步行”的 걷다 先把 ㄷ 换成 ㄹ，再接 을；不同于词干原本有 ㄹ 的 살다。",
+              "distractors": [
+                "重复终结词尾。",
+                "用成了过去。",
+                "并列词尾不能直接接这里。",
+                "词形和预测接续匹配。"
+              ],
+              "review": [
+                123,
+                178,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读完上下文，选最适合空格的一项。",
+                "topic": "看空格前后的句义和形态",
+                "explanation": "后面已给 거예요。“步行”的 걷다 先把 ㄷ 换成 ㄹ，再接 을；不同于词干原本有 ㄹ 的 살다。",
+                "perOption": [
+                  "重复终结词尾。",
+                  "用成了过去。",
+                  "并列词尾不能直接接这里。",
+                  "词形和预测接续匹配。"
+                ],
+                "typeLabel": "填空"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-08",
+              "type": "blank",
+              "skill": "read",
+              "topic": "看空格前后的句义和形态",
+              "backStep": 2,
+              "prompt": "다음을 읽고 빈칸에 맞는 말을 고르세요.",
+              "text": "집에서 음악을 듣고 싶어요. 그런데 시간이 없어요. 오늘은 음악을 __.",
+              "options": [
+                {
+                  "label": "못 들어요",
+                  "id": "r203-08-opt-2"
+                },
+                {
+                  "label": "달아요",
+                  "id": "r203-08-opt-1"
+                },
+                {
+                  "label": "닫아요",
+                  "id": "r203-08-opt-3"
+                },
+                {
+                  "label": "입어요",
+                  "id": "r203-08-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "没有时间造成听不了。",
+              "distractors": [
+                "表达实际不能听。",
+                "是甜。",
+                "是关。",
+                "是穿。"
+              ],
+              "review": [
+                123,
+                178,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读完上下文，选最适合空格的一项。",
+                "topic": "看空格前后的句义和形态",
+                "explanation": "没有时间造成听不了。",
+                "perOption": [
+                  "表达实际不能听。",
+                  "是甜。",
+                  "是关。",
+                  "是穿。"
+                ],
+                "typeLabel": "填空"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-09",
+              "type": "blank",
+              "skill": "read",
+              "topic": "看空格前后的句义和形态",
+              "backStep": 2,
+              "prompt": "다음을 읽고 빈칸에 맞는 말을 고르세요.",
+              "text": "토요일에는 학교에 안 가요. 친구하고 도서관에 가서 __.",
+              "options": [
+                {
+                  "label": "바지를 입어요",
+                  "id": "r203-09-opt-2"
+                },
+                {
+                  "label": "표를 사요",
+                  "id": "r203-09-opt-3"
+                },
+                {
+                  "label": "책을 같이 읽어요",
+                  "id": "r203-09-opt-1"
+                },
+                {
+                  "label": "신발을 신어요",
+                  "id": "r203-09-opt-4"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "去图书馆，在那里读书符合场景。",
+              "distractors": [
+                "和图书馆基本场景不接。",
+                "原文无售票。",
+                "地点给后面读书提供场所。",
+                "不是一般图书馆安排。"
+              ],
+              "review": [
+                123,
+                178,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读完上下文，选最适合空格的一项。",
+                "topic": "看空格前后的句义和形态",
+                "explanation": "去图书馆，在那里读书符合场景。",
+                "perOption": [
+                  "和图书馆基本场景不接。",
+                  "原文无售票。",
+                  "地点给后面读书提供场所。",
+                  "不是一般图书馆安排。"
+                ],
+                "typeLabel": "填空"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-10",
+              "type": "blank",
+              "skill": "read",
+              "topic": "看空格前后的句义和形态",
+              "backStep": 2,
+              "prompt": "다음을 읽고 빈칸에 맞는 말을 고르세요.",
+              "text": "저녁에 친구와 식당에 갔어요. 비빔밥하고 국을 __. 국이 조금 짜고 비빔밥은 달았어요.",
+              "options": [
+                {
+                  "label": "안 먹었어요",
+                  "id": "r203-10-opt-2"
+                },
+                {
+                  "label": "먹을 거예요",
+                  "id": "r203-10-opt-3"
+                },
+                {
+                  "label": "읽었어요",
+                  "id": "r203-10-opt-4"
+                },
+                {
+                  "label": "먹었어요",
+                  "id": "r203-10-opt-1"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "末句比较两道菜的味道，整段讲过去发生的事；前句应是已经吃了。",
+              "distractors": [
+                "否定用餐与后句品尝不符。",
+                "把已经发生写成未来。",
+                "读不是吃的动作。",
+                "是过去的实际用餐。"
+              ],
+              "review": [
+                123,
+                178,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读完上下文，选最适合空格的一项。",
+                "topic": "看空格前后的句义和形态",
+                "explanation": "末句比较两道菜的味道，整段讲过去发生的事；前句应是已经吃了。",
+                "perOption": [
+                  "否定用餐与后句品尝不符。",
+                  "把已经发生写成未来。",
+                  "读不是吃的动作。",
+                  "是过去的实际用餐。"
+                ],
+                "typeLabel": "填空"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-11",
+              "type": "notice",
+              "skill": "read",
+              "topic": "按行读日期、价格和例外",
+              "backStep": 3,
+              "prompt": "언제 도서관에 갈 수 있어요?",
+              "table": {
+                "title": "도서관 시간",
+                "columns": [
+                  "요일",
+                  "문을 열어요",
+                  "문을 닫아요"
+                ],
+                "rows": [
+                  [
+                    "화요일",
+                    "오전 아홉 시",
+                    "오후 다섯 시"
+                  ],
+                  [
+                    "수요일",
+                    "오후 두 시",
+                    "오후 여섯 시"
+                  ],
+                  [
+                    "일요일",
+                    "문을 안 열어요",
+                    "문을 안 열어요"
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "화요일 오전 여덟 시",
+                  "id": "r203-11-opt-1"
+                },
+                {
+                  "label": "수요일 오후 세 시",
+                  "id": "r203-11-opt-3"
+                },
+                {
+                  "label": "수요일 오전 열한 시",
+                  "id": "r203-11-opt-2"
+                },
+                {
+                  "label": "일요일 오후 세 시",
+                  "id": "r203-11-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "周三下午两点至六点开。",
+              "distractors": [
+                "早于起始。",
+                "在有效时间内。",
+                "周三上午不开。",
+                "周日关闭。"
+              ],
+              "review": [
+                149,
+                155,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "哪项可以按时进馆？",
+                "topic": "按行读日期、价格和例外",
+                "explanation": "周三下午两点至六点开。",
+                "perOption": [
+                  "早于起始。",
+                  "在有效时间内。",
+                  "周三上午不开。",
+                  "周日关闭。"
+                ],
+                "typeLabel": "告示"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-12",
+              "type": "notice",
+              "skill": "read",
+              "topic": "按行读日期、价格和例外",
+              "backStep": 3,
+              "prompt": "가방이 얼마예요?",
+              "table": {
+                "title": "가게 가격",
+                "columns": [
+                  "이름",
+                  "가격"
+                ],
+                "rows": [
+                  [
+                    "우유",
+                    "이천 원"
+                  ],
+                  [
+                    "가방",
+                    "삼만 원"
+                  ],
+                  [
+                    "신문",
+                    "천오백 원"
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "삼만 원",
+                  "id": "r203-12-opt-4"
+                },
+                {
+                  "label": "천오백 원",
+                  "id": "r203-12-opt-1"
+                },
+                {
+                  "label": "이천 원",
+                  "id": "r203-12-opt-2"
+                },
+                {
+                  "label": "이만 오천 원",
+                  "id": "r203-12-opt-3"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "包的同一行价格是三万。",
+              "distractors": [
+                "包价格正确。",
+                "报纸价格。",
+                "牛奶价格。",
+                "看错韩文数字。"
+              ],
+              "review": [
+                149,
+                155,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "买一只包要多少？",
+                "topic": "按行读日期、价格和例外",
+                "explanation": "包的同一行价格是三万。",
+                "perOption": [
+                  "包价格正确。",
+                  "报纸价格。",
+                  "牛奶价格。",
+                  "看错韩文数字。"
+                ],
+                "typeLabel": "告示"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-13",
+              "type": "notice",
+              "skill": "read",
+              "topic": "按行读日期、价格和例外",
+              "backStep": 3,
+              "prompt": "지수 씨는 어디에서 몇 시에 만나요?",
+              "table": {
+                "title": "친구와 만나요",
+                "columns": [
+                  "사람",
+                  "시간",
+                  "어디"
+                ],
+                "rows": [
+                  [
+                    "은지",
+                    "오후 두 시",
+                    "학교 앞"
+                  ],
+                  [
+                    "민수",
+                    "오전 열한 시",
+                    "가게 앞"
+                  ],
+                  [
+                    "지수",
+                    "오후 네 시",
+                    "은행 앞"
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "가게 앞 오전 열한 시",
+                  "id": "r203-13-opt-2"
+                },
+                {
+                  "label": "학교 앞 오후 두 시",
+                  "id": "r203-13-opt-3"
+                },
+                {
+                  "label": "은행 앞 오후 두 시",
+                  "id": "r203-13-opt-4"
+                },
+                {
+                  "label": "은행 앞 오후 네 시",
+                  "id": "r203-13-opt-1"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "志秀与银行、四点在同一行。",
+              "distractors": [
+                "是民秀。",
+                "是恩智。",
+                "交叉抄了两行。",
+                "对应志秀。"
+              ],
+              "review": [
+                149,
+                155,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "和志秀见面，记哪条？",
+                "topic": "按行读日期、价格和例外",
+                "explanation": "志秀与银行、四点在同一行。",
+                "perOption": [
+                  "是民秀。",
+                  "是恩智。",
+                  "交叉抄了两行。",
+                  "对应志秀。"
+                ],
+                "typeLabel": "告示"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-14",
+              "type": "notice",
+              "skill": "read",
+              "topic": "按行读日期、价格和例外",
+              "backStep": 3,
+              "prompt": "공원 앞에서 몇 시에 버스를 타요?",
+              "table": {
+                "title": "버스",
+                "columns": [
+                  "어디",
+                  "시간"
+                ],
+                "rows": [
+                  [
+                    "학교 앞",
+                    "오전 아홉 시"
+                  ],
+                  [
+                    "공원 앞",
+                    "오전 열 시"
+                  ],
+                  [
+                    "은행 앞",
+                    "오전 열한 시"
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "오전 아홉 시",
+                  "id": "r203-14-opt-1"
+                },
+                {
+                  "label": "오전 열 시",
+                  "id": "r203-14-opt-2"
+                },
+                {
+                  "label": "오전 열한 시",
+                  "id": "r203-14-opt-3"
+                },
+                {
+                  "label": "오후 열한 시",
+                  "id": "r203-14-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "公园门前对应上午十点。",
+              "distractors": [
+                "是学校。",
+                "正确。",
+                "是银行。",
+                "时段和场所都不配。"
+              ],
+              "review": [
+                149,
+                155,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "在公园门前等车，应记哪一班？",
+                "topic": "按行读日期、价格和例外",
+                "explanation": "公园门前对应上午十点。",
+                "perOption": [
+                  "是学校。",
+                  "正确。",
+                  "是银行。",
+                  "时段和场所都不配。"
+                ],
+                "typeLabel": "告示"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-15",
+              "type": "notice",
+              "skill": "read",
+              "topic": "按行读日期、价格和例外",
+              "backStep": 3,
+              "prompt": "이천 원이 있어요. 지금 뭐 살 수 있어요?",
+              "table": {
+                "title": "오늘 가게",
+                "columns": [
+                  "이름",
+                  "가격",
+                  "오늘"
+                ],
+                "rows": [
+                  [
+                    "차",
+                    "이천 원",
+                    "있어요"
+                  ],
+                  [
+                    "커피",
+                    "삼천 원",
+                    "없어요"
+                  ],
+                  [
+                    "물",
+                    "천 원",
+                    "있어요"
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "커피 한 잔",
+                  "id": "r203-15-opt-1"
+                },
+                {
+                  "label": "커피 두 잔",
+                  "id": "r203-15-opt-3"
+                },
+                {
+                  "label": "차 한 잔",
+                  "id": "r203-15-opt-2"
+                },
+                {
+                  "label": "물 세 병",
+                  "id": "r203-15-opt-4"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "茶有货、费用正好两千。三瓶水超过金额。",
+              "distractors": [
+                "咖啡无货且超预算。",
+                "无货且更贵。",
+                "有货且在预算内。",
+                "三瓶水超过两千。"
+              ],
+              "review": [
+                149,
+                155,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "手里只有 2000 韩元，哪项按表能买到？",
+                "topic": "按行读日期、价格和例外",
+                "explanation": "茶有货、费用正好两千。三瓶水超过金额。",
+                "perOption": [
+                  "咖啡无货且超预算。",
+                  "无货且更贵。",
+                  "有货且在预算内。",
+                  "三瓶水超过两千。"
+                ],
+                "typeLabel": "告示"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-16",
+              "type": "detail",
+              "skill": "read",
+              "topic": "核对时间、地点、人物和动作",
+              "backStep": 4,
+              "prompt": "다음을 읽고 맞는 문장을 고르세요.",
+              "text": "수진 씨는 오전에 사무실에 갔어요. 집에서 어머니하고 저녁을 먹고 친구에게 전화했어요.",
+              "options": [
+                {
+                  "label": "오전에 수진 씨가 사무실에 갔어요.",
+                  "id": "r203-16-opt-1"
+                },
+                {
+                  "label": "오후에 사무실에서 밥을 먹었어요.",
+                  "id": "r203-16-opt-2"
+                },
+                {
+                  "label": "친구와 저녁을 먹었어요.",
+                  "id": "r203-16-opt-3"
+                },
+                {
+                  "label": "전화하고 오전에 사무실에 갔어요.",
+                  "id": "r203-16-opt-4"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "上午到办公室；晚饭在家和妈妈吃，电话在后面。",
+              "distractors": [
+                "与第一句相符。",
+                "换了地点。",
+                "换了同伴。",
+                "时间次序倒置。"
+              ],
+              "review": [
+                162,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读后选与材料一致的一项。",
+                "topic": "核对时间、地点、人物和动作",
+                "explanation": "上午到办公室；晚饭在家和妈妈吃，电话在后面。",
+                "perOption": [
+                  "与第一句相符。",
+                  "换了地点。",
+                  "换了同伴。",
+                  "时间次序倒置。"
+                ],
+                "typeLabel": "一致"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-17",
+              "type": "detail",
+              "skill": "read",
+              "topic": "核对时间、地点、人物和动作",
+              "backStep": 4,
+              "prompt": "다음을 읽고 맞는 문장을 고르세요.",
+              "text": "할머니는 오늘 집에 계세요. 어머니는 지금 은행 앞에 있어요. 아버지는 회사에서 일해요.",
+              "options": [
+                {
+                  "label": "할머니는 은행에 계세요.",
+                  "id": "r203-17-opt-1"
+                },
+                {
+                  "label": "아버지는 회사에서 일해요.",
+                  "id": "r203-17-opt-3"
+                },
+                {
+                  "label": "어머니는 회사에 있어요.",
+                  "id": "r203-17-opt-2"
+                },
+                {
+                  "label": "어머니와 할머니는 집에 계세요.",
+                  "id": "r203-17-opt-4"
+                }
+              ],
+              "correctIndex": 1,
+              "why": "阿爸、公司和工作在同一句。",
+              "distractors": [
+                "银行门前是妈妈的地点。",
+                "符合第三句。",
+                "妈妈在银行门口。",
+                "奶奶在家，妈妈不在家。"
+              ],
+              "review": [
+                162,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读后选与材料一致的一项。",
+                "topic": "核对时间、地点、人物和动作",
+                "explanation": "阿爸、公司和工作在同一句。",
+                "perOption": [
+                  "银行门前是妈妈的地点。",
+                  "符合第三句。",
+                  "妈妈在银行门口。",
+                  "奶奶在家，妈妈不在家。"
+                ],
+                "typeLabel": "一致"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-18",
+              "type": "detail",
+              "skill": "read",
+              "topic": "核对时间、地点、人物和动作",
+              "backStep": 4,
+              "prompt": "다음을 읽고 맞는 문장을 고르세요.",
+              "text": "저는 화요일에 신발을 사고 싶었어요. 그런데 일이 많아서 못 갔어요. 토요일 오후에 동생하고 가게에 갈 거예요.",
+              "options": [
+                {
+                  "label": "화요일에 신발을 샀어요.",
+                  "id": "r203-18-opt-1"
+                },
+                {
+                  "label": "토요일 오전에 혼자 가게에 갈 거예요.",
+                  "id": "r203-18-opt-3"
+                },
+                {
+                  "label": "토요일 오후에 동생하고 가게에 갈 거예요.",
+                  "id": "r203-18-opt-2"
+                },
+                {
+                  "label": "화요일에는 가게에서 일했어요.",
+                  "id": "r203-18-opt-4"
+                }
+              ],
+              "correctIndex": 2,
+              "why": "周二没去，周六下午的计划与弟妹同行。",
+              "distractors": [
+                "把愿望当结果。",
+                "时段和同伴不对。",
+                "保留时间、同伴和地点。",
+                "没有说在店里上班。"
+              ],
+              "review": [
+                162,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读后选与材料一致的一项。",
+                "topic": "核对时间、地点、人物和动作",
+                "explanation": "周二没去，周六下午的计划与弟妹同行。",
+                "perOption": [
+                  "把愿望当结果。",
+                  "时段和同伴不对。",
+                  "保留时间、同伴和地点。",
+                  "没有说在店里上班。"
+                ],
+                "typeLabel": "一致"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-19",
+              "type": "detail",
+              "skill": "read",
+              "topic": "核对时间、地点、人物和动作",
+              "backStep": 4,
+              "prompt": "다음을 읽고 맞는 문장을 고르세요.",
+              "text": "학교까지 걸어서 이십 분 걸려요. 버스로 십 분 걸려요. 오늘은 시간이 없어서 버스로 학교에 가요.",
+              "options": [
+                {
+                  "label": "오늘은 시간이 없어서 버스로 가요.",
+                  "id": "r203-19-opt-4"
+                },
+                {
+                  "label": "걸어서 십 분 걸려요.",
+                  "id": "r203-19-opt-1"
+                },
+                {
+                  "label": "버스로 이십 분 걸려요.",
+                  "id": "r203-19-opt-2"
+                },
+                {
+                  "label": "오늘 학교까지 걸어요.",
+                  "id": "r203-19-opt-3"
+                }
+              ],
+              "correctIndex": 0,
+              "why": "步行较久，今天实际选公交。",
+              "distractors": [
+                "原因和选择都对。",
+                "与步行耗时不符。",
+                "把两者互换。",
+                "错选未采用方案。"
+              ],
+              "review": [
+                162,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读后选与材料一致的一项。",
+                "topic": "核对时间、地点、人物和动作",
+                "explanation": "步行较久，今天实际选公交。",
+                "perOption": [
+                  "原因和选择都对。",
+                  "与步行耗时不符。",
+                  "把两者互换。",
+                  "错选未采用方案。"
+                ],
+                "typeLabel": "一致"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            },
+            {
+              "id": "r203-20",
+              "type": "detail",
+              "skill": "read",
+              "topic": "核对时间、地点、人物和动作",
+              "backStep": 4,
+              "prompt": "다음을 읽고 맞는 문장을 고르세요.",
+              "text": "어제는 저녁 일곱 시까지 도서관에 있었어요. 오늘 오전에는 집에서 공부했어요. 오늘 오후에는 은행에 갈 거예요.",
+              "options": [
+                {
+                  "label": "오늘 오전에 은행에 갔어요.",
+                  "id": "r203-20-opt-2"
+                },
+                {
+                  "label": "오늘 오후에 집에서 공부해요.",
+                  "id": "r203-20-opt-3"
+                },
+                {
+                  "label": "어제 저녁에 집에서 공부했어요.",
+                  "id": "r203-20-opt-4"
+                },
+                {
+                  "label": "어제 저녁 일곱 시까지 도서관에 있었어요.",
+                  "id": "r203-20-opt-1"
+                }
+              ],
+              "correctIndex": 3,
+              "why": "昨天在图书馆对应到晚七点。",
+              "distractors": [
+                "银行是下午计划。",
+                "家里学习是上午。",
+                "不是昨天的地点。",
+                "时间地点与第一句一致。"
+              ],
+              "review": [
+                162,
+                200,
+                202
+              ],
+              "afterSubmit": {
+                "chinesePrompt": "读后选与材料一致的一项。",
+                "topic": "核对时间、地点、人物和动作",
+                "explanation": "昨天在图书馆对应到晚七点。",
+                "perOption": [
+                  "银行是下午计划。",
+                  "家里学习是上午。",
+                  "不是昨天的地点。",
+                  "时间地点与第一句一致。"
+                ],
+                "typeLabel": "一致"
+              },
+              "surfaceLanguage": "ko",
+              "reviewLabel": "阶段 1 自练"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "lessonNo": 204,
+    "lessonId": "l1-write-capstone",
+    "stage": "topik1-1",
+    "unitId": "u1-15",
+    "edition": 1,
+    "title": "写一段能让新同伴读懂的自我介绍",
+    "focus": "写出 80–120 个韩文字块；安排人物与日常，分开过去和将来，再自查改稿",
+    "goal": "先自己写一篇目标约 100 个韩文字块的短文，再读两份与自己题目不同的范文，按五项量表至少修一处。",
+    "prerequisites": [
+      "l1-diary-past-practice",
+      "l1-clinic-negation-hon",
+      "l1-clinic-connectors-irreg"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "读者需要先认出是谁",
+        "display": "제 고향은 부산이에요.",
+        "gloss": "我的家乡是釜山。",
+        "body": "写给新同伴时，先交代一两项身份。可用练习给的虚构资料，不必写真名、住址或电话。再说自己平常做什么，读者才跟得上。",
+        "diagram": [
+          "matrix",
+          "先给读者一个人",
+          [
+            "开头",
+            "这是写给谁的？",
+            "同伴愿意认识你"
+          ],
+          [
+            "身份",
+            "我是谁／哪里人",
+            "连到后面的日常"
+          ]
+        ],
+        "audio": {
+          "text": "제 고향은 부산이에요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "用时间把几句排成队",
+        "display": "어제는 가게에서 선생님을 만났어요.",
+        "gloss": "昨天我在店里见了老师。",
+        "body": "写平常用现在式；发生过用过去式；谈打算用计划式。先在草稿上圈时间，再逐句检查谓词，不全篇见到昨天就都写过去。",
+        "diagram": [
+          "matrix",
+          "三处时间线",
+          [
+            "平常",
+            "现在",
+            "常做什么"
+          ],
+          [
+            "已经发生",
+            "过去",
+            "写清是哪一天"
+          ],
+          [
+            "计划",
+            "将来",
+            "还没做的安排"
+          ]
+        ],
+        "audio": {
+          "text": "어제는 가게에서 선생님을 만났어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "morphology",
+        "title": "先读原意，再找助词",
+        "display": "오전에는 공원에서 책을 조금 읽어요.",
+        "gloss": "上午我在公园读一点书。",
+        "body": "先找动作和地点：在公园读书，用动作地点助词；到公园去，是另一类。名词后的助词紧贴；两个词块之间分开。",
+        "diagram": [
+          "matrix",
+          "逐句核对两项",
+          [
+            "地点是终点",
+            "是去到哪里",
+            "用去向标记"
+          ],
+          [
+            "地点是活动处",
+            "事情在那里发生",
+            "用活动标记"
+          ]
+        ],
+        "audio": {
+          "text": "오전에는 공원에서 책을 조금 읽어요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "有一处能改，才算开始自查",
+        "display": "내일은 집에서 음악을 들을 거예요.",
+        "gloss": "明天我打算在家听音乐。",
+        "body": "先独立写，之后才看范文。二稿保留原来的情境和事实，只改确实让读者更容易理解的地方。给同伴用礼貌体即可，不为显得高级而混换句尾。",
+        "diagram": [
+          "matrix",
+          "初稿到二稿",
+          [
+            "先完成",
+            "留下原稿",
+            "不看范文或答案"
+          ],
+          [
+            "再核对",
+            "写清改了哪里",
+            "把调整理由留给自己"
+          ]
+        ],
+        "audio": {
+          "text": "내일은 집에서 음악을 들을 거예요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "题目给角色，不要求透露个人情况",
+          "body": "将给定信息写入短文，再补一项自己熟悉的普通活动。不要贴真实私人信息。 回看第 1 步，再用自己的话说明判断。",
+          "backStep": 1
+        },
+        {
+          "title": "时间一换，回头看句末",
+          "body": "把活动分成平常、已完成、将发生，再问句末是否跟这个时间匹配。 回看第 2 步，再用自己的话说明判断。",
+          "backStep": 2
+        },
+        {
+          "title": "逐句找角色，不照中文顺序硬贴",
+          "body": "一个人去某地与在该地做事要分开。需要时从第 195 课回查地点。 回看第 3 步，再用自己的话说明判断。",
+          "backStep": 3
+        },
+        {
+          "title": "题目和范文用不同场景",
+          "body": "范文解释为什么更易懂，不是让你背整段。提交初稿后才开放；二稿仍用自己的题面。 回看第 4 步，再用自己的话说明判断。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "trap-1",
+          "title": "题目给角色，不要求透露个人情况",
+          "body": "将给定信息写入短文，再补一项自己熟悉的普通活动。不要贴真实私人信息。",
+          "counterExample": "只罗列一排人名和地点，没交代日常活动。",
+          "backStep": 1
+        },
+        {
+          "id": "trap-2",
+          "title": "时间一换，回头看句末",
+          "body": "把活动分成平常、已完成、将发生，再问句末是否跟这个时间匹配。",
+          "counterExample": "写“昨天去过”，不能只换日期却留下未发生的计划。",
+          "backStep": 2
+        },
+        {
+          "id": "trap-3",
+          "title": "逐句找角色，不照中文顺序硬贴",
+          "body": "一个人去某地与在该地做事要分开。需要时从第 195 课回查地点。",
+          "counterExample": "在店里买东西不是正在走向店里。",
+          "backStep": 3
+        },
+        {
+          "id": "trap-4",
+          "title": "题目和范文用不同场景",
+          "body": "范文解释为什么更易懂，不是让你背整段。提交初稿后才开放；二稿仍用自己的题面。",
+          "counterExample": "照着范文换一个人名，不算独立写作。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "怎样数 80–120 字？",
+        "a": "本站以完成书写的韩文音节字块计数；标点、空格和数字不作为韩文字块。这不是考试的原稿纸规则。"
+      },
+      {
+        "q": "所有句子都要重复我吗？",
+        "a": "不必。读者已经知道谁时可省略，但换人或发生歧义就把人物说清。"
+      },
+      {
+        "q": "范文和我的不一样是不是我写错？",
+        "a": "不是。先按量表查你的意思、时间与格式；小幅表达差别可以都成立。"
+      }
+    ],
+    "l1Trap": "将给定信息写入短文，再补一项自己熟悉的普通活动。不要贴真实私人信息。",
+    "compareJa": {
+      "text": "日语写日记也会用时间和句尾提示先后；这里独立按韩语词尾与助词判断。",
+      "examples": [
+        [
+          "私の故郷は釜山です。",
+          "제 고향은 부산이에요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "targetId": "l1-write-capstone-cue-1",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "前句说“平常早上去图书馆”，后句说“昨天在家”。写后一句先核对什么？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "昨天的已完成时态",
+            "correct": true,
+            "backStep": 2,
+            "why": "前后事件所属时间不同。"
+          },
+          {
+            "text": "全篇都改成将来",
+            "correct": false,
+            "backStep": 2,
+            "why": "昨天不是未来。先按已做/未做分类。回看第 2 步。"
+          },
+          {
+            "text": "只改开头，不看句末",
+            "correct": false,
+            "backStep": 2,
+            "why": "只有时间词不足以自查。把谓词与时间并排核对。回看第 2 步。"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "l1-write-capstone-cue-2",
+        "backStep": 4,
+        "trapId": "trap-4",
+        "prompt": "这次要验你第一稿能独立组织。应在什么时候展开范文？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "自己写完并保存初稿之后",
+            "correct": true,
+            "backStep": 4,
+            "why": "模型用来回读修订，不代替独立写。"
+          },
+          {
+            "text": "写第一句前",
+            "correct": false,
+            "backStep": 4,
+            "why": "这样会让范文替你组织。先完成自己的首稿。回看第 4 步。"
+          },
+          {
+            "text": "照范文改人名之后",
+            "correct": false,
+            "backStep": 4,
+            "why": "只换人名是跟写。保留一个不同情境再比较。回看第 4 步。"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "coherent-diary-timeline",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "写两句连贯便笺。平常：下午在学校读报。昨天：在银行见了老师。按“下午（话题）＋学校活动处＋报纸宾格＋读／昨天（话题）＋银行（活动处）＋老师宾格＋见的过去”写。",
+      "accepted": [
+        "오후에는 학교에서 신문을 읽어요. 어제는 은행에서 선생님을 만났어요."
+      ],
+      "hint": "两句的结束时态不一样。",
+      "modelWhy": "第一句常态，第二句讲过去。",
+      "format": "pair",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "coherent-diary-timeline",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "用两句说明上午在公园拍照片、昨天在店里见妈妈。分别用上午（话题）、公园活动处、照片宾格、拍照；昨天（话题）、店里的活动处、妈妈宾格、见的礼貌过去。",
+        "accepted": [
+          "오전에는 공원에서 사진을 찍어요. 어제는 가게에서 어머니를 만났어요."
+        ],
+        "hint": "过去只用于说昨天这一句。",
+        "modelWhy": "时间标签变，谓词也要变。",
+        "format": "pair",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d4",
+        "targetId": "coherent-diary-timeline",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "两句。下午在家做饭，昨天在图书馆看过报纸。指定下午（话题）、家动作处、用 요리를 하다 表“做饭”；昨天（话题）、图书馆活动处、报纸宾格、读的过去。",
+        "accepted": [
+          "오후에는 집에서 요리를 해요. 어제는 도서관에서 신문을 읽었어요."
+        ],
+        "hint": "先区分平常活动和过去经历。",
+        "modelWhy": "两个位置各是对应动作的发生处。",
+        "format": "pair",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d11",
+        "targetId": "coherent-diary-timeline",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "两句写“早上在学校学一点韩语；昨天在图书馆读了一点报纸”。指定第一句早上话题、学校活动处、韩国语宾格、一点、学。第二句昨天话题、图书馆活动处、报纸宾格、一点、读的礼貌过去。",
+        "accepted": [
+          "아침에는 학교에서 한국어를 조금 배워요. 어제는 도서관에서 신문을 조금 읽었어요."
+        ],
+        "hint": "句末分别写现在与过去。",
+        "modelWhy": "两句时间和场所独立，要保留“一点”。",
+        "format": "pair",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "coherent-diary-timeline",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "本来写“昨天”，现在改为“此后安排”：晚上常在家做饭，明天在图书馆读报。指定晚上话题、家活动处、用 요리를 하다 表做饭；明天话题、图书馆动作处、报纸宾格、读的计划式。",
+        "accepted": [
+          "저녁에는 집에서 요리를 해요. 내일은 도서관에서 신문을 읽을 거예요."
+        ],
+        "hint": "计划句不写成已经完成。",
+        "modelWhy": "先写平常，再用带空格的计划结构。",
+        "format": "pair",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "condition"
+      },
+      {
+        "id": "v2",
+        "targetId": "coherent-diary-timeline",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "向同伴纠正：这不是明天才去，是昨天去了市场；另说明平常晚上在家听音乐。先写晚间话题、家活动处、音乐宾格、听；再写昨天话题、市场去向、去的过去。",
+        "accepted": [
+          "저녁에는 집에서 음악을 들어요. 어제는 시장에 갔어요."
+        ],
+        "hint": "不要觉得长句都要同一个时态。",
+        "modelWhy": "听音乐是习惯，逛市场是昨天发生。",
+        "format": "pair",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "condition"
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "고향",
+        "zh": "家乡",
+        "pos": "名词",
+        "reviewOf": "l1-scene-intro",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "부산",
+        "zh": "釜山",
+        "pos": "专名",
+        "reviewOf": "l1-scene-intro",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "가게",
+        "zh": "店铺",
+        "pos": "名词",
+        "reviewOf": "l1-formal-question-l-drop",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "음악",
+        "zh": "音乐",
+        "pos": "名词",
+        "reviewOf": "l1-haeyo-haeyo",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-write-capstone-고향",
+        "ko": "고향",
+        "zh": "家乡",
+        "pos": "名词",
+        "reviewOf": "l1-scene-intro",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "제 고향",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "l1-write-capstone-부산",
+        "ko": "부산",
+        "zh": "釜山",
+        "pos": "专名",
+        "reviewOf": "l1-scene-intro",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "부산이에요",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "l1-write-capstone-가게",
+        "ko": "가게",
+        "zh": "店铺",
+        "pos": "名词",
+        "reviewOf": "l1-formal-question-l-drop",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "가게에서",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "l1-write-capstone-음악",
+        "ko": "음악",
+        "zh": "音乐",
+        "pos": "名词",
+        "reviewOf": "l1-haeyo-haeyo",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "음악을 듣다",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "站内初级写作产出训练和自查：不是 TOPIK I 题型或等级证据"
+      ]
+    },
+    "capstoneWriting": {
+      "lessonNo": 204,
+      "id": "stage1-diary-two-drafts",
+      "kind": "stage1-private-writing",
+      "officialEvidence": false,
+      "status": "author-draft-awaiting-review-and-classroom",
+      "requiredBeforeModels": [
+        "own-first-draft",
+        "acknowledge-no-model-before-first"
+      ],
+      "prompt": "你刚加入一个自习小组，写给新同伴一篇约 100 个韩文字块的介绍。你是留学生；平常早上到学校、下午去图书馆。昨天跟朋友在电影院看了一部电影，明天打算在市场买水果。可以使用虚构名字和城市，不加真实住址或电话。",
+      "length": {
+        "min": 80,
+        "max": 120,
+        "target": 100,
+        "metric": "NFC precomposed Hangul blocks only (가–힣)"
+      },
+      "outline": [
+        "开头说欢迎、身份或来自哪里。",
+        "交代同伴容易找到你的平常活动。",
+        "用昨天讲已发生的事；用明天说明一个计划。",
+        "用同一适当的礼貌语体结束。"
+      ],
+      "steps": [
+        "不看范文，写完自己的第一稿。",
+        "保留原稿后逐条自查，指出问题在时间、地点、词间空格、语体还是缺信息。",
+        "对照下方不同人物与情境的例稿，再写自己的第二稿；不要把范文移植过来。"
+      ],
+      "anchors": [
+        {
+          "id": "low",
+          "title": "信息齐一点，但仍会让读者误解",
+          "text": "안녕하세요. 제 이름은 수진입니다. 고향은 부산이에요. 저는 학생이에요. 오전 여덟 시에 학교에서 가요. 오후에는 도서관에 신문을 조금 읽어요. 어제는 수업이 없어요. 친구와 공원에서 사진을 찍어요. 내일은 집에서 음악을 들을거예요.",
+          "changes": [
+            [
+              "人和地点",
+              "学校是要去的地方；在图书馆读报是活动，不要把两个地点助词交换。"
+            ],
+            [
+              "时间和时态",
+              "两件事都发生在昨天，不应只写“昨天”而留着现在式。"
+            ],
+            [
+              "空格",
+              "计划的组合与 거예요 之间留一格。"
+            ],
+            [
+              "语体",
+              "开头的正式体本身不算语法错误；这份写给同伴的题面要求统一礼貌口语。"
+            ]
+          ],
+          "hangulBlocks": 93
+        },
+        {
+          "id": "high",
+          "title": "同一个人，读者能分清习惯、过去和计划",
+          "text": "안녕하세요. 제 이름은 수진이에요. 고향은 부산이에요. 저는 학생이에요. 오전 여덟 시에 학교에 가요. 오후에는 도서관에서 신문을 조금 읽어요. 어제는 수업이 없어서 친구와 공원에서 사진을 찍었어요. 내일은 집에서 음악을 들을 거예요.",
+          "changes": [
+            [
+              "人物清楚",
+              "第一句介绍名字，第二三句补家乡和身份，读者无需猜每句说谁。"
+            ],
+            [
+              "两个地点角色",
+              "去学校用去向；读报的发生处用活动地点。"
+            ],
+            [
+              "计划明确",
+              "报完昨天的事件再说未来，不换读者和语体。"
+            ],
+            [
+              "可不同写法",
+              "共同活动的同伴也可用 하고，根据语境仍能理解。"
+            ]
+          ],
+          "hangulBlocks": 94
+        }
+      ],
+      "rubric": [
+        {
+          "id": "facts",
+          "title": "信息完成",
+          "levels": [
+            "缺自介或缺日常事实",
+            "主要信息齐，漏过去／计划一项",
+            "身份、日常、过去与计划能复述"
+          ]
+        },
+        {
+          "id": "order",
+          "title": "语序、连接和助词",
+          "levels": [
+            "有多处角色难辨",
+            "主要角色能辨，有一两处助词不贴合",
+            "人物、去向和活动处都清楚；连接自然"
+          ]
+        },
+        {
+          "id": "tense",
+          "title": "时间与时态",
+          "levels": [
+            "读者分不清已经发生还是计划",
+            "读者大致能懂，有一次词尾与日期冲突",
+            "平常、昨天和明天均匹配相应结尾"
+          ]
+        },
+        {
+          "id": "spacing",
+          "title": "正字与分写",
+          "levels": [
+            "词块多处黏住或拆错，影响阅读",
+            "偶有分写或标点问题",
+            "词块与词尾边界清楚，不妨碍理解"
+          ]
+        },
+        {
+          "id": "register",
+          "title": "语域",
+          "levels": [
+            "同伴难判断称呼或礼貌关系",
+            "语尾混用或人物一处不清",
+            "语体一致，对听者礼貌但不尊敬自己"
+          ]
+        }
+      ],
+      "revisionLog": [
+        "第一稿是否先独立完成",
+        "哪项需要修",
+        "改的是哪一处、为什么",
+        "第二稿仍有何待核"
+      ],
+      "completion": "初稿和二稿属于自己的书写证据；量表是自评。未进行母语审校和真人盲测，不自动认证或给 TOPIK I 写作分。"
+    }
+  },
+  {
+    "lessonNo": 205,
+    "lessonId": "l1-speak-capstone",
+    "stage": "topik1-1",
+    "unitId": "u1-15",
+    "edition": 1,
+    "title": "三次开口：点单、问路、自我介绍",
+    "focus": "先说再听、三类新情境、四项口语自查、完全可不录音",
+    "goal": "在三个生活场景先独立说出自己的版本，说明哪里还要练。站内文字练习和个人口语自评互不计分。",
+    "prerequisites": [
+      "l1-scene-intro",
+      "l1-scene-restaurant",
+      "l1-scene-directions"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "点单先让店员听到要做什么",
+        "display": "저기요. 두부도 주세요.",
+        "gloss": "您好，这里，再给我豆腐。",
+        "body": "先让店员知道你在叫他，再说商品与要求。出现临时不能吃的情形，回到第 183 课想好怎样调整。别用菜单名代替完整请求。",
+        "diagram": [
+          "matrix",
+          "点单时的次序",
+          [
+            "吸引注意",
+            "低声叫店员",
+            "已有对话可省"
+          ],
+          [
+            "讲清要什么",
+            "品名、数量、请求",
+            "按场景另补限制"
+          ]
+        ],
+        "audio": {
+          "text": "저기요. 두부도 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "问路先问，听完复述一次",
+        "display": "실례합니다. 도서관이 어디에 있어요?",
+        "gloss": "打扰了，请问图书馆在哪儿？",
+        "body": "先说目标地点，听清对方的左右和站位。遇到没听清的地方，先请求重复再走。在这次口语练习里，要说出会怎样确认，不必背答案。",
+        "diagram": [
+          "matrix",
+          "问路的三个动作",
+          [
+            "我要去哪",
+            "说地标的名字",
+            "问具体方向"
+          ],
+          [
+            "我听清没有",
+            "复述或请重复",
+            "不靠图上左右猜"
+          ]
+        ],
+        "audio": {
+          "text": "실례합니다. 도서관이 어디에 있어요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "morphology",
+        "title": "用两三句让新同伴认识你",
+        "display": "안녕하세요? 제 고향은 부산이에요.",
+        "gloss": "您好？我的家乡是釜山。",
+        "body": "先致意、再选两项愿意分享的信息。虚构资料也行。对老师和同龄人同样礼貌，但不因客气就给自己加主语敬语。",
+        "diagram": [
+          "matrix",
+          "自我介绍找三项",
+          [
+            "愿意分享",
+            "虚构名字／身份",
+            "不要写隐私"
+          ],
+          [
+            "对谁说",
+            "同学或新同伴",
+            "保持语体一致"
+          ]
+        ],
+        "audio": {
+          "text": "안녕하세요? 제 고향은 부산이에요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "不录音也能完成自查",
+        "display": "천천히 말씀해 주세요.",
+        "gloss": "请您说慢一点。",
+        "body": "先计一次是否已独立说过，之后再看示范或自评。打开麦克风不是要求；录音只存当前设备，选择放弃或删除都不影响其它科目。",
+        "diagram": [
+          "matrix",
+          "一次口语只照四格",
+          [
+            "任务与清楚度",
+            "能听出重点和目的",
+            "两项分别看"
+          ],
+          [
+            "语域与应对",
+            "是否恰当，能否确认",
+            "自评不作正式成绩"
+          ]
+        ],
+        "audio": {
+          "text": "천천히 말씀해 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "数量和要求比单独念菜名重要",
+          "body": "第 183 课的完整点单各结构分开。换菜、增减或问价时先说清任务，不背整段。 回看第 1 步，再用自己的话说明判断。",
+          "backStep": 1
+        },
+        {
+          "title": "核对行人的实际方向",
+          "body": "第 184 课要求找出面对哪个方向，再找自己的左右。没听见时先请求重复。 回看第 2 步，再用自己的话说明判断。",
+          "backStep": 2
+        },
+        {
+          "title": "只用你愿意分享的内容",
+          "body": "不要求真实名字、城市、身份。新考试目标不是完善个人资料；照情境说出两项事实即可。 回看第 3 步，再用自己的话说明判断。",
+          "backStep": 3
+        },
+        {
+          "title": "口语记录与读写证据不合并",
+          "body": "先说后看属于个人练习；点击一次“我先说了”、播放示范或自评分数都不能换成官方口语或等级。 回看第 4 步，再用自己的话说明判断。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "trap-1",
+          "title": "数量和要求比单独念菜名重要",
+          "body": "第 183 课的完整点单各结构分开。换菜、增减或问价时先说清任务，不背整段。",
+          "counterExample": "只念菜名，店员可能不知道你要几份。",
+          "backStep": 1
+        },
+        {
+          "id": "trap-2",
+          "title": "核对行人的实际方向",
+          "body": "第 184 课要求找出面对哪个方向，再找自己的左右。没听见时先请求重复。",
+          "counterExample": "图的左边不一定是此刻行人的左边。",
+          "backStep": 2
+        },
+        {
+          "id": "trap-3",
+          "title": "只用你愿意分享的内容",
+          "body": "不要求真实名字、城市、身份。新考试目标不是完善个人资料；照情境说出两项事实即可。",
+          "counterExample": "用了尊称和长词，不等于说清是谁。",
+          "backStep": 3
+        },
+        {
+          "id": "trap-4",
+          "title": "口语记录与读写证据不合并",
+          "body": "先说后看属于个人练习；点击一次“我先说了”、播放示范或自评分数都不能换成官方口语或等级。",
+          "counterExample": "只看过答案不算练过口语。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "没有麦克风还能练吗？",
+        "a": "可以，先说给自己听，再按四项检查。自评和有音频记录分别标注。"
+      },
+      {
+        "q": "为什么要问一句确认？",
+        "a": "真实问路容易漏掉一个地标，确认后才知道理解是否一致。"
+      },
+      {
+        "q": "四项自查是否就是正式考试规则？",
+        "a": "不是。这是本站的入门自查，本课不做官方评分。"
+      }
+    ],
+    "l1Trap": "第 183 课的完整点单各结构分开。换菜、增减或问价时先说清任务，不背整段。",
+    "compareJa": {
+      "text": "日语也讲究听者与说话目的，本题只使用已学的韩语表达。",
+      "examples": [
+        [
+          "すみません、豆腐もお願いします。",
+          "저기요. 두부도 주세요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "targetId": "l1-speak-capstone-cue-1",
+        "backStep": 1,
+        "trapId": "trap-1",
+        "prompt": "餐食已点了，现在只想明确加一件。先说什么？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "用完整请求说明加的是哪项",
+            "correct": true,
+            "backStep": 1,
+            "why": "店员听得出在追加。"
+          },
+          {
+            "text": "只谈原先的菜品",
+            "correct": false,
+            "backStep": 1,
+            "why": "没有告知新增。先圈出用户当前想增加什么。回看第 1 步。"
+          },
+          {
+            "text": "改问店员来自哪里",
+            "correct": false,
+            "backStep": 1,
+            "why": "和加菜不相关。按场景选择动作。回看第 1 步。"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "l1-speak-capstone-cue-2",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "听见地标但没听见左右，下一步最合适？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "先请求重复并确认方向",
+            "correct": true,
+            "backStep": 2,
+            "why": "不凭漏掉的信息猜。"
+          },
+          {
+            "text": "先往自己习惯的方向走",
+            "correct": false,
+            "backStep": 2,
+            "why": "左右正是未听清的片段。确认后再行动。回看第 2 步。"
+          },
+          {
+            "text": "只说感谢并挂断",
+            "correct": false,
+            "backStep": 2,
+            "why": "问题还没解决。回到还缺的方向。回看第 2 步。"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "targetId": "l1-speak-capstone-cue-3",
+        "backStep": 4,
+        "trapId": "trap-4",
+        "prompt": "我没开录音，只出声回答过。哪项证据最贴近事实？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "已口头自练，未留音频、未正式验收",
+            "correct": true,
+            "backStep": 4,
+            "why": "描述行为，不冒充外部认可。"
+          },
+          {
+            "text": "已取得官方口语等级",
+            "correct": false,
+            "backStep": 4,
+            "why": "没有组织者或该项评测。认识本站自查和正式成绩的区别。回看第 4 步。"
+          },
+          {
+            "text": "因此没法继续做读写",
+            "correct": false,
+            "backStep": 4,
+            "why": "这里是分轨。读写独立完成。回看第 4 步。"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "polite-oral-request-in-writing",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "已点米饭，还要追加烤肉和豆腐。写店员呼语（这里）、礼貌句号，然后烤肉＋하고＋豆腐＋也＋请给我。",
+      "accepted": [
+        "여기요. 불고기하고 두부도 주세요."
+      ],
+      "hint": "原先的饭不要重复，这里把两样追加。",
+      "modelWhy": "用完整礼貌请求，让店员认出新加入的品名。",
+      "format": "pair",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "polite-oral-request-in-writing",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 1,
+        "trapId": "trap-1",
+        "prompt": "一桌饭快上齐，补要拌饭和水。只写拌饭＋하고＋水＋也＋请给我。",
+        "accepted": [
+          "비빔밥하고 물도 주세요."
+        ],
+        "hint": "要告诉他现在增加哪两项。",
+        "modelWhy": "两个名词用 하고，末项后用 도，结尾作请给的请求。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d4",
+        "targetId": "polite-oral-request-in-writing",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 1,
+        "trapId": "trap-1",
+        "prompt": "原先只点了汤，现在加泡菜炒饭和茶。写泡菜炒饭＋하고＋茶＋也＋请给我。",
+        "accepted": [
+          "김치볶음밥하고 차도 주세요."
+        ],
+        "hint": "先保留菜名和额外饮料。",
+        "modelWhy": "在这个追加情境，用 도 提示不是换掉已点内容。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d11",
+        "targetId": "polite-oral-request-in-writing",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 1,
+        "trapId": "trap-1",
+        "prompt": "已点了餐点，再加绿茶和牛奶。按绿茶＋하고＋牛奶＋也＋请给我。",
+        "accepted": [
+          "녹차하고 우유도 주세요."
+        ],
+        "hint": "这两样饮料是补点。",
+        "modelWhy": "搭配请求句尾，别把第二种饮料遗漏。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "polite-oral-request-in-writing",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 1,
+        "trapId": "trap-1",
+        "prompt": "菜单临时没汤。原餐不改，追加豆腐和绿茶。写豆腐＋하고＋绿茶＋也＋请给我。",
+        "accepted": [
+          "두부하고 녹차도 주세요."
+        ],
+        "hint": "只写新的追加部分。",
+        "modelWhy": "原来的菜依然有效，末项用 도 表示追加。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "id": "v2",
+        "targetId": "polite-oral-request-in-writing",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 1,
+        "trapId": "trap-1",
+        "prompt": "现在还需要苹果汁和水。写苹果汁（韩语名称两个词块）、하고、水、也、请给我。",
+        "accepted": [
+          "사과 주스하고 물도 주세요."
+        ],
+        "hint": "果汁两个词块分开，别把苹果本身当饮料。",
+        "modelWhy": "并列标在果汁之后，末项表示也要。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "두부",
+        "zh": "豆腐",
+        "pos": "名词",
+        "reviewOf": "l1-scene-restaurant",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "도서관",
+        "zh": "图书馆",
+        "pos": "名词",
+        "reviewOf": "l1-topic-contrast-object",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "고향",
+        "zh": "家乡",
+        "pos": "名词",
+        "reviewOf": "l1-scene-intro",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "천천히",
+        "zh": "慢慢地",
+        "pos": "副词",
+        "reviewOf": "l1-numbers-clinic",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-speak-capstone-두부",
+        "ko": "두부",
+        "zh": "豆腐",
+        "pos": "名词",
+        "reviewOf": "l1-scene-restaurant",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "두부도 주세요",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "l1-speak-capstone-도서관",
+        "ko": "도서관",
+        "zh": "图书馆",
+        "pos": "名词",
+        "reviewOf": "l1-topic-contrast-object",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "도서관",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "l1-speak-capstone-고향",
+        "ko": "고향",
+        "zh": "家乡",
+        "pos": "名词",
+        "reviewOf": "l1-scene-intro",
+        "role": "receptive",
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "제 고향",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "l1-speak-capstone-천천히",
+        "ko": "천천히",
+        "zh": "慢慢地",
+        "pos": "副词",
+        "reviewOf": "l1-numbers-clinic",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "천천히 말씀하다",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "站内三个生活情境的独立口语自查：非 TOPIK Speaking 评分，不计入 TOPIK I 笔试"
+      ]
+    },
+    "capstoneSpeaking": {
+      "lessonNo": 205,
+      "id": "stage1-oral-self-check",
+      "kind": "local-oral-self-review",
+      "status": "author-draft-awaiting-player-and-review",
+      "evidence": false,
+      "scope": "独立口语自查；不能抵掉 #206 读写听，不要求本人资料，支持无麦自练。",
+      "attempt": {
+        "transcriptBeforeFirst": false,
+        "exampleAfterOwnAttempt": true,
+        "recording": {
+          "optIn": true,
+          "upload": false,
+          "defaultOff": true,
+          "noMic": "仅出声练习并如实标注未留音频",
+          "delete": "仅删当前录音，确认后不改其它练习或持久进度",
+          "scope": "本机，可退出"
+        }
+      },
+      "dimensions": [
+        {
+          "id": "task",
+          "name": "任务完成",
+          "guide": [
+            "没说完主要目的",
+            "目的有了但漏一项关键条件",
+            "听众可以做出正确行动"
+          ]
+        },
+        {
+          "id": "clear",
+          "name": "清晰度",
+          "guide": [
+            "听不清目标词或关键数字",
+            "重听一次才辨认",
+            "正常听一遍能抓住关键"
+          ]
+        },
+        {
+          "id": "register",
+          "name": "语域恰当",
+          "guide": [
+            "语气与所面对的人不符",
+            "大体礼貌但称呼或句尾不稳",
+            "语气合适且前后一致"
+          ]
+        },
+        {
+          "id": "repair",
+          "name": "确认或修补",
+          "guide": [
+            "听漏了也不确认",
+            "能重复一次但仍没澄清",
+            "能识别哪里听错并得体确认"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "oral-meal",
+          "title": "朋友来吃饭，临时要改成不那么辣",
+          "prompt": "你对店员说：两份烤肉，还要豆腐；请做得不那么辣。最后确认能不能刷卡。请自己先说，不读范句。",
+          "pre": [
+            183,
+            169
+          ],
+          "needs": [
+            "说出烤肉和两份",
+            "追加豆腐",
+            "说清少辣，问如何刷卡"
+          ],
+          "model": "여기요. 불고기 이 인분하고 두부 주세요. 덜 맵게 해 주세요. 카드로 결제할 수 있어요?",
+          "modelWhy": "先点数量和菜，再说口味限制，最后分开核实结算；同伴不能吃辣不是让店员猜。"
+        },
+        {
+          "id": "oral-direction",
+          "title": "车站出来，需要确认路口转弯",
+          "prompt": "向路人问去便利店。你已知道先直走到十字路口，但没听清在那里是否左转；先礼貌询问，再提出一句确认。",
+          "pre": [
+            184,
+            155
+          ],
+          "needs": [
+            "叫住对方后说明目的地",
+            "说出便利店",
+            "用复述问句核对到十字路口是否左转"
+          ],
+          "model": "실례합니다. 편의점이 어디에 있어요? 사거리에서 왼쪽으로 돌아요?",
+          "modelWhy": "先说明目的地，再把听到的十字路口和不确定的左转复述为核对问句。不是来向路人提议一起走。",
+          "modelTranslation": "打扰一下，请问便利店在哪儿？到十字路口往左转吗？",
+          "labelMeaning": "确认已听到的方向，不是征询是否一同左转。"
+        },
+        {
+          "id": "oral-intro",
+          "title": "第一次见新的韩语学习搭档",
+          "prompt": "问好，选虚构名字和一个身份，说自己哪里人或来自哪里。再用一句让对方也能介绍自己的问题。对同伴用日常礼貌体。",
+          "pre": [
+            131,
+            132
+          ],
+          "needs": [
+            "问好和名称",
+            "一个给定身份或省市",
+            "给对方留一个问题"
+          ],
+          "model": "안녕하세요? 저는 소라예요. 중국 사람이에요. 저는 학생이에요. 고향이 어디예요?",
+          "modelWhy": "说话人换到自己后不往自己身上套主语敬语；问题需要让对方有机会回应。"
+        }
+      ]
+    }
+  },
+  {
+    "lessonNo": 206,
+    "lessonId": "stage1-capstone",
+    "stage": "topik1-1",
+    "unitId": "u1-15",
+    "edition": 1,
+    "title": "把读、听、写分开自查",
+    "focus": "全阶段结业设计：陌生阅读、遮字听辨、独立书写，分别给证据和补救",
+    "goal": "分开完成阅读、听力和写作，知道哪条还缺证据。当前没有正式听力或解除下一阶段限制的记录。",
+    "prerequisites": [
+      "l1-topik-mini-mock",
+      "l1-write-capstone",
+      "l1-speak-capstone"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "先认出书面通知给你的行动",
+        "display": "오늘 오후에 도서관에서 만나요.",
+        "gloss": "今天下午在图书馆见。",
+        "body": "先圈人、地点、时间。读完再问自己：要到哪、几点、做什么？读力练习能看韩文，和遮字听音的规则不同。",
+        "diagram": [
+          "matrix",
+          "阅读单独核对",
+          [
+            "目标",
+            "摘取明确行动",
+            "不凭生活经验补信息"
+          ],
+          [
+            "材料",
+            "文字最好只看必要句",
+            "不读翻译先作答"
+          ]
+        ],
+        "audio": {
+          "text": "오늘 오후에 도서관에서 만나요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "先听，不读文字",
+        "display": "다시 한 번 말해 주세요.",
+        "gloss": "请再说一遍。",
+        "body": "听辨题先播放没读过的材料。听的时候圈住要找的人或时间；声音没放完、没有音轨或你跳过，记听力未测，允许转做读写。",
+        "diagram": [
+          "matrix",
+          "听辨单独核对",
+          [
+            "声音先行",
+            "文本初始不露",
+            "必须由音频决定"
+          ],
+          [
+            "失败或跳过",
+            "听力未测",
+            "别据读写猜过关"
+          ]
+        ],
+        "audio": {
+          "text": "다시 한 번 말해 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "morphology",
+        "title": "自己表达，别把示范当答案",
+        "display": "오늘은 집에서 책을 읽을 거예요.",
+        "gloss": "我今天打算在家读书。",
+        "body": "按需要写给对方的短文先独立写，再对照自查。对方要拿到日期、地点、下一步安排：这些比照着一篇看起来流畅的范文更重要。",
+        "diagram": [
+          "matrix",
+          "书面表达独立核对",
+          [
+            "读者需要什么",
+            "事实和行动",
+            "保留个人初稿"
+          ],
+          [
+            "写完再改",
+            "说明一处修订",
+            "不把范文纳入首稿"
+          ]
+        ],
+        "audio": {
+          "text": "오늘은 집에서 책을 읽을 거예요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "哪一条没练到，就回哪一条",
+        "display": "내일은 같이 공원에 갈 거예요.",
+        "gloss": "明天打算一起去公园。",
+        "body": "每个技能各自只有自己的证据。口语可另自评，不抵掉读写听。本站的完成和补练结果不是官方证书，站内也不自动把缺失项判为达标。",
+        "diagram": [
+          "matrix",
+          "三轨都分别回看",
+          [
+            "阅读／听力／书写",
+            "各自存自己的证据",
+            "缺项保留未测"
+          ],
+          [
+            "口语自查",
+            "另记，不抵其它",
+            "未到发布里程碑不自动开课"
+          ]
+        ],
+        "audio": {
+          "text": "내일은 같이 공원에 갈 거예요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "阅读先看材料，不靠猜生活流程",
+          "body": "读错时间时回 196，错把活动地点当终点回 195，误解范围找 157。 回看第 1 步，再用自己的话说明判断。",
+          "backStep": 1
+        },
+        {
+          "title": "没有声音，就没有听辨证据",
+          "body": "把听到、没听见和看了转写分开；正式听审必须是授权和复核过的真实陌生音频。 回看第 2 步，再用自己的话说明判断。",
+          "backStep": 2
+        },
+        {
+          "title": "二稿不能冒充首稿",
+          "body": "先完成个人独立写作，再按 204 自查。没有经人验收的量表只是个人判断。 回看第 3 步，再用自己的话说明判断。",
+          "backStep": 3
+        },
+        {
+          "title": "站内不授官方等级",
+          "body": "按照课程对话和考法做原创任务；只有 NIIED 的正式考试给官方成绩。 回看第 4 步，再用自己的话说明判断。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "trap-1",
+          "title": "阅读先看材料，不靠猜生活流程",
+          "body": "读错时间时回 196，错把活动地点当终点回 195，误解范围找 157。",
+          "counterExample": "公告明说下午，不因常识自行改为上午。",
+          "backStep": 1
+        },
+        {
+          "id": "trap-2",
+          "title": "没有声音，就没有听辨证据",
+          "body": "把听到、没听见和看了转写分开；正式听审必须是授权和复核过的真实陌生音频。",
+          "counterExample": "静音时靠题面选答案不能当听懂。",
+          "backStep": 2
+        },
+        {
+          "id": "trap-3",
+          "title": "二稿不能冒充首稿",
+          "body": "先完成个人独立写作，再按 204 自查。没有经人验收的量表只是个人判断。",
+          "counterExample": "照范文重写并不是原始独立表达。",
+          "backStep": 3
+        },
+        {
+          "id": "trap-4",
+          "title": "站内不授官方等级",
+          "body": "按照课程对话和考法做原创任务；只有 NIIED 的正式考试给官方成绩。",
+          "counterExample": "完成阅读不能替代没做的听辨。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "读听写能取平均一起过关吗？",
+        "a": "不能用某项高分掩盖另一项未测。每项各自记录和补练。"
+      },
+      {
+        "q": "该报 PBT 还是 iBT？",
+        "a": "两种都是考试形式，按考点与当期 NIIED 公告选择；本站分轨，不换算你的成绩。"
+      },
+      {
+        "q": "能直接进下一级吗？",
+        "a": "这一课原稿不包含发布资格或解锁逻辑。需要照经过审校的正式阶段门槛处理。"
+      }
+    ],
+    "l1Trap": "读错时间时回 196，错把活动地点当终点回 195，误解范围找 157。",
+    "compareJa": {
+      "text": "这部分以韩语实际任务为准；日语对照可关闭，关闭不改变练习。",
+      "examples": [
+        [
+          "今日の午後、図書館で会います。",
+          "오늘 오후에 도서관에서 만나요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "targetId": "stage1-capstone-cue-1",
+        "backStep": 2,
+        "trapId": "trap-2",
+        "prompt": "没有音频，但你看完文字并选对。应怎样记录？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "阅读题表现；听力未测",
+            "correct": true,
+            "backStep": 2,
+            "why": "没有实际声音便无法确认听懂。"
+          },
+          {
+            "text": "阅读和听力都通过",
+            "correct": false,
+            "backStep": 2,
+            "why": "读懂文字不代表听懂。只记录已接触的媒介。回看第 2 步。"
+          },
+          {
+            "text": "听力错误",
+            "correct": false,
+            "backStep": 2,
+            "why": "没有实际听到题目。区别罢缺音源与听错。回看第 2 步。"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "stage1-capstone-cue-2",
+        "backStep": 3,
+        "trapId": "trap-3",
+        "prompt": "哪一项最能作为这次独立写作的起点？",
+        "skill": "read",
+        "tier": "recall",
+        "audio": null,
+        "choices": [
+          {
+            "text": "没打开范文就写出的个人初稿",
+            "correct": true,
+            "backStep": 3,
+            "why": "能观察真正的独立表达。"
+          },
+          {
+            "text": "照抄范文后改一句",
+            "correct": false,
+            "backStep": 3,
+            "why": "无法分开自己的组织与范文。保留另一个场景的原稿。回看第 3 步。"
+          },
+          {
+            "text": "听完一段示范",
+            "correct": false,
+            "backStep": 3,
+            "why": "没有自己组织文字。完成写作而不是只收听。回看第 3 步。"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "id": "p1",
+      "targetId": "stage-one-written-time-link",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "给同伴的一句话：明天上午在图书馆读报。按明天、上午时间点、图书馆活动处、报纸宾格、读的将来礼貌。",
+      "accepted": [
+        "내일 오전에 도서관에서 신문을 읽을 거예요."
+      ],
+      "hint": "对方要看清什么时候、在哪里做什么。",
+      "modelWhy": "末尾是读的将来预测，거예요前分开。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "id": "d1",
+        "targetId": "stage-one-written-time-link",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 3,
+        "trapId": "trap-3",
+        "prompt": "给搭档改计划：星期六下午在店里见朋友。写星期六、下午时间点、商店活动地点、朋友宾格、见的将来礼貌。",
+        "accepted": [
+          "토요일 오후에 가게에서 친구를 만날 거예요."
+        ],
+        "hint": "见面地点不是去向单独表达。",
+        "modelWhy": "把时间识别为时点，把店识别为见面的活动处。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d4",
+        "targetId": "stage-one-written-time-link",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 3,
+        "trapId": "trap-3",
+        "prompt": "明天晚上在学校读书。按明天、晚上时点、学校活动处、书宾格、读的计划式。",
+        "accepted": [
+          "내일 저녁에 학교에서 책을 읽을 거예요."
+        ],
+        "hint": "书写时让读者找得出时间与活动。",
+        "modelWhy": "读是尚未发生的计划，词尾要与明晚匹配。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "id": "d11",
+        "targetId": "stage-one-written-time-link",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 3,
+        "trapId": "trap-3",
+        "prompt": "提前告知：星期日的上午在公园拍照片。写星期日、上午、活动地点、照片宾格、拍拍的将来式。",
+        "accepted": [
+          "일요일 오전에 공원에서 사진을 찍을 거예요."
+        ],
+        "hint": "照片是动作的对象；公园是行动发生处。",
+        "modelWhy": "찍有收音，接将来构造要选带 으 的一形。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "id": "v1",
+        "targetId": "stage-one-written-time-link",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 3,
+        "trapId": "trap-3",
+        "prompt": "地点从学校改到家，时间同样是明晚。写明晚在家学韩国语（礼貌将来）。",
+        "accepted": [
+          "내일 저녁에 집에서 한국어를 공부할 거예요."
+        ],
+        "hint": "只改地点，别把这次计划写成去了学校。",
+        "modelWhy": "时间末尾的 에 与活动地点的 에서 各做其工作。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "condition"
+      },
+      {
+        "id": "v2",
+        "targetId": "stage-one-written-time-link",
+        "skill": "write",
+        "inputMode": "ime",
+        "backStep": 3,
+        "trapId": "trap-3",
+        "prompt": "联络人改约后，告诉同伴几点改了：明天下午三点在电影院见。写成“明天＋下午三点＋具体时点标记＋电影院活动处＋见的将来式”。",
+        "accepted": [
+          "내일 오후 세 시에 극장에서 만날 거예요."
+        ],
+        "hint": "别把具体时刻写成持续量。",
+        "modelWhy": "时点放在地点前，见面是活动。",
+        "format": "sentence",
+        "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+        "rubric": [
+          "比对原意和句中角色。",
+          "确认词尾、标点与分写。"
+        ],
+        "tier": "recall",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "condition"
+      }
+    ],
+    "vocabNew": [
+      {
+        "ko": "오후",
+        "zh": "下午",
+        "pos": "名词",
+        "reviewOf": "l1-telling-time",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "다시",
+        "zh": "再、重新",
+        "pos": "副词",
+        "reviewOf": "l1-numbers-clinic",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "도서관",
+        "zh": "图书馆",
+        "pos": "名词",
+        "reviewOf": "l1-topic-contrast-object",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "공원",
+        "zh": "公园",
+        "pos": "名词",
+        "reviewOf": "l1-loc-e-static",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "stage1-capstone-오후",
+        "ko": "오후",
+        "zh": "下午",
+        "pos": "名词",
+        "reviewOf": "l1-telling-time",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "오늘 오후",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "stage1-capstone-다시",
+        "ko": "다시",
+        "zh": "再、重新",
+        "pos": "副词",
+        "reviewOf": "l1-numbers-clinic",
+        "role": "receptive",
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "다시 말하다",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "stage1-capstone-도서관",
+        "ko": "도서관",
+        "zh": "图书馆",
+        "pos": "名词",
+        "reviewOf": "l1-topic-contrast-object",
+        "role": "receptive",
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "도서관에서",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      },
+      {
+        "id": "stage1-capstone-공원",
+        "ko": "공원",
+        "zh": "公园",
+        "pos": "名词",
+        "reviewOf": "l1-loc-e-static",
+        "role": "receptive",
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "공원에",
+        "register": "해요체",
+        "plannedRevisit": [],
+        "observedRevisit": [],
+        "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "NIIED TOPIK I 原创同构读/听素材候选，非官方证书",
+        "站内独立写作自查，未替代正式阅读或听力验收"
+      ]
+    },
+    "readinessTrial": {
+      "version": 1,
+      "id": "stage1-trial",
+      "reading": {
+        "items": [
+          {
+            "id": "s1-exit-read-01",
+            "target": "reading-business-hours",
+            "review": [
+              153,
+              154,
+              194,
+              196
+            ],
+            "prompt": "토요일 몇 시에 빵을 살 수 있어요?",
+            "choices": [
+              {
+                "label": "오후 세 시"
+              },
+              {
+                "label": "오전 아홉 시 반"
+              },
+              {
+                "label": "오후 다섯 시 반"
+              },
+              {
+                "label": "오후 한 시 반"
+              }
+            ],
+            "correctIndex": 0,
+            "afterAnswer": {
+              "zhPrompt": "星期六想买面包，哪一个时刻可入店？",
+              "zhChoices": [
+                "下午三点",
+                "上午九点半",
+                "下午五点半",
+                "下午一点半"
+              ],
+              "feedback": [
+                "在营业时间内，而且已过午休。",
+                "还没有开门。",
+                "五点已经关门，五点半太晚。",
+                "午休已经开始，店关门。"
+              ],
+              "translation": "面包店公告：周六上午十点至下午五点营业，下午一点至两点午休关门。周日下午才营业。"
+            },
+            "text": "빵집 안내. 토요일에는 오전 열 시부터 오후 다섯 시까지 열어요. 오후 한 시부터 두 시까지는 점심시간이에요. 점심시간에는 문을 닫아요. 일요일에는 오후에만 열어요."
+          },
+          {
+            "id": "s1-exit-read-02",
+            "target": "reading-plan-change",
+            "review": [
+              143,
+              146,
+              167,
+              179
+            ],
+            "prompt": "내일 어디에서 만날까요?",
+            "choices": [
+              {
+                "label": "회사 앞"
+              },
+              {
+                "label": "공원 앞"
+              },
+              {
+                "label": "학교 앞"
+              },
+              {
+                "label": "집 앞"
+              }
+            ],
+            "correctIndex": 1,
+            "afterAnswer": {
+              "zhPrompt": "明天提议在哪见面？",
+              "zhChoices": [
+                "公司门前",
+                "公园门前",
+                "学校门前",
+                "家门前"
+              ],
+              "feedback": [
+                "公司是写信人工作处，不是这里约的见面处。",
+                "末句提议明天在公园前见。",
+                "这条消息没提议到学校。",
+                "约见处是公园前，不是家门前。"
+              ],
+              "translation": "民秀，我今晚在公司工作，不能一起吃饭。明晚有时间。明天在公园前见吗？"
+            },
+            "text": "민수 씨, 저는 오늘 저녁에 회사에서 일해요. 그래서 같이 밥을 못 먹어요. 내일 저녁에는 시간이 있어요. 내일 공원 앞에서 만날까요?"
+          },
+          {
+            "id": "s1-exit-read-03",
+            "target": "reading-compare-shop-items",
+            "review": [
+              149,
+              160,
+              190
+            ],
+            "prompt": "파란색 바지는 얼마예요?",
+            "choices": [
+              {
+                "label": "33,000원"
+              },
+              {
+                "label": "30,000원"
+              },
+              {
+                "label": "36,000원"
+              },
+              {
+                "label": "39,000원"
+              }
+            ],
+            "correctIndex": 2,
+            "afterAnswer": {
+              "zhPrompt": "这条蓝裤子要多少韩元？",
+              "zhChoices": [
+                "33,000 韩元",
+                "30,000 韩元",
+                "36,000 韩元",
+                "39,000 韩元"
+              ],
+              "feedback": [
+                "这是红裙价格。",
+                "裤子比裙子更贵，不能减。",
+                "裤子比33,000多3,000。",
+                "多算了一次差价；只加三千韩元。"
+              ],
+              "translation": "这家店有红裙和蓝裤。裙子33,000韩元，裤子贵3,000韩元。红裙有小码。"
+            },
+            "text": "이 가게에는 빨간색 치마와 파란색 바지가 있어요. 치마는 삼만 삼천 원이에요. 바지는 치마보다 삼천 원 더 비싸요. 빨간색 치마는 작은 사이즈가 있어요."
+          },
+          {
+            "id": "s1-exit-read-04",
+            "target": "reading-where-to-act",
+            "review": [
+              140,
+              178,
+              194,
+              195
+            ],
+            "prompt": "오전에 소포를 받으면 어디에서 전화해요?",
+            "choices": [
+              {
+                "label": "학교에서"
+              },
+              {
+                "label": "역 앞에서"
+              },
+              {
+                "label": "집 앞에서"
+              },
+              {
+                "label": "가게에서"
+              }
+            ],
+            "correctIndex": 3,
+            "afterAnswer": {
+              "zhPrompt": "如果上午领取包裹，应在哪里联系发送通知的人？",
+              "zhChoices": [
+                "在学校打电话",
+                "在车站前打电话",
+                "在家门口打电话",
+                "在店里打电话"
+              ],
+              "feedback": [
+                "通知没有把学校设作行动地点。",
+                "原通知没把车站设作领包裹或打电话的地点。",
+                "家门口是下午的包裹位置，不是题目问的活动处。",
+                "末句指定在店里打电话。"
+              ],
+              "translation": "包裹通知：今天上午包裹在店内，下午在家门前。如果上午取件，请在店里给我打电话。"
+            },
+            "text": "소포 안내. 오늘 오전에는 소포가 가게에 있어요. 오후에는 집 앞에 있어요. 오전에 소포를 받으면 가게에서 저한테 전화해 주세요."
+          },
+          {
+            "id": "s1-exit-read-05",
+            "target": "reading-register-and-person",
+            "review": [
+              134,
+              185,
+              186,
+              187
+            ],
+            "prompt": "저녁에 누가 시간이 있어요?",
+            "choices": [
+              {
+                "label": "할머니"
+              },
+              {
+                "label": "할아버지"
+              },
+              {
+                "label": "동생"
+              },
+              {
+                "label": "저"
+              }
+            ],
+            "correctIndex": 1,
+            "afterAnswer": {
+              "zhPrompt": "谁晚上有时间？",
+              "zhChoices": [
+                "奶奶",
+                "爷爷",
+                "说话人的弟妹",
+                "说话人"
+              ],
+              "feedback": [
+                "第一句只说奶奶下午在哪。",
+                "末句以爷爷为主，说明晚上有时间。",
+                "第二句只说弟妹也在家。",
+                "说话人转述家人情况，没有说自己晚上有空。"
+              ],
+              "translation": "今天下午奶奶在家。我弟弟或妹妹也在家。爷爷下午去医院，晚上有时间。"
+            },
+            "text": "오늘 오후에 할머니께서 집에 계세요. 제 동생도 집에 있어요. 할아버지는 오후에 병원에 가세요. 저녁에는 할아버지께서 시간이 있으세요."
+          }
+        ]
+      },
+      "listening": {
+        "status": "unmeasured",
+        "plannedItems": 5
+      },
+      "writing": {
+        "targetLength": {
+          "min": 80,
+          "max": 120,
+          "metric": "NFC Hangul blocks"
+        },
+        "prompt": "给第一次来你学校的学习伙伴写一条消息：告诉对方你是谁和上午常做什么；说明昨天没能赴约的原因；重新约定明天见面的时间、地标和做什么。信息可以虚构，不要抄任何范例。",
+        "requirements": [
+          "自我介绍和上午日常",
+          "昨天没能赴约的原因",
+          "明天的时点、地点和行动",
+          "面向同伴的礼貌体",
+          "留存初稿，复查是否把计划写成过去"
+        ],
+        "review": [
+          131,
+          146,
+          167,
+          195,
+          196,
+          197,
+          198,
+          204
+        ],
+        "assessmentLabel": "站内初级写作产出练习／自查；不是 TOPIK I 题型、笔试分数或等级证据，不能换算、补分或解锁。"
+      },
+      "speaking": {
+        "review": 205
+      },
+      "policy": {
+        "draftOnly": true,
+        "officialEvidence": false,
+        "totalScore": false,
+        "stage2Unlocked": false,
+        "generateCertificate": false
+      }
+    }
+  }
+])

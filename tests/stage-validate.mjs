@@ -120,6 +120,10 @@ if(args.includes('--contract-only')||(!exists(src)&&!exists(file))){
  const {checkUnitFourteen,testUnitFourteenMutations}=await import('./lib/u1-14.mjs')
  checkUnitFourteen(released,prior)
  testUnitFourteenMutations(released)
- assert.equal(released.length,84,'register and validate the next full unit before release')
- console.log('v2: stage 0 packets match sources; Stage 1 Units 1.1–1.14 contract and adversarial probes passed',stats)
+ // Original unrecorded #206 scripts stay in the private authoring gate.
+ // Validate the real public projection, which must omit them, separately.
+ const {checkPackagedUnitFifteen}=await import('./lib/u1-15-release.mjs')
+ checkPackagedUnitFifteen(released)
+ assert.equal(released.length,90,'register and validate the next complete stage before release')
+ console.log('v2: stage 0 packets match sources; Stage 1 Units 1.1–1.15 contract and adversarial probes passed',stats)
 }

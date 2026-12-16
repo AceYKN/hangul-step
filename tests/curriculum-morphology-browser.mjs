@@ -38,7 +38,7 @@ function seal(packet){
 const {catalog,shell,body}=seal(stage)
 if(live){assert.equal(catalog,indexText);assert.equal(shell,html)}
 assert(!catalog.includes('morphologyPractice'))
-const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
+const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
  const packet=structuredClone(stage),l=packet.lessons.find(row=>row.lessonNo===lesson.lessonNo)
  change(l.morphologyPractice)
