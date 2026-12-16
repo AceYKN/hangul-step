@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 173,
-   "count": 57,
-   "units": 10,
-   "url": "./stages/stage-1.json?v=6556d497a3603cbb",
-   "sha": "6556d497a3603cbbc020c2359e70c56b9209ca0c9f542492a9c978648cf5aeb7",
-   "bytes": 830164
+   "last": 187,
+   "count": 71,
+   "units": 12,
+   "url": "./stages/stage-1.json?v=815207faf4dd20d8",
+   "sha": "815207faf4dd20d850a76b215b2ad3cfb3556c3f6f060dba55c68da562340e79",
+   "bytes": 1066011
   }
  ],
  "index": [
@@ -527,6 +527,132 @@
    "kind": "core",
    "title": "诊所：愿望 vs 计划 vs 能力 vs 移动目的四连辨",
    "pattern": "用同一个 ㄹ 收音动词 만들다 串起四种句型一次看穿接续规律，彻底清扫 거에요 / 할수 / 三称 싶어요 / 놀으러 四大雷区"
+  },
+  {
+   "no": 174,
+   "lessonId": "l1-conn-go",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "并列与一般先后：连接词尾 -고",
+   "pattern": "并列两种特点、按顺序说两件事，用 -고。并列身份时用 -(이)고。"
+  },
+  {
+   "no": 175,
+   "lessonId": "l1-conn-jiman",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "明确转折：连接词尾 -지만",
+   "pattern": "用 -지만 说出和预期不同的另一面。分两句说时，可以在后一句开头用 하지만。"
+  },
+  {
+   "no": 176,
+   "lessonId": "l1-conn-aseo-cause",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "解释原因与表达歉意：因果 -아/어서",
+   "pattern": "用 -아/어서 把原因放在结果、道歉或感谢之前；说“因为是……”用 -(이)라서。"
+  },
+  {
+   "no": 177,
+   "lessonId": "l1-conn-aseo-seq",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "说清先做什么、再做什么：动作先后与方式 -아/어서",
+   "pattern": "前一个动作给后一个动作提供地点、同伴或姿势时，用 -아/어서 把它们连起来。"
+  },
+  {
+   "no": 178,
+   "lessonId": "l1-cond-eumyeon",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "条件与假设 -(으)면：如果……就……",
+   "pattern": "规则词干有一般收音接 -으면，无收音或收音是 ㄹ 接 -면；名词判断用 -(이)면。"
+  },
+  {
+   "no": 179,
+   "lessonId": "l1-conn-geona-clinic",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "说“或者”：-거나 与 (이)나，兼复习本单元",
+   "pattern": "选动作或性质用 -거나；在两个名词中挑选用 (이)나。再比较并列、顺序、转折、原因与条件。"
+  },
+  {
+   "no": 180,
+   "lessonId": "l1-imperative-euseyo",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "门口迎客：请进，请坐",
+   "pattern": "用 -(으)세요 请人做事，按动词词干的末音选接法"
+  },
+  {
+   "no": 181,
+   "lessonId": "l1-prohibit-ji-maseyo",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "看到相机上的斜线，请别拍照",
+   "pattern": "-지 마세요 劝人不要做；안 加动作说的是做不做"
+  },
+  {
+   "no": 182,
+   "lessonId": "l1-suggest-eulkkayo",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "一起去好吗？把决定留给对方",
+   "pattern": "-(으)ㄹ까요? 征求意见；认读号召大家行动的 -(으)ㅂ시다"
+  },
+  {
+   "no": 183,
+   "lessonId": "l1-scene-restaurant",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "场景 7：两个人，怎么点才够吃又不超支？",
+   "pattern": "看菜单和忌口，用 인분 点菜，再提出少辣要求、确认刷卡并结账"
+  },
+  {
+   "no": 184,
+   "lessonId": "l1-scene-directions",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "换个方向走回车站",
+   "pattern": "问路、看地标、把图上的方向换成行人的左右"
+  },
+  {
+   "no": 185,
+   "lessonId": "l1-honorific-si",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "妈妈要来，还是请妈妈来？",
+   "pattern": "做事的是谁，对谁说话：主语敬语和听者礼貌分开判断"
+  },
+  {
+   "no": 186,
+   "lessonId": "l1-honorific-vocab",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "爷爷在家，也有时间",
+   "pattern": "人在哪里和人有什么；长辈常用的专门敬语"
+  },
+  {
+   "no": 187,
+   "lessonId": "l1-scene-family-home",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "谁在客厅，谁在桌旁？",
+   "pattern": "从说话人选亲属称谓，再把人和家具放到图里"
   }
  ]
 }

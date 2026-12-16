@@ -160,8 +160,11 @@
   const today=R.localDayFromNow(Date.now())
   const out=[]
   for(const [noStr,rec] of Object.entries(store.srs||{})){
-   if(rec&&rec.dueDate&&rec.dueDate<=today){
-    out.push({no:Number(noStr),dueDate:rec.dueDate,round:rec.round||0,title:rec.title||('第 '+noStr+' 课')})
+   const due=Number(noStr)===173&&rec?.retrieval
+    ? earliestCurriculumDue(noStr,rec.retrieval)
+    : rec
+   if(due?.dueDate&&due.dueDate<=today){
+    out.push({no:Number(noStr),dueDate:due.dueDate,round:due.round||0,title:rec.title||('第 '+noStr+' 课')})
    }
   }
   return out.sort((a,b)=>a.no-b.no)
@@ -215,8 +218,13 @@
   saveRetrieval(store,lesson,event.state)
  }
 
+ function earliestCurriculumDue(no,retrieval){
+  return curriculumActionableTargets(no,retrieval).map(([,t])=>t).filter(t=>t?.dueDate)
+   .sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
+ }
+
  function saveRetrieval(store,lesson,retrieval){
-  const due=Object.values(retrieval.targets).filter(t=>t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
+  const due=earliestCurriculumDue(lesson.no,retrieval)
   store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
   saveStore(store)
   return storageSnapshot.has(store)
@@ -383,6 +391,89 @@
  // ---------------------------------------------------------------------------
  // Route 3: #lesson/:no (Interactive Lesson Classroom for Lessons 117-666)
  // ---------------------------------------------------------------------------
+ // General study maps put each trio in a vertical card. Street directions
+ // depend on the physical arrangement: keep these rows horizontal in the
+ // worked example AND in the optional practice, also at small widths.
+ function crossroad(grid,caption){
+  return '<table class="route-map"><caption>'+markKo(caption)+'</caption><tbody>'+
+   grid.map(row=>'<tr>'+row.map(label=>'<td>'+markKo(label)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ }
+ // This controller has no references to the student's record or lesson
+ // completion. Repaint only its own controls; never replace a writing draft.
+ function routePractice(route,active){
+  const {grid,prompts}=route
+  const exits=[grid[1][0],grid[0][1],grid[1][2]]
+  const map=crossroad(grid,'从车站 ↑ 出发，面朝图的上方。走到十字路口后，沿指示走一格。')
+  let box,gate,feedback='',skipped=false
+  function select(){
+   // Draw with replacement: even after seeing two routes the third answer
+   // must still depend on the sound. All three share the same map and UI.
+   const picked=prompts[Math.floor(Math.random()*prompts.length)]
+   const correctIndex=exits.findIndex(s=>s.split(' ')[0]===picked.destination)
+   gate=root.HangulV2UI.createAudioGateController({
+    kind:'listen_pick_form',audioSource:route.source,audioText:picked.script,
+    prompt:'听完后会到哪里？点选地点即提交。',maxPlays:3,
+    options:exits.map(label=>({label})),
+    correctIndex,meaning:exits[correctIndex],modelWhy:picked.explanation
+   },playClip)
+   skipped=false
+   feedback=''
+  }
+  select()
+  function redraw(focus){
+   if(!box.isConnected||!active())return
+   const state=gate.getSnapshot()
+   const another='<button type="button" class="back" data-route-new>再抽一条路线（可能重复）</button>'
+   const skip='<button type="button" class="back" data-route-skip>跳过听音，改看图练习</button>'
+   box.innerHTML=(skipped?'':gate.renderHtml())+feedback+(skipped||state.answered?another:skip)
+   const status=box.querySelector('.gate-status')
+   if(state.busy&&status){
+    status.tabIndex=-1
+    status.textContent='正在播放，请听完…'
+   }
+   if(focus)box.querySelector(focus)?.focus({preventScroll:true})
+  }
+  function handle(event){
+   const btn=event.target.closest('button')
+   if(!btn||btn.disabled||!active())return
+   const d=btn.dataset
+   if(d.routeNew!==undefined){
+    select()
+    redraw('[data-gate-play]')
+   }else if(d.routeSkip!==undefined){
+    skipped=true
+    if(gate.getSnapshot().busy)stopSound()
+    feedback='<div class="tip" tabindex="-1" data-route-feedback>听力未测。看图任选一个地点，从车站用手指走一遍，再用韩语告诉朋友到路口后怎么走。想练听音时可以重新抽题。</div>'
+    redraw('[data-route-feedback]')
+   }else if(d.gateRate!==undefined){
+    if(gate.setRate(Number(d.gateRate)))redraw('[data-gate-rate][aria-pressed="true"]')
+   }else if(d.gatePlay!==undefined){
+    gate.play(s=>{
+     if(skipped)return
+     feedback=s.invalidReason?'<p class="bad" role="alert">音频未完整播放，听力未测。请检查声音或网络后再试，也可以跳过听音。</p>':''
+     // Keep keyboard focus in the widget only if the learner has not
+     // moved elsewhere during playback. Never steal focus from an input.
+     const keep=box.contains(document.activeElement)
+     redraw(keep?(s.busy?'.gate-status':s.lastPlayOk?'[data-gate-choice]':'[data-gate-play]'):null)
+    })
+   }else if(d.gateChoice!==undefined){
+    const answer=gate.choose(Number(d.gateChoice))
+    if(!answer.accepted)return
+    const {word,meaning,why}=answer.reveal
+    feedback='<div class="'+(answer.correct?'good':'bad')+'" tabindex="-1" data-route-feedback>'+
+     '<strong>'+(answer.correct?'找对了！':'再沿着箭头走一遍。')+'目的地：'+markKo(meaning)+'</strong>'+
+     '<p lang="ko">'+esc(word)+'</p><p>'+markKo(why)+'</p></div>'
+    redraw('[data-route-feedback]')
+   }
+  }
+  return host=>{
+   host.innerHTML='<h2>看地图听指路 · 选练</h2><small>听力未测。本练习不计分，不影响下方读写。</small>'+map+'<div data-route-controls></div>'
+   box=host.querySelector('[data-route-controls]')
+   box.onclick=handle
+   redraw()
+  }
+ }
+
  async function lessonPage(lessonNo,active=()=>true,mode=''){
   const no=Number(lessonNo)
   const meta=stageForLesson(no)
@@ -407,6 +498,7 @@
   const practice=lesson.revisit?createCurriculumPractice(R,lesson,imeText):null
   const plan=()=>practice.plan(archive(),today())
   if(mode==='review'||/^v[1-9][0-9]*$/.test(mode))return runScheduled(mode)
+  const mountRoute=lesson.routePractice?routePractice(lesson.routePractice,active):null
   const unitInfo=stageData.units.find(u=>u.code===lesson.unit)
   // Shuffle once per visit, never on redraw. Keep the verified packet intact;
   // feedback, back-step and grading travel with the same authored option.
@@ -437,6 +529,9 @@
   function renderStepMap(diagram){
    if(!diagram)return ''
    const [kind,caption,...rows]=diagram
+   if(kind==='matrix'&&lesson.routePractice&&JSON.stringify(rows)===JSON.stringify(lesson.routePractice.grid)){
+    return '<figure class="study-map map-matrix">'+crossroad(rows,caption)+'</figure>'
+   }
    const items=rows.map(([a,b,c])=>'<div class="map-tag"><b>'+markKo(a)+'</b><span>'+markKo(b)+'</span><em>'+markKo(c)+'</em></div>').join('')
    return '<figure class="study-map map-'+esc(kind)+'"><figcaption>'+markKo(caption)+'</figcaption><div>'+items+'</div></figure>'
   }
@@ -660,8 +755,9 @@
    const doneEx=exState.filter(s=>s.done).length
    const persisted=storageSnapshot.has(store)
    const review=store.srs[String(no)]
+   const nextDue=no===173&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
    const reviewMessage=!persisted?'本页练习没有保存，重新打开后不会保留本次进度。'
-    :review?.dueDate?'下次复习：'+esc(review.dueDate)+'。各项分开安排，订正不会覆盖首次结果。'
+    :nextDue?'下次复习：'+esc(nextDue)+'。各项分开安排，订正不会覆盖首次结果。'
     :'自查只记录练过，不计独立成绩，也不另排复习。'
    const nextNo=manifestCache?.index.some(m=>m.no===no+1)?no+1:null
    const prevNo=manifestCache?.index.some(m=>m.no===no-1)?no-1:null
@@ -697,6 +793,7 @@
     ${renderClinicLinks()}
     ${drawersHtml}
 
+    ${mountRoute?'<article class="card pad cur-route" data-cur-route></article>':''}
     <section class="cur-practice">
      <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
      ${exercises.map(renderExerciseCard).join('')}
@@ -716,6 +813,7 @@
     </div>`}
    </section>`,false)
 
+   if(mountRoute)mountRoute(main.querySelector('[data-cur-route]'))
    // Bind example audio / copy buttons
    main.querySelectorAll('[data-cur-say]').forEach(btn=>{
     btn.onclick=()=>{

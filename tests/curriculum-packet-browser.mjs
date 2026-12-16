@@ -18,7 +18,7 @@ assert.equal(html.split(pin(production)).length,2)
 const liveManifest=JSON.parse(production)
 assert.equal(liveManifest.schema,1)
 assert.equal(liveManifest.stages.length,1)
-assert.deepEqual(liveManifest.index.map(r=>r.no),Array.from({length:57},(_,k)=>117+k))
+assert.deepEqual(liveManifest.index.map(r=>r.no),Array.from({length:71},(_,k)=>117+k))
 async function pick(page,i,choice){
  const buttons=page.locator('[data-ex-idx="'+i+'"] [data-cur-choice]')
  const labels=await buttons.allTextContents()

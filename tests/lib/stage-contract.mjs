@@ -129,6 +129,17 @@ export function lessonPanels(l){
   add([deep,tips,l.compareJa.text,l.compareJa.examples,refs],'classroom drawers + JA')
   add([deep,refs],'classroom drawers without traps')
  }
+ if(l.routePractice){
+  const {grid,prompts}=l.routePractice
+  const exits=[grid[1][0],grid[0][1],grid[1][2]]
+  add(grid,'route map')
+  add([grid,exits],'route choices')
+  for(const p of prompts){
+   const destination=exits.find(v=>v.split(' ')[0]===p.destination)
+   add([grid,exits,destination,p.script,p.explanation],'route feedback')
+   for(const field of [p.script,p.explanation])add(field,'route field')
+  }
+ }
  // Even a non-scoring exercise can reveal the answer to a later test.
  // Try every option order, including standalone feedback on the chosen label.
  for(const t of l.practiceOnly??[]){

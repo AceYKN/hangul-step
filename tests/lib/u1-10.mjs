@@ -96,6 +96,17 @@ export function checkUnitTen(lessons) {
 
   // L173: Clinic contrasting future, ability, wish, and motion purpose
   assert(l173.steps.some(s => s.display === '내일 빵을 만들 거예요.') && l173.steps.some(s => s.display === '빵을 만들러 가요.'), 'L173: clinic ㄹ-stem contrast demos')
+  const planTasks = [l173.production, ...l173.revisit, ...l173.repairVariants.slice(0, 2)]
+  assert(planTasks.every(t => t.targetId === 'future-plan' && t.accepted.every(a => / 거예요\.$/u.test(a))),
+    'L173 retention chain is for own plans, not a different grammar skill')
+  assert(l173.repairVariants.slice(0, 2).every(t => t.use === 'same-target-repair'), 'L173 needs two fresh plan repairs')
+  const contrasts = [['clinic-ability', / 수 없어요\.$/u], ['clinic-wish', /고 싶어 해요\.$/u], ['clinic-purpose', /러 가요\.$/u]]
+  assert.equal(l173.repairVariants.length, 5)
+  contrasts.forEach(([id, pattern], i) => {
+    const entry = l173.repairVariants[i + 2]
+    assert(entry.targetId === id && entry.use === 'independent-challenge' && entry.accepted.every(a => pattern.test(a)),
+      'L173 independent challenge: ' + id)
+  })
   const l173Ans = allTasks(l173).flatMap(t => t.accepted)
   assert(l173Ans.some(a => a.includes('거예요.')) && l173Ans.some(a => a.includes(' 수 ')) && l173Ans.some(a => a.includes('고 싶')) && l173Ans.some(a => a.includes('러 ')), 'L173 clinic must test all four structures')
 }
@@ -113,5 +124,7 @@ export function testUnitTenMutations(allStage1Lessons) {
   expectFail('L171 false assimilation', l => { l[54].steps[2].body += '读作流音化' })
   expectFail('L171 false adjacency', l => { l[54].steps[3].body += '必须紧跟' })
   expectFail('L171 ambiguous alternatives', l => { l[54].checks[2].prompt = '过去时放在哪儿？' })
+  expectFail('L173 mixed retention', l => { l[56].revisit[0].targetId = 'clinic-ability' })
+  expectFail('L173 challenge may not repair plan', l => { l[56].repairVariants[2].use = 'same-target-repair' })
   expectFail('L171 non-motion verb', l => { l[54].production.accepted = ['도서관에 책을 읽으러 앉아요.'] })
 }

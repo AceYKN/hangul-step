@@ -1,3 +1,10 @@
+// #173 originally saved four different writing goals under p1:write:1.
+// Keep those records intact for audit/backup, but never schedule or credit them.
+const CLINIC_MIXED_WRITE_KEY='l1-future-wish-clinic:p1:write:1'
+function curriculumActionableTargets(no,state){
+ return Object.entries(state?.targets??{}).filter(([key])=>Number(no)!==173||key!==CLINIC_MIXED_WRITE_KEY)
+}
+
 // Practice intents for a single, already verified lesson. Pass a classroom projection from createCurriculumPackets,
 // never a manifest row or raw packet. No routing, clock reads, or storage here.
 // The host must reread the versioned store before each submission and use CAS.
@@ -59,7 +66,7 @@ function createCurriculumPractice(R,lesson,normalizeIme){
   const tickets=[],waiting=[],blocked=[],extras=[]
   const clockWarning=Boolean(state.latestDay&&day<state.latestDay)
   if(clockWarning)return {tickets,waiting,blocked,clockWarning,extras}
-  for(const [key,t]of Object.entries(state.targets)){
+  for(const [key,t]of curriculumActionableTargets(lesson.no,state)){
    const group=groups.get(key)
    if(!group){blocked.push({key,reason:'unknown-target'});continue}
    if(R.targetKey(t)!==key||!Array.isArray(t.history)||!Array.isArray(t.exposed)||

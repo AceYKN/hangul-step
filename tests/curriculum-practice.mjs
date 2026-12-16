@@ -6,7 +6,7 @@ import {runInNewContext} from 'node:vm'
 import {validExample} from './fixtures/stage-v2-sample.mjs'
 import {projectCurriculum} from '../lib/curriculum-release.mjs'
 const source=['retrieval','ime','curriculum-packet','curriculum-practice'].map(name=>readFileSync('src/'+name+'.js','utf8')).join('\n;')
-const {R,create,load}=runInNewContext(source+'\n;({R:HangulRetrieval,create:l=>createCurriculumPractice(HangulRetrieval,l,imeText),load:createCurriculumPackets})',{TextDecoder,crypto:webcrypto})
+const {R,create,load,actionable}=runInNewContext(source+'\n;({R:HangulRetrieval,create:l=>createCurriculumPractice(HangulRetrieval,l,imeText),load:createCurriculumPackets,actionable:curriculumActionableTargets})',{TextDecoder,crypto:webcrypto})
 const sha=body=>createHash('sha256').update(body).digest('hex')
 async function lesson(mutate=()=>{}){
  const lessons=Array.from({length:5},(_,i)=>{
@@ -266,6 +266,39 @@ console.log('private practice: digest-verified synthetic packet / D1-D4-D11 / 30
   assert(!engine.plan(retrying,day(0)).tickets.length)
   assert.equal(stateAt(retrying).transferPassed,false)
   ticket(engine,retrying,1,'d1')
+ }
+ const clinic=curriculum.lessons.find(l=>l.no===173)
+ if(clinic){
+  const practice=create(clinic)
+  const main=desc(clinic,'future-plan')
+  const retired=desc(clinic,'p1')
+  const retiredKey=R.targetKey(retired)
+  const planKey=R.targetKey(main)
+  let archive=R.createRetrievalState()
+  for(const id of ['p1','d1','d4','d11'])archive=R.recordAttempt(archive,{...retired,day:day(({p1:0,d1:1,d4:4,d11:11})[id]),zone,taskId:id,correct:true}).state
+  const legacy=JSON.stringify(archive.targets[retiredKey])
+  assert.equal(archive.targets[retiredKey].round,3)
+  assert.equal(archive.targets[planKey],undefined)
+  assert.equal(practice.plan(archive,day(50)).tickets.length,0)
+  assert.equal(practice.plan(archive,day(50)).blocked.length,0)
+  assert.equal(actionable(173,archive).length,0)
+  assert.equal(actionable(172,archive).length,1)
+  for(const ex of clinic.exercises)archive=R.recordAttempt(archive,{...desc(clinic,ex.targetId,ex.skill),day:day(50),zone,taskId:ex.id,correct:true}).state
+  assert.equal(archive.targets[planKey].round,0)
+  for(const ex of clinic.repairVariants.filter(t=>t.use==='independent-challenge')){
+   const q=practice.plan(archive,day(50)).extras.find(t=>t.taskId===ex.id)
+   assert(q?.separate)
+   const before=JSON.stringify(archive.targets[planKey])
+   archive=practice.submit(archive,q.token,{day:day(50),zone,input:ex.accepted[0]}).state
+   assert.equal(JSON.stringify(archive.targets[planKey]),before)
+  }
+  for(const [i,n]of [1,4,11].entries()){
+   const ex=clinic.revisit[i]
+   archive=submit(practice,archive,50+n,ex.id,ex.accepted[0]).state
+   assert.equal(archive.targets[planKey].round,i+1)
+  }
+  assert.equal(JSON.stringify(archive.targets[retiredKey]),legacy)
+  console.log('OK · #173 old mixed writes are audit only; new plan and three independent goals are separate')
  }
  console.log('OK · built curriculum',curriculum.lessons.length,'lessons:',spaced,'spaced tasks,',repairs,'unseen repairs, round and day preserved')
 }

@@ -32,7 +32,9 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-07',title:'两套数词深化、量词、时间、日期、金钱与场景 3',first:148,last:155},
   {code:'u1-08',title:'连接/对象/工具/比较助词、场景 4 与中程流利度桥',first:156,last:162},
   {code:'u1-09',title:'过去时、进行态、场景 5 与周末日记',first:163,last:167},
-  {code:'u1-10',title:'将来计划、能力可能、愿望目的与场景 6',first:168,last:173}
+  {code:'u1-10',title:'将来计划、能力可能、愿望目的与场景 6',first:168,last:173},
+  {code:'u1-11',title:'核心连接词尾与条件选择',first:174,last:179},
+  {code:'u1-12',title:'礼貌请求、主语敬语与场景 7–9',first:180,last:187}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)
@@ -59,6 +61,29 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    ids.add(row.lessonId)
   }
   return seal(data)
+ }
+
+ // A crossroad is a practice aid, not another scored check. Only accept a
+ // fixed geometry (start facing up) and three possible exits. Media paths
+ // come from clipPath(script), never from authored URLs or inline HTML.
+ function routeMap(r){
+  requirePacket(r?.source==='tts'&&r.evidence===false&&Array.isArray(r.grid)&&r.grid.length===3&&
+   r.grid.every(row=>Array.isArray(row)&&row.length===3)&&Array.isArray(r.prompts)&&r.prompts.length===3)
+  const cells=r.grid.flat()
+  requirePacket([0,2,6,8].every(i=>cells[i]==='—')&&cells[4]==='사거리 十字路口'&&cells[7]==='역 车站 ↑')
+  const exits=[cells[3],cells[1],cells[5]]
+  requirePacket(exits.every(v=>text(v)&&/^[가-힣]+ \p{Script=Han}+$/u.test(v)))
+  const destinations=new Set(exits.map(label=>label.split(' ')[0]))
+  requirePacket(destinations.size===3&&!destinations.has('역')&&!destinations.has('사거리'))
+  const scripts=new Set()
+  const prompts=r.prompts.map(p=>{
+   requirePacket(ko(p?.script)&&text(p.explanation)&&destinations.delete(p.destination))
+   const key=p.script.replace(/[^가-힣]/gu,'')
+   requirePacket(!scripts.has(key))
+   scripts.add(key)
+   return {script:p.script,destination:p.destination,explanation:p.explanation}
+  })
+  return {grid:r.grid.map(row=>row.slice()),prompts,source:'tts',evidence:false}
  }
 
  // Explicit projection: neither raw HTML nor alternate exercises supplied by
@@ -178,6 +203,7 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    layers:{...(deepDive.length?{deepDive:deepDive.map(entry)}:{}),
     ...(items.length?{trapIntro:l.l1Trap,traps:items}:{traps:[{id:'l1',body:l.l1Trap}]}),reference,
     jaNote:[l.compareJa.text,...l.compareJa.examples.map(p=>p.join(' / '))].join(' ')},
+   ...(l.routePractice===undefined?{}:{routePractice:routeMap(l.routePractice)}),
    vocabNew,exercises,revisit,repairVariants}
  }
  async function stage(manifest,n){

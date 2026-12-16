@@ -7,7 +7,10 @@ const base='http://127.0.0.1:7422/hangul-step/'
 const key='hangul-step.curriculum.v1'
 const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
 try{
- for(const [index,width] of [[0,320],[lessons.length-1,390],[Math.floor(lessons.length/2),1280]]){
+ const scenarios=[[0,320],[lessons.length-1,390],[Math.floor(lessons.length/2),1280]]
+ const clinicIndex=lessons.findIndex(l=>l.lessonNo===173&&l.production.targetId==='future-plan')
+ if(clinicIndex>=0&&!scenarios.some(([index])=>index===clinicIndex))scenarios.push([clinicIndex,390])
+ for(const [index,width] of scenarios){
  const l=lessons[index],n=l.lessonNo
  const p=await b.newPage({viewport:{width,height:780},timezoneId:'Asia/Taipei',reducedMotion:'reduce'})
  p.setDefaultTimeout(4500)
@@ -22,7 +25,7 @@ try{
  })
  const date=day=>p.clock.setFixedTime(new Date(Date.parse('2026-12-27T23:58:00+08:00')+day*86400000))
  const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
- const target=async()=>Object.values((await read()).srs[n].retrieval.targets).find(t=>t.skill==='write')
+ const target=async()=>Object.values((await read()).srs[n].retrieval.targets).find(t=>t.skill==='write'&&t.pointId===(l.production.targetId??'p1'))
  const go=async()=>{await p.goto(base+'#lesson/'+n);await p.locator('.cur-classroom h1').waitFor()}
  const enter=async(miss)=>{
    await go()
@@ -53,7 +56,27 @@ try{
    await p.locator('[data-review-check]').click()
  }
  await date(0)
+ let oldMixed=null
+ const oldKey='l1-future-wish-clinic:p1:write:1'
+ if(index===clinicIndex){
+  await go()
+  oldMixed=await p.evaluate(({key,oldKey,lessonId,title})=>{
+   const R=window.HangulRetrieval
+   let retrieval=R.createRetrievalState()
+   for(const [taskId,day] of [['p1','2026-10-01'],['d1','2026-10-02'],['d4','2026-10-05'],['d11','2026-10-12']]){
+    retrieval=R.recordAttempt(retrieval,{lessonId,pointId:'p1',skill:'write',edition:1,day,zone:'Asia/Taipei',taskId,correct:true}).state
+   }
+   const day= retrieval.targets[oldKey].dueDate
+   localStorage.setItem(key,JSON.stringify({version:1,completed:{},srs:{173:{title,dueDate:day,round:3,retrieval}},speakLogs:{},writingDrafts:{}}))
+   return retrieval.targets[oldKey]
+  },{key,oldKey,lessonId:l.lessonId,title:l.title})
+  await p.goto(base+'#curriculum')
+  await p.locator('.cur-hub h1').waitFor({state:'attached'})
+  assert.equal(await p.locator('.cur-due [href="#lesson/173/review"]').count(),0,'retired mixed evidence cannot create a ghost due card')
+  assert.equal(await target(),undefined)
+ }
  await enter(true)
+ if(oldMixed)assert.deepEqual((await read()).srs[n].retrieval.targets[oldKey],oldMixed)
  const baseline=(await read()).completed[n]
  assert.equal(baseline.independent,false)
  await p.locator('.cur-complete [href="#lesson/'+n+'/review"]').click()
@@ -94,6 +117,7 @@ try{
   assert.equal(await p.locator('[data-review-next]').count(),0)
   assert.deepEqual((await read()).completed[n],baseline)
  }
+ if(oldMixed)assert.deepEqual((await read()).srs[n].retrieval.targets[oldKey],oldMixed)
  const archive=JSON.stringify(await read())
  for(const t of [...l.revisit,...l.repairVariants])assert(!archive.includes(t.accepted[0]))
  assert.deepEqual(errors,[])

@@ -14496,7 +14496,7 @@ export const lessons = [
     edition: 1,
     title: '诊所：愿望 vs 计划 vs 能力 vs 移动目的四连辨',
     focus: '用同一个 ㄹ 收音动词 만들다 串起四种句型一次看穿接续规律，彻底清扫 거에요 / 할수 / 三称 싶어요 / 놀으러 四大雷区',
-    goal: '把单元 1.10 四个高频句型的语义差异与形态接续放到同一张体检表里清零错误，做到 2 秒选对句型、0 拼写失误。',
+    goal: "用同一个动词分清计划、能力、愿望和移动目的。课内写一条计划，并在不同场景复习；其余三种表达各有一道独立挑战，不计入计划的复习成绩。",
     prerequisites: ['l1-future-eul-geoyeyo', 'l1-abil-eul-su-itta', 'l1-want-go-sipta', 'l1-purpose-euro-gada'],
     register: ['해요체'],
     vocabNew: [
@@ -14640,96 +14640,7870 @@ export const lessons = [
       }
     ],
     production: {
-      id: 'p1',
-      skill: 'write',
-      inputMode: 'ime',
-      format: 'sentence',
+      id: "p1",
+      skill: "write",
+      inputMode: "ime",
+      format: "sentence",
       backStep: 1,
-      trapId: 'clinic-four-typos',
-      prompt: '体检实战 1（已定计划）：写出“明天打算去首尔。”（明天 + 首尔 + 目的地助词 + 去的将来计划，加半角句号）',
-      accepted: ['내일 서울에 갈 거예요.'],
-      acceptableNotes: '“明天”不加助词，目的地贴 에，“去”补 ㄹ 空一格接正字 거예요.。',
-      hint: '表达已定计划用 -(으)ㄹ ␣ 거예요.，注意 예 拼写与空格！',
-      modelWhy: '时间词前置，目的地贴 에，无收音动词规范变将来计划。',
-      rubric: ['갈 거예요. 正字与空格无误。', '助词与半角句号规范。']
+      trapId: "clinic-four-typos",
+      prompt: "体检实战 1（已定计划）：写出“明天打算去首尔。”（明天 + 首尔 + 目的地助词 + 去的将来计划，加半角句号）",
+      accepted: [
+        "내일 서울에 갈 거예요."
+      ],
+      acceptableNotes: "“明天”不加助词，目的地贴 에，“去”补 ㄹ 空一格接正字 거예요.。",
+      hint: "表达已定计划用 -(으)ㄹ ␣ 거예요.，注意 예 拼写与空格！",
+      modelWhy: "时间词前置，目的地贴 에，无收音动词规范变将来计划。",
+      rubric: [
+        "갈 거예요. 正字与空格无误。",
+        "助词与半角句号规范。"
+      ],
+      targetId: "future-plan",
+      modality: "travel-plan"
     },
     revisit: [
       {
-        id: 'd1',
-        skill: 'write',
-        inputMode: 'ime',
-        format: 'sentence',
-        backStep: 2,
-        trapId: 'clinic-four-typos',
-        prompt: '体检实战 2（客观不能）：写出“我不会开车（不能开车）。”（谦称我话题 + 开车名词 + 宾格 + 做 + 不能，注意 수 双空格！）',
-        accepted: ['저는 운전을 할 수 없어요.'],
-        acceptableNotes: '“开车（운전）”有收音贴闭音节宾格，“做”补 ㄹ 后空一格接 수，再空一格接 없어요.。',
-        hint: '本题拆写“운전 + 闭音节宾格 + 할 + 空格 + 수 + 空格 + 없어요.”！',
-        modelWhy: '谦称话题领起，闭音节宾语配 할 ␣ 수 ␣ 없어요.。',
-        rubric: ['수 左右两格空格准确无误。', '助词与半角句号规范。']
+        id: "d1",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
+        backStep: 1,
+        trapId: "clinic-four-typos",
+        prompt: "你已为周末安排阅读。按「周末＋书（保留宾格助词）＋读」的顺序写：“周末打算读书。” 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "주말에 책을 읽을 거예요."
+        ],
+        acceptableNotes: "本题只写计划；在计划句尾前留一个空格。",
+        hint: "从“读”的词干读出末尾是什么收音，再决定加 ㄹ 还是 -을。",
+        modelWhy: "읽- 末尾不是 ㄹ 单收音，而是 ㄺ 双收音，接 -을。周末后贴时间助词 에。",
+        rubric: [
+          "分辨要说的是已经作出的打算，而不是愿望、能力或移动目的。",
+          "按词干末尾选接法，核对空格、거예요 的拼写与句号。"
+        ],
+        targetId: "future-plan",
+        modality: "reading-plan"
       },
       {
-        id: 'd4',
-        skill: 'write',
-        inputMode: 'ime',
-        format: 'sentence',
-        backStep: 3,
-        trapId: 'four-way-meaning-mix',
-        prompt: '体检实战 3（第三人称愿望）：写出“朋友想去韩国。”（朋友 + 主格 + 韩国 + 目的地助词 + 去 + 第三人称愿望）',
-        accepted: ['친구가 한국에 가고 싶어 해요.'],
-        acceptableNotes: '第三人称主语“朋友”必须用动词形愿望 -고 ␣ 싶어 ␣ 해요.。',
-        hint: '主语是第三人称“朋友”，切忌写成 싶어요！务必用第三人称愿望形式！',
-        modelWhy: '第三人称主语强制触发动词形愿望 -고 싶어 해요.。',
-        rubric: ['第三人称愿望形式与全部空格准确。', '主格、目的地助词与半角句号规范。']
+        id: "d4",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
+        backStep: 1,
+        trapId: "clinic-four-typos",
+        prompt: "已经选好明天的交通方式。按「明天＋公交车（保留宾格助词）＋乘坐」的顺序写：“明天打算坐公交车。” 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "내일 버스를 탈 거예요."
+        ],
+        acceptableNotes: "本题只写计划；在计划句尾前留一个空格。",
+        hint: "比较「坐车」与「去某处」：交通工具在这里是乘坐的对象。",
+        modelWhy: "타- 没有收音，把 ㄹ 写到 타 底下成为 탈；버스 后贴 를。",
+        rubric: [
+          "分辨要说的是已经作出的打算，而不是愿望、能力或移动目的。",
+          "按词干末尾选接法，核对空格、거예요 的拼写与句号。"
+        ],
+        targetId: "future-plan",
+        modality: "transport-plan"
       },
       {
-        id: 'd11',
-        skill: 'write',
-        inputMode: 'ime',
-        format: 'sentence',
-        backStep: 4,
-        trapId: 'clinic-four-typos',
-        prompt: '体检实战 4（移动目的）：写出“去咖啡馆喝咖啡。”（咖啡馆 + 目的地助词 + 咖啡 + 宾格 + 喝的移动目的 + 去）',
-        accepted: ['카페에 커피를 마시러 가요.'],
-        acceptableNotes: '目的地“咖啡馆”贴 에，“喝（마시다）”无收音直贴 -러，收在移动动词 가요.。',
-        hint: '句尾动词是移动动词“去”，目的地贴 에，“喝”词干无收音直贴 -러！',
-        modelWhy: '目的地贴 에，无收音动词直贴 -러 配移动动词礼貌体。',
-        rubric: ['카페에 与 마시러 拼写准确。', '全部空格与半角句号规范。']
+        id: "d11",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
+        backStep: 1,
+        trapId: "clinic-four-typos",
+        prompt: "你已经选好明天的主食。按「明天＋面包（保留宾格助词）＋吃」的顺序写：“明天打算吃面包。” 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "내일 빵을 먹을 거예요."
+        ],
+        acceptableNotes: "本题只写计划；在计划句尾前留一个空格。",
+        hint: "先认出“吃”的词干末尾，再选将来计划的接法。",
+        modelWhy: "먹- 有 ㄱ 收音，接 -을；빵 有收音，贴宾格 을。",
+        rubric: [
+          "分辨要说的是已经作出的打算，而不是愿望、能力或移动目的。",
+          "按词干末尾选接法，核对空格、거예요 的拼写与句号。"
+        ],
+        targetId: "future-plan",
+        modality: "meal-plan"
       }
     ],
     repairVariants: [
       {
-        id: 'v1',
-        skill: 'write',
-        inputMode: 'ime',
-        format: 'sentence',
+        id: "v1",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
         backStep: 1,
-        trapId: 'clinic-four-typos',
-        prompt: '错后变式（ㄹ 词干计划）：写出“周末打算和朋友玩。”（周末时间助词 + 朋友 + 书面无收音连接助词 + 玩的将来计划）',
-        accepted: ['주말에 친구와 놀 거예요.'],
-        acceptableNotes: '“朋友”无收音贴 와，“玩（놀다）”自带 ㄹ 收音不加 을，空一格接正字 거예요.。',
-        hint: '注意“玩（놀다）”是 ㄹ 收音词干，绝不加 을！朋友无收音用书面单字连接助词。',
-        modelWhy: '时间助词、无收音连接助词与 ㄹ 词干将来计划工整串联。',
-        rubric: ['놀 거예요. 不误加 을 且拼写规范。', '全部空格与半角句号无误。']
+        trapId: "clinic-four-typos",
+        prompt: "休息日已经决定去哪儿玩。按「周末＋公园（用表示动作地点的助词）＋玩」的顺序写：“周末打算在公园玩。” 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "주말에 공원에서 놀 거예요."
+        ],
+        acceptableNotes: "本题只写计划；在计划句尾前留一个空格。",
+        hint: "先分清公园是动作发生处还是移动终点，再看“玩”的词干末尾。",
+        modelWhy: "“在公园玩”时公园是动作发生处，用 에서；놀- 自带 ㄹ，不再加 -을。",
+        rubric: [
+          "分辨要说的是已经作出的打算，而不是愿望、能力或移动目的。",
+          "按词干末尾选接法，核对空格、거예요 的拼写与句号。"
+        ],
+        targetId: "future-plan",
+        modality: "weekend-plan",
+        use: "same-target-repair",
+        changeType: "lexical"
       },
       {
-        id: 'v2',
-        skill: 'write',
-        inputMode: 'ime',
-        format: 'sentence',
+        id: "v2",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
+        backStep: 1,
+        trapId: "clinic-four-typos",
+        prompt: "你已经把学习安排在明天。按「明天＋韩语（保留宾格助词）＋学习」的顺序写：“明天打算学韩语。”（用 공부하다） 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "내일 한국어를 공부할 거예요."
+        ],
+        acceptableNotes: "本题只写计划；在计划句尾前留一个空格。",
+        hint: "从 공부하다 去 다，检查词干最后一格有无收音。",
+        modelWhy: "공부하- 没有收音，把 ㄹ 写到 하 底下；한국어 后贴宾格 를。",
+        rubric: [
+          "分辨要说的是已经作出的打算，而不是愿望、能力或移动目的。",
+          "按词干末尾选接法，核对空格、거예요 的拼写与句号。"
+        ],
+        targetId: "future-plan",
+        modality: "study-plan",
+        use: "same-target-repair",
+        changeType: "lexical"
+      },
+      {
+        id: "v3",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
+        backStep: 2,
+        trapId: "clinic-four-typos",
+        prompt: "你要告诉别人自己不会开车。以「我」作话题，用 운전 和 하다，保留宾格助词。 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "저는 운전을 할 수 없어요."
+        ],
+        acceptableNotes: "“开车（운전）”有收音贴闭音节宾格，“做”补 ㄹ 后空一格接 수，再空一格接 없어요.。",
+        hint: "本题拆写“운전 + 闭音节宾格 + 할 + 空格 + 수 + 空格 + 없어요.”！",
+        modelWhy: "谦称话题领起，闭音节宾语配 할 ␣ 수 ␣ 없어요.。",
+        rubric: [
+          "수 左右两格空格准确无误。",
+          "助词与半角句号规范。"
+        ],
+        targetId: "clinic-ability",
+        modality: "ability-report",
+        use: "independent-challenge",
+        changeType: "none"
+      },
+      {
+        id: "v4",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
         backStep: 3,
-        trapId: 'four-way-meaning-mix',
-        prompt: '错后变式（第一人称愿望）：写出“想拍照。”（照片 + 宾语助词 + 拍 + 想要）',
-        accepted: ['사진을 찍고 싶어요.'],
-        acceptableNotes: '“照片”有收音贴闭音节宾格，“拍（찍다）”直连 -고，空一格接第一人称愿望 싶어요.。',
-        hint: '主语是自己，用第一人称愿望 -고 ␣ 싶어요.，“拍”直连辅音 -고！',
-        modelWhy: '闭音节宾语配直连 -고 的第一人称愿望句型。',
-        rubric: ['찍고 싶어요. 空格与拼写无误。', '宾格与半角句号规范。']
+        trapId: "four-way-meaning-mix",
+        prompt: "你要转述朋友的愿望：“朋友想去韩国。”保留主格和目的地助词。 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "친구가 한국에 가고 싶어 해요."
+        ],
+        acceptableNotes: "第三人称主语“朋友”必须用动词形愿望 -고 ␣ 싶어 ␣ 해요.。",
+        hint: "主语是第三人称“朋友”，切忌写成 싶어요！务必用第三人称愿望形式！",
+        modelWhy: "第三人称主语强制触发动词形愿望 -고 싶어 해요.。",
+        rubric: [
+          "第三人称愿望形式与全部空格准确。",
+          "主格、目的地助词与半角句号规范。"
+        ],
+        targetId: "clinic-wish",
+        modality: "wish-report",
+        use: "independent-challenge",
+        changeType: "none"
+      },
+      {
+        id: "v5",
+        skill: "write",
+        inputMode: "ime",
+        format: "sentence",
+        backStep: 4,
+        trapId: "clinic-four-typos",
+        prompt: "你要告诉别人去哪儿做什么：“去咖啡馆喝咖啡。”先写目的地，再写动作，保留助词。 使用礼貌体，句末加半角句号。",
+        accepted: [
+          "카페에 커피를 마시러 가요."
+        ],
+        acceptableNotes: "目的地“咖啡馆”贴 에，“喝（마시다）”无收音直贴 -러，收在移动动词 가요.。",
+        hint: "句尾动词是移动动词“去”，目的地贴 에，“喝”词干无收音直贴 -러！",
+        modelWhy: "目的地贴 에，无收音动词直贴 -러 配移动动词礼貌体。",
+        rubric: [
+          "카페에 与 마시러 拼写准确。",
+          "全部空格与半角句号规范。"
+        ],
+        targetId: "clinic-purpose",
+        modality: "purpose-outing",
+        use: "independent-challenge",
+        changeType: "none"
       }
     ],
     examMapping: {
       topikLevel: 1,
       itemTypes: ['综合：将来/能力/愿望/移动目的四选一语法诊所', '正字：ㄹ 词干与空格清零测试']
     }
+  },
+  // ===========================================================================
+  // Unit 1.11 (Lessons 174–179): 核心连接词尾（并列/转折/因果/先后/条件/选择）
+  // ===========================================================================
+
+  // Lesson 174: l1-conn-go — 并列与先后 -고
+  {
+    lessonNo: 174,
+    lessonId: 'l1-conn-go',
+    stage: 'topik1-1',
+    unitId: 'u1-11',
+    edition: 1,
+    title: '并列与一般先后：连接词尾 -고',
+    focus: '并列两种特点、按顺序说两件事，用 -고。并列身份时用 -(이)고。',
+    goal: '能把两个短句接起来，并分清“作业和书”里的“和”与“做完作业睡了”里的“做”。',
+    prerequisites: ['l1-dict-form-pos', 'l1-past-verb-adj'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '숙제하다', pos: '动词', zh: '做作业', role: 'productive', hanja: '宿題하다', reading: '[숙쩨하다]', ruleRef: '韩国语基础词典 숙제하다' },
+      { ko: '일찍', pos: '副词', zh: '早、提早', role: 'receptive', hanja: null, reading: null, ruleRef: null, reviewOf: 'l1-neg-ji-anta' },
+      { ko: '친절하다', pos: '形容词', zh: '亲切', role: 'receptive', hanja: '親切하다', reading: null, ruleRef: null, reviewOf: 'l1-haeyo-haeyo' },
+      { ko: '깨끗하다', pos: '形容词', zh: '干净', role: 'receptive', hanja: null, reading: null, ruleRef: null, reviewOf: 'l1-haeyo-haeyo' }
+    ],
+    vocabLedger: [
+      {
+        'id':  'l1-conn-go-숙제하다',
+        'ko':  '숙제하다',
+        'hanja':  '宿題하다',
+        'reading':  '[숙쩨하다]',
+        'zh':  '做作业',
+        'pos':  '动词',
+        'role':  'productive',
+        'tier':  'productive',
+        'source':  '韩国语基础词典 숙제하다',
+        'reviewOf':  null,
+        'firstDemo':  4,
+        'firstRequired':  'd1',
+        'collocation':  '숙제하다',
+        'register':  '해요체',
+        'plannedRevisit':  [
+          192,
+          198,
+          204
+        ],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-go-일찍',
+        'ko':  '일찍',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '早、提早',
+        'pos':  '副词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-neg-ji-anta',
+        'firstDemo':  null,
+        'firstRequired':  null,
+        'collocation':  '일찍',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-go-친절하다',
+        'ko':  '친절하다',
+        'hanja':  '親切하다',
+        'reading':  null,
+        'zh':  '亲切',
+        'pos':  '形容词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-haeyo-haeyo',
+        'firstDemo':  null,
+        'firstRequired':  'd4',
+        'collocation':  '친절하고',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-go-깨끗하다',
+        'ko':  '깨끗하다',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '干净',
+        'pos':  '形容词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-haeyo-haeyo',
+        'firstDemo':  null,
+        'firstRequired':  'p1',
+        'collocation':  '깨끗해요',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '苹果有哪两个优点？',
+        display: '사과가 싸고 맛있어요.',
+        gloss: '苹果便宜又好吃。',
+        body: '先说 사과가 싸요.（苹果便宜。）再说 맛있어요.（好吃。）两句说的是同一个苹果，第二次不用再说苹果。把 싸다 去掉 다，接 -고；后一句保留礼貌的结尾。听一遍，找到两个评价之间的 고。',
+        diagram: [
+          'matrix',
+          '先看前半句在说什么',
+          ['想表达', '拆开看', '连起来'],
+          ['两个特点', '싸다 → 싸 + 고', '싸고 맛있어요.（便宜又好吃）'],
+          ['两个动作', '먹다 → 먹 + 고', '밥을 먹고 학교에 갔어요.（吃饭后去了学校）'],
+          ['两种身份', '학생 + 이다 → 학생이고', '저는 학생이고 친구는 회사원이에요.（我是学生，朋友是公司职员）'],
+          ['仅列出两样东西', '숙제 + 하고 + 책', '숙제하고 책（作业和书）']
+        ],
+        audio: demoAudio('사과가 싸고 맛있어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '先吃饭，再去学校',
+        display: '밥을 먹고 학교에 갔어요.',
+        gloss: '吃了饭（然后）去了学校。',
+        body: '먹다 去掉 다，剩下 먹，这就是词干。有收音也直接加 고，不多写 으。先吃饭再上学，说的是已经发生的事，这里在最后把 가요 换成 갔어요 就够了。',
+        diagram: null,
+        audio: demoAudio('밥을 먹고 학교에 갔어요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '说自己和朋友的身份',
+        display: '저는 학생이고 친구는 회사원이에요.',
+        gloss: '我是学生，朋友是公司职员。',
+        body: '这里要连的是两个“谁是什么”。학생 有收音，学生“是”的 이 要保留，写 학생이고；의사（医生）无收音，可说 의사고 或 의사이고。换人说时用 저는、친구는 分别点出话题。',
+        diagram: null,
+        audio: demoAudio('저는 학생이고 친구는 회사원이에요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'contrast',
+        title: '同样写作 하고，怎么认？',
+        display: '숙제를 하고 잤어요.',
+        gloss: '做了作业然后睡了。',
+        body: '看前面有没有 를。숙제하고 책 是“作业和书”。숙제를 하고 里，를 标出做什么，하 是“做”，고 连接动作。“做作业”也能用一个动词 숙제하다，不加 를，像 공부하다 那样变形。',
+        diagram: null,
+        audio: demoAudio('숙제를 하고 잤어요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '前后都发生过，为什么有时也能听到两个过去时？',
+          body: '若要分别交代两个人昨天做了什么，可以说 어제 저는 책을 읽었고 동생은 영화를 봤어요.（昨天我看了书，弟弟或妹妹看了电影。）읽었고 把第一件事也明说成过去。这里没要求先读完书才看电影。讲一个人接连做两件事时，先练第 2 步的写法。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'noun-particle-on-pred',
+          title: '看到中文的“又”就用名词助词',
+          body: '问问自己：要连的是两样东西，还是两句评价？“便宜”和“好吃”都是评价。把 싸다 的 다 换成 고，不要在 싸 后加 와 或 하고。',
+          counterExample: '사과가 싸와 맛있어요. → 사과가 싸고 맛있어요.（苹果既便宜又好吃。）',
+          backStep: 1
+        },
+        {
+          id: 'go-tense-and-noun',
+          title: '学生后漏写“是”',
+          body: '先还原“是学生”학생이다，去掉最后的 다，留下学生后面的 이，再接 고。别把名词 학생 当成能自行连接的动词。',
+          counterExample: '학생고 → 학생이고；换成无收音的 의사 后可以说 의사고。',
+          backStep: 3
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '친구를 만나고 밥을 먹었어요. 能确定跟谁吃饭吗？',
+        a: '不能。这句话说的是先见了朋友，后来吃了饭。两个人一起吃、分别之后自己吃都说得通。读日程题时，先标出两件事的顺序，不要凭一个 고 猜同伴。'
+      },
+      {
+        q: '크다（大）、길다（长）接 -고，还要改变词干吗？',
+        a: '不用。比如 크다 去 다 后是 크，后面直接接 고 得到 크고；길다 去 다 后是 길，接上去是 길고。不要先变成礼貌体再拼接。'
+      }
+    ],
+    l1Trap: '中文的“和”不区分这些结构。先试着把前半句说完：如果是“便宜”或“做了”，就从词典形找词干；如果只是列两样东西，才用名词助词。',
+    compareJa: {
+      text: '下面的「て」都能译成 -고，第一句并列评价，第二句按时间排序。拼写时从韩语的词典形出发，不要照搬日语动词的变化。',
+      examples: [
+        ['リンゴが安くておいしいです。', '사과가 싸고 맛있어요.'],
+        ['ご飯を食べて学校に行きました。', '밥을 먹고 학교에 갔어요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'noun-particle-on-pred',
+        prompt: '把“便宜（싸다）”和“好吃（맛있다）”连成一句“苹果便宜又好吃”，哪一句正确？',
+        audio: null,
+        choices: [
+          choice('사과가 싸고 맛있어요.', true, '싸다 的词干是 싸，接 고 后，下一项可以直接说味道。', 1),
+          choice('사과가 싸하고 맛있어요.', false, '这里的 싸 是形容词词干，不是名词。删去多出的 하，直接接 고。回看第 1 步。', 1),
+          choice('사과가 싸와 맛있어요.', false, '와 同样是名词专用连接助词，不能修饰形容词。把 싸와 改回 싸고。回看第 4 步。', 4)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'go-tense-and-noun',
+        prompt: '用判断句并列写出“我是学生，朋友是公司职员”，哪一句接续规范？',
+        audio: null,
+        choices: [
+          choice('저는 학생이고 친구는 회사원이에요.', true, '学生后保留 이，再接 고，分别说出两个人的身份。', 3),
+          choice('저는 학생고 친구는 회사원이에요.', false, '有收音名词 학생 做判断句并列时漏掉了判断词词干 이。请改写成 학생이고。回看第 3 步。', 3),
+          choice('저는 학생하고 친구는 회사원이에요.', false, '하고 只能并列“我和朋友”两个名词，不能连接两个完整句子。判断句分句并列请用 이고。回看第 3 步。', 3)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'go-tense-and-noun',
+        prompt: '昨天先吃了饭，再去了学校。用 -고 连接，按第 2 步的方式只在末尾标过去，选哪句？',
+        audio: null,
+        choices: [
+          choice('밥을 먹고 학교에 갔어요.', true, '먹고 表明接着还有一件事，갔어요 表明此行已经发生。', 2),
+          choice('밥을 먹으고 학교에 갔어요.', false, '-고 是辅音开头，不需要在有收音动词后多余插入 으。把 먹으고 改回 먹고。回看第 2 步。', 2),
+          choice('밥을 먹었고 학교에 가요.', false, '把过去时错标在了前半句，句末反而写成了现在时 가요。把过去时移到句末写成 먹고…갔어요.。回看第 2 步。', 2)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      targetId: 'join-go',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'noun-particle-on-pred',
+      prompt: '独立并列：用 -고 把两句合成“教室又大又干净。”（教室 + 主格 + 大 + -고 + 干净礼貌体，加半角句号）',
+      accepted: ['교실이 크고 깨끗해요.'],
+      acceptableNotes: '“大（크다）”遇辅音 -고 不脱 ㅡ，直接贴 -고 空一格接“干净”礼貌体。',
+      hint: '大是 크다。去掉 다 后看看，遇到 고 还需要改写元音吗？',
+      modelWhy: '闭音节主语贴主格，크다 直连 -고 不脱 ㅡ，配 하다 形容词礼貌体。',
+      rubric: ['크고 保留 ㅡ 不误脱。', '主格、空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        targetId: 'join-go',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'go-tense-and-noun',
+        prompt: '按先后顺序写“喝了咖啡，然后做了作业。”（咖啡 + 宾格，喝用 -고；做作业用单个动词，过去礼貌体）',
+        accepted: ['커피를 마시고 숙제했어요.'],
+        acceptableNotes: '“喝”直接接 -고。做作业用一个动词，不拆成名词和宾格。',
+        hint: '注意“喝”之后还要接一个动作。回看第 4 步里不带宾格的“做作业”，用它的过去礼貌体收尾。',
+        modelWhy: '마시다 去掉 다，接 고。숙제하다 末尾和 공부하다 一样，过去礼貌体用 했어요。',
+        rubric: ['前项保留 마시，接 -고。','后项用单个动词的过去礼貌体，检查空格与半角句号。']
+      },
+      {
+        id: 'd4',
+        targetId: 'join-go',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'noun-particle-on-pred',
+        prompt: '间隔复测：写出“朋友又亲切又漂亮。”（朋友 + 主格 + 亲切 + -고 + 漂亮礼貌体）',
+        accepted: ['친구가 친절하고 예뻐요.'],
+        acceptableNotes: '“亲切”去 다 直连 -고，“漂亮（예쁘다）”遇 -어요 发生 ㅡ 脱落变 예뻐요.。',
+        hint: '“亲切（친절하다）”直接把 다 换成 고，句尾“漂亮”记得 ㅡ 脱落！',
+        modelWhy: '하다 形容词直连 -고，句末 ㅡ 脱落形容词变礼貌体。',
+        rubric: ['친절하고 与 예뻐요. 均拼写无误。', '空格与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        targetId: 'join-go',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'go-tense-and-noun',
+        prompt: '按顺序写“运动后休息了。”把“运动”拆成“运动 + 宾格 + 做”，用本课的连接词尾，再用过去礼貌体说“休息”。',
+        accepted: ['운동을 하고 쉬었어요.'],
+        acceptableNotes: '前句拆写“运动 + 闭音节宾格 + 하고”，句末“休息”变过去时 쉬었어요.。',
+        hint: '第一件事有一个“做”的动作。第二件事从 쉬다 出发，想想过去时怎么写。',
+        modelWhy: '前半句的 하 是“做”，고 连接两件事；쉬다 去掉 다 加 었어요，表示已经休息过。',
+        rubric: ['하고 与 쉬었어요. 拼写准确。', '全部空格与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        targetId: 'join-go',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'go-tense-and-noun',
+        prompt: '错后变式：用判断句并列写出“我是中国人，朋友是韩国人。”（谦称我话题 + 中国人 + 이고 + 朋友话题 + 韩国人判断句）',
+        accepted: ['저는 중국 사람이고 친구는 한국 사람이에요.'],
+        acceptableNotes: '“人（사람）”末格有收音 ㅁ，前句贴 이고，后句贴 이에요.。',
+        hint: '记住“中国 ␣ 人”“韩国 ␣ 人”中间有空格，사람 有收音前句贴 이고！',
+        modelWhy: '双话题对比配闭音节判断句并列 이고 与 이에요.。',
+        rubric: ['사람이고 与 사람이에요. 拼写准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'v2',
+        targetId: 'join-go',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'go-tense-and-noun',
+        prompt: '错后变式：写出“吃了早饭然后出发了。”（早饭 + 宾格 + 吃 + -고 + 出发过去时）',
+        accepted: ['아침을 먹고 출발했어요.'],
+        acceptableNotes: '“早饭（아침）”有收音贴闭音节宾格，“吃”直连 -고，过去时落句末 출발했어요.。',
+        hint: '“早饭”末格有收音 ㅁ，顺序前句直连 -고，句末“出发”变过去时！',
+        modelWhy: '闭音节宾语配先后 -고，过去时统一由句末 하다 动词承担。',
+        rubric: ['먹고 与 출발했어요. 时态准确。', '空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：-고 与名词判断句 -(이)고','阅读：事件先后顺序梳理']
+    }
+  },
+
+  // Lesson 175: l1-conn-jiman — 明确转折 -지만
+  {
+    lessonNo: 175,
+    lessonId: 'l1-conn-jiman',
+    stage: 'topik1-1',
+    unitId: 'u1-11',
+    edition: 1,
+    title: '明确转折：连接词尾 -지만',
+    focus: '用 -지만 说出和预期不同的另一面。分两句说时，可以在后一句开头用 하지만。',
+    goal: '能向朋友介绍商品的优缺点，也能说清昨天和今天有什么不同。',
+    prerequisites: ['l1-past-verb-adj', 'l1-conn-go'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '하지만', pos: '副词', zh: '但是（句首独立副词，本课一句中不用它重复表示转折）', role: 'receptive', hanja: null, reading: null, ruleRef: null, reviewOf: 'l1-diary-past-practice' },
+      { ko: '그렇지만', pos: '副词', zh: '虽说如此，但是（句首独立转折副词）', role: 'receptive', hanja: null, reading: null, ruleRef: null },
+      { ko: '일', pos: '名词', zh: '工作、事情', role: 'productive', hanja: null, reading: null, ruleRef: null },
+      { ko: '어렵다', pos: '形容词', zh: '难（遇辅音 -지만 不变：어렵지만！）', role: 'receptive', hanja: null, reading: '[어렵따]', ruleRef: '标准发音法第 23 条（紧音化）', reviewOf: 'l1-neg-frequency' }
+    ],
+    vocabLedger: [
+      {
+        'id':  'l1-conn-jiman-하지만',
+        'ko':  '하지만',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '但是（句首独立副词，本课一句中不用它重复表示转折）',
+        'pos':  '副词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-diary-past-practice',
+        'firstDemo':  1,
+        'firstRequired':  'c1',
+        'collocation':  '하지만',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-jiman-그렇지만',
+        'ko':  '그렇지만',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '虽说如此，但是（句首独立转折副词）',
+        'pos':  '副词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '国立国语院《韩国语基础词典》',
+        'reviewOf':  null,
+        'firstDemo':  1,
+        'firstRequired':  null,
+        'collocation':  '그렇지만',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-jiman-일',
+        'ko':  '일',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '工作、事情',
+        'pos':  '名词',
+        'role':  'productive',
+        'tier':  'productive',
+        'source':  '国立国语院《韩国语基础词典》',
+        'reviewOf':  null,
+        'firstDemo':  4,
+        'firstRequired':  'd4',
+        'collocation':  '일이 있어요',
+        'register':  '해요체',
+        'plannedRevisit':  [
+          194,
+          198,
+          204
+        ],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-jiman-어렵다',
+        'ko':  '어렵다',
+        'hanja':  null,
+        'reading':  '[어렵따]',
+        'zh':  '难（遇辅音 -지만 不变：어렵지만！）',
+        'pos':  '形容词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-neg-frequency',
+        'firstDemo':  3,
+        'firstRequired':  'c3',
+        'collocation':  '어렵지만',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '贵，可还是想点',
+        display: '비싸지만 맛있어요.',
+        gloss: '虽然贵，但是好吃。',
+        body: '朋友问：“这么贵，味道怎么样？”先说价格 비싸다（贵），去掉 다 接 지만，提示对方接下来要听另一面的评价。空一格，接上 맛있어요（好吃）。若另起一句，再用 하지만 或 그렇지만（不过）。',
+        diagram: [
+          'matrix',
+          '接在什么后面？',
+          ['前项', '拆开看', '连起来'],
+          ['现在的评价', '비싸다 → 비싸 + 지만', '비싸지만 맛있어요.（贵，但好吃）'],
+          ['过去的事情', '바빴어요 → 바빴 + 지만', '어제는 바빴지만 오늘은 쉬어요.（昨天忙，今天休息）'],
+          ['判断身份', '학생이다 → 학생이 + 지만', '학생이지만 일을 해요.（虽然是学生，但也工作）'],
+          ['分成两句说', '前一句说完，再另起一句', '비싸요. 하지만 맛있어요.（贵。不过好吃。）']
+        ],
+        audio: demoAudio('비싸지만 맛있어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '昨天忙，今天休息',
+        display: '어제는 바빴지만 오늘은 쉬어요.',
+        gloss: '昨天很忙，但是今天休息。',
+        body: '昨天和今天各接 는，提示听者把这两天放在一起比。昨天忙已经是过去：바빴어요 去掉礼貌结尾 어요，保留 바빴，再接 지만。今天的 쉬어요 不用改成过去。',
+        diagram: null,
+        audio: demoAudio('어제는 바빴지만 오늘은 쉬어요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '难和远都要保留收音',
+        display: '한국어는 어렵지만 재미있어요.',
+        gloss: '韩语虽然难，但是很有趣。',
+        body: '遇到 지만，어렵다（难）去 다 后的 ㅂ 留着，写 어렵지만。再试试 멀다（远）：去 다 后还剩 멀，写 멀지만。两种情况下都不用另加元音。',
+        diagram: null,
+        audio: demoAudio('한국어는 어렵지만 재미있어요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'contrast',
+        title: '虽然是学生，也上班',
+        display: '학생이지만 일을 해요.',
+        gloss: '虽然是学生，但是在工作。',
+        body: '学生是名词，학생이다 去 다 接 지만，得到 학생이지만。无收音可省 이，如 가수지만（虽然是歌手）。일 是工作或事情；일을 해요 是工作，일이 있어요 是有事。',
+        diagram: null,
+        audio: demoAudio('학생이지만 일을 해요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '“비싸요. 하지만 맛있어요.”和“비싸지만 맛있어요.”有什么语气区别？',
+          body: '听听在哪里停下来。비싸요 到 요 就说完了，听者可以接话；하지만（不过）另起一句。비싸지만 还没说完，听者会等你接着说另一个评价。和朋友聊饭菜，两种都合适。',
+          backStep: 1
+        }
+      ],
+      traps: [
+        {
+          id: 'double-but-trap',
+          title: '一句里把转折说了两遍',
+          body: '想想前半句是否已经结束。如果用了 비싸지만，直接接味道；如果用了 비싸요. 才在下一句开头接 하지만。',
+          counterExample: '비싸지만 하지만 맛있어요. → 비싸지만 맛있어요.（贵，但好吃。）',
+          backStep: 4
+        },
+        {
+          id: 'jiman-stem-or-noun',
+          title: '为什么 학생 后要加 이，멀 后却不用？',
+          body: '学生是名词，先把它还原成“是学生”학생이다。远本来就是形容词 멀다。两种情况最后一步相同，去掉 다，再接 지만。',
+          counterExample: '학생지만 → 학생이지만；머지만 → 멀지만。',
+          backStep: 3
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“비싸지만”后面要不要加逗号？',
+        a: '这两个短分句之间空一格就好：비싸지만 맛있어요.。지만 要紧跟前面的词干，后面的评价从下一个词开始写。'
+      },
+      {
+        q: '“그렇지만”和“하지만”有什么区别？',
+        a: '在本课两句话的例子中，都可以放在第二句话开头。그렇지만 可理解为“虽说如此，不过……”，承接前一句；하지만 就是“但是”。这两个词都自己成词，与后面的内容之间留空。'
+      }
+    ],
+    l1Trap: '中文常用“虽然……但是……”两处呼应。韩语合成一句时，前半的 -지만 已经表示转折，别习惯性地再补一个“但是”。',
+    compareJa: {
+      text: '日语「高いけれど」和韩语 비싸지만 都在前一项末尾提示下文有转折。说昨天和今天的差别时，两种语言都可以只把昨天的事说成过去。',
+      examples: [
+        ['高いけれどおいしいです。', '비싸지만 맛있어요.'],
+        ['昨日は忙しかったけれど今日は休みます。', '어제는 바빴지만 오늘은 쉬어요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'double-but-trap',
+        prompt: '把“虽然贵，但是好吃”合成一句韩语复合句，哪一句最地道且无冗余？',
+        audio: null,
+        choices: [
+          choice('비싸지만 맛있어요.', true, '第一个评价以 -지만 连接，后一个评价直接跟上。', 1),
+          choice('비싸지만 하지만 맛있어요.', false, '本句里 -지만 已经提示转折，多了一个 하지만。删掉 하지만 即可。回看第 4 步。', 4),
+          choice('비싸지마 맛있어요.', false, '最后一个音节漏掉了收音 ㄴ，意思不再是转折。把 마 补成 만。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'jiman-stem-or-noun',
+        prompt: '想表达“昨天很忙，但今天休息”（前过去、后现在），下面哪一句时态准确？',
+        audio: null,
+        choices: [
+          choice('어제는 바빴지만 오늘은 쉬어요.', true, '바빴지만 表示忙是昨天的事，쉬어요 则说今天。', 2),
+          choice('어제는 바쁘지만 오늘은 쉬어요.', false, '时间词是“昨天（어제）”，前句却漏掉了过去时标记。请把 바쁘지만 改成 바빴지만。回看第 2 步。', 2),
+          choice('어제는 바빠지만 오늘은 쉬어요.', false, '바빠 是从现在礼貌体去掉 요 得来的，不表示过去。请改写成 바빴지만。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'jiman-stem-or-noun',
+        prompt: '把「멀다（远）」「어렵다（难）」「학생（学生）」分别接上转折 -지만，哪一组全对？',
+        audio: null,
+        choices: [
+          choice('멀지만 / 어렵지만 / 학생이지만', true, '全对！遇辅音 -지만 时 ㄹ 和 ㅂ 都不变形，有收音名词准确补上 이지만。', 3),
+          choice('머지만 / 어렵지만 / 학생이지만', false, '멀다 去 다 后是 멀，接 -지만 时保留 ㄹ。把 머지만 改回 멀지만。回看第 3 步。', 3),
+          choice('멀지만 / 어렵지만 / 학생지만', false, '闭音节名词 학생 接转折时漏掉了判断词词干 이。请改写成 학생이지만。回看第 4 步。', 4)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      targetId: 'contrast-jiman',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'double-but-trap',
+      prompt: '看到一个很小、价格却很高的包。写“包虽然小，但是贵。”（包 + 主格，小用 -지만，贵用礼貌体，加半角句号）',
+      accepted: ['가방이 작지만 비싸요.'],
+      acceptableNotes: '“小（작다）”直连 -지만，空一格接“贵”的缩约礼貌体，不叠用 하지만。',
+      hint: '直接把“小”的 다 换成 -지만，空一格接“贵”的日常礼貌体，别多加 하지만！',
+      modelWhy: '闭音节主语贴主格，形容词直连 -지만 引出相反评价。',
+      rubric: ['작지만 拼写准确且不叠用 하지만。', '空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        targetId: 'contrast-jiman',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'jiman-stem-or-noun',
+        prompt: '刚看完一部长片。写“电影虽然长，但看得很有趣。”（电影 + 主格；用现在的特征“长”接 -지만，只有“有趣”用过去礼貌体）',
+        accepted: ['영화가 길지만 재미있었어요.'],
+        acceptableNotes: '“长（길다）”遇辅音 -지만 保留 ㄹ，句末“有趣”变过去时 재미있었어요.。',
+        hint: '“长”去 다 后还有 ㄹ。再想想 재미있다 加过去结尾时，있 后面接什么。',
+        modelWhy: 'ㄹ 形容词保留 ㄹ 直连 -지만，句末用过去时评价看过的电影。',
+        rubric: ['길지만 保留 ㄹ，재미있었어요. 拼写准确。', '主格、空格与半角句号规范。']
+      },
+      {
+        id: 'd4',
+        targetId: 'contrast-jiman',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'jiman-stem-or-noun',
+        prompt: '说说昨天和今天的不同：“昨天有事，但今天休息。”（昨天和今天分别加话题助词；事情 + 主格，有用过去时接 -지만；休息用现在礼貌体）',
+        accepted: ['어제는 일이 있었지만 오늘은 쉬어요.'],
+        acceptableNotes: '表示有事时，把“事情”用主格标出。昨天的事用 있다 的过去式连接，今天的安排用现在礼貌体。',
+        hint: '第 4 步里有“有事”的说法。把“有”改成过去，去掉礼貌结尾再加转折词尾。',
+        modelWhy: '일 末尾是 ㄹ，主格用 이。있었어요 去掉 어요 留下 있었，再接 지만。两个时间词分别用 는 对照。',
+        rubric: ['有事用主格标出事情，转折前保留过去标记。','两处时间话题、空格及半角句号准确。']
+      },
+      {
+        id: 'd11',
+        targetId: 'contrast-jiman',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'jiman-stem-or-noun',
+        prompt: '远期保持：写出“图书馆虽然远，但是经常去。”（图书馆 + 主格 + 远 + -지만 + 经常 + 去）',
+        accepted: ['도서관이 멀지만 자주 가요.'],
+        acceptableNotes: '“远（멀다）”遇辅音 -지만 保留 ㄹ，空一格接频率副词“经常”与“去”。',
+        hint: '把“远”去掉 다，保留最后的收音。“经常”是第 147 课的频率副词，放在“去”的前面。',
+        modelWhy: 'ㄹ 形容词保留 ㄹ 接 -지만，配频率副词与动词礼貌体。',
+        rubric: ['멀지만 保留 ㄹ 与 자주 拼写准确。', '全部空格与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        targetId: 'contrast-jiman',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'double-but-trap',
+        prompt: '换一种口味：“肉我不吃，但水果我喜欢。”（肉和水果分别用话题助词，短否定“吃”接 -지만，喜欢用礼貌体，不写“我”）',
+        accepted: ['고기는 안 먹지만 과일은 좋아해요.'],
+        acceptableNotes: '前句“不吃”用短否定 안 먹지만，前后宾语分别贴对比话题助词 는 / 은。',
+        hint: '用两个话题助词对比“肉”和“水果”，前句“不吃”把 안 放 먹지만 前面空一格！',
+        modelWhy: '把肉和水果分别提出来比较，否定只管“吃”，不影响后面的“喜欢”。',
+        rubric: ['안 먹지만 拼写与双话题助词无误。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'v2',
+        targetId: 'contrast-jiman',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'double-but-trap',
+        prompt: '错后变式：写出“虽然累，但是做作业。”（累 + -지만 + 作业 + 宾格 + 做）',
+        accepted: ['피곤하지만 숙제를 해요.'],
+        acceptableNotes: '“累（피곤하다）”直连 -지만，空一格接“作业 + 开音节宾格 + 해요.”。',
+        hint: '“累”直连 -지만，后半句写“作业 + 宾格 + 做（礼貌体）”。',
+        modelWhy: '하다 形容词直连 -지만，引出克服困难的后续动作。',
+        rubric: ['词干直连转折词尾且不叠用句首转折副词。', '全部空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：-지만 过去/现在接续与禁叠 하지만', '阅读：商品/场所优缺点对比句']
+    }
+  },
+
+  // Lesson 176: l1-conn-aseo-cause — 解释原因和表达歉意 -아/어서（因果）
+  {
+    lessonNo: 176,
+    lessonId: 'l1-conn-aseo-cause',
+    stage: 'topik1-1',
+    unitId: 'u1-11',
+    edition: 1,
+    title: '解释原因与表达歉意：因果 -아/어서',
+    focus: '用 -아/어서 把原因放在结果、道歉或感谢之前；说“因为是……”用 -(이)라서。',
+    goal: '能向同学解释为什么没来、给迟到道歉，并说出为什么在这里不把原因写成过去式。',
+    prerequisites: ['l1-haeyo-eu-drop', 'l1-greetings-chunks', 'l1-past-verb-adj'],
+    register: ['해요체', '하십시오체'],
+    vocabNew: [
+      { ko: '고마워요', pos: '形容词', zh: '谢谢、感谢（对平辈朋友温和道谢；고맙다 礼貌体预览）', role: 'receptive', hanja: null, reading: null, ruleRef: null },
+      { ko: '교통', pos: '名词', zh: '交通', role: 'productive', hanja: '交通', reading: '[교통]', ruleRef: '国立国语院《韩国语基础词典》교통' },
+      { ko: '늦다', pos: '动词', zh: '迟到、晚', role: 'receptive', hanja: null, reading: '[늗따]', ruleRef: '标准发音法第 9、23 条', reviewOf: 'l1-neg-ji-anta' },
+      { ko: '죄송합니다', pos: '形容词', zh: '非常抱歉（正式致歉）', role: 'receptive', hanja: '罪悚합니다', reading: null, ruleRef: null, reviewOf: 's12-greet-thanks' }
+    ],
+    vocabLedger: [
+      {
+        'id':  'l1-conn-aseo-cause-고마워요',
+        'ko':  '고마워요',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '谢谢、感谢（对平辈朋友温和道谢；고맙다 礼貌体预览）',
+        'pos':  '形容词',
+        'role':  'receptive',
+        'tier':  'chunk_only',
+        'source':  '国立国语院《韩国语基础词典》',
+        'reviewOf':  null,
+        'firstDemo':  3,
+        'firstRequired':  null,
+        'collocation':  '고마워요',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-aseo-cause-교통',
+        'ko':  '교통',
+        'hanja':  '交通',
+        'reading':  '[교통]',
+        'zh':  '交通',
+        'pos':  '名词',
+        'role':  'productive',
+        'tier':  'productive',
+        'source':  '国立国语院《韩国语基础词典》교통',
+        'reviewOf':  null,
+        'firstDemo':  2,
+        'firstRequired':  'v2',
+        'collocation':  '교통이 복잡해요',
+        'register':  '해요체',
+        'plannedRevisit':  [
+          194,
+          198,
+          200
+        ],
+        'observedRevisit':  [],
+        'needsExposure':  true
+      },
+      {
+        'id':  'l1-conn-aseo-cause-늦다',
+        'ko':  '늦다',
+        'hanja':  null,
+        'reading':  '[늗따]',
+        'zh':  '迟到、晚',
+        'pos':  '动词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-neg-ji-anta',
+        'firstDemo':  2,
+        'firstRequired':  'v2',
+        'collocation':  '늦어서',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-aseo-cause-죄송합니다',
+        'ko':  '죄송합니다',
+        'hanja':  '罪悚합니다',
+        'reading':  null,
+        'zh':  '非常抱歉（正式致歉）',
+        'pos':  '形容词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  's12-greet-thanks',
+        'firstDemo':  2,
+        'firstRequired':  null,
+        'collocation':  '늦어서 죄송합니다',
+        'register':  '하십시오체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '为什么没能去？',
+        display: '바빠서 못 갔어요.',
+        gloss: '因为忙，所以没能去。',
+        body: '先回答“为什么”：바빠요（忙）。把现在礼貌体末尾的 요 换成 서，就能接结果 못 갔어요（没能去）。再试：없어요 → 없어서（因为没有），피곤해요 → 피곤해서（因为累）。',
+        diagram: [
+          'matrix',
+          '动词、形容词和名词分开看',
+          ['前半句', '怎么接', '含义'],
+          ['아프다 → 아파요', '아파 + 서', '아파서（因为生病）'],
+          ['名词有收音', '일요일 + 이라서', '일요일이라서（因为是星期日）'],
+          ['名词无收音', '친구 + 라서', '친구라서（因为是朋友）']
+        ],
+        audio: demoAudio('바빠서 못 갔어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '向老师解释迟到',
+        display: '늦어서 죄송합니다.',
+        gloss: '我迟到了，非常抱歉。',
+        body: '늦다（迟到）变 늦어요，再换成 늦어서，接正式致歉语 죄송합니다。不必先变过去式。还能解释交通情况：교통 是交通，교통이 복잡해요 是交通状况复杂。',
+        diagram: null,
+        audio: demoAudio('늦어서 죄송합니다.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '谢谢你特意来',
+        display: '와 줘서 고마워요.',
+        gloss: '谢谢你能来。',
+        body: '对熟人说，先把 와 줘서 当一整块读：“你特意为我来”。中间留空格。고마워요 就是“谢谢”。这句先学会听懂和说，不要求从词典形自己推导。',
+        diagram: null,
+        audio: demoAudio('와 줘서 고마워요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '在哪儿标出过去？',
+        display: '비가 와서 집에 있었어요.',
+        gloss: '因为下雨，所以待在家里了。',
+        body: '비가 와요 是下雨。回想昨天的事，用 와서 接结果，在句末用 있었어요 表过去。这里回答“为什么待在家”，通常不接命令或“咱们一起……”的提议；表示先做什么时则不同。',
+        diagram: null,
+        audio: demoAudio('비가 와서 집에 있었어요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '后面能不能接请求？先弄清前面回答什么',
+          body: '问“为什么没去”，回答“因为忙”，后面可以说结果，也可以道歉。若想根据理由让别人采取行动，先把原因和请求分成两句说。还有一种句子先讲去哪里，再请对方在那里做什么，那不是在讲原因，不受这条限制。',
+          backStep: 4
+        }
+      ],
+      traps: [
+        {
+          id: 'past-before-aseo',
+          title: '把前半句也写成了过去',
+          body: '本课用现在礼貌体来找连接形式，不从过去礼貌体出发。비가 와요 末尾去掉 요，换成 서；昨天的事由后面的 있었어요 交代。',
+          counterExample: '本题练 와서 而不是 왔어서：비가 와서 집에 있었어요.（因为下雨，待在了家里。）',
+          backStep: 4
+        },
+        {
+          id: 'cause-aseo-cmd-or-noun',
+          title: '因为是星期日：星期日不是动词',
+          body: '일요일 是名词，表达“因为是……”时，先看名词末尾。일요일 的最后有收音 ㄹ，所以选 이라서。친구 最后没有收音，选 라서。',
+          counterExample: '일요일아서 → 일요일이라서。注意不要在名词和 이라서 之间留空。',
+          backStep: 1
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“그래서（所以）”还能叠在“-아/어서”后面吗？（比如 바빠서 그래서 못 갔어요）',
+        a: '在本课的一句话里不用再加。若想说成两句，先用 바빠요.（我很忙。）说完原因，再以 그래서（所以）另起一句说结果。'
+      },
+      {
+        q: '“고마워요”和“감사합니다”怎么选？',
+        a: '跟熟悉的同学说 고마워요，听起来亲切；在正式场合向老师或顾客道谢，可以用 감사합니다。两者都在表示感谢。'
+      }
+    ],
+    l1Trap: '中文的“生病了”有“了”，本课不因此把 아파서 写成 아팠어서。别把规则记成不能看见 ㅆ：있어서（因为有）里的 ㅆ 就来自 있다 这个词本身。',
+    compareJa: {
+      text: '下面两句里，日语「て」和韩语 -아/어서 都引出理由。不要看到「て」就决定用哪一个韩语词尾，要先分清是原因、并列还是顺序。',
+      examples: [
+        ['忙しくて行けませんでした。', '바빠서 못 갔어요.'],
+        ['遅れてすみません。', '늦어서 죄송합니다.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'past-before-aseo',
+        prompt: '按本课“用现在礼貌体找连接形式、在句末交代过去”的写法，哪一句表示“因为下雨，待在了家里”？',
+        audio: null,
+        choices: [
+          choice('비가 와서 집에 있었어요.', true, '와서 说明原因，있었어요 交代结果发生在过去。', 4),
+          choice('비가 왔어서 집에 있었어요.', false, '你从过去式连接了原因，和本题要求不同。把 왔어서 改回 와서。回看第 4 步。', 4),
+          choice('비가 와서 그래서 집에 있었어요.', false, '-아/어서 已经包含了因果关系，后面不能再重复叠加句首副词 그래서。删掉 그래서 即可。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'cause-aseo-cmd-or-noun',
+        prompt: '把「바쁘다（忙）」「피곤하다（累）」「일요일（星期日）」全部改成因果形式，哪一组全对？',
+        audio: null,
+        choices: [
+          choice('바빠서 / 피곤해서 / 일요일이라서', true, '全部精准！해요체 去 요 换 서，闭音节名词准确贴 이라서。', 1),
+          choice('바쁘서 / 피곤하서 / 일요일이라서', false, '前两个忘了先走 해요체 变形（ㅡ 脱落与 하다→해）。应先想 바빠요/피곤해요 再去 요 换 서。回看第 1 步。', 1),
+          choice('바빠서 / 피곤해서 / 일요일아서', false, '名词做因果句必须用判断词形 -(이)라서，不能直接接 아서。请改成 일요일이라서。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'read',
+        backStep: 4,
+        trapId: 'cause-aseo-cmd-or-noun',
+        prompt: '只看见 -아/어서，就能断定后面不能接请求吗？',
+        audio: null,
+        choices: [
+          choice('还要分清是说原因，还是说先做什么或怎么做。', true, '讲原因时通常不用来引出命令或提议；先做一件事再请人做另一件则可以。', 4),
+          choice('可以，只要前面有这个词尾，后面都不能请求。', false, '你把表示原因的限制扩大到了所有用法。先问前半句是否只在交代动作的先后或方式。回看第 4 步。', 4),
+          choice('不需要看意思，给别人下命令时通常就用它说理由。', false, '你把讲理由和讲步骤混在了一起。想让别人照做时，可以把理由和请求分开说。回看第 4 步。', 4)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      targetId: 'cause-aseo',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'past-before-aseo',
+      prompt: '独立造句：解释没去上学的原因——“因为生病，所以没能去学校。”（生病因果 + 学校终点 + 客观否定 + 去过去时，加半角句号）',
+      accepted: ['아파서 학교에 못 갔어요.'],
+      acceptableNotes: '生病是 아프다。先变 아파요，再把 요 换成 서；用 못 说明客观上没能去。',
+      hint: '先回想“生病”的现在礼貌体。把“没能”放在“去”的过去礼貌体前面。',
+      modelWhy: 'ㅡ 脱落形容词变因果 -아/어서，客观受限否定与过去时统一落句尾。',
+      rubric: ['아파서 不误写过去时 ㅆ，못 갔어요. 准确。', '助词、空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        targetId: 'cause-aseo',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'past-before-aseo',
+        prompt: '延时回忆：写出“因为没有时间，所以没能见面。”（时间主格 + 没有因果 + 客观否定 + 见面过去时）',
+        accepted: ['시간이 없어서 못 만났어요.'],
+        acceptableNotes: '“没有（없다）”去 요 换 서 写 없어서（不加过去时！），句尾用客观否定过去时。',
+        hint: '“时间”贴闭音节主格，“没有”变因果不标过去时，过去时放在句尾“没能见面”上！',
+        modelWhy: '闭音节主语配不存在因果 없어서，句尾客观否定过去时收尾。',
+        rubric: ['없어서 不误写过去时，못 만났어요. 准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'd4',
+        targetId: 'cause-aseo',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'past-before-aseo',
+        prompt: '间隔复测：写出“因为天气好，所以心情好。”（天气主格 + 好因果 + 心情主格 + 好礼貌体）',
+        accepted: ['날씨가 좋아서 기분이 좋아요.'],
+        acceptableNotes: '“好（좋다）”保留 ㅎ 变 좋아서，后句“心情”有收音贴闭音节主格配 좋아요.。',
+        hint: '前句用“天气 + 主格 + 好(因果)”，后句用“心情(기분) + 闭音节主格 + 好”！',
+        modelWhy: '前后两项自然因果，좋다 保留 ㅎ 收音分别构成因果形与礼貌体。',
+        rubric: ['좋아서 与 기분이 좋아요. 拼写准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        targetId: 'cause-aseo',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'past-before-aseo',
+        prompt: '远期保持：写出“因为累，所以早早睡了。”（累因果 + 早早 + 睡觉过去时）',
+        accepted: ['피곤해서 일찍 잤어요.'],
+        acceptableNotes: '“累（피곤하다）”变因果 피곤해서（不加过去时！），副词“早早”空一格接“睡”的过去时。',
+        hint: '하다 形容词把 해요 换成 해서，副词“早早（일찍）”后接“睡觉”的过去时！',
+        modelWhy: '하다 形容词因果形配时间副词与句末过去时动词。',
+        rubric: ['前项因果不标过去时，副词与句末过去时拼写准确。', '空格与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        targetId: 'cause-aseo',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'cause-aseo-cmd-or-noun',
+        prompt: '错后变式：用名词因果 -(이)라서 写出“今天因为是星期日，所以休息。”（今天 + 星期日因果 + 休息礼貌体）',
+        accepted: ['오늘 일요일이라서 쉬어요.'],
+        acceptableNotes: '“今天”不加助词，闭音节名词“星期日”贴 이라서，“休息”保留 어 写 쉬어요.。',
+        hint: '闭音节名词后贴 이라서 表“因为是……”，句尾“休息”别省 어！',
+        modelWhy: '时间词前置，闭音节名词贴 이라서 配规则动词礼貌体。',
+        rubric: ['일요일이라서 与 쉬어요. 拼写准确。', '空格与半角句号规范。']
+      },
+      {
+        id: 'v2',
+        targetId: 'cause-aseo',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'past-before-aseo',
+        prompt: '解释自己迟到：“因为交通状况复杂，所以迟到了。”（交通 + 主格，复杂用因果形，迟到用过去礼貌体）',
+        accepted: ['교통이 복잡해서 늦었어요.'],
+        acceptableNotes: '교통 有收音，加 이。복잡해요 去掉 요 加 서，最后说迟到的过去式。',
+        hint: '先回想第 2 步“交通状况复杂”的说法。迟到的词干 늦 末尾有 ㅈ，不像 바쁘다 那样脱落 ㅡ。',
+        modelWhy: '복잡하다 用 해서 表示原因。늦 后有收音，接过去结尾时另起一个音节，写 늦었어요。',
+        rubric: ['복잡해서 不标过去时，늦었어요. 准确。', '空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：因果 -아/어서 前不标过去时与 -(이)라서', '听力：迟到/缺席原因定位']
+    }
+  },
+
+  // Lesson 177: l1-conn-aseo-seq — 动作先后与方式 -아/어서
+  {
+    lessonNo: 177,
+    lessonId: 'l1-conn-aseo-seq',
+    stage: 'topik1-1',
+    unitId: 'u1-11',
+    edition: 1,
+    title: '说清先做什么、再做什么：动作先后与方式 -아/어서',
+    focus: '前一个动作给后一个动作提供地点、同伴或姿势时，用 -아/어서 把它们连起来。',
+    goal: '能用一句话说清到了哪里、在那里做了什么；也能分辨“为什么”和“先做什么”。',
+    prerequisites: ['l1-conn-go', 'l1-conn-aseo-cause'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '앉다', pos: '动词', zh: '坐、坐下', role: 'receptive', reviewOf: 'l1-e-vs-eseo-faq', hanja: null, reading: '[안따]', ruleRef: '标准发音法第 10、23 条（双收音 ㄵ 发 ㄴ，ㄷ 紧音化）' },
+      { ko: '의자', pos: '名词', zh: '椅子', role: 'productive', reviewOf: 's27-compound-vowels', hanja: '椅子', reading: null, ruleRef: null },
+      { ko: '과일', pos: '名词', zh: '水果', role: 'receptive', reviewOf: 'l1-conj-wa-hago-rang', hanja: null, reading: null, ruleRef: null },
+      { ko: '편의점', pos: '名词', zh: '便利店', role: 'receptive', reviewOf: 'l1-numbers-clinic', hanja: '便宜店', reading: null, ruleRef: null },
+      { ko: '시장', pos: '名词', zh: '市场、菜市场', role: 'receptive', hanja: '市場', reading: null, ruleRef: null, reviewOf: 'l1-loc-eseo-action' }
+    ],
+    vocabLedger: [
+      {
+        'id':  'l1-conn-aseo-seq-앉다',
+        'ko':  '앉다',
+        'hanja':  null,
+        'reading':  '[안따]',
+        'zh':  '坐、坐下',
+        'pos':  '动词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-e-vs-eseo-faq',
+        'firstDemo':  3,
+        'firstRequired':  null,
+        'collocation':  '앉아서',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-aseo-seq-의자',
+        'ko':  '의자',
+        'hanja':  '椅子',
+        'reading':  null,
+        'zh':  '椅子',
+        'pos':  '名词',
+        'role':  'productive',
+        'tier':  'productive',
+        'source':  '国立国语院《韩国语基础词典》',
+        'reviewOf':  's27-compound-vowels',
+        'firstDemo':  3,
+        'firstRequired':  'd1',
+        'collocation':  '의자에',
+        'register':  '해요체',
+        'plannedRevisit':  [
+          190,
+          195,
+          200
+        ],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-aseo-seq-과일',
+        'ko':  '과일',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '水果',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-conj-wa-hago-rang',
+        'firstDemo':  null,
+        'firstRequired':  'v1',
+        'collocation':  '과일을',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-aseo-seq-편의점',
+        'ko':  '편의점',
+        'hanja':  '便宜店',
+        'reading':  null,
+        'zh':  '便利店',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-numbers-clinic',
+        'firstDemo':  null,
+        'firstRequired':  'v2',
+        'collocation':  '편의점에',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-aseo-seq-시장',
+        'ko':  '시장',
+        'hanja':  '市場',
+        'reading':  null,
+        'zh':  '市场、菜市场',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-loc-eseo-action',
+        'firstDemo':  1,
+        'firstRequired':  'c1',
+        'collocation':  '시장에',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '苹果是在哪儿买的？',
+        display: '시장에 가서 사과를 샀어요.',
+        gloss: '去市场买了苹果。',
+        body: '市场是要去的地方，用 시장에。가요 去掉 요 接 서，写 가서。听到这里，先想象人到了市场，再说在那里买了苹果。过去写在最后的 샀어요，不写成 갔어서。',
+        diagram: [
+          'matrix',
+          '听见第二件事，回头看第一件事',
+          ['前一项', '后一项', '是什么关系？'],
+          ['밥을 먹고（吃饭）', '학교에 갔어요.（去了学校）', '先吃饭，再上学'],
+          ['시장에 가서（去了市场）', '사과를 샀어요.（买了苹果）', '在到达的地方买'],
+          ['의자에 앉아서（坐在椅子上）', '쉬어요.（休息）', '保持坐姿休息']
+        ],
+        audio: demoAudio('시장에 가서 사과를 샀어요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '见了朋友，再跟谁吃饭？',
+        display: '친구를 만나서 밥을 먹었어요.',
+        gloss: '见到朋友后，接着一起吃了饭。',
+        body: '만나요 换成 만나서，见面和吃饭就连成一个场景，通常理解为一起吃。若只说 친구를 만나고 밥을 먹었어요.（见了朋友，后来吃了饭），谁一起吃并不确定。',
+        diagram: null,
+        audio: demoAudio('친구를 만나서 밥을 먹었어요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '坐下来，坐着休息',
+        display: '의자에 앉아서 쉬어요.',
+        gloss: '坐在椅子上休息。',
+        body: '의자 是椅子，앉다 是坐下。앉아요 去掉 요 接 서。앉아서 回答“怎么休息”，不是“为什么休息”。读 [안자서]，ㄴ 留在前面，ㅈ 连到后面的 아。写字仍保留 ㄵ。',
+        diagram: null,
+        audio: demoAudio('의자에 앉아서 쉬어요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '请先过来，再看',
+        display: '여기에 와서 보세요.',
+        gloss: '请过来这里看看。',
+        body: '여기에 是“到这里”。오다（来）变 와요，再换成 와서。보세요 先整块认作礼貌的“请看”。这是请人按顺序做两件事，所以能接请求；暂时不用自己造请求句。',
+        diagram: null,
+        audio: demoAudio('여기에 와서 보세요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '为什么这里不用中文的“因为”来翻译？',
+          body: '试着问两次。为什么没去？因为忙。在哪里购物？到了市场，就在那里买。前者用前半句解释原因，后者用前半句交代后面动作的地点。韩语都能用 -아/어서，中文要按上下文翻译。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'seq-past-in-first',
+          title: '去了和买了，不必写两个过去',
+          body: '先把 가다 变成 가요，再把 요 换成 서。买的动作已经在句末用 샀어요 说成过去了，本课前半句用 가서。',
+          counterExample: '시장에 갔어서 → 시장에 가서。遇到 만나다 也先找 만나요，再换掉 요。',
+          backStep: 1
+        },
+        {
+          id: 'seq-vs-go-and-cmd',
+          title: '看到请求就把 와서 删掉',
+          body: '听“请过来看看”，问的是先过来再做什么；不是拿“因为过来”当理由命令对方。因此这里可以接请求。只说一般顺序时，오다 接 -고 的形式是 오고，不是 와고。',
+          counterExample: '여기에 와고 보세요. → 여기에 와서 보세요.（请过来这里看看。）',
+          backStep: 4
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '“去市场买苹果”能不能用 가고？',
+        a: '先看想强调什么。列日程时，-고 能说明先去哪儿、再做什么；若要突出到市场后就在那儿买，选 가서 更清楚。本课有“到那里再做”的提示时，练后一种说法。'
+      },
+      {
+        q: '为什么去市场是 시장에，不是 시장에서？',
+        a: '에 标出要去的终点。에서 可以标出在哪里做事，也可以标出从哪里出发。市场是目的地，就写 시장에；若只说在市场买，不提过去的过程，可以用 시장에서。'
+      }
+    ],
+    l1Trap: '中文“去了市场买了苹果”用了两个“了”。写韩语时别数“了”，先确认第一步提供的是地点还是理由，再把过去落在最后。',
+    compareJa: {
+      text: '「行って」「来て」在这两例中交代接下来的动作发生在哪里。日语用「て」的地方，韩语要先判断是单纯按顺序说，还是保持地点或姿势继续做。',
+      examples: [
+        ['市場に行ってりんごを買いました。', '시장에 가서 사과를 샀어요.'],
+        ['ここに来て見てください。', '여기에 와서 보세요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'seq-past-in-first',
+        prompt: '按本课先后形表达“去市场，在那里买了苹果”，哪句标出了正确的目的地和过去时？',
+        audio: null,
+        choices: [
+          choice('시장에 가서 사과를 샀어요.', true, '市场是终点，가서 把到达和购物接起来，샀어요 说明买过了。', 1),
+          choice('시장에 갔어서 사과를 샀어요.', false, '本题要用现在礼貌体找先后形，你从过去式出发了。把 갔어서 改回 가서。回看第 1 步。', 1),
+          choice('시장에서 가서 사과를 샀어요.', false, '시장에서 可指从市场出发，没说出去市场这个终点。把 에서 改成 에。回看第 1 步。', 1)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'read',
+        backStep: 2,
+        trapId: 'seq-vs-go-and-cmd',
+        prompt: '对比「친구를 만나고 밥을 먹었어요.」和「친구를 만나서 밥을 먹었어요.」，哪一句最准确地解释了差异？',
+        audio: null,
+        choices: [
+          choice('만나서 让人更容易理解为一起吃，만나고 只说明顺序，是否一起要看上下文。', true, '前者把见面和吃饭放进同一场景；后者不能排除见面后各自吃饭。', 2),
+          choice('만나서 只能表示“因为见了朋友所以才吃饭”，不能表示先后顺序', false, '-아/어서 既可以表因果，也可以在 만나다/가다/오다 等动词后表紧密先后动作。这里表达的是见面后顺势一起吃饭。回看第 2 步。', 2),
+          choice('만나고 绝对不能用于同一个人先后做的两个动作', false, '-고 完全可以连接同一主语的先后动作（如 밥을 먹고 학교에 갔어요），并不受同一主语限制。它与 -아서 的区别在于是否强调前动作搭出前提或同行状态。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'seq-vs-go-and-cmd',
+        prompt: '请朋友“过来这里看看”。已知 보세요 是“请看”，前面哪种接法能表示先过来？',
+        audio: null,
+        choices: [
+          choice('여기에 와서 보세요.', true, '完全正确！动作先后与方式义的 -아/어서 可以自然接命令或请求句。', 4),
+          choice('여기에 왔어서 보세요.', false, '这里请人先过来，不是说已经来了。用 와요 去掉 요 再接 서。回看第 4 步。', 4),
+          choice('여기에 와고 보세요.', false, '와고 把两种接法混在一起了。从 와요 去掉 요 后，接 서 表示来到这里再看。回看第 4 步。', 4)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      targetId: 'sequence-aseo',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'seq-past-in-first',
+      prompt: '图书馆是学习的地点。写“去图书馆学习了。”（图书馆 + 终点助词，去用先后形，学习用过去礼貌体，句末加半角句号）',
+      accepted: ['도서관에 가서 공부했어요.'],
+      acceptableNotes: '用 에 标出目的地，再把“去”和到达后做的事连起来。句末用 공부하다 的过去礼貌体。',
+      hint: '想想“去”怎样从 가요 换成先后形。过去时只在“学习”上标出。',
+      modelWhy: '地点终点助词配动作先后 -아서，过去时统一落于句尾动词。',
+      rubric: ['前项先后形不误写过去时，句尾动词过去时拼写准确。', '全部空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        targetId: 'sequence-aseo',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'seq-past-in-first',
+        prompt: '搬家时买了家具。写“去店里买了椅子。”（店用 가게，加终点助词；去用先后形；椅子 + 宾格，买用过去礼貌体）',
+        accepted: ['가게에 가서 의자를 샀어요.'],
+        acceptableNotes: '前项说明到达的地点，后项说明到了那里买了什么。句末交代过去。',
+        hint: '第 3 步里坐的是什么？这次它是买的对象，末尾没有收音，想想宾格该选哪个。',
+        modelWhy: '가게 是目的地，接 에；가서 表明到了店里再买。의자 没有收音，用 를。사다 的过去礼貌体是 샀어요。',
+        rubric: ['去的终点和先后形准确。','椅子作宾语，买用过去礼貌体，检查空格与半角句号。']
+      },
+      {
+        id: 'd4',
+        targetId: 'sequence-aseo',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'seq-vs-go-and-cmd',
+        prompt: '间隔复测：写出“见了朋友，（一起）看了电影。”（朋友宾格 + 见面先后形 + 电影宾格 + 看过去时）',
+        accepted: ['친구를 만나서 영화를 봤어요.'],
+        acceptableNotes: '“见面（만나다）”变先后形表达和朋友一起接着看电影，过去时由句尾“看”承担。',
+        hint: '用紧密先后 -아서 连接“见面”与“看电影”，前项绝不标过去时，句尾“看”缩约过去时！',
+        modelWhy: '만나서 把两件事连成同一场景，通常理解为一起看。보다 的 ㅗ 与 았 合成 봤。',
+        rubric: ['前项紧密先后形不标过去时，句尾过去时拼写准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        targetId: 'sequence-aseo',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'seq-past-in-first',
+        prompt: '远期保持：写出“回家吃了晚饭。”（家终点 + 去先后形 + 晚饭宾格 + 吃过去时）',
+        accepted: ['집에 가서 저녁을 먹었어요.'],
+        acceptableNotes: '“回家”用家加终点助词再接“去”的先后形，晚饭有收音贴闭音节宾格，过去时落句尾。',
+        hint: '“家 + 终点助词 + 去(先后形)”，后接“晚饭(저녁) + 闭音节宾格 + 吃(过去时)”！',
+        modelWhy: '日常“回家吃饭”高频紧密先后句，前不标过去时、后句过去收尾。',
+        rubric: ['前项终点与先后形无误，晚饭宾格与过去时准确。', '全部空格与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        targetId: 'sequence-aseo',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'seq-past-in-first',
+        prompt: '错后变式：写出“去市场买了水果。”（市场终点 + 去先后形 + 水果宾格 + 买过去时）',
+        accepted: ['시장에 가서 과일을 샀어요.'],
+        acceptableNotes: '“市场”贴终点助词，“水果”有收音 ㄹ 贴闭音节宾格，过去时由句尾“买”承担。',
+        hint: '“市场”用终点助词，前动作只写先后形不加过去时，“水果”贴闭音节宾格！',
+        modelWhy: '复习 과일 和宾格，前半句说明去了哪里，后半句说买了什么。',
+        rubric: ['水果宾格与买过去时拼写准确，前项不标过去时。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'v2',
+        targetId: 'sequence-aseo',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'seq-vs-go-and-cmd',
+        prompt: '错后变式：写出“去便利店买了水。”（便利店终点 + 去先后形 + 水宾格 + 买过去时）',
+        accepted: ['편의점에 가서 물을 샀어요.'],
+        acceptableNotes: '“便利店”贴终点助词，“水”有收音贴宾格。买东西是到店以后的事。',
+        hint: '便利店是 편의점。先标出去的地方，再说在那里买了什么。',
+        modelWhy: '结合高频生活场所词 편의점 巩固动作先后 -아서 句型。',
+        rubric: ['便利店拼写与终点助词准确，前项不标过去时。', '全部空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：动作先后 -아/어서 与 -고 的场景区分', '阅读：日程先后动作定位']
+    }
+  },
+
+  // Lesson 178: l1-cond-eumyeon — 条件与假设 -(으)면（1 级实用前移）
+  {
+    lessonNo: 178,
+    lessonId: 'l1-cond-eumyeon',
+    stage: 'topik1-1',
+    unitId: 'u1-11',
+    edition: 1,
+    title: '条件与假设 -(으)면：如果……就……',
+    focus: '规则词干有一般收音接 -으면，无收音或收音是 ㄹ 接 -면；名词判断用 -(이)면。',
+    goal: '能跟朋友商量有条件的计划，读懂优惠条件，并区分“如果住”和“如果买”。',
+    prerequisites: ['l1-formal-question-l-drop', 'l1-future-eul-geoyeyo', 'l1-conn-jiman'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '만약', pos: '副词', zh: '如果、万一（句首呼应 -(으)면，常可省略）', role: 'productive', hanja: '萬若', reading: '[마ː냑]', ruleRef: '韩国语基础词典 만약² 93687' },
+      { ko: '표', pos: '名词', zh: '票、门票、车票', role: 'receptive', reviewOf: 'l1-numbers-clinic', hanja: '票', reading: null, ruleRef: null },
+      { ko: '오른쪽', pos: '名词', zh: '右边、右侧', role: 'receptive', reviewOf: 'l1-particle-euro', hanja: null, reading: null, ruleRef: null },
+      { ko: '산책하다', pos: '动词', zh: '散步', role: 'receptive', reviewOf: 'l1-loc-eseo-action', hanja: '散策하다', reading: '[산ː채카다]', ruleRef: '韩国语基础词典 산책하다 61811（ㄱ+ㅎ 送气化）' },
+      { ko: '은행', pos: '名词', zh: '银行', role: 'receptive', hanja: '銀行', reading: null, ruleRef: null, reviewOf: 'l1-loc-e-static' }
+    ],
+    vocabLedger: [
+      {
+        'id':  'l1-cond-eumyeon-만약',
+        'ko':  '만약',
+        'hanja':  '萬若',
+        'reading':  '[마ː냑]',
+        'zh':  '如果、万一（句首呼应 -(으)면，常可省略）',
+        'pos':  '副词',
+        'role':  'productive',
+        'tier':  'productive',
+        'source':  '韩国语基础词典 만약² 93687',
+        'reviewOf':  null,
+        'firstDemo':  2,
+        'firstRequired':  'd1',
+        'collocation':  '만약',
+        'register':  '해요체',
+        'plannedRevisit':  [
+          194,
+          198,
+          204
+        ],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-cond-eumyeon-표',
+        'ko':  '표',
+        'hanja':  '票',
+        'reading':  null,
+        'zh':  '票、门票、车票',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-numbers-clinic',
+        'firstDemo':  4,
+        'firstRequired':  null,
+        'collocation':  '표가 싸요',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-cond-eumyeon-오른쪽',
+        'ko':  '오른쪽',
+        'hanja':  null,
+        'reading':  null,
+        'zh':  '右边、右侧',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-particle-euro',
+        'firstDemo':  null,
+        'firstRequired':  'v2',
+        'collocation':  '오른쪽으로',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-cond-eumyeon-산책하다',
+        'ko':  '산책하다',
+        'hanja':  '散策하다',
+        'reading':  '[산ː채카다]',
+        'zh':  '散步',
+        'pos':  '动词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '韩国语基础词典 산책하다 61811',
+        'reviewOf':  'l1-loc-eseo-action',
+        'firstDemo':  null,
+        'firstRequired':  'd1',
+        'collocation':  '산책할 거예요',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-cond-eumyeon-은행',
+        'ko':  '은행',
+        'hanja':  '銀行',
+        'reading':  null,
+        'zh':  '银行',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-loc-e-static',
+        'firstDemo':  null,
+        'firstRequired':  'v2',
+        'collocation':  '은행이',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '先问：什么时候见？',
+        display: '시간이 있으면 만나요.',
+        gloss: '如果有时间，就见面吧。',
+        body: '还没约死时间，要是有空才见。있다 去 다，剩下 있，有收音 ㅆ，接 으면 得到 있으면。前半说条件，后半 만나요 是跟朋友商量“见面吧”。먹다（吃）、좋다（好）也接 으면。',
+        diagram: [
+          'matrix',
+          '先分词类，再看末尾',
+          ['前半句', '接法', '例子'],
+          ['普通收音（非 ㄹ）', '词干 + 으면', '있으면 / 먹으면 / 좋으면'],
+          ['无收音', '词干 + 면', '오면 / 가면 / 사면（如果买）'],
+          ['收音是 ㄹ', '留 ㄹ，直接接 면', '살면（如果住）/ 만들면（如果做、制作）'],
+          ['名词判断', '有收音用 이면，无收音可用 면', '학생이면（如果是学生）/ 친구면（如果是朋友）']
+        ],
+        audio: demoAudio('시간이 있으면 만나요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '还没下雨，先商量计划',
+        display: '비가 오면 집에 있을 거예요.',
+        gloss: '如果下雨，我会在家待着。',
+        body: '비가 오다 表示下雨。오 没有收音，接 면 就是“如果下雨”。后面用第 168 课的将来表达说打算。句首还可加 만약（如果，读 [마ː냑]）突出假设，不加也有条件的意思。',
+        diagram: null,
+        audio: demoAudio('비가 오면 집에 있을 거예요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'boundary',
+        title: '住和买只差一个收音',
+        display: '한국에 살면 재미있을 거예요.',
+        gloss: '如果住在韩国，应该会很有趣。',
+        body: '살다 是住，去掉 다 还剩 살。ㄹ 收音后直接接 면，写 살면；不要加 으，也别删 ㄹ。反过来，사다 是买，去掉 다 只有 사，所以写 사면。',
+        diagram: null,
+        audio: demoAudio('한국에 살면 재미있을 거예요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'scene_demo',
+        title: '什么人买票便宜？',
+        display: '학생이면 표가 싸요.',
+        gloss: '如果是学生，票价很便宜。',
+        body: '学生是名词。要说“如果是学生”，从 학생이다 去 다，再接 면，得到 학생이면。无收音的 친구 也可省掉 이，写 친구면。今天只练规则词和 ㄹ 词干，别向不规则词类推。',
+        diagram: null,
+        audio: demoAudio('학생이면 표가 싸요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '正式体里不是见过 삽니다 吗？',
+          body: '同一个 살다，去掉 다 之后，接第 128 课学过的正式体 -ㅂ니다 时，ㄹ 会脱落，写 삽니다。这里接的是 ㅁ 开头的 면，ㄹ 留下，写 살면。变不变取决于后面接什么。',
+          backStep: 3
+        }
+      ],
+      traps: [
+        {
+          id: 'l-drop-before-myeon',
+          title: '把居住写成购物',
+          body: '先用中文找出原来的动作。问住在哪里，从 살다 出发；讨论买什么，从 사다 出发。看条件形时，最先核对的就是有没有 ㄹ。',
+          counterExample: '살으면 → 살면（如果住）；사면 本身成立，但若原词是 살다，就不对了。',
+          backStep: 3
+        },
+        {
+          id: 'eumyeon-padding-error',
+          title: '忽略词干末尾的收音',
+          body: '있 有收音 ㅆ，写 있으면；가 和 오 没有收音，直接接 면。不要因为后面跟着名词或助词就改了前一个词干的接法。',
+          counterExample: '있면 → 있으면；가으면 → 가면；오으면 → 오면。',
+          backStep: 1
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '句首有了 만약，句子中间还用 면 吗？',
+        a: '要。条件和结果靠 -(으)면 接起来，만약 只是先提醒听者：下面是假设。说“如果下雨”时，单说 비가 오면 就能把条件交代清楚。'
+      },
+      {
+        q: '为什么说的是明天，条件里不用将来形式？',
+        a: '“如果明天下雨”是在设一个前提，时间已有“明天”说明。在这类计划中，前项从词干直接接条件词尾，后项再说自己的打算。'
+      }
+    ],
+    l1Trap: '中文靠“如果”领起前半句，很容易写完 만약 就忘记连接。圈出条件最后的动作，再看有没有写出 면 或 으면。',
+    compareJa: {
+      text: '日语「たら」可以表达尚未实现的情况。韩语这两句也在说未来，前半直接用 -(으)면，不照着日语的「た」加过去标记。',
+      examples: [
+        ['時間があったら会いましょう。', '시간이 있으면 만나요.'],
+        ['雨が降ったら家にいるつもりです。', '비가 오면 집에 있을 거예요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 3,
+        trapId: 'l-drop-before-myeon',
+        prompt: '想说“如果住在韩国，应该会很有趣”，살다（居住）的条件形应该怎么写？',
+        audio: null,
+        choices: [
+          choice('살면', true, '살다 去 다，留下带 ㄹ 的 살，直接接 면。', 3),
+          choice('사면', false, '这个形式可以来自 사다（买），但题目要说住。把 살다 的收音 ㄹ 保留下来。回看第 3 步。', 3),
+          choice('살으면', false, '你把 ㄹ 当成了一般收音。留着 ㄹ，直接接 면，不加 으。回看第 3 步。', 3)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 1,
+        trapId: 'eumyeon-padding-error',
+        prompt: '把「있다（有）」「가다（去）」「학생（学生）」都改成条件形，哪一组全对？',
+        audio: null,
+        choices: [
+          choice('있으면 / 가면 / 학생이면', true, '三路接续全对！普通收音加 으면，无收音直贴 면，闭音节名词贴 이면。', 1),
+          choice('있면 / 가면 / 학생이면', false, '있 的收音是 ㅆ，漏了 으。改成 있으면。回看第 1 步。', 1),
+          choice('있으면 / 가으면 / 학생이면', false, '가 没有收音，前面不需要给 면 加 으。把 가으면 改成 가면。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'read',
+        backStep: 2,
+        trapId: 'eumyeon-padding-error',
+        prompt: '下面哪一句对条件句副词「만약」和读音的说明是正确的？',
+        audio: null,
+        choices: [
+          choice('만약 读作 [마ː냑]，常放句首加强“万一/如果”语气，日常口语里经常省略', true, '条件靠 -(으)면 表达，만약 只是加强假设语气。', 2),
+          choice('只要句子里用了 -(으)면，句首就必须强制写出 만약，否则算病句', false, '本课的两个示范没有 만약，照样能表达条件。先找句中的 -(으)면，再决定是否在句首加强语气。回看第 2 步。', 2),
+          choice('만약 可以直接替代 -(으)면，写 만약 비가 와요 就能表达完整条件句', false, '만약 只是起呼应作用的句首副词，条件连接核心必须靠句中的 -(으)면 来完成。请核对条件句结构。回看第 2 步。', 2)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      targetId: 'condition-myeon',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'eumyeon-padding-error',
+      prompt: '和朋友说说打算：“明天如果有时间，打算看电影。”（明天 + 时间主格 + 有的条件形 + 电影宾格 + 看的将来打算形，句末加半角句号）',
+      accepted: ['내일 시간이 있으면 영화를 볼 거예요.'],
+      acceptableNotes: '“明天”不加时间助词，“有”为普通收音接 으면，后半句用 168 课将来打算形收尾。',
+      hint: '“明天”裸用，“时间”贴闭音节主格，“有”加 으면，句尾“看”用将来打算 -(으)ㄹ 거예요！',
+      modelWhy: '时间词前置，闭音节词干条件形配将来打算句尾。',
+      rubric: ['条件形缓冲元音与将来打算句尾拼写准确。', '全部空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        targetId: 'condition-myeon',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'eumyeon-padding-error',
+        prompt: '特意突出假设：“如果天气好，打算散步。”（这一次请写出句首两音节的“如果”，天气 + 主格，好用条件形，散步用将来打算形）',
+        accepted: ['만약 날씨가 좋으면 산책할 거예요.'],
+        acceptableNotes: '句首副词加强假设语气，本题要求写出，平常也可省略。좋다 是规则词，保留 ㅎ 接 으면。',
+        hint: '第 2 步说过一个可以放在句首的副词。它不替代条件词尾，仍要把“好”变成条件形。',
+        modelWhy: '만약 放在句首时后面留空。表示好的词干 좋 接 으면，再说计划去散步。',
+        rubric: ['本题写明假设副词，条件词尾不能省。','散步的将来打算形、空格与半角句号准确。']
+      },
+      {
+        id: 'd4',
+        targetId: 'condition-myeon',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'eumyeon-padding-error',
+        prompt: '间隔复测：写出“周末如果下雨，打算在家休息。”（周末时间 + 雨主格 + 下条件形 + 家场所动作 + 休息将来打算）',
+        accepted: ['주말에 비가 오면 집에서 쉴 거예요.'],
+        acceptableNotes: '“下（오다）”无收音直贴 면，“在家休息”为动态行为贴 에서，句尾“休息”贴将来打算形。',
+        hint: '“周末”贴时间助词，“下”无收音直接贴 면，“在家休息”用动作场所助词配将来打算！',
+        modelWhy: '开音节动词条件形配动作场所助词与将来打算句尾。',
+        rubric: ['开音节条件形、场所助词与将来打算拼写准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        targetId: 'condition-myeon',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'l-drop-before-myeon',
+        prompt: '写“如果住在首尔，就常坐地铁。”（首尔 + 居住地点助词，住用条件形，地铁 + 宾格，经常，坐用礼貌体）',
+        accepted: ['서울에 살면 지하철을 자주 타요.'],
+        acceptableNotes: '“住（살다）”接 -면 绝对保留 ㄹ 且不垫 으，频率副词“经常”放在动词前。',
+        hint: '核心考点：살다 变条件形绝不能删 ㄹ 也不能加 으！后句按“地铁宾格 + 经常 + 坐”排列。',
+        modelWhy: '精准检验 ㄹ 词干在 -(으)면 前的保留规则与日常频率句型。',
+        rubric: ['住条件形严格保留 ㄹ 且不加 으，频率副词与动词拼写准确。', '全部空格与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        targetId: 'condition-myeon',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 3,
+        trapId: 'l-drop-before-myeon',
+        prompt: '错后变式：与 살면 对照，用“买（사다）”写出“如果买苹果，就送（给）果汁。”（苹果宾格 + 买条件形 + 果汁宾格 + 给礼貌体）',
+        accepted: ['사과를 사면 주스를 줘요.'],
+        acceptableNotes: '这里原词是“买（사다）”，无收音直贴 면；“给（주다）”变 해요체 注意 ㅜ+어 缩约。',
+        hint: '“买”是开音节动词直接贴 면，句尾“给（주다）”注意 ㅜ+어 缩约成礼貌体！',
+        modelWhy: '通过 사면 与 살면 的显性对照巩固开音节与 ㄹ 词干条件形差异。',
+        rubric: ['开音节买条件形与缩约礼貌体拼写准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'v2',
+        targetId: 'condition-myeon',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'eumyeon-padding-error',
+        prompt: '错后变式：指路条件句——“往右边走的话，有银行。”（右边方向 + 去条件形 + 银行主格 + 有礼貌体）',
+        accepted: ['오른쪽으로 가면 은행이 있어요.'],
+        acceptableNotes: '“右边”有收音贴方向助词 으로，“去”无收音直贴 면，“银行”贴闭音节主格。',
+        hint: '“右边”有收音贴方向助词，“去”无收音直接贴 면，后接“银行 + 闭音节主格 + 有”！',
+        modelWhy: '오른쪽 后用 으로 指出方向，条件表达走哪条路，再用 있어요 说明能看到什么。',
+        rubric: ['方向助词、条件形与闭音节主格拼写准确。', '全部空格与半角句号规范。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：-(으)면 三路接续与 ㄹ 词干保留', '阅读：优惠条件与路线指引判断']
+    }
+  },
+
+  // Lesson 179: l1-conn-geona-clinic — 选择连接 -거나 / (이)나 与连接词尾综合诊所
+  {
+    lessonNo: 179,
+    lessonId: 'l1-conn-geona-clinic',
+    stage: 'topik1-1',
+    unitId: 'u1-11',
+    edition: 1,
+    title: '说“或者”：-거나 与 (이)나，兼复习本单元',
+    focus: '选动作或性质用 -거나；在两个名词中挑选用 (이)나。再比较并列、顺序、转折、原因与条件。',
+    goal: '能说出两种可选的活动或食品，也能解释为什么一段话是在说原因，而另一段话只是说先后。',
+    prerequisites: ['l1-conj-wa-hago-rang', 'l1-conn-jiman', 'l1-conn-aseo-cause', 'l1-conn-aseo-seq', 'l1-cond-eumyeon'],
+    register: ['해요체'],
+    vocabNew: [
+      { ko: '김밥', pos: '名词', zh: '紫菜包饭', role: 'productive', reviewOf: 's35-cafe-menu', hanja: null, reading: '[김ː밥]', ruleRef: '国立国语院《标准国语大辞典》김밥、常见问答 8830' },
+      { ko: '전화하다', pos: '动词', zh: '打电话', role: 'receptive', reviewOf: 'l1-pronoun-ga-contraction', hanja: '電話하다', reading: null, ruleRef: null },
+      { ko: '요리', pos: '名词', zh: '料理、做菜', role: 'receptive', reviewOf: 'l1-formal-vs-polite', hanja: '料理', reading: null, ruleRef: null },
+      { ko: '출근하다', pos: '动词', zh: '上班', role: 'receptive', reviewOf: 'l1-duration-from-to', hanja: '出勤하다', reading: null, ruleRef: null },
+      { ko: '차', pos: '名词', zh: '茶（饮品）', role: 'receptive', hanja: '茶', reading: null, ruleRef: null, reviewOf: 'l1-topic-eun-neun' }
+    ],
+    vocabLedger: [
+      {
+        'id':  'l1-conn-geona-clinic-김밥',
+        'ko':  '김밥',
+        'hanja':  null,
+        'reading':  '[김ː밥]',
+        'zh':  '紫菜包饭',
+        'pos':  '名词',
+        'role':  'productive',
+        'tier':  'productive',
+        'source':  '国立国语院《标准国语大辞典》김밥、常见问答 8830',
+        'reviewOf':  's35-cafe-menu',
+        'firstDemo':  2,
+        'firstRequired':  'd1',
+        'collocation':  '김밥이나',
+        'register':  '해요체',
+        'plannedRevisit':  [
+          193,
+          196,
+          204
+        ],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-geona-clinic-전화하다',
+        'ko':  '전화하다',
+        'hanja':  '電話하다',
+        'reading':  null,
+        'zh':  '打电话',
+        'pos':  '动词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-pronoun-ga-contraction',
+        'firstDemo':  null,
+        'firstRequired':  'v2',
+        'collocation':  '전화해요',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-geona-clinic-요리',
+        'ko':  '요리',
+        'hanja':  '料理',
+        'reading':  null,
+        'zh':  '料理、做菜',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-formal-vs-polite',
+        'firstDemo':  null,
+        'firstRequired':  'd11',
+        'collocation':  '요리를',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-geona-clinic-출근하다',
+        'ko':  '출근하다',
+        'hanja':  '出勤하다',
+        'reading':  null,
+        'zh':  '上班',
+        'pos':  '动词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-duration-from-to',
+        'firstDemo':  3,
+        'firstRequired':  'c3',
+        'collocation':  '출근했어요',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      },
+      {
+        'id':  'l1-conn-geona-clinic-차',
+        'ko':  '차',
+        'hanja':  '茶',
+        'reading':  null,
+        'zh':  '茶（饮品）',
+        'pos':  '名词',
+        'role':  'receptive',
+        'tier':  'receptive',
+        'source':  '站内已教词条',
+        'reviewOf':  'l1-topic-eun-neun',
+        'firstDemo':  2,
+        'firstRequired':  'c1',
+        'collocation':  '차를',
+        'register':  '해요체',
+        'plannedRevisit':  [],
+        'observedRevisit':  []
+      }
+    ],
+    steps: [
+      {
+        stepNo: 1,
+        kind: 'scene_demo',
+        title: '周末做哪件事？',
+        display: '주말에 책을 읽거나 영화를 봐요.',
+        gloss: '周末看看书或者看看电影。',
+        body: '不是两件都做，而是说出两种可能。先找到第一个动作 읽다（读），去 다 接 거나，后面接“看电影”。无收音也一样，如 쉬다（休息）→ 쉬거나。说两种可能的性质时也可用，如 크거나（大或者……）。',
+        diagram: [
+          'matrix',
+          '同样有两项，关系有什么不同？',
+          ['关系', '接法', '例句'],
+          ['并列或一般先后', '-고', '아침을 먹고 출근했어요.（吃早饭后去上班了）'],
+          ['转折', '-지만', '비싸지만 맛있어요.（贵，但好吃）'],
+          ['原因或紧密先后', '-아/어서', '눈이 와서（因为下雪）/ 여기에 와서（先到这儿来）'],
+          ['条件', '-(으)면', '시간이 있으면 만나요.（有空就见面吧）'],
+          ['选择', '动作 -거나，名词 (이)나', '책을 읽거나（读书或者……）/ 커피나（咖啡或者……）']
+        ],
+        audio: demoAudio('주말에 책을 읽거나 영화를 봐요.')
+      },
+      {
+        stepNo: 2,
+        kind: 'scene_demo',
+        title: '喝的东西选哪种？',
+        display: '커피나 차를 마셔요.',
+        gloss: '喝咖啡或者茶。',
+        body: '动作只有一个“喝”，选的是饮料。커피 无收音，接 나；第二项 차 后加 를，标出喝的对象。换成食物也一样：김밥（紫菜包饭）有收音，接 이나，写 김밥이나。',
+        diagram: null,
+        audio: demoAudio('커피나 차를 마셔요.')
+      },
+      {
+        stepNo: 3,
+        kind: 'scene_demo',
+        title: '两件都做了，还用“或者”吗？',
+        display: '아침을 먹고 출근했어요.',
+        gloss: '吃了早饭去上班了。',
+        body: '这里早饭吃了，班也上了，所以接 -고，不用 -거나。回想市场买苹果的例子：买东西的地点正是前面到达的地方，想突出这一点，用 가서 更清楚。',
+        diagram: null,
+        audio: demoAudio('아침을 먹고 출근했어요.')
+      },
+      {
+        stepNo: 4,
+        kind: 'boundary',
+        title: '是已经发生，还是在作假设？',
+        display: '눈이 와서 집에 있었어요.',
+        gloss: '因为下雪，所以待在家里了。',
+        body: '눈 是雪。这里的“下雪”能回答为什么待在家，选 와서；若还没下雪，只是在商量“要是下雪”，就用 오면。换成“虽然下雪，但……”则用 오지만，提示下文跟预期不同。',
+        diagram: null,
+        audio: demoAudio('눈이 와서 집에 있었어요.')
+      }
+    ],
+    layers: {
+      deepDive: [
+        {
+          title: '既然名词之间用 (이)나，为什么会看到 학생이거나？',
+          body: '先区分“选一个东西”和“判断是谁”。빵이나 밥 是“面包或米饭”，两个名词共用后面的动作。학생이거나 회사원이에요. 是“是学生或是公司职员”，前半来自 학생이다，去 다 后才加 거나。后一个例子只需看懂。',
+          backStep: 2
+        }
+      ],
+      traps: [
+        {
+          id: 'geona-vs-ina-mix',
+          title: '名词和动作的选择接反了',
+          body: '遇到“读书或者休息”，第一项的最后是读，找 읽다 去 다 后接 거나。遇到“咖啡或者茶”，第一项只有饮品名，커피 后面接 나。',
+          counterExample: '읽이나 → 읽거나（读或……）；빵거나 → 빵이나（面包或……）。',
+          backStep: 2
+        },
+        {
+          id: 'clinic-connector-confusion',
+          title: '只看时间顺序，不看句子在回答什么',
+          body: '听见前半句时先问：这是解释原因，还是交代接下来在哪儿做事？解释在家的理由和说明到市场后买什么，中文意思不同，韩语却都可以用 -아/어서。',
+          counterExample: '눈이 와서 是因为下雪；여기에 와서 是先到这里来。后一句不是因为到了这里才被要求看。',
+          backStep: 4
+        }
+      ]
+    },
+    faq: [
+      {
+        q: '周末活动用 -거나，是说永远只能选一个吗？',
+        a: '不一定。谈平常怎么过周末，说的是可能做的事，可以这周看书、下周看电影。要明确两件事都做了，再按实际顺序用 -고。'
+      },
+      {
+        q: '紫菜包饭为什么听到两种读法？',
+        a: '김밥 的标准读音有 [김ː밥] 和 [김ː빱]。第二种里第二个音节开头读成紧音 ㅃ。ː 是词典标出的长音，两种读法都写作 김밥。设备示范只是一种合成读法，不据此判断你发音合不合格。'
+      }
+    ],
+    l1Trap: '中文两种结构都能说“或者”。先把后半句遮住，问第一项是东西，还是“做什么”。在本课里，前者看名词的收音，后者找动词词干。',
+    compareJa: {
+      text: '日语里「か」可列出两种饮品，「たり」可以列举活动。韩语则要看前一项是名词还是动作。「たり」并不要求只能选一项。',
+      examples: [
+        ['コーヒーかお茶を飲みます。', '커피나 차를 마셔요.'],
+        ['週末は本を読んだり映画を見たりします。', '주말에 책을 읽거나 영화를 봐요.']
+      ]
+    },
+    checks: [
+      {
+        id: 'c1',
+        skill: 'grammar',
+        backStep: 2,
+        trapId: 'geona-vs-ina-mix',
+        prompt: '下面哪一组把名词选择 (이)나 和谓词选择 -거나 都用对了？',
+        audio: null,
+        choices: [
+          choice('커피나 차 / 빵이나 김밥 / 읽거나 보다', true, '前两项选饮食，看第一个名词的收音；最后的 읽 是动词词干，接 거나。', 2),
+          choice('커피거나 차 / 빵거나 김밥 / 읽이나 보다', false, '这里选食物时应该看名词，选动作时应该找词干。先把 빵 后面的 거나 换成 이나，再检查 읽 后面的词尾。回看第 2 步。', 2),
+          choice('커피이나 차 / 빵나 김밥 / 읽거나 보다', false, '名词选择助词漏看了收音：커피 无收音应贴 나，빵 有收音 ㅇ 应贴 이나。对照收音规则修改。回看第 2 步。', 2)
+        ]
+      },
+      {
+        id: 'c2',
+        skill: 'grammar',
+        backStep: 4,
+        trapId: 'clinic-connector-confusion',
+        prompt: '昨天确实下雪了，这也是没出门的原因。哪句把下雪写成原因，而不是假设或转折？',
+        audio: null,
+        choices: [
+          choice('눈이 와서 집에 있었어요.', true, '问为什么待在家里，前面的 눈이 와서 正好回答了这个问题。', 4),
+          choice('눈이 오면 집에 있을 거예요.', false, '这里说的是如果下雪就会待在家，还没有说事情发生了。把条件改成原因，并把结果改为过去。回看第 4 步。', 4),
+          choice('눈이 오지만 집에 있어요.', false, '오지만 引出转折，讲不出留在家里的理由。把下雪变成原因，再说过去的结果。回看第 4 步。', 4)
+        ]
+      },
+      {
+        id: 'c3',
+        skill: 'read',
+        backStep: 3,
+        trapId: 'clinic-connector-confusion',
+        prompt: '昨天吃了早饭，接着去上班。两件事都发生了，只按先后顺序讲，选哪句？',
+        audio: null,
+        choices: [
+          choice('아침을 먹고 출근했어요.', true, '两件事都做了，먹고 按先后连接，出门上班用过去式。', 3),
+          choice('아침을 먹거나 출근했어요.', false, '먹거나 把吃饭和上班说成备选项，没有说明都做了。要按顺序说两件事，换成 먹고。回看第 3 步。', 3),
+          choice('아침을 먹으면 출근해요.', false, '먹으면 说的是满足什么条件就去上班。把条件换成顺序，再把上班改为过去式。回看第 3 步。', 3)
+        ]
+      }
+    ],
+    production: {
+      id: 'p1',
+      targetId: 'alternatives',
+      skill: 'write',
+      inputMode: 'ime',
+      format: 'sentence',
+      backStep: 1,
+      trapId: 'geona-vs-ina-mix',
+      prompt: '独立造句：写出周末安排——“周末运动或者散步。”（周末时间 + 运动选择形 + 散步礼貌体，加半角句号）',
+      accepted: ['주말에 운동하거나 산책해요.'],
+      acceptableNotes: '两个动作二选一，前一个动词词干直贴谓词选择词尾（不加空格），后一个动词用礼貌体收尾。',
+      hint: '“周末”贴时间助词，“运动”词干直贴谓词选择词尾，“散步”用 해요체 收尾！',
+      modelWhy: '动词词干直贴 -거나 连接两项周末活动。',
+      rubric: ['动词选择形与散步礼貌体拼写准确。', '空格与半角句号规范。']
+    },
+    revisit: [
+      {
+        id: 'd1',
+        targetId: 'alternatives',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'geona-vs-ina-mix',
+        prompt: '延时回忆：用名词选择助词写出“打算吃面包或者紫菜包饭。”（面包选择 + 紫菜包饭宾格 + 吃将来打算）',
+        accepted: ['빵이나 김밥을 먹을 거예요.'],
+        acceptableNotes: '“面包”有收音贴闭音节选择助词，“紫菜包饭”有收音贴闭音节宾格，句尾用将来打算形。',
+        hint: '两个名词表“或者”用 (이)나，先看“面包”有没有收音！宾格只贴在第二个名词后，句尾用将来打算！',
+        modelWhy: '闭音节名词选择助词 이나 配闭音节宾格与将来打算句尾。',
+        rubric: ['闭音节名词选择助词、宾格与将来打算拼写准确。', '全部空格与半角句号规范。']
+      },
+      {
+        id: 'd4',
+        targetId: 'alternatives',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'geona-vs-ina-mix',
+        prompt: '间隔复测：点饮品时写出“请给我果汁或者水。”（果汁选择 + 水宾格 + 请给）',
+        accepted: ['주스나 물을 주세요.'],
+        acceptableNotes: '“果汁”无收音贴开音节选择助词，“水”贴闭音节宾格，句尾用礼貌请求收尾。',
+        hint: '“果汁”没有收音直接贴开音节选择助词，“水”贴闭音节宾格，句尾用礼貌请求！',
+        modelWhy: '开音节名词选择助词 나 融入日常点单请求句。',
+        rubric: ['开音节名词选择助词、水宾格与礼貌请求拼写准确。', '空格与半角句号规范。']
+      },
+      {
+        id: 'd11',
+        targetId: 'alternatives',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'geona-vs-ina-mix',
+        prompt: '远期保持：写出“在家休息或者做菜。”（家动作场所 + 休息选择形 + 料理宾格 + 做礼貌体）',
+        accepted: ['집에서 쉬거나 요리를 해요.'],
+        acceptableNotes: '“在家”做动态活动贴动作场所助词，“休息”词干直贴谓词选择词尾，后接“料理 + 宾格 + 做”。',
+        hint: '“在家”用动作场所助词，“休息”词干直接贴谓词选择词尾，后接“料理 + 宾格 + 做”！',
+        modelWhy: '动作场所助词配合谓词选择 -거나 与宾动短语。',
+        rubric: ['动作场所助词、谓词选择形与宾动短语拼写准确。', '全部空格与半角句号规范。']
+      }
+    ],
+    repairVariants: [
+      {
+        id: 'v1',
+        targetId: 'alternatives',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 2,
+        trapId: 'geona-vs-ina-mix',
+        prompt: '给自己选饮料。写“打算喝咖啡或者果汁。”（咖啡 + 选择助词，果汁 + 宾格，喝用将来打算形）',
+        accepted: ['커피나 주스를 마실 거예요.'],
+        acceptableNotes: '这里列的是两种饮品，选择助词只跟第一项，第二项后接宾格。',
+        hint: '先看“咖啡”最后有没有收音。两种饮品共用一个“喝”。',
+        modelWhy: '커피 没有收音，接 나。주스 也没有收音，接 를，最后用 마시다 的将来打算形。',
+        rubric: ['第一项接表示选择的助词，第二项接宾格。','动词用将来打算形，注意空格及半角句号。']
+      },
+      {
+        id: 'v2',
+        targetId: 'alternatives',
+        use: 'same-target-repair', changeType: 'lexical',
+        skill: 'write',
+        inputMode: 'ime',
+        format: 'sentence',
+        backStep: 1,
+        trapId: 'geona-vs-ina-mix',
+        prompt: '说出两种联系方式：“周末见朋友或者打电话。”（周末 + 时间助词，朋友 + 宾格，见面用选择形，打电话用礼貌体）',
+        accepted: ['주말에 친구를 만나거나 전화해요.'],
+        acceptableNotes: '“见面”和“打电话”是两种动作，第一项要接动词的选择词尾。',
+        hint: '先在脑中说出“见面”的词典形。换掉 다，让听者知道还有另一种选择。',
+        modelWhy: '见面是 만나다，保留词干 만나 再接 -거나。最后把 전화하다 变成礼貌体。',
+        rubric: ['用动词选择形连接两项活动。','时间助词、宾格、空格与半角句号准确。']
+      }
+    ],
+    examMapping: {
+      topikLevel: 1,
+      itemTypes: ['语法：选择动作和选择名词','阅读：区分原因、条件和事件顺序']
+    }
+  },
+
+  // Unit 1.12: polite requests, directions and addressee/subject honorifics
+  // Lesson 180 · l1-imperative-euseyo
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 180,
+    "lessonId": "l1-imperative-euseyo",
+    "title": "门口迎客：请进，请坐",
+    "focus": "用 -(으)세요 请人做事，按动词词干的末音选接法",
+    "goal": "拿到一个熟悉的动词，能用日常礼貌体招呼客人、指路或点单。",
+    "prerequisites": [
+      "s33-order-juseyo",
+      "l1-formal-question-l-drop",
+      "l1-particle-euro"
+    ],
+    "register": [
+      "해요체",
+      "하십시오체"
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "为什么 읽 后面不去掉 ㄹ？",
+          "body": "읽 的底下是两个字母组成的 ㄺ，不是单独的 ㄹ。遇到以元音开头的 으세요，原来写在底下的 ㄹ 留在前面，ㄱ 移到后面读。写字时仍保留整个词干。参见《标准发音法》第 14 条。",
+          "backStep": 2
+        }
+      ],
+      "traps": [
+        {
+          "id": "request-stem",
+          "title": "别在所有收音后面都加 으",
+          "body": "先看整个收音。只有单独的 ㄹ 在这里要去掉；双收音仍按有收音处理。",
+          "counterExample": "만드세요（请做），但 읽으세요（请读）。",
+          "backStep": 3
+        },
+        {
+          "id": "request-role",
+          "title": "同样以 세요 收尾，未必都在发指令",
+          "body": "先问对方能不能照做。请客人进来是一项动作；夸人漂亮只是在描述。礼貌句尾也不等于可以随意指挥长辈。",
+          "counterExample": "客人站在门外时，들어오세요 是邀请。예쁘세요 一般是赞美。",
+          "backStep": 4
+        }
+      ]
+    },
+    "l1Trap": "中文先说“请”。韩语把请求放在动作末尾，给东西时用 주다 本身来变，不再额外补一个“请”。",
+    "faq": [
+      {
+        "q": "正式广播怎么接？",
+        "a": "常规动词无收音接 -십시오，有非 ㄹ 收音接 -으십시오；单 ㄹ 先脱落。比如 앉으십시오 也是“请坐”。本课书写只练日常说法。"
+      },
+      {
+        "q": "请读、请打开，也是用 주세요 吗？",
+        "a": "请对方做动作，可直接把动作变成礼貌请求。请对方把某样东西给你，才把「给」当动作。另有请人帮忙做事的说法，餐厅课会先学整句。"
+      }
+    ],
+    "compareJa": {
+      "text": "两种语言都可以省去“您”。不要照搬日语的动词变化，先查韩语词干末音。",
+      "examples": [
+        [
+          "お入りください。",
+          "들어오세요."
+        ],
+        [
+          "お掛けください。",
+          "앉으세요."
+        ]
+      ]
+    },
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "听读生活指示：根据动作找到对应场景",
+        "区分广播和当面对话的请求语气"
+      ]
+    },
+    "vocabNew": [
+      {
+        "hanja": null,
+        "ko": "들어오다",
+        "pos": "动词",
+        "zh": "进来，朝说话人这里来",
+        "reviewOf": null,
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "앉다",
+        "pos": "动词",
+        "zh": "坐下",
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "읽다",
+        "pos": "动词",
+        "zh": "读",
+        "reviewOf": "l1-dict-form-pos",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "돌다",
+        "pos": "动词",
+        "zh": "转弯",
+        "reviewOf": null,
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "열다",
+        "pos": "动词",
+        "zh": "打开",
+        "reviewOf": "l1-formal-question-l-drop",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "주다",
+        "pos": "动词",
+        "zh": "给",
+        "reviewOf": "l1-particle-ege-hante",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "내리다",
+        "pos": "动词",
+        "zh": "下车",
+        "reviewOf": "l1-scene-transport",
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-imperative-euseyo-들어오다",
+        "ko": "들어오다",
+        "zh": "进来，朝说话人这里来",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "들어오세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-imperative-euseyo-앉다",
+        "ko": "앉다",
+        "zh": "坐下",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "앉으세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-imperative-euseyo-읽다",
+        "ko": "읽다",
+        "zh": "读",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-dict-form-pos",
+        "firstDemo": 2,
+        "firstRequired": "c1",
+        "collocation": "읽으세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-imperative-euseyo-돌다",
+        "ko": "돌다",
+        "zh": "转弯",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "d1",
+        "collocation": "오른쪽으로 도세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-imperative-euseyo-열다",
+        "needsExposure": true,
+        "ko": "열다",
+        "zh": "打开",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-formal-question-l-drop",
+        "firstDemo": 3,
+        "firstRequired": "v1",
+        "collocation": "여세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-imperative-euseyo-주다",
+        "ko": "주다",
+        "zh": "给",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-particle-ege-hante",
+        "firstDemo": 4,
+        "firstRequired": "d4",
+        "collocation": "물 주세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-imperative-euseyo-내리다",
+        "ko": "내리다",
+        "zh": "下车",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-scene-transport",
+        "firstDemo": 4,
+        "firstRequired": "c3",
+        "collocation": "내리십시오",
+        "register": "해요체",
+        "plannedRevisit": [
+          181,
+          183,
+          184
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "steps": [
+      {
+        "kind": "scene_demo",
+        "title": "说话人在屋里",
+        "display": "들어오세요.",
+        "gloss": "请进。",
+        "body": "客人还站在门外。请他进来，用 들어오다（进来）去掉 다，余下的 들어오 就是词干。末格 오 底下没收音，直接接 세요。表示“去”的 가다 同理：가세요。",
+        "diagram": null,
+        "audio": {
+          "text": "들어오세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 1
+      },
+      {
+        "kind": "decompose",
+        "title": "有收音，先看是不是 ㄹ",
+        "display": "여기에 앉으세요.",
+        "gloss": "请坐这里。",
+        "body": "여기（这里）贴 에 指落座点。앉다（坐）的词干 앉 收在 ㄵ，不是单独的 ㄹ，接 으세요。读 앉으세요 时后半个收音 ㅈ 移到 으 上，听成 [안즈세요]。읽다（读）也接 으세요。",
+        "diagram": [
+          "parts",
+          "双收音：先看写法，再听连读",
+          [
+            "坐",
+            "앉 + 으세요",
+            "앉으세요 [안즈세요]"
+          ],
+          [
+            "读",
+            "읽 + 으세요",
+            "읽으세요 [일그세요]"
+          ]
+        ],
+        "audio": {
+          "text": "여기에 앉으세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 2
+      },
+      {
+        "kind": "morphology",
+        "title": "做面包时，哪一笔不见了？",
+        "display": "빵을 만드세요.",
+        "gloss": "请做面包。",
+        "body": "烘焙课老师给任务。换成指路：오른쪽으로 도세요（请向右转）。左 왼쪽 也贴 으로。转弯 돌다 去 다，单收音 ㄹ 在 ㅅ 前脱落，돌 变 도，再接 세요。开 열다、制作 만들다 同理。这里只练示范过的接法。",
+        "diagram": [
+          "matrix",
+          "看词干，不看词典形最后的 다",
+          [
+            "돌다 转弯",
+            "돌 → 도",
+            "도세요"
+          ],
+          [
+            "열다 开",
+            "열 → 여",
+            "여세요"
+          ],
+          [
+            "만들다 做",
+            "만들 → 만드",
+            "만드세요"
+          ]
+        ],
+        "audio": {
+          "text": "빵을 만드세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 3
+      },
+      {
+        "kind": "register_switch",
+        "title": "点单和广播里的“请”",
+        "display": "물 주세요.",
+        "gloss": "请给我水。",
+        "body": "给 주다 去 다，주 接 세요 就是 주세요。点单把东西放前面，空一格再写请求。广播里 내리십시오（请下车）用正式的 -(으)십시오，只需认读。예쁘세요 夸人漂亮，不是命令，敬语见第 185 课。",
+        "diagram": null,
+        "audio": {
+          "text": "물 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 4
+      }
+    ],
+    "checks": [
+      {
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "request-stem",
+        "prompt": "请同学读出来。읽다 怎么变成日常礼貌请求？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "읽세요.",
+            "correct": false,
+            "why": "漏看了 ㄺ。确认它是双收音，选带 으 的尾巴。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "읽으세요.",
+            "correct": true,
+            "why": "写的时候保留 ㄺ；连读时后一个字母才移到下一格发音。",
+            "backStep": 2
+          },
+          {
+            "text": "일그세요.",
+            "correct": false,
+            "why": "把听到的音写成了词干。先写原来的 읽，再加词尾。回看第 2 步。",
+            "backStep": 2
+          }
+        ],
+        "id": "c1",
+        "targetId": "request-seyo-c1"
+      },
+      {
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "request-stem",
+        "prompt": "手工课请同伴制作模型。만들다 在这个请求里怎么变？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "만들으세요.",
+            "correct": false,
+            "why": "把单 ㄹ 当作一般收音了。先从 들 去掉 ㄹ。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "만들세요.",
+            "correct": false,
+            "why": "知道不用 으，但还留着 ㄹ。看后面的 ㅅ，先把 들 变成 드。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "만드세요.",
+            "correct": true,
+            "why": "剩下 만드 后直接接 세요。",
+            "backStep": 3
+          }
+        ],
+        "id": "c2",
+        "targetId": "request-seyo-c2"
+      },
+      {
+        "skill": "register",
+        "backStep": 4,
+        "trapId": "request-role",
+        "prompt": "车快到站了。哪句是正式广播中请乘客下车的说法？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "내리십시오.",
+            "correct": true,
+            "why": "내리다 是下车，这里用广播常见的正式请求。",
+            "backStep": 4
+          },
+          {
+            "text": "내리세요.",
+            "correct": false,
+            "why": "动作对了，但这是日常礼貌体。辨认广播指定的正式词尾。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "내립니다.",
+            "correct": false,
+            "why": "这句只陈述下车的动作。要请别人做，找正式请求的结尾。回看第 4 步。",
+            "backStep": 4
+          }
+        ],
+        "id": "c3",
+        "targetId": "request-seyo-c3"
+      }
+    ],
+    "production": {
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "sentence",
+      "backStep": 2,
+      "trapId": "request-stem",
+      "modality": "guest",
+      "prompt": "指着沙发招呼客人：“请坐在沙发上。”写沙发 소파 加落座位置助词，再写坐下的日常礼貌请求。用半角句号。",
+      "accepted": [
+        "소파에 앉으세요."
+      ],
+      "hint": "选坐下的落点，不是活动的范围。",
+      "modelWhy": "沙发是落座点，用 에。坐的词干是双收音，后面要带 으。",
+      "acceptableNotes": "坐下用 앉다 的请求式。",
+      "rubric": [
+        "坐下用 앉다 的请求式。",
+        "地点与动作间空一格。"
+      ],
+      "id": "p1",
+      "targetId": "request-seyo",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "request-stem",
+        "modality": "direction",
+        "prompt": "访客问路：“请在这里向左转。”先写 여기 加动作地点助词 에서，再用左边加方向助词和 돌다 的日常礼貌请求，句号收尾。",
+        "accepted": [
+          "여기에서 왼쪽으로 도세요."
+        ],
+        "hint": "方向词和动词的收音分开看。",
+        "modelWhy": "쪽 有 ㄱ，所以助词带 으；转弯的 ㄹ 却要在请求词尾前去掉。",
+        "acceptableNotes": "方向朝左，使用方向助词。",
+        "rubric": [
+          "方向朝左，使用方向助词。",
+          "转弯的词干应有变化。"
+        ],
+        "id": "d1",
+        "targetId": "request-seyo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 4,
+        "trapId": "request-role",
+        "modality": "order",
+        "prompt": "点单只要一杯绿茶。按绿茶 녹차、杯数、给的日常请求写一句，保留量词，不加助词，用句号。",
+        "accepted": [
+          "녹차 한 잔 주세요."
+        ],
+        "hint": "数杯，用第 151 课的一杯。",
+        "modelWhy": "杯数放在饮品之后。一用缩短形，给的词干末尾没有收音。",
+        "acceptableNotes": "按杯点一份。",
+        "rubric": [
+          "按杯点一份。",
+          "茶名、数词、量词与请求分写。"
+        ],
+        "id": "d4",
+        "targetId": "request-seyo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 2,
+        "trapId": "request-stem",
+        "modality": "reading",
+        "prompt": "请同桌读信：“请读这封信。”用这 이（单独一词）、信 편지 加宾格、读的日常礼貌请求和句号。",
+        "accepted": [
+          "이 편지를 읽으세요."
+        ],
+        "hint": "指示词单独写，动词按双收音处理。",
+        "modelWhy": "指示词和信分开。지 无收音，宾格用 를；읽 不能简写成读音。",
+        "acceptableNotes": "保留指示词和宾格。",
+        "rubric": [
+          "保留指示词和宾格。",
+          "读的词干保留双收音。"
+        ],
+        "id": "d11",
+        "targetId": "request-seyo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "request-stem",
+        "modality": "ventilation",
+        "prompt": "教室里有点闷。请同学开窗，写窗户 창문 加宾格、打开的日常请求和句号。",
+        "accepted": [
+          "창문을 여세요."
+        ],
+        "hint": "把“打开”的词干同“转弯”比较。",
+        "modelWhy": "문 末尾是 ㄴ，宾格为 을。打开的词干 열 接请求词尾时只留下 여。",
+        "acceptableNotes": "窗户作宾语。",
+        "rubric": [
+          "窗户作宾语。",
+          "打开按单 ㄹ 处理。"
+        ],
+        "id": "v1",
+        "targetId": "request-seyo",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 1,
+        "trapId": "request-stem",
+        "modality": "reception",
+        "prompt": "接待处请访客等一下。用 잠깐만（稍等片刻）加 기다리다（等待）的日常请求，不加主语，用句号。",
+        "accepted": [
+          "잠깐만 기다리세요."
+        ],
+        "hint": "只检查等待的词干末格。",
+        "modelWhy": "末格 리 没有收音，直接加请求词尾；表示片刻的词和动作分开。",
+        "acceptableNotes": "保留表示片刻的词。",
+        "rubric": [
+          "保留表示片刻的词。",
+          "动词直接接日常请求词尾。"
+        ],
+        "id": "v2",
+        "targetId": "request-seyo",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ]
+  },
+  // Lesson 181 · l1-prohibit-ji-maseyo
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 181,
+    "lessonId": "l1-prohibit-ji-maseyo",
+    "title": "看到相机上的斜线，请别拍照",
+    "focus": "-지 마세요 劝人不要做；안 加动作说的是做不做",
+    "goal": "替图书馆、博物馆和医院写告示，能分清“您不去吗”和“请别去”。",
+    "prerequisites": [
+      "l1-formal-question-l-drop",
+      "l1-imperative-euseyo"
+    ],
+    "register": [
+      "해요체",
+      "하십시오체"
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "为什么听起来像 방，却写 박？",
+          "body": "박물관 中，박 的 ㄱ 紧挨着后面的鼻音 ㅁ，发音时也从鼻腔出气，听成 [방물관]。这是鼻音化，不改字。照《标准发音法》第 18 条，先找后面有没有 ㄴ 或 ㅁ。",
+          "backStep": 1
+        },
+        {
+          "title": "“不做”和“别做”只差哪个词？",
+          "body": "第 144 课的 가지 않아요 是说自己或别人不去。现在保留 가지，把后面的否定改为劝阻，请听者改变行为。",
+          "backStep": 3
+        }
+      ],
+      "traps": [
+        {
+          "id": "ban-force",
+          "title": "看到否定先问：谁决定做不做？",
+          "body": "问行程时是在了解对方的决定。告示要求读者停止一种行为，应选禁止表达。",
+          "counterExample": "안 가세요? 是问句；要劝别人别去，用 가지 마세요。",
+          "backStep": 2
+        },
+        {
+          "id": "ban-gap",
+          "title": "两个词干各看各的下一格",
+          "body": "动作后面是 지，所以动作里的单 ㄹ 还在；말 后面是 세요，丢掉的是第二个 ㄹ。",
+          "counterExample": "열지 마세요：열지 不能写成 여지，也别把 지 和 마 连成一词。",
+          "backStep": 3
+        }
+      ]
+    },
+    "l1Trap": "中文“别”放在动词前，韩语先点出要禁止的动作，再说不要做。不要把“别”逐字换成前置的 안。",
+    "faq": [
+      {
+        "q": "为什么不把 찍지 和 마세요 连写？",
+        "a": "지 是接在前一个动词上的词尾，后面另有辅助动词 말다。《韩文正字法》第 47 条允许连写的部分情形不包括这里。"
+      },
+      {
+        "q": "看到 마십시오 就要换一种做法吗？",
+        "a": "不用。禁止的动作相同，只是正式程度不同。正式告示可以用 찍지 마십시오；平常提醒同伴不必刻意模仿广播。"
+      }
+    ],
+    "compareJa": {
+      "text": "日语「ないでください」和韩语的禁止都把要求放在动作后。韩语要特别留意 지 后的空格。",
+      "examples": [
+        [
+          "写真を撮らないでください。",
+          "사진을 찍지 마세요."
+        ],
+        [
+          "行かないんですか。",
+          "안 가세요?"
+        ]
+      ]
+    },
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "读图书馆告示判断可以做什么",
+        "听到否定句时辨别询问和禁止"
+      ]
+    },
+    "vocabNew": [
+      {
+        "hanja": null,
+        "ko": "말다",
+        "pos": "辅助动词",
+        "zh": "接在动词的 -지 后，表示不要做",
+        "reviewOf": null,
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "찍다",
+        "pos": "动词",
+        "zh": "拍摄",
+        "reviewOf": "l1-abil-eul-su-itta",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "박물관",
+        "pos": "名词",
+        "zh": "博物馆",
+        "reviewOf": null,
+        "role": "productive",
+        "reading": "[방물관]",
+        "ruleRef": "国立国语院《韩国语基础词典》박물관；《标准发音法》第18条"
+      },
+      {
+        "hanja": null,
+        "ko": "전화하다",
+        "pos": "动词",
+        "zh": "打电话",
+        "reviewOf": "l1-pronoun-ga-contraction",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "들어가다",
+        "pos": "动词",
+        "zh": "进去",
+        "reviewOf": "l1-loc-e-static",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "열다",
+        "pos": "动词",
+        "zh": "打开",
+        "reviewOf": "l1-formal-question-l-drop",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-prohibit-ji-maseyo-말다",
+        "ko": "말다",
+        "zh": "接在动词的 -지 后，表示不要做",
+        "pos": "辅助动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "찍지 마세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-prohibit-ji-maseyo-찍다",
+        "ko": "찍다",
+        "zh": "拍摄",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-abil-eul-su-itta",
+        "firstDemo": 1,
+        "firstRequired": "d11",
+        "collocation": "사진을 찍지 마세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-prohibit-ji-maseyo-박물관",
+        "ko": "박물관",
+        "zh": "博物馆",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "d11",
+        "collocation": "박물관",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-prohibit-ji-maseyo-전화하다",
+        "ko": "전화하다",
+        "zh": "打电话",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-pronoun-ga-contraction",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "전화하지 마세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-prohibit-ji-maseyo-들어가다",
+        "ko": "들어가다",
+        "zh": "进去",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-loc-e-static",
+        "firstDemo": 4,
+        "firstRequired": "d4",
+        "collocation": "들어가지 마십시오",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-prohibit-ji-maseyo-열다",
+        "ko": "열다",
+        "zh": "打开",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-formal-question-l-drop",
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "열지 마세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "steps": [
+      {
+        "kind": "scene_demo",
+        "title": "相机旁有一道斜线",
+        "display": "사진을 찍지 마세요.",
+        "gloss": "请勿拍照。",
+        "body": "在 박물관（博物馆）看到这块牌子。拍照是 사진을 찍다；把拍的 다 换成 지，空一格写 마세요。它来自 말다（不要做），和上一课的 돌다 一样，ㄹ 遇 ㅅ 脱落。",
+        "diagram": [
+          "parts",
+          "一个动作，两处变化",
+          [
+            "拍",
+            "찍다 → 찍지",
+            "保留词干，接上 지"
+          ],
+          [
+            "不要",
+            "말다 → 마세요",
+            "去掉 ㄹ，再接 세요"
+          ],
+          [
+            "合起来",
+            "찍지 마세요",
+            "请别拍"
+          ]
+        ],
+        "audio": {
+          "text": "사진을 찍지 마세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 1
+      },
+      {
+        "kind": "contrast",
+        "title": "先听清对方在问什么",
+        "display": "안 가세요?",
+        "gloss": "您不去吗？",
+        "body": "大家都起身了，老师还坐着。你想确认他去不去，안 放在 가세요 前面，问的是他的打算。换成句号也能陈述“他不去”，并没有请人停下。",
+        "diagram": null,
+        "audio": {
+          "text": "안 가세요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 2
+      },
+      {
+        "kind": "morphology",
+        "title": "要劝阻，换整个结尾",
+        "display": "가지 마세요.",
+        "gloss": "请不要去。",
+        "body": "路封了，劝人别走。가다 去掉 다，剩 가；无论词干怎么收尾，直接接 지。开 열다 遇 ㅈ 保留 ㄹ，写 열지；打电话 전화하다 变 전화하지。在某地做事贴 에서；往哪儿进去贴目的地 에；物品作宾语贴 을/를。",
+        "diagram": [
+          "matrix",
+          "请求变成禁止，只对照动词",
+          [
+            "打开",
+            "여세요",
+            "열지 마세요"
+          ],
+          [
+            "打电话",
+            "전화하세요",
+            "전화하지 마세요"
+          ]
+        ],
+        "audio": {
+          "text": "가지 마세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 3
+      },
+      {
+        "kind": "register_switch",
+        "title": "入口告示也能更正式",
+        "display": "들어가지 마십시오.",
+        "gloss": "请勿进入。",
+        "body": "进去 들어가다 加 지，再接正式禁止 마십시오。只认读这种格式。自己写牌子用日常的 마세요，词间留空格。医院 병원、图书馆 도서관 都能放在地点的位置。",
+        "diagram": null,
+        "audio": {
+          "text": "들어가지 마십시오.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 4
+      }
+    ],
+    "checks": [
+      {
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "ban-force",
+        "prompt": "老师还没起身，你只想确认他是不是不去。该问哪句？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "가세요?",
+            "correct": false,
+            "why": "这是问“您去吗”，没有说出否定。把“不”放在动作前。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "안 가세요?",
+            "correct": true,
+            "why": "你想确认的是老师的打算，没要求他做什么。",
+            "backStep": 2
+          },
+          {
+            "text": "가지 마세요.",
+            "correct": false,
+            "why": "这句会让老师别去。先确认自己是问情况还是劝阻。回看第 2 步。",
+            "backStep": 2
+          }
+        ],
+        "id": "c1",
+        "targetId": "sign-ji-maseyo-c1"
+      },
+      {
+        "skill": "spacing",
+        "backStep": 3,
+        "trapId": "ban-gap",
+        "prompt": "柜门坏了。要贴“请不要打开”，哪一种分写正确？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "열지 마세요.",
+            "correct": true,
+            "why": "动作的 ㄹ 留在原处，禁止部分另起一词。",
+            "backStep": 3
+          },
+          {
+            "text": "열지마세요.",
+            "correct": false,
+            "why": "你把两个动词挤在一起了。请在 지 后空一格。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "열 지 마세요.",
+            "correct": false,
+            "why": "把 지 错分成了单独的词。先把它贴回动作词干。回看第 3 步。",
+            "backStep": 3
+          }
+        ],
+        "id": "c2",
+        "targetId": "sign-ji-maseyo-c2"
+      },
+      {
+        "skill": "register",
+        "backStep": 4,
+        "trapId": "ban-force",
+        "prompt": "展厅门上的 들어가지 마십시오. 是什么要求？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "请从这里进去",
+            "correct": false,
+            "why": "只认出了“进去”，漏了禁止。再找最后一词。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "您不进去吗",
+            "correct": false,
+            "why": "这是把正式告示当成了行程确认。看看句末是不是表示禁止。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "请勿进入",
+            "correct": true,
+            "why": "마십시오 用正式语气禁止前面的动作。",
+            "backStep": 4
+          }
+        ],
+        "id": "c3",
+        "targetId": "sign-ji-maseyo-c3"
+      }
+    ],
+    "production": {
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "sentence",
+      "backStep": 3,
+      "trapId": "ban-gap",
+      "modality": "library",
+      "prompt": "图书馆告示：“请不要在图书馆打电话。”按图书馆、动作地点助词、打电话的日常礼貌禁止式写，不加话题助词，用句号。",
+      "accepted": [
+        "도서관에서 전화하지 마세요."
+      ],
+      "hint": "打电话是一个完整的 하다 动词。",
+      "modelWhy": "活动场所贴 에서。전화하 后面接 지，礼貌禁止另起一词。",
+      "acceptableNotes": "用完整动词 전화하다。",
+      "rubric": [
+        "用完整动词 전화하다。",
+        "地点和禁止部分分写。"
+      ],
+      "id": "p1",
+      "targetId": "sign-ji-maseyo",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "ban-gap",
+        "modality": "ward",
+        "prompt": "病房窗边的告示：“请不要开窗。”写窗户 창문 加宾格和打开的日常禁止式，用句号。",
+        "accepted": [
+          "창문을 열지 마세요."
+        ],
+        "hint": "看清打开的词干后面直接接的是哪个辅音。",
+        "modelWhy": "窗户有收音，用 을；开在 지 前保留 ㄹ。",
+        "acceptableNotes": "窗户作宾语。",
+        "rubric": [
+          "窗户作宾语。",
+          "打开与禁止两处的 ㄹ 分别处理。"
+        ],
+        "id": "d1",
+        "targetId": "sign-ji-maseyo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 4,
+        "trapId": "ban-force",
+        "modality": "restricted",
+        "prompt": "维修区入口：“请不要进入这里。”把这里 여기 当目的地贴 에，用进入的日常禁止式和句号。",
+        "accepted": [
+          "여기에 들어가지 마세요."
+        ],
+        "hint": "辨清进去和进来两个方向。",
+        "modelWhy": "向里去用 들어가다。不要照抄正式广播的句尾。",
+        "acceptableNotes": "用进入的方向和指定的目的地。",
+        "rubric": [
+          "用进入的方向和指定的目的地。",
+          "日常而非正式语体。"
+        ],
+        "id": "d4",
+        "targetId": "sign-ji-maseyo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 1,
+        "trapId": "ban-force",
+        "modality": "museum",
+        "prompt": "博物馆相机图标下要写“请不要在博物馆拍照”。博物馆加动作地点助词，照片加宾格，拍用日常禁止式，句号收尾。",
+        "accepted": [
+          "박물관에서 사진을 찍지 마세요."
+        ],
+        "hint": "注意馆名开头首格的本字。",
+        "modelWhy": "馆名保留 박；动作地点用 에서，照片保留宾格，拍的词干保留末尾的 ㄱ。",
+        "acceptableNotes": "写明完整馆名和拍照对象。",
+        "rubric": [
+          "写明完整馆名和拍照对象。",
+          "禁止式分成两个词。"
+        ],
+        "id": "d11",
+        "targetId": "sign-ji-maseyo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "ban-gap",
+        "modality": "hospital",
+        "prompt": "医院休息区的牌子：“请不要在医院吃东西。”写医院加动作地点助词、食物 음식 加宾格、吃 먹다 的日常禁止式和句号。",
+        "accepted": [
+          "병원에서 음식을 먹지 마세요."
+        ],
+        "hint": "先把吃的原形去掉 다，别在词干后补 으。",
+        "modelWhy": "这里不是请人吃，而是禁止进食。有收音的 먹 也直接接 지。",
+        "acceptableNotes": "场所和食物分别标记。",
+        "rubric": [
+          "场所和食物分别标记。",
+          "禁止前不加 으。"
+        ],
+        "id": "v1",
+        "targetId": "sign-ji-maseyo",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "ban-gap",
+        "modality": "quiet",
+        "prompt": "阅览室门口：“请不要在这里喝咖啡。”依次写这里 여기、完整动作地点助词、咖啡 커피 加宾格、喝 마시다 的日常禁止式和句号。",
+        "accepted": [
+          "여기에서 커피를 마시지 마세요."
+        ],
+        "hint": "先找喝的词干，不用把它变成日常陈述句。",
+        "modelWhy": "这里加完整的 에서；咖啡后面用 를，마시 在 지 前不缩成 마셔。",
+        "acceptableNotes": "用完整地点形式。",
+        "rubric": [
+          "用完整地点形式。",
+          "保留宾格和日常禁止式。"
+        ],
+        "id": "v2",
+        "targetId": "sign-ji-maseyo",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ]
+  },
+  // Lesson 182 · l1-suggest-eulkkayo
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 182,
+    "lessonId": "l1-suggest-eulkkayo",
+    "title": "一起去好吗？把决定留给对方",
+    "focus": "-(으)ㄹ까요? 征求意见；认读号召大家行动的 -(으)ㅂ시다",
+    "goal": "和朋友、同事或教授商量一起做什么。能按词干选写法，也能判断谁有权替大家作决定。",
+    "prerequisites": [
+      "l1-formal-question-l-drop",
+      "l1-future-eul-geoyeyo"
+    ],
+    "register": [
+      "해요체",
+      "하십시오체"
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "从计划改成提议，哪一格能留下？",
+          "body": "看 갈 거예요（打算去）里的 갈。把后面表示计划的部分拿掉，给 갈 直接接 까요，不留空格。먹을 也能照做。写到 만들 时停一下：表示提议所需的 ㄹ 已经在里面。",
+          "backStep": 3
+        },
+        {
+          "title": "看到号召怎么还原动作？",
+          "body": "没有收音的 가 补 ㅂ，再接 시다；有普通收音的 먹 接 읍시다；单独的 ㄹ 在 ㅂ 前去掉，所以 만들다 变 만듭시다（做吧）。只要能读懂，不要求你照着对教授说。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "suggest-stem",
+          "title": "上一课会掉的 ㄹ，在这里可能要留",
+          "body": "看下一步要加什么。请求用 세요，开头的 ㅅ 会让单 ㄹ 脱落。提议需要一个 ㄹ，词干已经有一个就够。",
+          "counterExample": "열까요? 是商量打开，不是 여세요（请打开），也不写 열을까요。",
+          "backStep": 3
+        },
+        {
+          "id": "suggest-register",
+          "title": "正式的形式不一定让对方更好拒绝",
+          "body": "一句号召把行动当作已有共识；征求意见则允许对方说不。餐后第一次问教授要不要一起走，先商量更稳妥。",
+          "counterExample": "같이 갑시다. 适合带队出发，不是请教授决定是否同行时的首选。",
+          "backStep": 4
+        }
+      ]
+    },
+    "l1Trap": "中文“咱们走吧”和“一起走好吗”都很日常。换成韩语，先想对方有没有同意，再决定是在带头还是在询问。",
+    "faq": [
+      {
+        "q": "只要有 까요，主语就是“我们”吗？",
+        "a": "不是。手搭在窗把上问能不能开窗，常是自己提议代劳。还可以询问推测，今天只练双方正在商量的情境。"
+      },
+      {
+        "q": "和教授说话，加问号就够礼貌吗？",
+        "a": "还要看关系和场合。先确认对方有时间，给对方拒绝的余地，不能靠一句固定句型解决所有邀请。"
+      }
+    ],
+    "compareJa": {
+      "text": "「一緒に行きましょうか」和韩语的问法都可以商量。看见日语「ましょう」也别自动换成对教授的号召。",
+      "examples": [
+        [
+          "一緒に行きましょうか。",
+          "같이 갈까요?"
+        ],
+        [
+          "窓を開けましょうか。",
+          "창문을 열까요?"
+        ]
+      ]
+    },
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "根据人物关系判断谁在征求意见",
+        "听懂邀约后选择接受或改期的回应"
+      ]
+    },
+    "vocabNew": [
+      {
+        "hanja": null,
+        "ko": "같이",
+        "pos": "副词",
+        "zh": "一起",
+        "reviewOf": "l1-conj-wa-hago-rang",
+        "role": "productive",
+        "reading": "[가치]",
+        "ruleRef": "《标准发音法》第17条"
+      },
+      {
+        "hanja": null,
+        "ko": "먹다",
+        "pos": "动词",
+        "zh": "吃",
+        "reviewOf": "l1-haeyo-eoyo",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "만들다",
+        "pos": "动词",
+        "zh": "制作",
+        "reviewOf": "l1-formal-question-l-drop",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "열다",
+        "pos": "动词",
+        "zh": "打开",
+        "reviewOf": "l1-formal-question-l-drop",
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "앉다",
+        "pos": "动词",
+        "zh": "坐下",
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-suggest-eulkkayo-같이",
+        "ko": "같이",
+        "zh": "一起",
+        "pos": "副词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-conj-wa-hago-rang",
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "같이 갈까요?",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-suggest-eulkkayo-먹다",
+        "ko": "먹다",
+        "zh": "吃",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-haeyo-eoyo",
+        "firstDemo": 2,
+        "firstRequired": "c1",
+        "collocation": "같이 밥을 먹을까요?",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-suggest-eulkkayo-만들다",
+        "ko": "만들다",
+        "zh": "制作",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-formal-question-l-drop",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "빵을 만들까요?",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-suggest-eulkkayo-열다",
+        "ko": "열다",
+        "zh": "打开",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-formal-question-l-drop",
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "창문을 열까요?",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-suggest-eulkkayo-앉다",
+        "ko": "앉다",
+        "zh": "坐下",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "firstDemo": 2,
+        "firstRequired": "d1",
+        "collocation": "앉을까요?",
+        "register": "해요체",
+        "plannedRevisit": [
+          184,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "steps": [
+      {
+        "kind": "scene_demo",
+        "title": "两个人正要出门",
+        "display": "같이 갈까요?",
+        "gloss": "我们一起去好吗？",
+        "body": "朋友也要出门，你想和他同行，先问一声。같이（一起）读 [가치]。去 가다 的词干 가 没有收音，在下方补 ㄹ 成 갈，再写 까요 和问号。和第 168 课的计划句共用前半段。",
+        "diagram": null,
+        "audio": {
+          "text": "같이 갈까요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 1
+      },
+      {
+        "kind": "morphology",
+        "title": "换成吃饭，读到哪儿加 을？",
+        "display": "같이 밥을 먹을까요?",
+        "gloss": "我们一起吃饭好吗？",
+        "body": "밥을 是饭加宾格。吃 먹다 留下 먹，末尾是 ㄱ，接 을까요。坐 앉다 也是非单 ㄹ 收音，接法一样。听到紧一点的 [까]，要写双 ㄲ。",
+        "diagram": [
+          "parts",
+          "只换末尾的动词",
+          [
+            "去",
+            "가 + ㄹ까요",
+            "갈까요?"
+          ],
+          [
+            "吃",
+            "먹 + 을까요",
+            "먹을까요?"
+          ],
+          [
+            "坐",
+            "앉 + 을까요",
+            "앉을까요?"
+          ]
+        ],
+        "audio": {
+          "text": "같이 밥을 먹을까요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 2
+      },
+      {
+        "kind": "contrast",
+        "title": "已经有 ㄹ，就不要再添",
+        "display": "빵을 만들까요?",
+        "gloss": "我们做面包好吗？",
+        "body": "你和同学一起选烘焙项目。做 만들다 的词干自带 ㄹ，保留它，直接写 까요。开窗时问 창문을 열까요?（我来开窗好吗？），也是同一接法。是谁做，要看场景。",
+        "diagram": [
+          "matrix",
+          "同一个词干，听者的任务不同",
+          [
+            "请对方做",
+            "만드세요",
+            "ㄹ 遇 ㅅ 脱落"
+          ],
+          [
+            "两人商量做",
+            "만들까요?",
+            "保留原来的 ㄹ"
+          ],
+          [
+            "商量开窗",
+            "열까요?",
+            "不多写 을"
+          ]
+        ],
+        "audio": {
+          "text": "빵을 만들까요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 3
+      },
+      {
+        "kind": "register_switch",
+        "title": "小组长宣布出发",
+        "display": "같이 갑시다.",
+        "gloss": "咱们一起走吧。",
+        "body": "-(으)ㅂ시다 是号召；同事已说好出发，带队者可用。只认读 갑시다（走吧）、먹읍시다（吃吧）。想听同伴意见、尤其对教授提议，别替对方拍板，先用问句商量。같이 가세요? 可问对方也一起去吗，不是明确提出新建议。",
+        "diagram": null,
+        "audio": {
+          "text": "같이 갑시다.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 4
+      }
+    ],
+    "checks": [
+      {
+        "skill": "grammar",
+        "backStep": 2,
+        "trapId": "suggest-stem",
+        "prompt": "两人还没决定吃不吃，如何把 먹다 变成征求意见的问法？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "먹까요?",
+            "correct": false,
+            "why": "漏掉了连接的一个音节。看清 먹 末尾不是单 ㄹ，先加 을。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "먹을가요?",
+            "correct": false,
+            "why": "接法对了，但把紧音错写成单 ㄱ。找问句结尾的双 ㄲ。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "먹을까요?",
+            "correct": true,
+            "why": "먹 有收音，接 을까요 问意见。",
+            "backStep": 2
+          }
+        ],
+        "id": "c1",
+        "targetId": "proposal-kkayo-c1"
+      },
+      {
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "suggest-stem",
+        "prompt": "你站在窗前，想问“我来开好吗？”省去窗户，只选动词。",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "열을까요?",
+            "correct": false,
+            "why": "词干原本已有 ㄹ。数一数，只保留一个。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "열까요?",
+            "correct": true,
+            "why": "不用添 을，也不去掉 열 底下的 ㄹ。",
+            "backStep": 3
+          },
+          {
+            "text": "여세요.",
+            "correct": false,
+            "why": "这像是请别人开。先分清自己动手还是让对方动手。回看第 3 步。",
+            "backStep": 3
+          }
+        ],
+        "id": "c2",
+        "targetId": "proposal-kkayo-c2"
+      },
+      {
+        "skill": "register",
+        "backStep": 4,
+        "trapId": "suggest-register",
+        "prompt": "讲座结束，你想问教授是否愿意和你同行，还不知道他的意见。哪句最合适？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "같이 갈까요?",
+            "correct": true,
+            "why": "用问句把同行与否交给对方决定。",
+            "backStep": 4
+          },
+          {
+            "text": "같이 갑시다.",
+            "correct": false,
+            "why": "这像在带队宣布出发。教授尚未答应，先问意见。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "같이 가세요?",
+            "correct": false,
+            "why": "这可问“您也一起去吗”，不像在提出新建议。要把自己也算进去，换成商量的问法。回看第 4 步。",
+            "backStep": 4
+          }
+        ],
+        "id": "c3",
+        "targetId": "proposal-kkayo-c3"
+      }
+    ],
+    "production": {
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "sentence",
+      "backStep": 1,
+      "trapId": "suggest-stem",
+      "modality": "friends",
+      "prompt": "和朋友商量：“一起去公园好吗？”按一起 같이、公园 공원 加目的地助词、去的礼貌提议式写，半角问号收尾。",
+      "accepted": [
+        "같이 공원에 갈까요?"
+      ],
+      "hint": "检查去的最后一格有没有收音。",
+      "modelWhy": "公园是目的地。가 的下方空着，补上 ㄹ 就能问对方意见。",
+      "acceptableNotes": "一起放在地点前。",
+      "rubric": [
+        "一起放在地点前。",
+        "礼貌提议以问号收尾。"
+      ],
+      "id": "p1",
+      "targetId": "proposal-kkayo",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 2,
+        "trapId": "suggest-stem",
+        "modality": "waiting",
+        "prompt": "同事和你在等车。指着空座问同事：“我们坐这里好吗？”只写这里 여기 加落座点助词、坐的礼貌提议式和问号。",
+        "accepted": [
+          "여기에 앉을까요?"
+        ],
+        "hint": "坐下是落到哪个位置？再看动词的双收音。",
+        "modelWhy": "落座位置用 에。앉 末尾是 ㄵ，按普通有收音的接法。",
+        "acceptableNotes": "不另加主语和一起。",
+        "rubric": [
+          "不另加主语和一起。",
+          "保留双收音。"
+        ],
+        "id": "d1",
+        "targetId": "proposal-kkayo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "suggest-stem",
+        "modality": "class",
+        "prompt": "你和同桌商量：“一起做拌饭好吗？”按一起 같이、拌饭 비빔밥 加宾格、制作的礼貌提议式写，用问号。",
+        "accepted": [
+          "같이 비빔밥을 만들까요?"
+        ],
+        "hint": "找出制作的词干自带的收音。",
+        "modelWhy": "拌饭有收音，宾格用 을；制作已有 ㄹ，后面不再补音节。",
+        "acceptableNotes": "保留宾格。",
+        "rubric": [
+          "保留宾格。",
+          "制作的词干不增减收音。"
+        ],
+        "id": "d4",
+        "targetId": "proposal-kkayo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 2,
+        "trapId": "suggest-stem",
+        "modality": "lunch",
+        "prompt": "教授让你选午餐地点。指着旁边餐厅商量：“在这里吃午饭好吗？”写这里 여기 加完整动作地点助词、午饭 점심 加宾格、吃的礼貌提议式和问号。",
+        "accepted": [
+          "여기에서 점심을 먹을까요?"
+        ],
+        "hint": "先找吃饭的地点，最后用问句征求意见。",
+        "modelWhy": "地点完整写 에서，午饭有收音。먹 后面接带 을 的问句词尾，没替教授做决定。",
+        "acceptableNotes": "只写地点、午饭和动作。",
+        "rubric": [
+          "只写地点、午饭和动作。",
+          "结尾征求意见，不号召。"
+        ],
+        "id": "d11",
+        "targetId": "proposal-kkayo",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 1,
+        "trapId": "suggest-stem",
+        "modality": "study",
+        "prompt": "自习前和同学商量：“一起学韩语好吗？”按一起 같이、韩语 한국어 加宾格、学习 공부하다 的礼貌提议式写，末尾用问号。",
+        "accepted": [
+          "같이 한국어를 공부할까요?"
+        ],
+        "hint": "检查 하 这格有没有收音。",
+        "modelWhy": "어 后用 를。动词落在 하，补上 ㄹ 后紧接问句词尾。",
+        "acceptableNotes": "保留副词和宾格。",
+        "rubric": [
+          "保留副词和宾格。",
+          "动词末格正确加收音。"
+        ],
+        "id": "v1",
+        "targetId": "proposal-kkayo",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 3,
+        "trapId": "suggest-stem",
+        "modality": "day-off",
+        "prompt": "朋友周末有空。提议“周末在公园玩好吗？”写周末 주말 加时间助词、公园加活动地点助词、玩 놀다 的礼貌提议式和问号。",
+        "accepted": [
+          "주말에 공원에서 놀까요?"
+        ],
+        "hint": "地点是开展活动的地方；看玩的末音。",
+        "modelWhy": "时间用 에，活动地点用 에서；놀 和 열 一样，保留末尾的 ㄹ。",
+        "acceptableNotes": "时间在活动地点前。",
+        "rubric": [
+          "时间在活动地点前。",
+          "玩的词干不重复加 ㄹ。"
+        ],
+        "id": "v2",
+        "targetId": "proposal-kkayo",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ]
+  },
+  // Lesson 183 · l1-scene-restaurant
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 183,
+    "lessonId": "l1-scene-restaurant",
+    "title": "场景 7：两个人，怎么点才够吃又不超支？",
+    "focus": "看菜单和忌口，用 인분 点菜，再提出少辣要求、确认刷卡并结账",
+    "goal": "两人不吃肉，合计只能花 16,000 韩元。读懂这家店的菜单，写出点单那一轮，再自己说完付款对话。",
+    "prerequisites": [
+      "l1-counters-contraction",
+      "l1-particle-euro",
+      "l1-abil-eul-su-itta",
+      "l1-imperative-euseyo"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "怎么独立核对这一桌？",
+          "body": "用手遮住价钱，先排除配料不合的菜。再揭开价钱，用总预算除以人数得到每份上限。单价刚好等于上限也算合格。这里假定每人一份同样的菜，不另收费。",
+          "backStep": 2
+        },
+        {
+          "title": "请给我，和请帮我做，有什么不同？",
+          "body": "点菜时给的是东西，菜名和份数后接 주세요。请店员帮忙做事，先把动作变成相应的连接形式，再接 주세요。这里先认 계산하다 → 계산해。少辣要求整块练，不从 맵게 推其他活用。",
+          "backStep": 4
+        }
+      ],
+      "traps": [
+        {
+          "id": "serving-counter",
+          "title": "不是每次出现“两”都用 두",
+          "body": "明明两个人，为什么点单却听到 이？人数用固有数词，标餐食的“人份”改用汉字数词。菜名后面先留一格再写数量。",
+          "counterExample": "두 명 数两个人；이 인분 点两人份。前一个 이 是数字，后面的 인 是量词的开头。",
+          "backStep": 1
+        },
+        {
+          "id": "restaurant-turn",
+          "title": "店员需要你说明什么？",
+          "body": "少辣是在说口味，不是在排除肉类。能否刷卡是问题，指定用卡才是付款请求。",
+          "counterExample": "카드 결제할 수 있어요? 问可不可以；카드로 계산해 주세요. 请对方实际结账。",
+          "backStep": 3
+        }
+      ]
+    },
+    "l1Trap": "中文说“两位”有时就默认两份套餐。韩语报人数只是告诉店员几人入座；点了什么、几份，要另说清楚。",
+    "faq": [
+      {
+        "q": "写完五轮，怎样和店员对一遍？",
+        "a": "你①여기요.（也可用 저기요）店员：네. 你②读出刚写对的点单句。店员：네. 你③덜 맵게 해 주세요. 店员：네. 你④카드 결제할 수 있어요? 店员：네. 你⑤카드로 계산해 주세요. 店员：네. 逐轮查：先叫人，没漏份数，口味是少辣，先问能不能再请付款。只有点单一轮由系统核对；整段说写是自查。"
+      },
+      {
+        "q": "可以凭菜名判断有没有肉吗？",
+        "a": "这只是这张练习菜单的配方。真有过敏或宗教忌口，先让店员确认配料和共用厨具，不要靠菜名或“少辣”判断。"
+      },
+      {
+        "q": "能用数字写吗？",
+        "a": "点单条常写 2인분。《韩文正字法》第 43 条允许阿拉伯数字与单位连写。这里专练把数词用韩文写出来，按词分开。"
+      },
+      {
+        "q": "说了 카드로，还能只说 카드 吗？",
+        "a": "카드 결제 把“刷卡支付”当一项服务。카드로 则明确“用卡”。两种都可能听见；此处先用前者问可不可以，用后者指定方式。"
+      }
+    ],
+    "compareJa": {
+      "text": "两种语言都能把菜名放在份数之前。韩语的“人份”用汉字数词，不要换成数人的那一套。",
+      "examples": [
+        [
+          "プルコギを二人前ください。",
+          "불고기 이 인분 주세요."
+        ],
+        [
+          "カードでお願いします。",
+          "카드로 계산해 주세요."
+        ]
+      ]
+    },
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "读菜单按价格和配料筛选",
+        "听懂餐厅对话中的数量、口味与付款意图"
+      ]
+    },
+    "vocabNew": [
+      {
+        "hanja": null,
+        "ko": "인분",
+        "pos": "量词",
+        "zh": "按一人食量计的一份",
+        "reviewOf": null,
+        "role": "productive",
+        "reading": "[인분]",
+        "ruleRef": "国立国语院《韩国语基础词典》70759 인분²"
+      },
+      {
+        "hanja": null,
+        "ko": "불고기",
+        "pos": "名词",
+        "zh": "韩式烤肉",
+        "reviewOf": null,
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "비빔밥",
+        "pos": "名词",
+        "zh": "拌饭",
+        "reviewOf": "l1-particle-euro",
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "김치볶음밥",
+        "pos": "名词",
+        "zh": "泡菜炒饭",
+        "reviewOf": null,
+        "role": "productive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "여기요",
+        "pos": "招呼语",
+        "zh": "这里，麻烦过来一下",
+        "reviewOf": null,
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "저기요",
+        "pos": "招呼语",
+        "zh": "打扰一下",
+        "reviewOf": null,
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "덜",
+        "pos": "副词",
+        "zh": "少一些",
+        "reviewOf": null,
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "두부",
+        "pos": "名词",
+        "zh": "豆腐",
+        "reviewOf": null,
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "hanja": null,
+        "ko": "계산하다",
+        "pos": "动词",
+        "zh": "结账",
+        "reviewOf": "l1-sino-large-money",
+        "role": "receptive",
+        "reading": null,
+        "ruleRef": null
+      }
+    ],
+    "vocabLedger": [
+      {
+        "id": "l1-scene-restaurant-인분",
+        "ko": "인분",
+        "zh": "按一人食量计的一份",
+        "pos": "量词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "이 인분",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-불고기",
+        "ko": "불고기",
+        "zh": "韩式烤肉",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "d1",
+        "collocation": "불고기 이 인분 주세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-비빔밥",
+        "ko": "비빔밥",
+        "zh": "拌饭",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-particle-euro",
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "비빔밥",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-김치볶음밥",
+        "ko": "김치볶음밥",
+        "zh": "泡菜炒饭",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "d4",
+        "collocation": "김치볶음밥",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-여기요",
+        "ko": "여기요",
+        "zh": "这里，麻烦过来一下",
+        "pos": "招呼语",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "c1",
+        "collocation": "여기요",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-저기요",
+        "ko": "저기요",
+        "zh": "打扰一下",
+        "pos": "招呼语",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "c1",
+        "collocation": "저기요",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-덜",
+        "ko": "덜",
+        "zh": "少一些",
+        "pos": "副词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "c2",
+        "collocation": "덜 맵게 해 주세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-두부",
+        "ko": "두부",
+        "zh": "豆腐",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "p1",
+        "collocation": "두부",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-restaurant-계산하다",
+        "ko": "계산하다",
+        "zh": "结账",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-sino-large-money",
+        "firstDemo": 4,
+        "firstRequired": "c3",
+        "collocation": "카드로 계산해 주세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          194,
+          199,
+          205
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "steps": [
+      {
+        "kind": "scene_demo",
+        "title": "先听隔壁桌怎么点",
+        "display": "불고기 이 인분 주세요.",
+        "gloss": "请给两人份烤肉。",
+        "body": "招呼店员用 여기요 或 저기요，不直译“服务员”为 서비스원。菜名、汉字数词、인분（人份）、주세요 逐块分写。第 151 课数人用 두 명，数人份用 이 인분；一、二、三份的数词是 일、이、삼。",
+        "diagram": null,
+        "audio": {
+          "text": "불고기 이 인분 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 1
+      },
+      {
+        "kind": "text_analysis",
+        "title": "读本店菜单，先排除忌口",
+        "display": "덜 맵게 해 주세요.",
+        "gloss": "请做得少辣一点。",
+        "body": "轮到你们了：2 人都不吃肉，各一份同款，预算共 16,000 韩元。按下表先看肉，再把单价乘二。两款无肉菜都能调辣。덜 是少些，맵게 在这里指做出来的辣度，해 주세요 是请帮忙做。整句先会说，少辣不是免辣。",
+        "diagram": [
+          "matrix",
+          "本店菜单 · 每人份价格与配料（练习用）",
+          [
+            "비빔밥 拌饭",
+            "8,000원",
+            "无肉，可调辣"
+          ],
+          [
+            "불고기 烤肉",
+            "9,000원",
+            "含肉"
+          ],
+          [
+            "김치볶음밥 泡菜炒饭",
+            "7,000원",
+            "含肉"
+          ],
+          [
+            "두부 豆腐",
+            "10,000원",
+            "无肉，可调辣"
+          ]
+        ],
+        "audio": {
+          "text": "덜 맵게 해 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 2
+      },
+      {
+        "kind": "decompose",
+        "title": "先问能不能刷卡",
+        "display": "카드 결제할 수 있어요?",
+        "gloss": "可以刷卡支付吗？",
+        "body": "想要水先说 물 좀 주세요（请给点水，좀 缓和请求）。付款时 카드 是卡，결제하다 是支付。去掉 다，하 下添 ㄹ 得 결제할。接第 169 课的 수 있어요?，수 两边都留空。",
+        "diagram": [
+          "flow",
+          "轮到你说：每次只补一句",
+          [
+            "店员回应 네",
+            "好的",
+            "说菜名和人数对应的份数"
+          ],
+          [
+            "店员接单",
+            "希望少辣",
+            "说出要调整的口味"
+          ],
+          [
+            "准备付款",
+            "先问能否刷卡",
+            "等店员答应再请他结账"
+          ]
+        ],
+        "audio": {
+          "text": "카드 결제할 수 있어요?",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 3
+      },
+      {
+        "kind": "register_switch",
+        "title": "听到可以，再请结账",
+        "display": "카드로 계산해 주세요.",
+        "gloss": "请用卡结账。",
+        "body": "只说“请结账”是 계산해 주세요。要指定付款方式，卡后贴 로。做完点单题，再遮住例句写五轮：①招呼，②点菜，③要求少辣，④问能否刷卡，⑤请用卡结账。店员每轮都答 네（好）。在常见问题里核对，整段自练不计分。",
+        "diagram": [
+          "parts",
+          "店员说 네（好的）后继续",
+          [
+            "点菜",
+            "菜名 → 数量 → 请求",
+            "用人份，不是人数"
+          ],
+          [
+            "付款",
+            "카드 → 카드로",
+            "用卡"
+          ],
+          [
+            "结账",
+            "계산하다 → 계산해",
+            "再空一格接请求"
+          ]
+        ],
+        "audio": {
+          "text": "카드로 계산해 주세요.",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        },
+        "stepNo": 4
+      }
+    ],
+    "checks": [
+      {
+        "skill": "register",
+        "backStep": 1,
+        "trapId": "restaurant-turn",
+        "prompt": "桌边没有呼叫铃。想先引起店员注意，而不是马上报菜名，选哪一组？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "두 명 / 이 인분",
+            "correct": false,
+            "why": "你在报人数或份数。先找能让店员留意到你的话。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "서비스원 / 선생님",
+            "correct": false,
+            "why": "前者硬套中文，后者本来是老师等称呼。找不必猜对方身份的招呼语。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "여기요 / 저기요",
+            "correct": true,
+            "why": "两种说法都能先招呼店员，再等对方回应。",
+            "backStep": 1
+          }
+        ],
+        "id": "c1",
+        "targetId": "order-servings-c1"
+      },
+      {
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "restaurant-turn",
+        "prompt": "店员问口味，你回答 덜 맵게 해 주세요. 他能据此确定什么？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "比平常少辣",
+            "correct": true,
+            "why": "덜 表示减少程度，不承诺完全去掉。",
+            "backStep": 2
+          },
+          {
+            "text": "一丁点辣也不要",
+            "correct": false,
+            "why": "把“少”听成了“没有”。再对比程度和有无。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "不要任何肉类",
+            "correct": false,
+            "why": "口味要求没有提到肉。先看配料栏，再单独说明忌口。回看第 2 步。",
+            "backStep": 2
+          }
+        ],
+        "id": "c2",
+        "targetId": "order-servings-c2"
+      },
+      {
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "restaurant-turn",
+        "prompt": "你已经问过能否刷卡，店员说可以。现在想明确请他用卡结账，怎么说？",
+        "audio": null,
+        "tier": "recall",
+        "choices": [
+          {
+            "text": "카드 결제할 수 있어요?",
+            "correct": false,
+            "why": "这还在问能否刷卡。改用指定手段并请人做事的说法。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "카드로 계산해 주세요.",
+            "correct": true,
+            "why": "로 标出支付方式，后半句提出结账请求。",
+            "backStep": 4
+          },
+          {
+            "text": "계산해 주세요.",
+            "correct": false,
+            "why": "结账请求没有错，但还没指定用什么付。把支付方式也写出来。回看第 4 步。",
+            "backStep": 4
+          }
+        ],
+        "id": "c3",
+        "targetId": "order-servings-c3"
+      }
+    ],
+    "production": {
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "sentence",
+      "backStep": 2,
+      "trapId": "serving-counter",
+      "modality": "menu",
+      "prompt": "本店每份：拌饭 8,000 韩元无肉，烤肉 9,000 含肉，泡菜炒饭 7,000 含肉，豆腐 10,000 无肉。两个人都不吃肉，每人一份同款，共不超过 16,000 韩元。只写这一轮点单：菜名、韩文数词、人份、请给我，不加助词，用句号。",
+      "accepted": [
+        "비빔밥 이 인분 주세요."
+      ],
+      "hint": "先排除含肉的，再算两份合计。",
+      "modelWhy": "烤肉、泡菜炒饭含肉，豆腐两份要 20,000，拌饭两份正好 16,000。人份配汉字数词。答对点单后，拿这一句做第 4 步对话的第二轮。",
+      "acceptableNotes": "同时满足预算和忌口。",
+      "rubric": [
+        "同时满足预算和忌口。",
+        "人份前写韩文数词，四块分写。"
+      ],
+      "id": "p1",
+      "targetId": "order-servings",
+      "tier": "transfer",
+      "allowHintBeforeFirst": false
+    },
+    "revisit": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 1,
+        "trapId": "serving-counter",
+        "modality": "solo",
+        "prompt": "一个人吃饭，本店烤肉可单点。请给一人份烤肉：写菜名、韩文数词、人份、请给我，不加助词，用句号。",
+        "accepted": [
+          "불고기 일 인분 주세요."
+        ],
+        "hint": "一人份的数词跟一名客人的不同。",
+        "modelWhy": "单份也用汉字数词，第一份不是固有数词 한。",
+        "acceptableNotes": "只点一人份烤肉。",
+        "rubric": [
+          "只点一人份烤肉。",
+          "菜名和数量分写。"
+        ],
+        "id": "d1",
+        "targetId": "order-servings",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 2,
+        "trapId": "serving-counter",
+        "modality": "budget",
+        "prompt": "三人都能吃肉，每人一份同款，共有 21,000 韩元。每份泡菜炒饭 7,000、拌饭 8,000、烤肉 9,000。写菜名、韩文数词、人份、请给我，不加助词，用句号。",
+        "accepted": [
+          "김치볶음밥 삼 인분 주세요."
+        ],
+        "hint": "先把总预算除以人数，看看单份上限。",
+        "modelWhy": "单份最多 7,000，只有泡菜炒饭符合。三份用 삼，写在量词前面。",
+        "acceptableNotes": "按预算选对菜。",
+        "rubric": [
+          "按预算选对菜。",
+          "人数换算成三人份。"
+        ],
+        "id": "d4",
+        "targetId": "order-servings",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 2,
+        "trapId": "serving-counter",
+        "modality": "correction",
+        "prompt": "店员以为三个人都点烤肉，其实只有一位点拌饭。只重报这一份拌饭：写菜名、韩文数词、人份、请给我，不加助词，用句号。",
+        "accepted": [
+          "비빔밥 일 인분 주세요."
+        ],
+        "hint": "看点这道菜的有几人，不看全桌有几人。",
+        "modelWhy": "重报的只有拌饭，数量取一，韩文写汉字数词。",
+        "acceptableNotes": "复述指定的菜和实际份数。",
+        "rubric": [
+          "复述指定的菜和实际份数。",
+          "数量后用人份。"
+        ],
+        "id": "d11",
+        "targetId": "order-servings",
+        "tier": "spaced",
+        "allowHintBeforeFirst": false
+      }
+    ],
+    "repairVariants": [
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 1,
+        "trapId": "serving-counter",
+        "modality": "takeaway",
+        "prompt": "同事三人请你代点，三人各要一份烤肉，你自己不点。只写菜名、韩文数词、人份、请给我，不加助词，用句号。",
+        "accepted": [
+          "불고기 삼 인분 주세요."
+        ],
+        "hint": "先决定代点人是否占一份。",
+        "modelWhy": "只给三位同事点，用汉字数词三；说的是餐量，不是桌边人数。",
+        "acceptableNotes": "不把本人计入份数。",
+        "rubric": [
+          "不把本人计入份数。",
+          "四块分写，保留请求。"
+        ],
+        "id": "v1",
+        "targetId": "order-servings",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "sentence",
+        "backStep": 2,
+        "trapId": "serving-counter",
+        "modality": "split",
+        "prompt": "三人分开下单。一位已点拌饭，另外两位各要一份泡菜炒饭。只补报后两位的菜，写菜名、韩文数词、人份、请给我，不加助词，用句号。",
+        "accepted": [
+          "김치볶음밥 이 인분 주세요."
+        ],
+        "hint": "扣掉已点餐的人，只看这一次要几份。",
+        "modelWhy": "新点的是泡菜炒饭，另外两位共两份。数词与人份量词各占一个词。",
+        "acceptableNotes": "只写本次补报的菜。",
+        "rubric": [
+          "只写本次补报的菜。",
+          "写出韩文数词。"
+        ],
+        "id": "v2",
+        "targetId": "order-servings",
+        "tier": "transfer",
+        "allowHintBeforeFirst": false,
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ]
+  },
+  // Lesson 184 · l1-scene-directions
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 184,
+    "lessonId": "l1-scene-directions",
+    "title": "换个方向走回车站",
+    "focus": "问路、看地标、把图上的方向换成行人的左右",
+    "goal": "看懂十字路口的四个去处，从另一端出发时也能给人指路。",
+    "prerequisites": [
+      "l1-position-nouns",
+      "l1-duration-from-to",
+      "l1-particle-euro",
+      "l1-imperative-euseyo"
+    ],
+    "register": [
+      "해요체",
+      "하십시오체"
+    ],
+    "vocabNew": [
+      {
+        "ko": "실례합니다",
+        "pos": "礼貌开场",
+        "zh": "打扰一下",
+        "role": "receptive",
+        "hanja": null,
+        "reading": "[실례함니다]",
+        "ruleRef": "韩国语基础词典第 66284 条 실례하다；标准发音法第18条：ㅂ 遇 ㄴ 鼻音化。"
+      },
+      {
+        "ko": "사거리",
+        "pos": "名词",
+        "zh": "十字路口",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "똑바로",
+        "pos": "副词",
+        "zh": "笔直地；这里指直走",
+        "role": "productive",
+        "hanja": null,
+        "reading": "[똑빠로]",
+        "ruleRef": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70810"
+      },
+      {
+        "ko": "횡단보도",
+        "pos": "名词",
+        "zh": "人行横道",
+        "role": "receptive",
+        "hanja": null,
+        "reading": "[횡단보도]",
+        "ruleRef": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73246"
+      },
+      {
+        "ko": "건너편",
+        "pos": "名词",
+        "zh": "对面",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-position-nouns"
+      },
+      {
+        "ko": "얼마나",
+        "pos": "副词",
+        "zh": "多么、多少；这里问时长",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "돌다",
+        "pos": "动词",
+        "zh": "转弯",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-imperative-euseyo"
+      },
+      {
+        "ko": "오른쪽",
+        "pos": "名词",
+        "zh": "右边",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-particle-euro"
+      },
+      {
+        "ko": "왼쪽",
+        "pos": "名词",
+        "zh": "左边",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-particle-euro"
+      }
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "先让路人知道你在问哪儿",
+        "display": "실례합니다. 은행이 어디에 있어요?",
+        "gloss": "打扰一下，请问银行在哪儿？",
+        "body": "对陌生人先说 실례합니다，末尾读作 [함니다]。换目的地就替换 은행（银行）和主格助词，如 공원（公园）接 이，학교（学校）接 가。",
+        "diagram": null,
+        "audio": {
+          "text": "실례합니다. 은행이 어디에 있어요?",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "decompose",
+        "title": "用手指在图上走",
+        "display": "똑바로 가세요.",
+        "gloss": "请直走。",
+        "body": "从下方 역（车站）出发，朝上。若前面加 사거리까지，就先走到十字路口；接着听第二句话，走到第一个地标就停。写完整路线时把起点＋에서 放最前；这段路线的尽头贴 까지。똑바로 是笔直地，ㄱ 后的 ㅂ 读紧。에서 后加 도 是“在那儿也”。",
+        "diagram": [
+          "matrix",
+          "街区图｜上北下南，左右两格隔街相对。横线处没有路。",
+          [
+            "—",
+            "학교 学校",
+            "—"
+          ],
+          [
+            "은행 银行",
+            "사거리 十字路口",
+            "공원 公园"
+          ],
+          [
+            "—",
+            "역 车站 ↑",
+            "—"
+          ]
+        ],
+        "audio": {
+          "text": "똑바로 가세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "morphology",
+        "title": "转的是行人，不是地图",
+        "display": "오른쪽으로 도세요.",
+        "gloss": "请向右拐。",
+        "body": "오른쪽 右、왼쪽 左，末尾有 ㄱ，方向用 으로。돌다（拐弯）去 다，遇 세요 丢 ㄹ，写 도세요。面朝上右转到公园；返程先把手指朝向路口，再认左右。可把纸转到起点朝自己。先试完整的第一句：역에서 사거리까지 똑바로 가세요.（从车站直走到路口。）第二句看目标在哪一侧。",
+        "diagram": [
+          "flow",
+          "同一个路口，换了出发地，左右也会变",
+          [
+            "站在车站",
+            "面朝上 ↑",
+            "左边是银行"
+          ],
+          [
+            "站在学校",
+            "面朝下 ↓",
+            "左边在纸面右侧"
+          ],
+          [
+            "站在图左边",
+            "面朝右 →",
+            "左手指向纸面上方"
+          ]
+        ],
+        "audio": {
+          "text": "오른쪽으로 도세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "contrast",
+        "title": "对面不代表有地方能过街",
+        "display": "학교까지 얼마나 걸려요?",
+        "gloss": "到学校要多久？",
+        "body": "얼마나 问多少，配 걸려요 就问用时。건너편 指对面，횡단보도 是人行横道。两处隔街相望，不代表这里就能过街。图中只练方位，不标实际过街点。",
+        "diagram": null,
+        "audio": {
+          "text": "학교까지 얼마나 걸려요?",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "先走，再说",
+          "body": "把两根手指当成脚。从车站出发，走到路口，向右转到公园。让朋友从终点回车站前，先把两只脚一同转向十字路口。左右要跟着身体转。写第二句时，不用把拐弯的动作再写成“往那儿去”。",
+          "backStep": 3
+        },
+        {
+          "title": "表示起点的两种说法",
+          "body": "地点后接 에서 标明从何处出发。第 154 课的 부터 也能突出从哪个点算起；本课指定 에서，便于把地点和走法分开读。",
+          "backStep": 2
+        }
+      ],
+      "traps": [
+        {
+          "id": "map-view",
+          "title": "别照纸面套左右",
+          "body": "先确定从哪里来，再找人面朝哪里。左转是往行人左手边。",
+          "counterExample": "面朝下时，纸面左边在行人的右手边。",
+          "backStep": 3
+        },
+        {
+          "id": "turn-ending",
+          "title": "两个词各看一次末尾",
+          "body": "方向词看 쪽 的 ㄱ，动词看 돌 的 ㄹ。它们不共用一条接续规则。",
+          "counterExample": "方向不能写 왼쪽로，拐弯不写 돌으세요。",
+          "backStep": 3
+        },
+        {
+          "id": "street-time",
+          "title": "问路程还是问用时",
+          "body": "先圈出 걸려요，再判断问的是哪一种量。",
+          "counterExample": "问所需时间用 얼마나；问地点才用 어디。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "听到“对面”，就一定要过马路吗？",
+        "a": "这是在描述位置，不是在允许你过街。看人行横道和信号；횡단보도 在韩国语基础词典第 73246 条还可读 [휑단보도]，两种读音的写法相同。"
+      },
+      {
+        "q": "可以只说方向吗？",
+        "a": "路口就在眼前时可以；远处有好几个路口，先说走到哪里，再说向哪边拐。图上每条支路只有一个终点，现实中还要确认地标。"
+      }
+    ],
+    "l1Trap": "中文“向右转”连着说，韩语把方向助词贴在右边这个词上，再空一格写动作。回程先转身，不要沿用去程的左右。",
+    "compareJa": {
+      "text": "「右に曲がってください」里表示方向的 に，在这句里对应 으로。中文看“向右”也能判断。",
+      "examples": [
+        [
+          "左に曲がってください。",
+          "왼쪽으로 도세요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "map-view",
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "map-view",
+        "prompt": "从车站朝上走，路牌写着 사거리까지 똑바로 가세요. 执行到哪一格停？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "车站",
+            "correct": false,
+            "why": "车站是出发点。沿图中箭头找第一处交叉口。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "十字路口",
+            "correct": true,
+            "why": "这里的 까지 指直行这段路到此为止，还没收到下一条指令。",
+            "backStep": 2
+          },
+          {
+            "text": "学校",
+            "correct": false,
+            "why": "学校还要再往前走一段。把指尖停在四条路相交处。回看第 2 步。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "turn-ending",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "turn-ending",
+        "prompt": "对陌生人说“请向左拐”，哪句的方向助词和请求词尾都对？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "왼쪽으로 돌으세요.",
+            "correct": false,
+            "why": "你把 ㄹ 当成了普通收音。先从 돌 去掉 ㄹ，再试着接请求词尾。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "왼쪽로 도세요.",
+            "correct": false,
+            "why": "你改对了动词，但方向词末尾还有 ㄱ。找出 쪽 的收音，选择完整的方向助词。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "왼쪽으로 도세요.",
+            "correct": true,
+            "why": "方向词接 으로，动词去掉 ㄹ 后接 세요。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "street-time",
+        "skill": "read",
+        "backStep": 4,
+        "trapId": "street-time",
+        "prompt": "路人回答“十分钟”。下面哪一句是在问这件事？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "얼마나 걸려요?",
+            "correct": true,
+            "why": "疑问词问多少，动作指花费时间，回答可以是分钟数。",
+            "backStep": 4
+          },
+          {
+            "text": "횡단보도가 어디에 있어요?",
+            "correct": false,
+            "why": "这是在找人行横道。检查疑问词问的是地点还是用时。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "은행이 학교 건너편에 있어요?",
+            "correct": false,
+            "why": "这是在核实两处的位置关系。试着用“是”或“不是”回答，看看还缺不缺分钟数。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "targetId": "directions-turn",
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "pair",
+      "backStep": 3,
+      "trapId": "map-view",
+      "prompt": "原路返回：从公园回车站。 图上方是学校，下方是车站，左边是银行，右边是公园。按示范写两句日常礼貌指路：从起点直走到十字路口；向哪边拐。用起点＋에서、路口＋까지，第二句不再报路口和终点。每句用半角句号，句间空一格。",
+      "accepted": [
+        "공원에서 사거리까지 똑바로 가세요. 왼쪽으로 도세요."
+      ],
+      "hint": "你从右端走进路口，脸朝纸面左侧。想想哪只手指向下。",
+      "modelWhy": "从东往西走，朝南的车站在左手边。第一句只走到路口，第二句才转向。",
+      "acceptableNotes": "这里练简短路令，两句都用请求语气；补写终点也能指路，但不是本题要求的格式。",
+      "rubric": [
+        "先报出发处、直走的尽头和动作。",
+        "站到行人的朝向上判断左或右，再检查方向助词和转弯词尾。"
+      ],
+      "modality": "return",
+      "id": "p1",
+      "allowHintBeforeFirst": false,
+      "tier": "transfer"
+    },
+    "revisit": [
+      {
+        "targetId": "directions-turn",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "map-view",
+        "prompt": "取完钱：从银行到学校。 图上方是学校，下方是车站，左边是银行，右边是公园。按示范写两句日常礼貌指路：从起点直走到十字路口；向哪边拐。用起点＋에서、路口＋까지，第二句不再报路口和终点。每句用半角句号，句间空一格。",
+        "accepted": [
+          "은행에서 사거리까지 똑바로 가세요. 왼쪽으로 도세요."
+        ],
+        "hint": "面朝东走到路口，目标在北边。",
+        "modelWhy": "从银行面朝右出发，上方的学校在你的左手边，不能从站在车站的角度判断。",
+        "acceptableNotes": "这里练简短路令，两句都用请求语气；补写终点也能指路，但不是本题要求的格式。",
+        "rubric": [
+          "先报出发处、直走的尽头和动作。",
+          "站到行人的朝向上判断左或右，再检查方向助词和转弯词尾。"
+        ],
+        "modality": "orientation",
+        "id": "d1",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "directions-turn",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "map-view",
+        "prompt": "课后约人：从学校到银行。 图上方是学校，下方是车站，左边是银行，右边是公园。按示范写两句日常礼貌指路：从起点直走到十字路口；向哪边拐。用起点＋에서、路口＋까지，第二句不再报路口和终点。每句用半角句号，句间空一格。",
+        "accepted": [
+          "학교에서 사거리까지 똑바로 가세요. 오른쪽으로 도세요."
+        ],
+        "hint": "把学校这一边转向自己，找银行落在哪一侧。",
+        "modelWhy": "从北往南，西在你的右手边；终点在图左边，但动作是向右拐。",
+        "acceptableNotes": "这里练简短路令，两句都用请求语气；补写终点也能指路，但不是本题要求的格式。",
+        "rubric": [
+          "先报出发处、直走的尽头和动作。",
+          "站到行人的朝向上判断左或右，再检查方向助词和转弯词尾。"
+        ],
+        "modality": "map",
+        "id": "d4",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "directions-turn",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "map-view",
+        "prompt": "上课前：从公园去学校。 图上方是学校，下方是车站，左边是银行，右边是公园。按示范写两句日常礼貌指路：从起点直走到十字路口；向哪边拐。用起点＋에서、路口＋까지，第二句不再报路口和终点。每句用半角句号，句间空一格。",
+        "accepted": [
+          "공원에서 사거리까지 똑바로 가세요. 오른쪽으로 도세요."
+        ],
+        "hint": "手指从公园朝路口移动，学校在图的上方。",
+        "modelWhy": "你朝西进路口，学校在北，正好在你的右手边。",
+        "acceptableNotes": "这里练简短路令，两句都用请求语气；补写终点也能指路，但不是本题要求的格式。",
+        "rubric": [
+          "先报出发处、直走的尽头和动作。",
+          "站到行人的朝向上判断左或右，再检查方向助词和转弯词尾。"
+        ],
+        "modality": "appointment",
+        "id": "d11",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      }
+    ],
+    "repairVariants": [
+      {
+        "targetId": "directions-turn",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "map-view",
+        "prompt": "朋友放学：从学校去公园。 图上方是学校，下方是车站，左边是银行，右边是公园。按示范写两句日常礼貌指路：从起点直走到十字路口；向哪边拐。用起点＋에서、路口＋까지，第二句不再报路口和终点。每句用半角句号，句间空一格。",
+        "accepted": [
+          "학교에서 사거리까지 똑바로 가세요. 왼쪽으로 도세요."
+        ],
+        "hint": "进入路口时面朝南，找出朝东的手。",
+        "modelWhy": "朝南时左手向东。把这一侧写成方向词，再补转弯的请求。",
+        "acceptableNotes": "这里练简短路令，两句都用请求语气；补写终点也能指路，但不是本题要求的格式。",
+        "rubric": [
+          "先报出发处、直走的尽头和动作。",
+          "站到行人的朝向上判断左或右，再检查方向助词和转弯词尾。"
+        ],
+        "modality": "route",
+        "id": "v1",
+        "allowHintBeforeFirst": false,
+        "tier": "transfer",
+        "use": "same-target-repair",
+        "changeType": "condition"
+      },
+      {
+        "targetId": "directions-turn",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "map-view",
+        "prompt": "换起点：从银行回车站。 图上方是学校，下方是车站，左边是银行，右边是公园。按示范写两句日常礼貌指路：从起点直走到十字路口；向哪边拐。用起点＋에서、路口＋까지，第二句不再报路口和终点。每句用半角句号，句间空一格。",
+        "accepted": [
+          "은행에서 사거리까지 똑바로 가세요. 오른쪽으로 도세요."
+        ],
+        "hint": "银行在图左边，身体先面朝图的右边。",
+        "modelWhy": "从西往东走，车站在南边，要右转。不能因为上次也去车站就重复同一条路令。",
+        "acceptableNotes": "这里练简短路令，两句都用请求语气；补写终点也能指路，但不是本题要求的格式。",
+        "rubric": [
+          "先报出发处、直走的尽头和动作。",
+          "站到行人的朝向上判断左或右，再检查方向助词和转弯词尾。"
+        ],
+        "modality": "landmark",
+        "id": "v2",
+        "allowHintBeforeFirst": false,
+        "tier": "transfer",
+        "use": "same-target-repair",
+        "changeType": "condition"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "看简图辨认地点和方向",
+        "听懂指路顺序后定位；合成音跟练不作正式听力成绩"
+      ]
+    },
+    "vocabLedger": [
+      {
+        "id": "l1-scene-directions-실례합니다",
+        "ko": "실례합니다",
+        "zh": "打扰一下",
+        "pos": "礼貌开场",
+        "role": "receptive",
+        "source": "韩国语基础词典第 66284 条 실례하다；标准发音法第18条：ㅂ 遇 ㄴ 鼻音化。",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": null,
+        "collocation": "실례합니다.",
+        "register": "하십시오체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-사거리",
+        "ko": "사거리",
+        "zh": "十字路口",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "c1",
+        "collocation": "사거리까지",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-똑바로",
+        "ko": "똑바로",
+        "zh": "笔直地；这里指直走",
+        "pos": "副词",
+        "role": "productive",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70810",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "c1",
+        "collocation": "똑바로 가세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-횡단보도",
+        "ko": "횡단보도",
+        "zh": "人行横道",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73246",
+        "reviewOf": null,
+        "firstDemo": 4,
+        "firstRequired": "c3",
+        "collocation": "횡단보도가",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-건너편",
+        "ko": "건너편",
+        "zh": "对面",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-position-nouns",
+        "firstDemo": 4,
+        "firstRequired": "c3",
+        "collocation": "학교 건너편",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-얼마나",
+        "ko": "얼마나",
+        "zh": "多么、多少；这里问时长",
+        "pos": "副词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 4,
+        "firstRequired": "c3",
+        "collocation": "얼마나 걸려요",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-돌다",
+        "ko": "돌다",
+        "zh": "转弯",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-imperative-euseyo",
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "도세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-오른쪽",
+        "ko": "오른쪽",
+        "zh": "右边",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-particle-euro",
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "오른쪽으로",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-directions-왼쪽",
+        "ko": "왼쪽",
+        "zh": "左边",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-particle-euro",
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "왼쪽으로",
+        "register": "해요체",
+        "plannedRevisit": [
+          190,
+          194,
+          201
+        ],
+        "observedRevisit": []
+      }
+    ],
+    "routePractice": {
+      "grid": [
+        [
+          "—",
+          "학교 学校",
+          "—"
+        ],
+        [
+          "은행 银行",
+          "사거리 十字路口",
+          "공원 公园"
+        ],
+        [
+          "—",
+          "역 车站 ↑",
+          "—"
+        ]
+      ],
+      "prompts": [
+        {
+          "script": "사거리까지 똑바로 가세요. 왼쪽으로 도세요.",
+          "destination": "은행",
+          "explanation": "从车站沿箭头到路口，脸仍朝上。听到 왼쪽（左），用左手指向地图左边，走到银行。"
+        },
+        {
+          "script": "사거리까지 똑바로 가세요. 오른쪽으로 도세요.",
+          "destination": "공원",
+          "explanation": "先从车站到路口，别把路口当终点。听到 오른쪽（右），向右拐后遇到公园。"
+        },
+        {
+          "script": "사거리까지 똑바로 가세요. 사거리에서도 똑바로 가세요.",
+          "destination": "학교",
+          "explanation": "第二句 에서 后多了 도（也），意思是在路口也直走。没有转弯，车站正前方越过路口就是学校。"
+        }
+      ],
+      "source": "tts",
+      "evidence": false
+    }
+  },
+  // Lesson 185 · l1-honorific-si
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 185,
+    "lessonId": "l1-honorific-si",
+    "title": "妈妈要来，还是请妈妈来？",
+    "focus": "做事的是谁，对谁说话：主语敬语和听者礼貌分开判断",
+    "goal": "向同学礼貌地介绍父母和老师的日常，再说他们昨天做了什么。",
+    "prerequisites": [
+      "l1-formal-question-l-drop",
+      "l1-past-verb-adj",
+      "l1-imperative-euseyo"
+    ],
+    "register": [
+      "해요체",
+      "하십시오체"
+    ],
+    "vocabNew": [
+      {
+        "ko": "아버지",
+        "pos": "名词",
+        "zh": "父亲、爸爸",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "어머니",
+        "pos": "名词",
+        "zh": "母亲、妈妈",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-past-ida-anida"
+      },
+      {
+        "ko": "가시다",
+        "pos": "动词敬语形",
+        "zh": "去，尊敬去的人",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "오시다",
+        "pos": "动词敬语形",
+        "zh": "来，尊敬来的人",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "읽으시다",
+        "pos": "动词敬语形",
+        "zh": "读，尊敬读的人",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "만드시다",
+        "pos": "动词敬语形",
+        "zh": "制作，尊敬制作者",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "뉴스",
+        "pos": "名词",
+        "zh": "新闻",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "신문",
+        "pos": "名词",
+        "zh": "报纸",
+        "role": "productive",
+        "hanja": null,
+        "reading": "[신문]",
+        "ruleRef": "韩国语基础词典「신문」报纸义。"
+      }
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "跟同学说妈妈要来",
+        "display": "어머니가 오세요.",
+        "gloss": "妈妈要来。",
+        "body": "同学问谁要来，어머니 后的 가 把妈妈标成来的人。오다 去掉 다，加 시 表示尊敬妈妈；오시다 的日常礼貌说法是 오세요，末尾 요 则是对同学客气。换成我来，说 제가 와요，不敬自己。",
+        "diagram": [
+          "register",
+          "两个问题分开问",
+          [
+            "谁来",
+            "对同学说",
+            "正式报告"
+          ],
+          [
+            "我",
+            "제가 와요.",
+            "제가 옵니다."
+          ],
+          [
+            "母亲",
+            "어머니가 오세요.",
+            "어머니가 오십니다."
+          ]
+        ],
+        "audio": {
+          "text": "어머니가 오세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "转头招呼门口的妈妈",
+        "display": "어머니, 오세요.",
+        "gloss": "妈妈，请过来。",
+        "body": "这回是叫妈妈，称呼后停一下，请她过来。别只看 세요 就认成命令。예쁘세요 是在夸人漂亮，不是命令人变漂亮。咖啡本身出来了说 커피가 나왔어요，不给饮料加 시。",
+        "diagram": null,
+        "audio": {
+          "text": "어머니, 오세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "morphology",
+        "title": "先给词干接上敬语",
+        "display": "선생님이 책을 읽으세요.",
+        "gloss": "老师读书。",
+        "body": "去 다：无收音 가＋시；普通收音 읽＋으시，读书用 읽으세요；ㄹ 收音 만들 去 ㄹ 再加 시，做东西用 만드세요。아버지 是爸爸。看新闻用 뉴스＋를 和 보다，读报用 신문＋을 和 읽다。",
+        "diagram": [
+          "parts",
+          "从词干到整词",
+          [
+            "去 가다",
+            "가＋시",
+            "가세요"
+          ],
+          [
+            "读 읽다",
+            "읽＋으시",
+            "읽으세요"
+          ],
+          [
+            "制作 만들다",
+            "만들 → 만드＋시",
+            "만드세요"
+          ],
+          [
+            "看 보다",
+            "보＋시",
+            "보세요"
+          ]
+        ],
+        "audio": {
+          "text": "선생님이 책을 읽으세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "decompose",
+        "title": "换时间，仍然尊敬同一人",
+        "display": "어제 학교에 가셨어요.",
+        "gloss": "昨天去学校了。这里仍说老师。",
+        "body": "人物没换，可以省去。가시다 日常说 가세요，过去时 시＋었 缩成 셨，写 가셨어요；有 으 的读书变 읽으셨어요。出勤 출근하다 变 출근하세요，来是 오세요。时间点加 에，어제 不加。试着连起来：선생님이 아침에 뉴스를 보세요. 어제 학교에 가셨어요.（老师早上看新闻，昨天去了学校。）",
+        "diagram": [
+          "timeline",
+          "敬意不随时间消失",
+          [
+            "日常",
+            "가세요",
+            "去"
+          ],
+          [
+            "过去",
+            "가셨어요",
+            "去了"
+          ],
+          [
+            "将来",
+            "가실 거예요",
+            "会去"
+          ],
+          [
+            "正式陈述",
+            "가십니다",
+            "正式说去，不是将来时"
+          ]
+        ],
+        "audio": {
+          "text": "어제 학교에 가셨어요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "两层礼貌不必一起变",
+          "body": "面对同一位老师，报告自己去时可以说 제가 갑니다；告诉老师母亲去，换成 어머니가 가십니다。换听者可以换结尾，来或去的那个人并没有因此改变。",
+          "backStep": 1
+        },
+        {
+          "title": "看到时态就先保留敬语",
+          "body": "把 가시다 还原到 가시-。过去接 었어요 合成 가셨어요；将来给 시 补 ㄹ，再空一格接 거예요；正式陈述在 시 下添 ㅂ 再接 니다，所以写 가십니다。读时 ㅂ 遇 ㄴ 读成鼻音。",
+          "backStep": 4
+        },
+        {
+          "title": "听清读报的动词",
+          "body": "읽으세요 连读，ㄺ 的 ㄹ 留在第一格，ㄱ 移到下一格读作 [일그세요]。拼写还是原来的 읽 和 으。",
+          "backStep": 3
+        }
+      ],
+      "traps": [
+        {
+          "id": "subject-role",
+          "title": "称呼还是句中人物",
+          "body": "先找谁在做事。主格助词提示句中角色，称呼后的停顿提示你正招呼对方。",
+          "counterExample": "어머니, 오세요. 是请她来；回答“谁来”时才把 가 贴在人名或称谓后。",
+          "backStep": 2
+        },
+        {
+          "id": "si-forms",
+          "title": "时间变了，敬意别丢",
+          "body": "留意 시 在过去式里变成了 셨；前面原有的 으 仍在。",
+          "counterExample": "읽었어요 没说明对读者的敬意；特意尊敬读书的人，用 읽으셨어요。",
+          "backStep": 4
+        },
+        {
+          "id": "person-only",
+          "title": "不是说得越客气越好",
+          "body": "在本课的单一主语句里，别把自己或物品当作受敬的人。",
+          "counterExample": "咖啡做好了，本课不练店员口中的 커피가 나오셨습니다，避免听起来像抬高咖啡。正式报告可说 커피가 나왔습니다。",
+          "backStep": 1
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "句首只要有“我”，后面就不能有 시 吗？",
+        "a": "不能这样判。一个话题可以引出另一个人做的事。先找对应动词是谁做的；这里避免的是我介绍自己的动作时抬高自己。"
+      },
+      {
+        "q": "只听到 오세요 能猜出是在招呼人吗？",
+        "a": "不能。别人描述老师的日程，省去了主语，也可能这么说。先听上一句问的是谁、眼前是在邀请还是在报告。"
+      },
+      {
+        "q": "听到 셔요 时，是不是说错了？",
+        "a": "没有。시어요 可缩成 셔요 或 세요；本站这组题按示范练 세요。另一种也是合法的说法。参见韩国国立国语院在线释疑 316431。"
+      }
+    ],
+    "l1Trap": "中文说“妈妈来”不一定要标出主语，韩语这里用 가 让人知道说的是谁。词尾对听者有礼貌，不代表要把自己的动作也变成敬语。",
+    "compareJa": {
+      "text": "「いらっしゃる」抬高来的人，「ます」表示对听者的礼貌。韩语也先看谁来，再看对谁说。",
+      "examples": [
+        [
+          "先生がいらっしゃいます。",
+          "선생님이 오세요."
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "subject-role",
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "subject-role",
+        "prompt": "同学问“谁来接你？”你正向同学报告妈妈要来，并没有招呼门外的人。选哪句？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "어머니, 오세요.",
+            "correct": false,
+            "why": "逗号把妈妈变成你正在招呼的对象。找有主格助词、能回答“谁”的那一句。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "어머니가 오세요.",
+            "correct": true,
+            "why": "가 标出母亲是来的人，요 让对同学的回答保持礼貌。",
+            "backStep": 2
+          },
+          {
+            "text": "제가 와요.",
+            "correct": false,
+            "why": "这句说自己来，换了人物。先确认来的人，再决定是否要用敬语。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "person-only",
+        "skill": "register",
+        "backStep": 1,
+        "trapId": "person-only",
+        "prompt": "教授问谁去。哪句回答“我去”，对教授有礼但不抬高自己？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "제가 가요.",
+            "correct": true,
+            "why": "做事的是自己，保留向教授说话的礼貌句尾就可以。",
+            "backStep": 1
+          },
+          {
+            "text": "제가 가세요.",
+            "correct": false,
+            "why": "你把自己去说成了受尊敬者的动作。保留对听者的礼貌，拿掉抬高自己的部分。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "교수님이 가세요.",
+            "correct": false,
+            "why": "这里反倒是教授去了。先把动作的执行者换成自己，再选句尾。回看第 1 步。",
+            "backStep": 1
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "si-forms",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "si-forms",
+        "prompt": "父亲昨天做了东西。只选“做了”这个动词：既尊敬父亲，又表过去，哪一个合适？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "만드세요.",
+            "correct": false,
+            "why": "敬意有了，时间仍是日常或现在。找过去标记与 시 合并留下的音节。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "만들었어요.",
+            "correct": false,
+            "why": "这句有过去时，但没有题目要的主语敬语。先选带 시 的词干再变过去。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "만드셨어요.",
+            "correct": true,
+            "why": "만들 的 ㄹ 在 시 前脱落，시 加过去标记后得到 셨。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "targetId": "subject-routine",
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "pair",
+      "backStep": 4,
+      "trapId": "si-forms",
+      "prompt": "父亲早上看新闻；昨天读了报纸。按这两件事的顺序播报，第一句写明人物＋普通主格助词 이/가，第二句不重复人物。每句时间放在动作或地点前，日常礼貌体，两句都尊敬做事的人；用半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。 敬语过去式用示范中的 셨어요。",
+      "accepted": [
+        "아버지가 아침에 뉴스를 보세요. 어제 신문을 읽으셨어요."
+      ],
+      "hint": "把“看”和“读”分开选。先看两个词干的末尾，再给后一句加过去。",
+      "modelWhy": "아침 后标时间，뉴스 用 를；신문 有收音，用 을。读报动词的 으 在过去也保留。",
+      "acceptableNotes": "本题固定用主格助词 이/가 标出人物，日常现在时收在 세요，不用称呼停顿、话题助词或正式报告体。",
+      "rubric": [
+        "看人物和动作，再检查敬语插入位置。",
+        "区分日常与过去，按要求写时间词、助词及句间空格。"
+      ],
+      "modality": "routine",
+      "id": "p1",
+      "allowHintBeforeFirst": false,
+      "tier": "transfer"
+    },
+    "revisit": [
+      {
+        "targetId": "subject-routine",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 4,
+        "trapId": "si-forms",
+        "prompt": "妈妈早上读报纸；昨天看了新闻。按这两件事的顺序播报，第一句写明人物＋普通主格助词 이/가，第二句不重复人物。每句时间放在动作或地点前，日常礼貌体，两句都尊敬做事的人；用半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。 敬语过去式用示范中的 셨어요。",
+        "accepted": [
+          "어머니가 아침에 신문을 읽으세요. 어제 뉴스를 보셨어요."
+        ],
+        "hint": "报纸是读的对象，新闻是看的对象；两句时间不同。",
+        "modelWhy": "读报时先接 으시，看新闻的 보 直接接 시。昨天看了用 보셨어요。",
+        "acceptableNotes": "本题固定用主格助词 이/가 标出人物，日常现在时收在 세요，不用称呼停顿、话题助词或正式报告体。",
+        "rubric": [
+          "看人物和动作，再检查敬语插入位置。",
+          "区分日常与过去，按要求写时间词、助词及句间空格。"
+        ],
+        "modality": "contrast",
+        "id": "d1",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "subject-routine",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 4,
+        "trapId": "si-forms",
+        "prompt": "老师早上去学校；昨天来了（用来，不写地点）。按这两件事的顺序播报，第一句写明人物＋普通主格助词 이/가，第二句不重复人物。每句时间放在动作或地点前，日常礼貌体，两句都尊敬做事的人；用半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。 敬语过去式用示范中的 셨어요。",
+        "accepted": [
+          "선생님이 아침에 학교에 가세요. 어제 오셨어요."
+        ],
+        "hint": "老师的称谓以收音结尾。去和来分别从 가다、오다 开始。",
+        "modelWhy": "선생님 后贴 이；时间点和目的地都用 에。第二句省略老师，但要保留敬意。",
+        "acceptableNotes": "本题固定用主格助词 이/가 标出人物，日常现在时收在 세요，不用称呼停顿、话题助词或正式报告体。",
+        "rubric": [
+          "看人物和动作，再检查敬语插入位置。",
+          "区分日常与过去，按要求写时间词、助词及句间空格。"
+        ],
+        "modality": "report",
+        "id": "d4",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "subject-routine",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 4,
+        "trapId": "si-forms",
+        "prompt": "父亲早上去上班（用出勤一词）；昨天早上读了报纸。按这两件事的顺序播报，第一句写明人物＋普通主格助词 이/가，第二句不重复人物。每句时间放在动作或地点前，日常礼貌体，两句都尊敬做事的人；用半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。 敬语过去式用示范中的 셨어요。",
+        "accepted": [
+          "아버지가 아침에 출근하세요. 어제 아침에 신문을 읽으셨어요."
+        ],
+        "hint": "第一个动作是一个 하다 动词；第二个时间是“昨天＋早上”。",
+        "modelWhy": "출근하다 的 하 后插入 시；어제 自己不加 에，放在 아침에 前即可。",
+        "acceptableNotes": "本题固定用主格助词 이/가 标出人物，日常现在时收在 세요，不用称呼停顿、话题助词或正式报告体。",
+        "rubric": [
+          "看人物和动作，再检查敬语插入位置。",
+          "区分日常与过去，按要求写时间词、助词及句间空格。"
+        ],
+        "modality": "schedule",
+        "id": "d11",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      }
+    ],
+    "repairVariants": [
+      {
+        "targetId": "subject-routine",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 4,
+        "trapId": "si-forms",
+        "prompt": "妈妈早上看新闻；昨天做了面包。按这两件事的顺序播报，第一句写明人物＋普通主格助词 이/가，第二句不重复人物。每句时间放在动作或地点前，日常礼貌体，两句都尊敬做事的人；用半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。 敬语过去式用示范中的 셨어요。",
+        "accepted": [
+          "어머니가 아침에 뉴스를 보세요. 어제 빵을 만드셨어요."
+        ],
+        "hint": "“做面包”用 빵 作宾语。词干末尾 ㄹ 和 시 相遇时别保留两者。",
+        "modelWhy": "面包有收音，宾语用 을。만들 去 ㄹ，再标敬语和过去。",
+        "acceptableNotes": "本题固定用主格助词 이/가 标出人物，日常现在时收在 세요，不用称呼停顿、话题助词或正式报告体。",
+        "rubric": [
+          "看人物和动作，再检查敬语插入位置。",
+          "区分日常与过去，按要求写时间词、助词及句间空格。"
+        ],
+        "modality": "home",
+        "id": "v1",
+        "allowHintBeforeFirst": false,
+        "tier": "recall",
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "targetId": "subject-routine",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 4,
+        "trapId": "si-forms",
+        "prompt": "老师早上读报纸；昨天去了图书馆。按这两件事的顺序播报，第一句写明人物＋普通主格助词 이/가，第二句不重复人物。每句时间放在动作或地点前，日常礼貌体，两句都尊敬做事的人；用半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。 敬语过去式用示范中的 셨어요。",
+        "accepted": [
+          "선생님이 아침에 신문을 읽으세요. 어제 도서관에 가셨어요."
+        ],
+        "hint": "读报是平日习惯；去图书馆发生在昨天。",
+        "modelWhy": "前句阅读动词要有 으，后句以去的敬语过去式收尾。",
+        "acceptableNotes": "本题固定用主格助词 이/가 标出人物，日常现在时收在 세요，不用称呼停顿、话题助词或正式报告体。",
+        "rubric": [
+          "看人物和动作，再检查敬语插入位置。",
+          "区分日常与过去，按要求写时间词、助词及句间空格。"
+        ],
+        "modality": "school",
+        "id": "v2",
+        "allowHintBeforeFirst": false,
+        "tier": "recall",
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "根据上文判别称呼与陈述",
+        "阅读家人日程，区分习惯和过去事件"
+      ]
+    },
+    "vocabLedger": [
+      {
+        "id": "l1-honorific-si-아버지",
+        "ko": "아버지",
+        "zh": "父亲、爸爸",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "아버지가",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-어머니",
+        "ko": "어머니",
+        "zh": "母亲、妈妈",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-past-ida-anida",
+        "firstDemo": 1,
+        "firstRequired": "c1",
+        "collocation": "어머니가",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-가시다",
+        "ko": "가시다",
+        "zh": "去，尊敬去的人",
+        "pos": "动词敬语形",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "d4",
+        "collocation": "가세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-오시다",
+        "ko": "오시다",
+        "zh": "来，尊敬来的人",
+        "pos": "动词敬语形",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "c1",
+        "collocation": "오세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-읽으시다",
+        "ko": "읽으시다",
+        "zh": "读，尊敬读的人",
+        "pos": "动词敬语形",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "책을 읽으세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-만드시다",
+        "ko": "만드시다",
+        "zh": "制作，尊敬制作者",
+        "pos": "动词敬语形",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "c3",
+        "collocation": "만드셨어요",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-뉴스",
+        "ko": "뉴스",
+        "zh": "新闻",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "뉴스를",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-si-신문",
+        "ko": "신문",
+        "zh": "报纸",
+        "pos": "名词",
+        "role": "productive",
+        "source": "韩国语基础词典「신문」报纸义。",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "신문을",
+        "register": "해요체",
+        "plannedRevisit": [
+          186,
+          197,
+          204
+        ],
+        "observedRevisit": []
+      }
+    ]
+  },
+  // Lesson 186 · l1-honorific-vocab
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 186,
+    "lessonId": "l1-honorific-vocab",
+    "title": "爷爷在家，也有时间",
+    "focus": "人在哪里和人有什么；长辈常用的专门敬语",
+    "goal": "把家里的问答转述给客人，选对“在”和“有”的敬语，认出常见的敬称。",
+    "prerequisites": [
+      "l1-particle-ege-hante",
+      "l1-honorific-si"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "vocabNew": [
+      {
+        "ko": "할아버지",
+        "pos": "名词",
+        "zh": "爷爷、外公等祖父辈称呼",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "할머니",
+        "pos": "名词",
+        "zh": "奶奶、外婆等祖母辈称呼",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "께서",
+        "pos": "助词",
+        "zh": "受尊敬者的主格标记",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "계시다",
+        "pos": "动词",
+        "zh": "尊敬的人在某处",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-greetings-chunks"
+      },
+      {
+        "ko": "있으시다",
+        "pos": "敬语形",
+        "zh": "某人有，例如有时间",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "드시다",
+        "pos": "动词",
+        "zh": "吃或喝的敬语",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "주무시다",
+        "pos": "动词",
+        "zh": "睡觉的敬语",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "말씀하시다",
+        "pos": "动词",
+        "zh": "说话的敬语",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "진지",
+        "pos": "名词",
+        "zh": "长辈的饭",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "댁",
+        "pos": "名词",
+        "zh": "尊称对方或长辈的家",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "성함",
+        "pos": "名词",
+        "zh": "尊称对方或长辈的名字",
+        "role": "receptive",
+        "hanja": null,
+        "reading": "[성ː함]",
+        "ruleRef": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49073"
+      },
+      {
+        "ko": "연세",
+        "pos": "名词",
+        "zh": "长者的年纪",
+        "role": "receptive",
+        "hanja": null,
+        "reading": "[연세]",
+        "ruleRef": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=14018"
+      }
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "问的是爷爷在不在",
+        "display": "할아버지가 집에 계세요.",
+        "gloss": "爷爷在家。",
+        "body": "爷爷 할아버지 本人在某处，있다 换 계시다，日常说 계세요。地点后面还用 에。人后面可以用原来的 이/가，也可以换成更敬重的 께서；不是在原助词后再加一个。",
+        "diagram": null,
+        "audio": {
+          "text": "할아버지가 집에 계세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "问的是爷爷有没有空",
+        "display": "할아버지께서 시간이 있으세요.",
+        "gloss": "爷爷有时间。",
+        "body": "现在说时间归谁。用 있다 加 으시 变 있으시다，日常说 있으세요。시간이 里的 이 不换。问“您有空吗”也可以说 시간 있으세요?。答话先说 네, （是的），再补充情况。同一人可省，仍保留敬意。例如问老师是否在学校：선생님께서 학교에 계세요? 네, 내일 시간이 있으세요.（是的，老师明天有空。）",
+        "diagram": [
+          "matrix",
+          "先问：到底什么“在”？",
+          [
+            "长辈人在某处",
+            "地点＋에",
+            "계세요"
+          ],
+          [
+            "长辈有空",
+            "시간＋이",
+            "있으세요"
+          ],
+          [
+            "换成我有空",
+            "시간＋이",
+            "있어요"
+          ]
+        ],
+        "audio": {
+          "text": "할아버지께서 시간이 있으세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "decompose",
+        "title": "有些动作换整个词",
+        "display": "할머니께서 진지를 드세요.",
+        "gloss": "奶奶在用餐。",
+        "body": "奶奶叫 할머니。밥 换成 진지。吃 먹다、喝 마시다 常换 드시다，日常说 드세요；吃饭还有 잡수시다。睡觉 자다 换 주무시다，日常说 주무세요。这些词已有 시，不要再叠。",
+        "diagram": [
+          "parts",
+          "红笔改稿：每次只换一处",
+          [
+            "吃饭",
+            "밥을 먹다",
+            "진지를 드시다"
+          ],
+          [
+            "喝水",
+            "물을 마시다",
+            "물을 드시다"
+          ],
+          [
+            "睡觉",
+            "자다",
+            "주무시다"
+          ]
+        ],
+        "audio": {
+          "text": "할머니께서 진지를 드세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "register_switch",
+        "title": "听清教授说，还是对教授说",
+        "display": "교수님께서 말씀하세요.",
+        "gloss": "教授在说话。",
+        "body": "말하다 换 말씀하시다。做事人 이/가 换 께서，话题 은/는 可换 께서는；接受者 에게 换 께。下面的敬称先认读，不要求默写。",
+        "diagram": [
+          "matrix",
+          "只认读：日常说法和敬称",
+          [
+            "家、姓名",
+            "집 / 이름",
+            "댁 / 성함"
+          ],
+          [
+            "年龄、人",
+            "나이 / 사람",
+            "연세 / 분"
+          ],
+          [
+            "生病、不适",
+            "아프다",
+            "편찮으시다"
+          ],
+          [
+            "去世（委婉说法）",
+            "죽다",
+            "돌아가시다"
+          ]
+        ],
+        "audio": {
+          "text": "교수님께서 말씀하세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "别把“在”和“有”只按中文动词硬套",
+          "body": "先试着画个圈：把人圈在某地，用 계시다；把时间归到那个人名下，描述的是对方的情况，可用 있으시다 间接表示尊敬。不是要尊敬时间本身。在真实交流中，不刻意加敬语的“有时间吗”也可以很礼貌。",
+          "backStep": 2
+        },
+        {
+          "title": "读词典小标记",
+          "body": "성함 标为 [성ː함]，两点表示词典记载的长音，不是韩文拼写。편찮으시다 说人身体不适；돌아가시다 是否指去世得看语境，也可能是尊敬地说回去。",
+          "backStep": 4
+        },
+        {
+          "title": "查核边界",
+          "body": "韩国国立国语院「온라인가나다」答复 317699 和 333395 可对照人在某地与领有的用法。这里专练两个意思清楚的场景，不把所有带 있다 的句子都归成同一类。",
+          "backStep": 2
+        }
+      ],
+      "traps": [
+        {
+          "id": "loc-or-have",
+          "title": "别让时间坐在房间里",
+          "body": "先找地点或时间：爷爷本人在哪儿，用位置敬语；有空用领有表达。",
+          "counterExample": "想问有没有空，不把 시간이 계세요? 当作“时间在这儿吗”。",
+          "backStep": 2
+        },
+        {
+          "id": "already-si",
+          "title": "别给同一个动作敬两次",
+          "body": "这些词已经有尊敬的意思，直接换句尾。",
+          "counterExample": "尊敬地说睡觉，用 주무세요，不用 주무시세요。",
+          "backStep": 3
+        },
+        {
+          "id": "subject-receiver",
+          "title": "谁说、对谁说",
+          "body": "做事者和话语的接受者不同；别把主格和对象标记堆在一起。",
+          "counterExample": "教授说，写 교수님께서；向教授说，教授是对象，写 교수님께。",
+          "backStep": 4
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "为什么家还是 집，不是一定要换成 댁 吗？",
+        "a": "谈共同住处时，说家里就可以。明确尊称长辈的住处时可用 댁。地点名词换不换跟人是否在那儿是两件事。"
+      },
+      {
+        "q": "吃饭时还会听到 먹으세요，是错的吗？",
+        "a": "不是。选择要看关系和场景。本课教你认出更有敬意的固定表达，和长辈谈用餐可优先练 드시다。잡수시다 在这里用于吃饭，不拿来泛指喝水。"
+      },
+      {
+        "q": "介绍自己时也用 성함 吗？",
+        "a": "称对方的名字可以用这个词；报自己的名字用 이름。分清称呼谁，比把所有名词都换成敬语重要。"
+      }
+    ],
+    "l1Trap": "中文问“爷爷在吗”和“爷爷有时间吗”，主角都是爷爷。韩语还要看有没有具体位置，或有没有某样东西。",
+    "compareJa": {
+      "text": "「いらっしゃいます」可说某人在场，不能拿来把时间当贵宾。问有空时要看谁拥有时间。",
+      "examples": [
+        [
+          "いらっしゃいますか。",
+          "계세요?"
+        ],
+        [
+          "お時間はありますか。",
+          "시간 있으세요?"
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "loc-or-have",
+        "skill": "read",
+        "backStep": 2,
+        "trapId": "loc-or-have",
+        "prompt": "你知道教授在办公室，只想问他有没有空。哪一句直接问到这一点？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "사무실에 계세요?",
+            "correct": false,
+            "why": "这里问教授在不在办公室。先找表示空闲时间的名词。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "시간이 계세요?",
+            "correct": false,
+            "why": "你把表示人所在位置的敬语给了时间。检查是在找人，还是问对方有无空闲。回看第 2 步。",
+            "backStep": 2
+          },
+          {
+            "text": "시간이 있으세요?",
+            "correct": true,
+            "why": "提到时间，用领有的说法表示尊敬，不是找人。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "already-si",
+        "skill": "grammar",
+        "backStep": 3,
+        "trapId": "already-si",
+        "prompt": "对客人说“奶奶正在睡觉”。只选能表达睡觉、而且不叠加敬语的日常谓语。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "주무세요.",
+            "correct": true,
+            "why": "睡觉的敬语词已经含 시，直接按日常礼貌体收尾。",
+            "backStep": 3
+          },
+          {
+            "text": "주무시세요.",
+            "correct": false,
+            "why": "你在敬语词后又加了一次敬语。退回词典形，看看里面有没有 시。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "드세요.",
+            "correct": false,
+            "why": "这是吃或喝的动作。找到和 자다 对应的词再换句尾。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "subject-receiver",
+        "skill": "register",
+        "backStep": 4,
+        "trapId": "subject-receiver",
+        "prompt": "把“教授说话”里的“教授”标成受尊敬的做事人，指定用敬称主格。选哪一项？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "교수님께",
+            "correct": false,
+            "why": "这把教授标成话语的接受者。先问教授是说话的人还是听到话的人。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "교수님께서",
+            "correct": true,
+            "why": "教授自己说话，所以称呼直接贴敬称主格。",
+            "backStep": 4
+          },
+          {
+            "text": "교수님이께서",
+            "correct": false,
+            "why": "两套主格叠起来了。擦掉普通主格再贴敬称主格。回看第 4 步。",
+            "backStep": 4
+          }
+        ]
+      }
+    ],
+    "production": {
+      "targetId": "honorific-there-time",
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "dialogue",
+      "backStep": 2,
+      "trapId": "loc-or-have",
+      "prompt": "你在电话里确认爷爷是否在家，家人接着说明今天他有空。把这句普通问答改成尊敬当事人的日常礼貌说法：할아버지가 집에 있어요? 네, 오늘 시간이 있어요. 保留原顺序、普通地点名词和其余助词。把人后的主格换成敬称主格；答句省去已知的人。问句末用半角问号，空一格再写答句，保留 네 后的半角逗号与空格，最后用半角句号。 本题的敬语现在式用示范中的 세요。",
+      "accepted": [
+        "할아버지께서 집에 계세요? 네, 오늘 시간이 있으세요."
+      ],
+      "hint": "先找问句中的地点。答句里“今天”不等于地点。",
+      "modelWhy": "爷爷是屋里的人，问句用位置敬语；第二句说他有空，换用领有敬语。",
+      "acceptableNotes": "指定用敬称主格而不是话题形式；肯定回答后再补充另一条信息。时间后面的主格保留。",
+      "rubric": [
+        "问句里人名或称谓紧贴敬称主格。",
+        "分别核对谁在哪里、谁有时间；两种谓语不能互换。"
+      ],
+      "modality": "phone",
+      "id": "p1",
+      "allowHintBeforeFirst": false,
+      "tier": "transfer"
+    },
+    "revisit": [
+      {
+        "targetId": "honorific-there-time",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "dialogue",
+        "backStep": 2,
+        "trapId": "loc-or-have",
+        "prompt": "先问奶奶今天是否有空，再补充她在市场。把这句普通问答改成尊敬当事人的日常礼貌说法：할머니가 오늘 시간이 있어요? 네, 시장에 있어요. 保留原顺序、普通地点名词和其余助词。把人后的主格换成敬称主格；答句省去已知的人。问句末用半角问号，空一格再写答句，保留 네 后的半角逗号与空格，最后用半角句号。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "할머니께서 오늘 시간이 있으세요? 네, 시장에 계세요."
+        ],
+        "hint": "先读完问句和答句，找“时间”究竟在哪一句。",
+        "modelWhy": "问的是今天有没有空；答话人补充的是位置。这次先领有后位置。",
+        "acceptableNotes": "指定用敬称主格而不是话题形式；肯定回答后再补充另一条信息。时间后面的主格保留。",
+        "rubric": [
+          "问句里人名或称谓紧贴敬称主格。",
+          "分别核对谁在哪里、谁有时间；两种谓语不能互换。"
+        ],
+        "modality": "meeting",
+        "id": "d1",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "honorific-there-time",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "dialogue",
+        "backStep": 2,
+        "trapId": "loc-or-have",
+        "prompt": "确认老师在教室，同事补充老师现在有空。把这句普通问答改成尊敬当事人的日常礼貌说法：선생님이 교실에 있어요? 네, 지금 시간이 있어요. 保留原顺序、普通地点名词和其余助词。把人后的主格换成敬称主格；答句省去已知的人。问句末用半角问号，空一格再写答句，保留 네 后的半角逗号与空格，最后用半角句号。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "선생님께서 교실에 계세요? 네, 지금 시간이 있으세요."
+        ],
+        "hint": "老师原来的主格和时间原来的主格一样，动笔时只替换人后面的那个。",
+        "modelWhy": "老师本人在教室，时间属于老师。敬称主格替代原来的 이。",
+        "acceptableNotes": "指定用敬称主格而不是话题形式；肯定回答后再补充另一条信息。时间后面的主格保留。",
+        "rubric": [
+          "问句里人名或称谓紧贴敬称主格。",
+          "分别核对谁在哪里、谁有时间；两种谓语不能互换。"
+        ],
+        "modality": "school",
+        "id": "d4",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "honorific-there-time",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "dialogue",
+        "backStep": 2,
+        "trapId": "loc-or-have",
+        "prompt": "同学问教授现在有没有空，你补充教授在办公室。把这句普通问答改成尊敬当事人的日常礼貌说法：교수님이 지금 시간이 있어요? 네, 사무실에 있어요. 保留原顺序、普通地点名词和其余助词。把人后的主格换成敬称主格；答句省去已知的人。问句末用半角问号，空一格再写答句，保留 네 后的半角逗号与空格，最后用半角句号。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "교수님께서 지금 시간이 있으세요? 네, 사무실에 계세요."
+        ],
+        "hint": "两句都要尊敬教授。先判断哪一句能在地图上指出来。",
+        "modelWhy": "现在有没有空说的是领有；办公室是教授的所在。答句没再写人，仍要尊敬教授。",
+        "acceptableNotes": "指定用敬称主格而不是话题形式；肯定回答后再补充另一条信息。时间后面的主格保留。",
+        "rubric": [
+          "问句里人名或称谓紧贴敬称主格。",
+          "分别核对谁在哪里、谁有时间；两种谓语不能互换。"
+        ],
+        "modality": "office",
+        "id": "d11",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      }
+    ],
+    "repairVariants": [
+      {
+        "targetId": "honorific-there-time",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "dialogue",
+        "backStep": 2,
+        "trapId": "loc-or-have",
+        "prompt": "问父亲是否在公司，再交代他下午有空。把这句普通问答改成尊敬当事人的日常礼貌说法：아버지가 회사에 있어요? 네, 오후에 시간이 있어요. 保留原顺序、普通地点名词和其余助词。把人后的主格换成敬称主格；答句省去已知的人。问句末用半角问号，空一格再写答句，保留 네 后的半角逗号与空格，最后用半角句号。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "아버지께서 회사에 계세요? 네, 오후에 시간이 있으세요."
+        ],
+        "hint": "两句都有 에。公司是地方，下午是时间，不要只盯助词。",
+        "modelWhy": "第一处是公司这个地点，第二处是空闲时间的归属。下午后面的 에 不表示地点。",
+        "acceptableNotes": "指定用敬称主格而不是话题形式；肯定回答后再补充另一条信息。时间后面的主格保留。",
+        "rubric": [
+          "问句里人名或称谓紧贴敬称主格。",
+          "分别核对谁在哪里、谁有时间；两种谓语不能互换。"
+        ],
+        "modality": "visit",
+        "id": "v1",
+        "allowHintBeforeFirst": false,
+        "tier": "recall",
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "targetId": "honorific-there-time",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "dialogue",
+        "backStep": 2,
+        "trapId": "loc-or-have",
+        "prompt": "确认母亲上午是否有空，再补一句她现在在家。把这句普通问答改成尊敬当事人的日常礼貌说法：어머니가 오전에 시간이 있어요? 네, 지금 집에 있어요. 保留原顺序、普通地点名词和其余助词。把人后的主格换成敬称主格；答句省去已知的人。问句末用半角问号，空一格再写答句，保留 네 后的半角逗号与空格，最后用半角句号。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "어머니께서 오전에 시간이 있으세요? 네, 지금 집에 계세요."
+        ],
+        "hint": "先看“上午”与“家”各是什么，再看时间后面的助词。",
+        "modelWhy": "上午修饰什么时候有空，家才是人的所在。现在只修饰第二句。",
+        "acceptableNotes": "指定用敬称主格而不是话题形式；肯定回答后再补充另一条信息。时间后面的主格保留。",
+        "rubric": [
+          "问句里人名或称谓紧贴敬称主格。",
+          "分别核对谁在哪里、谁有时间；两种谓语不能互换。"
+        ],
+        "modality": "family",
+        "id": "v2",
+        "allowHintBeforeFirst": false,
+        "tier": "recall",
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "辨认对话里受尊敬的人",
+        "判断说的是位置还是有没有时间"
+      ]
+    },
+    "vocabLedger": [
+      {
+        "id": "l1-honorific-vocab-할아버지",
+        "ko": "할아버지",
+        "zh": "爷爷、外公等祖父辈称呼",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "할아버지가",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-할머니",
+        "ko": "할머니",
+        "zh": "奶奶、外婆等祖母辈称呼",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "d1",
+        "collocation": "할머니께서",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-께서",
+        "ko": "께서",
+        "zh": "受尊敬者的主格标记",
+        "pos": "助词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "c3",
+        "collocation": "교수님께서",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-계시다",
+        "ko": "계시다",
+        "zh": "尊敬的人在某处",
+        "pos": "动词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-greetings-chunks",
+        "firstDemo": 1,
+        "firstRequired": "c1",
+        "collocation": "집에 계세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-있으시다",
+        "ko": "있으시다",
+        "zh": "某人有，例如有时间",
+        "pos": "敬语形",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "c1",
+        "collocation": "시간이 있으세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-드시다",
+        "ko": "드시다",
+        "zh": "吃或喝的敬语",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "진지를 드세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-주무시다",
+        "ko": "주무시다",
+        "zh": "睡觉的敬语",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "주무세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-말씀하시다",
+        "ko": "말씀하시다",
+        "zh": "说话的敬语",
+        "pos": "动词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "말씀하세요",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-진지",
+        "ko": "진지",
+        "zh": "长辈的饭",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": null,
+        "collocation": "진지를",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-댁",
+        "ko": "댁",
+        "zh": "尊称对方或长辈的家",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "댁",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-성함",
+        "ko": "성함",
+        "zh": "尊称对方或长辈的名字",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49073",
+        "reviewOf": null,
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "성함",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-honorific-vocab-연세",
+        "ko": "연세",
+        "zh": "长者的年纪",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=14018",
+        "reviewOf": null,
+        "firstDemo": 4,
+        "firstRequired": null,
+        "collocation": "연세",
+        "register": "해요체",
+        "plannedRevisit": [
+          187,
+          194,
+          197
+        ],
+        "observedRevisit": []
+      }
+    ]
+  },
+  // Lesson 187 · l1-scene-family-home
+  {
+    "stage": "topik1-1",
+    "unitId": "u1-12",
+    "edition": 1,
+    "lessonNo": 187,
+    "lessonId": "l1-scene-family-home",
+    "title": "谁在客厅，谁在桌旁？",
+    "focus": "从说话人选亲属称谓，再把人和家具放到图里",
+    "goal": "介绍家里的两个人和他们的位置，能修正自敬、抬高物品和误用位置敬语这三类错误。",
+    "prerequisites": [
+      "l1-position-nouns",
+      "l1-honorific-si",
+      "l1-honorific-vocab"
+    ],
+    "register": [
+      "해요체"
+    ],
+    "vocabNew": [
+      {
+        "ko": "오빠",
+        "pos": "名词",
+        "zh": "女性称自己的哥哥",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "형",
+        "pos": "名词",
+        "zh": "男性称自己的哥哥",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "언니",
+        "pos": "名词",
+        "zh": "女性称自己的姐姐",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "누나",
+        "pos": "名词",
+        "zh": "男性称自己的姐姐",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "남동생",
+        "pos": "名词",
+        "zh": "弟弟",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "여동생",
+        "pos": "名词",
+        "zh": "妹妹",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "거실",
+        "pos": "名词",
+        "zh": "客厅",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "침대",
+        "pos": "名词",
+        "zh": "床",
+        "role": "productive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null
+      },
+      {
+        "ko": "방",
+        "pos": "名词",
+        "zh": "房间",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-e-vs-eseo-faq"
+      },
+      {
+        "ko": "소파",
+        "pos": "名词",
+        "zh": "沙发",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-e-vs-eseo-faq"
+      },
+      {
+        "ko": "탁자",
+        "pos": "名词",
+        "zh": "桌子",
+        "role": "receptive",
+        "hanja": null,
+        "reading": null,
+        "ruleRef": null,
+        "reviewOf": "l1-position-nouns"
+      },
+      {
+        "ko": "부모님",
+        "pos": "名词",
+        "zh": "父母的尊称",
+        "role": "receptive",
+        "hanja": null,
+        "reading": "[부모님]",
+        "ruleRef": "韩国语基础词典 부모님。"
+      }
+    ],
+    "steps": [
+      {
+        "stepNo": 1,
+        "kind": "scene_demo",
+        "title": "同一个哥哥，妹妹怎么称呼他？",
+        "display": "오빠가 방에 있어요.",
+        "gloss": "哥哥在房间里。说话的是妹妹。",
+        "body": "这里说的是亲兄妹。先找开口的人：女生称自己的哥哥 오빠，姐姐 언니；男生称自己的哥哥 형，姐姐 누나。主格跟着词尾走，형 有收音接 이，另外三个接 가。自己在房间里说 저는 방에 있어요。",
+        "diagram": [
+          "matrix",
+          "指着同一张合照，换个人开口",
+          [
+            "谁开口",
+            "自己的哥哥",
+            "自己的姐姐"
+          ],
+          [
+            "女生",
+            "오빠",
+            "언니"
+          ],
+          [
+            "男生",
+            "형",
+            "누나"
+          ]
+        ],
+        "audio": {
+          "text": "오빠가 방에 있어요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 2,
+        "kind": "contrast",
+        "title": "换成弟弟介绍姐姐",
+        "display": "누나가 거실에 있어요.",
+        "gloss": "姐姐在客厅。说话的是弟弟。",
+        "body": "거실 是客厅。说年幼的家人就看被介绍的人：弟弟 남동생，妹妹 여동생，男女都这样叫；两个词都接 이。家里亲近的同辈这里用普通的 있어요。父母合称 부모님。",
+        "diagram": null,
+        "audio": {
+          "text": "누나가 거실에 있어요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 3,
+        "kind": "decompose",
+        "title": "从房间缩小到家具旁",
+        "display": "할머니께서 침대 옆에 계세요.",
+        "gloss": "奶奶在床边。",
+        "body": "침대 床，탁자 桌子，소파 沙发。家具名和 옆（旁）、앞（前）、뒤（后）分写，方位词后贴 에。介绍长辈位置用 께서 配 계세요；要说长辈有时间，用 시간이 있으세요；没时间用 시간이 없으세요。",
+        "diagram": [
+          "flow",
+          "指一指，再把两格连成介绍",
+          [
+            "先报房间",
+            "妹妹 → 房间",
+            "普通主格＋地点"
+          ],
+          [
+            "再找具体位置",
+            "爷爷 → 桌子后面",
+            "敬称主格＋家具＋方位"
+          ],
+          [
+            "最后对一下",
+            "人在哪里，还是人有空？",
+            "位置和领有分开说"
+          ]
+        ],
+        "audio": {
+          "text": "할머니께서 침대 옆에 계세요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      },
+      {
+        "stepNo": 4,
+        "kind": "boundary",
+        "title": "家具不会变成长辈",
+        "display": "소파는 탁자 앞에 있어요.",
+        "gloss": "沙发在桌子前面。",
+        "body": "说家具本身在哪里用 있어요。别因为家里有长辈，就把家具也说成 계세요。先试着介绍两人：형이 거실에 있어요. 어머니께서 탁자 뒤에 계세요.（哥哥在客厅，母亲在桌后。）换成自己或只剩家具，再检查谓语。",
+        "diagram": null,
+        "audio": {
+          "text": "소파는 탁자 앞에 있어요.",
+          "sourceType": "pregenerated_tts",
+          "clipId": null,
+          "blind": false,
+          "speed": [
+            "1.0",
+            "0.8"
+          ],
+          "evidence": false
+        }
+      }
+    ],
+    "layers": {
+      "deepDive": [
+        {
+          "title": "从谁的角度叫人",
+          "body": "同一个姐姐，妹妹介绍她用 언니，弟弟介绍她用 누나。要是姐姐反过来介绍他们，亲属的年龄顺序已经变了，这时按弟弟或妹妹分，不再按她是女生来选。",
+          "backStep": 2
+        },
+        {
+          "title": "把方位词当成可指的一小块地方",
+          "body": "先说家具，再把手指落到它的旁边、前面或后面。落指的位置才接地点助词。看 옆에 时注意 ㅍ 连到后面的元音，读 [여페]；앞에 读 [아페]。",
+          "backStep": 3
+        }
+      ],
+      "traps": [
+        {
+          "id": "family-roles",
+          "title": "哥哥并不总叫 오빠",
+          "body": "称比自己大的哥哥姐姐，除了看对方，还得看是谁在介绍。",
+          "counterExample": "弟弟称姐姐用 누나，不套用妹妹说的 언니。",
+          "backStep": 1
+        },
+        {
+          "id": "family-self",
+          "title": "礼貌说自己不是尊敬自己",
+          "body": "只说自己的位置，用普通的存在词加礼貌句尾。",
+          "counterExample": "我自己在某处，不说 제가 계세요。",
+          "backStep": 1
+        },
+        {
+          "id": "family-object",
+          "title": "家具在哪里",
+          "body": "图里的沙发和桌子不是需要尊敬的长辈。",
+          "counterExample": "说床在房间里，不能把床当成长辈用 계시다。",
+          "backStep": 4
+        },
+        {
+          "id": "family-time",
+          "title": "换个问题就换个词",
+          "body": "人物一样，问位置与问有没有空也要分开。",
+          "counterExample": "说奶奶有没有时间，不要把时间当成站在屋里的人。",
+          "backStep": 3
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "对不认识的人也可以直接叫哥哥姐姐吗？",
+        "a": "这节只讲家庭。非亲属之间有时也用类似称呼，取决于关系、年龄和双方意愿。初次见面不应只看年龄照搬。"
+      },
+      {
+        "q": "爷爷和奶奶一定是爸爸的父母吗？",
+        "a": "本课的 할아버지、할머니 没有进一步限定父系母系。介绍时如需区分，可加说明。这里不考区别外祖父母的专称。"
+      },
+      {
+        "q": "怎么自己检查？",
+        "a": "遮住示范。先跟家中同辈口头说一遍两个人在哪儿，再把第一人换成自己。说话的人和位置改变后，逐项核对称呼、方位和敬语，不靠背整句。"
+      }
+    ],
+    "l1Trap": "中文说“我哥”，听不出开口的人是男是女。先圈说话人，再选称呼。礼貌的句尾和尊敬句中长辈也要分开看。",
+    "compareJa": {
+      "text": "日语对外常说「兄」「姉」；韩语在这个家庭场景里还要看是谁开口。",
+      "examples": [
+        [
+          "兄（妹から見て）",
+          "오빠"
+        ],
+        [
+          "兄（弟から見て）",
+          "형"
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "id": "c1",
+        "tier": "recall",
+        "targetId": "family-self",
+        "skill": "register",
+        "backStep": 1,
+        "trapId": "family-self",
+        "prompt": "第一处改错：저는 거실에 계세요. 你只说“我在客厅”，保留话题和地点，怎样改？",
+        "audio": null,
+        "choices": [
+          {
+            "text": "저는 거실에 있으세요.",
+            "correct": false,
+            "why": "你换了动词，却仍在抬高自己。单说自己所在的地点，只保留对听者的礼貌。回看第 1 步。",
+            "backStep": 1
+          },
+          {
+            "text": "저는 거실에 있어요.",
+            "correct": true,
+            "why": "说的是自己，普通存在词加礼貌句尾就够了。",
+            "backStep": 1
+          },
+          {
+            "text": "할머니께서 거실에 계세요.",
+            "correct": false,
+            "why": "这句能说奶奶在哪里，却换掉了题目中的我。先保留原来的人物。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "tier": "recall",
+        "targetId": "family-object",
+        "skill": "register",
+        "backStep": 4,
+        "trapId": "family-object",
+        "prompt": "第二处改错：침대는 방에 계세요. 你想说“床在房间里”，不换物件和地点。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "침대는 거실에 있어요.",
+            "correct": false,
+            "why": "你修正了动词，但床跑到客厅去了。先把原来的房间圈出来再改。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "침대께서 방에 계세요.",
+            "correct": false,
+            "why": "这句又给床加了敬称主格。家具本身的位置不需要抬高。回看第 4 步。",
+            "backStep": 4
+          },
+          {
+            "text": "침대는 방에 있어요.",
+            "correct": true,
+            "why": "家具保留话题助词，位置用普通的存在词。",
+            "backStep": 4
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "tier": "recall",
+        "targetId": "family-time",
+        "skill": "register",
+        "backStep": 3,
+        "trapId": "family-time",
+        "prompt": "第三处改错：할아버지께서 내일 시간이 계세요. 只改谓语，仍要尊敬爷爷，表示他明天有时间。",
+        "audio": null,
+        "choices": [
+          {
+            "text": "할아버지께서 내일 시간이 있으세요.",
+            "correct": true,
+            "why": "有空说的是爷爷的情况，不是时间在屋里。",
+            "backStep": 3
+          },
+          {
+            "text": "할아버지께서 내일 집에 계세요.",
+            "correct": false,
+            "why": "这句报告爷爷明天在家，不能保证有空。保留原句里的时间名词。回看第 3 步。",
+            "backStep": 3
+          },
+          {
+            "text": "할아버지께서 내일 시간이 없으세요.",
+            "correct": false,
+            "why": "虽然选了表示有无的结构，你却把有空说成了没空。先认准肯定意义，再决定敬语。回看第 3 步。",
+            "backStep": 3
+          }
+        ]
+      }
+    ],
+    "production": {
+      "targetId": "family-home",
+      "skill": "write",
+      "inputMode": "ime",
+      "format": "pair",
+      "backStep": 3,
+      "trapId": "family-roles",
+      "prompt": "女生介绍：哥哥在客厅；爷爷在沙发旁。 照这两条介绍两人，按标注顺序各写一句：第一人＋普通主格＋房间位置，用普通“在”；第二人＋敬称主格＋家具方位，用敬语“在”。日常礼貌体，每句半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。",
+      "accepted": [
+        "오빠가 거실에 있어요. 할아버지께서 소파 옆에 계세요."
+      ],
+      "hint": "说话人是妹妹，第一句别用弟弟的称呼。第二句的旁边是独立方位词。",
+      "modelWhy": "妹妹称哥哥为 오빠，后接 가。爷爷是受尊敬的人，用位置敬语。",
+      "acceptableNotes": "这里按家里平常的说法称呼兄弟姐妹；不用话题助词，也不用昵称。第二句不重复房间名。",
+      "rubric": [
+        "按说话者和长幼选称呼，核对普通主格。",
+        "家具与方位词之间留空格，长辈用位置敬语。"
+      ],
+      "modality": "family-map",
+      "id": "p1",
+      "allowHintBeforeFirst": false,
+      "tier": "transfer"
+    },
+    "revisit": [
+      {
+        "targetId": "family-home",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "family-roles",
+        "prompt": "男生介绍：姐姐在房间里；奶奶在桌子前。 照这两条介绍两人，按标注顺序各写一句：第一人＋普通主格＋房间位置，用普通“在”；第二人＋敬称主格＋家具方位，用敬语“在”。日常礼貌体，每句半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "누나가 방에 있어요. 할머니께서 탁자 앞에 계세요."
+        ],
+        "hint": "想想说话人是姐姐的弟弟。再把桌子和前方分成两格。",
+        "modelWhy": "弟弟称姐姐 누나。奶奶在桌前，前方单独写再贴地点助词。",
+        "acceptableNotes": "这里按家里平常的说法称呼兄弟姐妹；不用话题助词，也不用昵称。第二句不重复房间名。",
+        "rubric": [
+          "按说话者和长幼选称呼，核对普通主格。",
+          "家具与方位词之间留空格，长辈用位置敬语。"
+        ],
+        "modality": "portrait",
+        "id": "d1",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "family-home",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "family-roles",
+        "prompt": "男生介绍：哥哥在房间里；妈妈在床旁。 照这两条介绍两人，按标注顺序各写一句：第一人＋普通主格＋房间位置，用普通“在”；第二人＋敬称主格＋家具方位，用敬语“在”。日常礼貌体，每句半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "형이 방에 있어요. 어머니께서 침대 옆에 계세요."
+        ],
+        "hint": "哥哥的称呼要看说话者。检查称呼有没有收音。",
+        "modelWhy": "弟弟叫哥哥 형，后贴 이；妈妈在床边，用敬称主格。",
+        "acceptableNotes": "这里按家里平常的说法称呼兄弟姐妹；不用话题助词，也不用昵称。第二句不重复房间名。",
+        "rubric": [
+          "按说话者和长幼选称呼，核对普通主格。",
+          "家具与方位词之间留空格，长辈用位置敬语。"
+        ],
+        "modality": "home",
+        "id": "d4",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      },
+      {
+        "targetId": "family-home",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "family-roles",
+        "prompt": "女生介绍：姐姐在客厅；父亲在桌子后。 照这两条介绍两人，按标注顺序各写一句：第一人＋普通主格＋房间位置，用普通“在”；第二人＋敬称主格＋家具方位，用敬语“在”。日常礼貌体，每句半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "언니가 거실에 있어요. 아버지께서 탁자 뒤에 계세요."
+        ],
+        "hint": "说话人是妹妹；“后面”不用表示“旁边”的词。",
+        "modelWhy": "妹妹称姐姐 언니。桌后写成两个词，第二个词带地点助词。",
+        "acceptableNotes": "这里按家里平常的说法称呼兄弟姐妹；不用话题助词，也不用昵称。第二句不重复房间名。",
+        "rubric": [
+          "按说话者和长幼选称呼，核对普通主格。",
+          "家具与方位词之间留空格，长辈用位置敬语。"
+        ],
+        "modality": "layout",
+        "id": "d11",
+        "allowHintBeforeFirst": false,
+        "tier": "spaced"
+      }
+    ],
+    "repairVariants": [
+      {
+        "targetId": "family-home",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "family-roles",
+        "prompt": "女生介绍：弟弟在客厅；奶奶在沙发前。 照这两条介绍两人，按标注顺序各写一句：第一人＋普通主格＋房间位置，用普通“在”；第二人＋敬称主格＋家具方位，用敬语“在”。日常礼貌体，每句半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "남동생이 거실에 있어요. 할머니께서 소파 앞에 계세요."
+        ],
+        "hint": "第一人比自己小，先按对方选词。第二人是需要尊敬的长辈。",
+        "modelWhy": "弟弟叫 남동생，末尾有收音。沙发前是奶奶的位置。",
+        "acceptableNotes": "这里按家里平常的说法称呼兄弟姐妹；不用话题助词，也不用昵称。第二句不重复房间名。",
+        "rubric": [
+          "按说话者和长幼选称呼，核对普通主格。",
+          "家具与方位词之间留空格，长辈用位置敬语。"
+        ],
+        "modality": "younger",
+        "id": "v1",
+        "allowHintBeforeFirst": false,
+        "tier": "recall",
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      },
+      {
+        "targetId": "family-home",
+        "skill": "write",
+        "inputMode": "ime",
+        "format": "pair",
+        "backStep": 3,
+        "trapId": "family-roles",
+        "prompt": "男生介绍：妹妹在房间里；爷爷在床前。 照这两条介绍两人，按标注顺序各写一句：第一人＋普通主格＋房间位置，用普通“在”；第二人＋敬称主格＋家具方位，用敬语“在”。日常礼貌体，每句半角句号，句间空一格。 本题的敬语现在式用示范中的 세요。",
+        "accepted": [
+          "여동생이 방에 있어요. 할아버지께서 침대 앞에 계세요."
+        ],
+        "hint": "第一人的称呼要说出是妹妹，不只是泛称弟妹。末句写床的前方。",
+        "modelWhy": "男生称妹妹仍说 여동생。第二句是人在床前，不是床在某处。",
+        "acceptableNotes": "这里按家里平常的说法称呼兄弟姐妹；不用话题助词，也不用昵称。第二句不重复房间名。",
+        "rubric": [
+          "按说话者和长幼选称呼，核对普通主格。",
+          "家具与方位词之间留空格，长辈用位置敬语。"
+        ],
+        "modality": "visit",
+        "id": "v2",
+        "allowHintBeforeFirst": false,
+        "tier": "recall",
+        "use": "same-target-repair",
+        "changeType": "lexical"
+      }
+    ],
+    "examMapping": {
+      "topikLevel": 1,
+      "itemTypes": [
+        "从人物关系和房间示意辨认位置",
+        "短对话中区分自称、物品与尊敬对象"
+      ]
+    },
+    "vocabLedger": [
+      {
+        "id": "l1-scene-family-home-오빠",
+        "ko": "오빠",
+        "zh": "女性称自己的哥哥",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "p1",
+        "collocation": "오빠가",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-형",
+        "ko": "형",
+        "zh": "男性称自己的哥哥",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "d4",
+        "collocation": "형이",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-언니",
+        "ko": "언니",
+        "zh": "女性称自己的姐姐",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "d11",
+        "collocation": "언니가",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-누나",
+        "ko": "누나",
+        "zh": "男性称自己的姐姐",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 1,
+        "firstRequired": "d1",
+        "collocation": "누나가",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-남동생",
+        "needsExposure": true,
+        "ko": "남동생",
+        "zh": "弟弟",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "v1",
+        "collocation": "남동생이",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-여동생",
+        "needsExposure": true,
+        "ko": "여동생",
+        "zh": "妹妹",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "v2",
+        "collocation": "여동생이",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-거실",
+        "ko": "거실",
+        "zh": "客厅",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": "c1",
+        "collocation": "거실에",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-침대",
+        "ko": "침대",
+        "zh": "床",
+        "pos": "名词",
+        "role": "productive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": null,
+        "firstDemo": 3,
+        "firstRequired": "c2",
+        "collocation": "침대 옆",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-방",
+        "ko": "방",
+        "zh": "房间",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "firstDemo": 1,
+        "firstRequired": "c2",
+        "collocation": "방에",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-소파",
+        "ko": "소파",
+        "zh": "沙发",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-e-vs-eseo-faq",
+        "firstDemo": 3,
+        "firstRequired": "p1",
+        "collocation": "소파는",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-탁자",
+        "ko": "탁자",
+        "zh": "桌子",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "国立国语院《韩国语基础词典》",
+        "reviewOf": "l1-position-nouns",
+        "firstDemo": 3,
+        "firstRequired": "d1",
+        "collocation": "탁자 앞",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      },
+      {
+        "id": "l1-scene-family-home-부모님",
+        "ko": "부모님",
+        "zh": "父母的尊称",
+        "pos": "名词",
+        "role": "receptive",
+        "source": "韩国语基础词典 부모님。",
+        "reviewOf": null,
+        "firstDemo": 2,
+        "firstRequired": null,
+        "collocation": "부모님",
+        "register": "해요체",
+        "plannedRevisit": [
+          197,
+          199,
+          204
+        ],
+        "observedRevisit": []
+      }
+    ]
   }
 ]

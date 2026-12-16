@@ -22,7 +22,10 @@ for(const [w] of [...stageListening,...Object.values(hLab),...Object.values(clus
 for(const [,w] of stageDictation)words.add(w)
 for(const a of initials)for(const b of vowels)for(const c of ' ㄱㄴㄷㄹㅁㅂㅇ')words.add(joinBlock(a,b,c))
 const stage1=JSON.parse(readFileSync('stages/stage-1.json','utf8'))
-for(const l of stage1.lessons)for(const s of l.steps)words.add(s.display)
+for(const l of stage1.lessons){
+ for(const s of l.steps)words.add(s.display)
+ for(const p of l.routePractice?.prompts??[])words.add(p.script)
+}
 const assets=new Set()
 for(const word of words){
  const path=clipPath(word).split('?')[0]
