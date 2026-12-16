@@ -28,10 +28,11 @@ if(pack.last<194){
 }
 const lesson=pack.lessons.find(l=>l.lessonNo===194),items=lesson.readingPractice.items
 const [mainStage]=plan.stages
+const units=pack.last===194?13:new Set(pack.lessons.map(l=>l.unitId)).size
 const priorDigest=digest(readFileSync('curriculum/manifest.json'))
 const body=JSON.stringify(pack)
 const sha=digest(body)
-Object.assign(mainStage,{last:pack.last,count:pack.lessons.length,units:13,bytes:Buffer.byteLength(body),sha,url:'./stages/stage-1.json?v='+sha.slice(0,16)})
+Object.assign(mainStage,{last:pack.last,count:pack.lessons.length,units,bytes:Buffer.byteLength(body),sha,url:'./stages/stage-1.json?v='+sha.slice(0,16)})
 const manifest=JSON.stringify(plan)
 assert.equal(pageHtml.split(priorDigest).length,2)
 pageHtml=pageHtml.replace(priorDigest,digest(manifest))

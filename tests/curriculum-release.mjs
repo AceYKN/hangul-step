@@ -8,9 +8,11 @@ import {projectCurriculum,curriculumPath,curriculumText} from '../lib/curriculum
 const site=compileSite()
 assert.equal(readFileSync(curriculumPath,'utf8'),curriculumText(site),'Rebuild '+curriculumPath)
 const live=projectCurriculum(site)
-assert.equal(live.stages.length,1,'Stage 1 Units 1.1-1.13 released')
-assert.deepEqual([live.stages[0].code,live.stages[0].first,live.stages[0].last,live.stages[0].count,live.stages[0].units],['stage-1',117,194,78,13])
-assert.deepEqual(live.index.map(i=>i.no),Array.from({length:78},(_,k)=>117+k))
+assert.equal(live.stages.length,1,'Stage 1 Units 1.1-1.14 in the build')
+assert.deepEqual([live.stages[0].code,live.stages[0].first,live.stages[0].last,live.stages[0].count,live.stages[0].units],['stage-1',117,200,84,14])
+assert.deepEqual(live.index.map(i=>i.no),Array.from({length:84},(_,k)=>117+k))
+assert.deepEqual(live.index.filter(row=>row.unit==='u1-14').map(row=>row.no),[195,196,197,198,199,200])
+assert.doesNotMatch(JSON.stringify(live),/repairPractice|extensivePractice|audioPractice|readingPractice|correctIndex/u)
 assert.doesNotMatch(JSON.stringify(live),/accepted|production|revisit|repairVariants/u)
 
 const fixture=()=>{

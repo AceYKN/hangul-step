@@ -28697,5 +28697,4326 @@ export const lessons = [
         }
       ]
     }
+  },
+{
+  "lessonNo": 195,
+  "lessonId": "l1-clinic-particles",
+  "stage": "topik1-1",
+  "unitId": "u1-14",
+  "edition": 1,
+  "title": "同一个“在、和、只”，助词的工作不同",
+  "focus": "话题与焦点；所在／动作／出发；名词并列；附加／限定；工具／比较",
+  "goal": "在十道语境任务里先说自己要强调什么，再选助词，能为自己的选择说明理由。",
+  "prerequisites": [
+    "l1-topic-vs-subject-core",
+    "l1-e-vs-eseo-faq",
+    "l1-conj-wa-hago-rang",
+    "l1-particle-do-man",
+    "l1-particle-euro",
+    "l1-particle-boda"
+  ],
+  "register": [
+    "해요체"
+  ],
+  "steps": [
+    {
+      "stepNo": 1,
+      "kind": "scene_demo",
+      "title": "问“谁在看”，不是引入已有的话题",
+      "display": "친구가 영화를 봐요.",
+      "gloss": "是朋友在看电影。",
+      "body": "问谁时，回答把“朋友”放进缺的那一格；若同伴早在说这位朋友，常用 는 先提起话题。两种不靠汉语的主语位置选，靠对话的目的。",
+      "diagram": [
+        "matrix",
+        "同一人，两种信息角色",
+        [
+          "谁在看？",
+          "이/가",
+          "缺的是观看者"
+        ],
+        [
+          "你朋友平时做什么？",
+          "은/는",
+          "这一人已经是话题"
+        ]
+      ],
+      "audio": {
+        "text": "친구가 영화를 봐요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 2,
+      "kind": "contrast",
+      "title": "先看动词，才给地点贴标签",
+      "display": "친구가 극장에 가요.",
+      "gloss": "朋友去电影院。",
+      "body": "到哪里或人在哪里，常用 에；在哪儿活动或从哪出发，用 에서。살다 两个形式都成立，视句子侧重点，不拿它当只有一个正答的例子。",
+      "diagram": [
+        "matrix",
+        "地点四种角色",
+        [
+          "到哪／在哪",
+          "에",
+          "去向或存在"
+        ],
+        [
+          "在哪做／从哪",
+          "에서",
+          "活动处或出发处"
+        ]
+      ],
+      "audio": {
+        "text": "친구가 극장에 가요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 3,
+      "kind": "morphology",
+      "title": "并列看场合，范围看意思",
+      "display": "사과하고 배를 사요.",
+      "gloss": "买苹果和梨。",
+      "body": "如 우유와、책과 这种形式常见于正式列举，하고 常用于口语，(이)랑 较亲近。三组可连名词；친구랑 같이 还可指和朋友一起。도 是也，만 是限定；地点助词可以保留再接，比如 에서도 和 에서만。",
+      "diagram": [
+        "matrix",
+        "连接、附加、限定",
+        [
+          "较书面",
+          "우유와／책과",
+          "看第一个名词的收音"
+        ],
+        [
+          "口语",
+          "하고／(이)랑",
+          "看场合和具体接法"
+        ],
+        [
+          "范围",
+          "도／만",
+          "不改变地点的作用"
+        ]
+      ],
+      "audio": {
+        "text": "사과하고 배를 사요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 4,
+      "kind": "boundary",
+      "title": "工具不是比较基准",
+      "display": "버스로 극장에 가요.",
+      "gloss": "坐公交车去电影院。",
+      "body": "交通工具后用 (으)로。一般收音接 으로，无收音或 ㄹ 收音接 로。比较用 보다，放在被拿来比较的那一项后；更贵的主角自己不带 보다。",
+      "diagram": [
+        "matrix",
+        "两个参照怎样拆",
+        [
+          "交通工具＋(으)로",
+          "怎么去",
+          "先看末格收音"
+        ],
+        [
+          "基准＋보다",
+          "比谁更…",
+          "别把主角与基准换位"
+        ]
+      ],
+      "audio": {
+        "text": "버스로 극장에 가요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    }
+  ],
+  "layers": {
+    "deepDive": [
+      {
+        "title": "焦点换了，句子任务也换了",
+        "body": "在回答谁时，先找问题缺的那个人。客观天气和已知主题能用不同助词；这不是一个字永久绑定一个中文角色。 回看第 1 步，再用自己的话说明判断。",
+        "backStep": 1
+      },
+      {
+        "title": "把活动与去向分开",
+        "body": "同一个地点，在那里学习和到那里去不选同一个标记。第 140 课的 살다 有双接法。 回看第 2 步，再用自己的话说明判断。",
+        "backStep": 2
+      },
+      {
+        "title": "只在这，还是也在这",
+        "body": "让 도 或 만 接地点标记范围就很清楚。名词并列的三组都不是连接两件完整动作的 -고。 回看第 3 步，再用自己的话说明判断。",
+        "backStep": 3
+      },
+      {
+        "title": "比较时先指出尺子",
+        "body": "보다 的前面是作比较标准的项目；更便宜或更高的项目是结论主体。 回看第 4 步，再用自己的话说明判断。",
+        "backStep": 4
+      }
+    ],
+    "traps": [
+      {
+        "id": "trap-1",
+        "title": "焦点换了，句子任务也换了",
+        "body": "在回答谁时，先找问题缺的那个人。客观天气和已知主题能用不同助词；这不是一个字永久绑定一个中文角色。",
+        "counterExample": "话题标记用于对比，并不等于这句在回答谁。",
+        "backStep": 1
+      },
+      {
+        "id": "trap-2",
+        "title": "把活动与去向分开",
+        "body": "同一个地点，在那里学习和到那里去不选同一个标记。第 140 课的 살다 有双接法。",
+        "counterExample": "도서관에 갈 때 与 도서관에서 공부할 때 的地点任务不同。",
+        "backStep": 2
+      },
+      {
+        "id": "trap-3",
+        "title": "只在这，还是也在这",
+        "body": "让 도 或 만 接地点标记范围就很清楚。名词并列的三组都不是连接两件完整动作的 -고。",
+        "counterExample": "只在公园不等于除了家也在公园。",
+        "backStep": 3
+      },
+      {
+        "id": "trap-4",
+        "title": "比较时先指出尺子",
+        "body": "보다 的前面是作比较标准的项目；更便宜或更高的项目是结论主体。",
+        "counterExample": "把工具移到 보다 前会误成比较。",
+        "backStep": 4
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "在哪里看电影，为什么可能出现两个地点词尾？",
+      "a": "说人在电影院可用 에；说看电影的动作在那里发生用 에서。"
+    },
+    {
+      "q": "和同伴一起是不是只能写 (이)랑？",
+      "a": "不是；书面或口语有不同惯用选法。题目点名亲切口语才选 (이)랑。"
+    },
+    {
+      "q": "“也”能和地点贴在一起吗？",
+      "a": "可以：先保留表示活动位置的 에서，再加 도。"
+    }
+  ],
+  "l1Trap": "在回答谁时，先找问题缺的那个人。客观天气和已知主题能用不同助词；这不是一个字永久绑定一个中文角色。",
+  "compareJa": {
+    "text": "日语的「は／が」「に／で」也依上下文选择，但不照搬到韩国语。",
+    "examples": [
+      [
+        "友達が映画を見ます。",
+        "친구가 영화를 봐요."
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "id": "c1",
+      "targetId": "l1-clinic-particles-cue-1",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "对方问 누가 영화를 봐요? 你想补上“朋友”这个人，不比较他和别人。先选哪种线索？",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "主格，给出新焦点",
+          "correct": true,
+          "backStep": 1,
+          "why": "题目缺的是谁在看。"
+        },
+        {
+          "text": "话题，做新旧两人的对比",
+          "correct": false,
+          "backStep": 1,
+          "why": "题目没有第二个观看者。先看疑问词缺的角色。回看第 1 步。"
+        },
+        {
+          "text": "工具，说明怎么观看",
+          "correct": false,
+          "backStep": 1,
+          "why": "问题没问设备。先排除方式。回看第 1 步。"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "targetId": "l1-clinic-particles-cue-2",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "现在强调朋友在图书馆学习，而不是去图书馆。只选场所短块。",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "도서관에서",
+          "correct": true,
+          "backStep": 2,
+          "why": "动作在图书馆发生。"
+        },
+        {
+          "text": "도서관에",
+          "correct": false,
+          "backStep": 2,
+          "why": "你标了去向或所在。先圈学习这个动作。回看第 2 步。"
+        },
+        {
+          "text": "도서관으로",
+          "correct": false,
+          "backStep": 2,
+          "why": "这里不在说前往方向。确认是否发生了移动。回看第 2 步。"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "targetId": "l1-clinic-particles-cue-3",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "学校给家长印正式物品清单，并列“书”和“铅笔”。책 有收音；按推荐的正式书面选。",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "책과",
+          "correct": true,
+          "backStep": 3,
+          "why": "有收音，使用连接形式 책과。"
+        },
+        {
+          "text": "책와",
+          "correct": false,
+          "backStep": 3,
+          "why": "语域对，接续错。摸一下 책 底部的位置。回看第 3 步。"
+        },
+        {
+          "text": "책이랑",
+          "correct": false,
+          "backStep": 3,
+          "why": "接续对，语域没对。先分同伴聊天与正式印刷物。回看第 3 步。"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "targetId": "l1-clinic-particles-cue-4",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "原来在家也看电影。现在补充：在图书馆也看。只选地点短块。",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "도서관에서도",
+          "correct": true,
+          "backStep": 3,
+          "why": "活动场所叠加“也”。"
+        },
+        {
+          "text": "도서관에서만",
+          "correct": false,
+          "backStep": 3,
+          "why": "你从“也”改成了排他。注意在家看仍然成立。回看第 3 步。"
+        },
+        {
+          "text": "도서관보다",
+          "correct": false,
+          "backStep": 3,
+          "why": "你当成比较。找题里是否有哪处更怎么样。回看第 3 步。"
+        }
+      ]
+    }
+  ],
+  "production": {
+    "id": "p1",
+    "targetId": "particle-place-scope",
+    "skill": "write",
+    "inputMode": "ime",
+    "backStep": 3,
+    "trapId": "trap-3",
+    "prompt": "同伴以为你在好几个地方学韩语。澄清上一周只在图书馆学过韩语：图书馆地点＋范围限制、韩语宾格、学（礼貌过去式）；不写我和日期。",
+    "accepted": [
+      "도서관에서만 한국어를 공부했어요."
+    ],
+    "hint": "被限制的是地方，不是科目。",
+    "modelWhy": "保留活动地点，再限制范围。",
+    "format": "sentence",
+    "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+    "rubric": [
+      "比对原意和句中角色。",
+      "确认词尾、标点与分写。"
+    ],
+    "tier": "transfer",
+    "allowHintBeforeFirst": false
+  },
+  "revisit": [
+    {
+      "id": "d1",
+      "targetId": "particle-place-scope",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "同伴知道你在电影院看电影。补充你在家也看：我作话题、家是活动地点且加“也”、电影宾格、看。",
+      "accepted": [
+        "저는 집에서도 영화를 봐요."
+      ],
+      "hint": "只补一个地方，不转谈朋友。",
+      "modelWhy": "在家发生用 에서。追加这个地方，就接 도。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    },
+    {
+      "id": "d4",
+      "targetId": "particle-place-scope",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "同伴误会你在教室看新闻。你只在公司看报：公司活动处＋限定、报纸宾格、读（现在礼貌）。",
+      "accepted": [
+        "회사에서만 신문을 읽어요."
+      ],
+      "hint": "先确定被排除的是其他地方。",
+      "modelWhy": "保留 에서，再接 만，报纸仍是普通宾语。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    },
+    {
+      "id": "d11",
+      "targetId": "particle-place-scope",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "你的朋友知道你在家拍照。补充在公园也拍照：公园活动处＋也、照片宾格、拍（现在礼貌）。",
+      "accepted": [
+        "공원에서도 사진을 찍어요."
+      ],
+      "hint": "保留在家这一事实。",
+      "modelWhy": "活动处 에서 后叠加 도。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    }
+  ],
+  "repairVariants": [
+    {
+      "id": "v1",
+      "targetId": "particle-place-scope",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "同伴以为你周末也在学校看了电影。澄清只在家看了。按周末时间、家活动处＋只、电影宾格、看（过去礼貌）。",
+      "accepted": [
+        "주말에 집에서만 영화를 봤어요."
+      ],
+      "hint": "和“也”相反，排除在学校看。",
+      "modelWhy": "把范围贴到家这个活动处，不贴到电影。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "recall",
+      "allowHintBeforeFirst": false,
+      "use": "same-target-repair",
+      "changeType": "condition"
+    },
+    {
+      "id": "v2",
+      "targetId": "particle-place-scope",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "你昨天在家学了韩语，也在朋友家学过。只补后一条：朋友家（两个名词分写）是活动处＋也、韩语宾格、学习的过去礼貌。",
+      "accepted": [
+        "친구 집에서도 한국어를 공부했어요."
+      ],
+      "hint": "这里不是只在朋友家。",
+      "modelWhy": "朋友家是另一个活动地点，用 에서도 表示也。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "recall",
+      "allowHintBeforeFirst": false,
+      "use": "same-target-repair",
+      "changeType": "condition"
+    },
+    {
+      "id": "v3",
+      "targetId": "particle-static-place",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "刚发现车站前有便利店：车站前（方位分开写）＋存在地点、便利店主格、在。不加我。",
+      "accepted": [
+        "역 앞에 편의점이 있어요."
+      ],
+      "hint": "没有说在那儿购物。",
+      "modelWhy": "存在处用 에；便利店是新出现的事物。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v4",
+      "targetId": "particle-comparison",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 4,
+      "trapId": "trap-4",
+      "prompt": "核对价格：“这盒牛奶比茶更贵”。写 이＋牛奶主格，茶＋比较，更＋贵。",
+      "accepted": [
+        "이 우유가 차보다 더 비싸요."
+      ],
+      "hint": "先用茶作为基准。",
+      "modelWhy": "茶接 보다；牛奶是更贵的一项。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v5",
+      "targetId": "particle-route-tool",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "从图书馆出发回家，坐出租车。写图书馆起点、家止点、出租车工具、去。",
+      "accepted": [
+        "도서관에서 집까지 택시로 가요."
+      ],
+      "hint": "第一处是起点，第三处是工具。",
+      "modelWhy": "出发从 에서，终点可写 까지，택시没有收音接 로。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v6",
+      "targetId": "particle-colloquial-join",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "告诉熟人：周末和朋友一起坐公交去公园。不补我。按周末时间点、朋友（亲切口语连接）、一起、公交工具、公园目的地、去。",
+      "accepted": [
+        "주말에 친구랑 같이 버스로 공원에 가요."
+      ],
+      "hint": "按朋友口语与公交用途各挑一个助词。",
+      "modelWhy": "친구无收音接 랑，公交工具接 로，公园目的地接 에。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    }
+  ],
+  "vocabNew": [
+    {
+      "ko": "친구",
+      "zh": "朋友",
+      "pos": "名词",
+      "reviewOf": "l1-pronouns-names",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "극장",
+      "zh": "电影院／剧场",
+      "pos": "名词",
+      "reviewOf": "l1-e-vs-eseo-faq",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "하고",
+      "zh": "名词并列的“和”",
+      "pos": "助词",
+      "reviewOf": "l1-conj-wa-hago-rang",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "로",
+      "zh": "这里指交通手段",
+      "pos": "助词",
+      "reviewOf": "l1-particle-euro",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    }
+  ],
+  "vocabLedger": [
+    {
+      "id": "l1-clinic-particles-친구",
+      "ko": "친구",
+      "zh": "朋友",
+      "pos": "名词",
+      "reviewOf": "l1-pronouns-names",
+      "role": "receptive",
+      "firstDemo": 1,
+      "firstRequired": null,
+      "collocation": "친구가",
+      "register": "해요체",
+      "plannedRevisit": [
+        199
+      ],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-particles-극장",
+      "ko": "극장",
+      "zh": "电影院／剧场",
+      "pos": "名词",
+      "reviewOf": "l1-e-vs-eseo-faq",
+      "role": "receptive",
+      "firstDemo": 2,
+      "firstRequired": null,
+      "collocation": "극장에 가다",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-particles-하고",
+      "ko": "하고",
+      "zh": "名词并列的“和”",
+      "pos": "助词",
+      "reviewOf": "l1-conj-wa-hago-rang",
+      "role": "receptive",
+      "firstDemo": 3,
+      "firstRequired": null,
+      "collocation": "사과하고 배",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-particles-로",
+      "ko": "로",
+      "zh": "这里指交通手段",
+      "pos": "助词",
+      "reviewOf": "l1-particle-euro",
+      "role": "receptive",
+      "firstDemo": 4,
+      "firstRequired": null,
+      "collocation": "버스로",
+      "register": "해요체",
+      "plannedRevisit": [
+        199
+      ],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    }
+  ],
+  "examMapping": {
+    "topikLevel": 1,
+    "itemTypes": [
+      "原创 TOPIK I 阅读：按语境辨析",
+      "站内书写自查，不是官方考试或口语成绩"
+    ]
   }
+},
+{
+  "lessonNo": 196,
+  "lessonId": "l1-clinic-numbers-time",
+  "stage": "topik1-1",
+  "unitId": "u1-14",
+  "edition": 1,
+  "title": "先认单位，再选数字读法",
+  "focus": "两套数词、五缩形、日期正字、今日时间边界、时刻与时长",
+  "goal": "能把日期、几点和几小时分清。读写练习与独立听辨分开；没有实际听到的素材不算听力。",
+  "prerequisites": [
+    "l1-numbers-clinic"
+  ],
+  "register": [
+    "해요체"
+  ],
+  "steps": [
+    {
+      "stepNo": 1,
+      "kind": "scene_demo",
+      "title": "同一句里可以用两套数字",
+      "display": "지금 오전 네 시 이십 분이에요.",
+      "gloss": "现在是上午四点二十分。",
+      "body": "先圈数字后面的单位。点钟用固有数词，分用汉字词数词。问经过多久时，固有数词加 시간，不要只凭听见的“四”确定听到了什么。",
+      "diagram": [
+        "matrix",
+        "先从单位回来找数字",
+        [
+          "시",
+          "固有",
+          "时间点"
+        ],
+        [
+          "분",
+          "汉字词",
+          "分钟"
+        ],
+        [
+          "시간",
+          "固有",
+          "小时长度"
+        ]
+      ],
+      "audio": {
+        "text": "지금 오전 네 시 이십 분이에요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 2,
+      "kind": "contrast",
+      "title": "有量词时检查五个缩形",
+      "display": "표 두 장을 사요.",
+      "gloss": "买两张票。",
+      "body": "单独数数时能说 하나、둘、셋、넷、스물。后面直接带量词时，分别成 한、두、세、네、스무。二十一的尾数是“一”，修饰量词是 스물한，不是 스무한。",
+      "diagram": [
+        "matrix",
+        "缩形有位置",
+        [
+          "一到四",
+          "하나／둘／셋／넷",
+          "한／두／세／네"
+        ],
+        [
+          "整二十",
+          "스물",
+          "스무"
+        ],
+        [
+          "二十一",
+          "스물하나",
+          "스물한＋量词"
+        ]
+      ],
+      "audio": {
+        "text": "표 두 장을 사요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 3,
+      "kind": "morphology",
+      "title": "日期三个固定词和今天",
+      "display": "생일은 시월 팔 일이에요.",
+      "gloss": "生日是十月八日。",
+      "body": "日期用汉字词数词。六月写 유월，十月写 시월，几日写 며칠。只说“今天”不需要加 에；说今天几点时，把 에 接在整个具体时刻的末尾。",
+      "diagram": [
+        "matrix",
+        "把整个时间短语看全",
+        [
+          "月和日",
+          "유월／시월／며칠",
+          "规范词形"
+        ],
+        [
+          "今天／具体时刻",
+          "오늘 或 오늘＋点钟＋에",
+          "不写 오늘에"
+        ]
+      ],
+      "audio": {
+        "text": "생일은 시월 팔 일이에요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 4,
+      "kind": "boundary",
+      "title": "约在几点不等于待几小时",
+      "display": "오후 다섯 시에 만나요. 세 시간 동안 있어요.",
+      "gloss": "下午五点见面。会待三个小时。",
+      "body": "约定点看 시＋에，持续看 시간。동안 放在持续量后，说明做了多久。两句先标“开始”与“做多久”，不要把两边的单位交换。",
+      "diagram": [
+        "matrix",
+        "两张不同的时间卡",
+        [
+          "什么时候做",
+          "时刻＋에",
+          "上午或下午，再几时几分"
+        ],
+        [
+          "做多久",
+          "长度＋동안",
+          "几小时或几分钟"
+        ]
+      ],
+      "audio": {
+        "text": "오후 다섯 시에 만나요. 세 시간 동안 있어요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    }
+  ],
+  "layers": {
+    "deepDive": [
+      {
+        "title": "指针不等于秒表",
+        "body": "半点口语可以用 반，也可用三十分。先辨这是不是钟点，再按题面指定写法。 回看第 1 步，再用自己的话说明判断。",
+        "backStep": 1
+      },
+      {
+        "title": "五缩形后要看量词",
+        "body": "整二十作为数量修饰才变 스무；二十一只是最后一个“一”变 한，前面的二十保持组合。 回看第 2 步，再用自己的话说明判断。",
+        "backStep": 2
+      },
+      {
+        "title": "今日可带话题标签，不带普通时点的 에",
+        "body": "오늘 可以直接作时间副词，也可作话题 오늘은；若今天后面加小时，则在时刻末尾加 에。几日和几天都写 며칠。 回看第 3 步，再用自己的话说明判断。",
+        "backStep": 3
+      },
+      {
+        "title": "播放失败不能算未答对",
+        "body": "听力只要没有充分听到就记未测。文字卡不用音频也能答，不替代真正盲听。 回看第 4 步，再用自己的话说明判断。",
+        "backStep": 4
+      }
+    ],
+    "traps": [
+      {
+        "id": "trap-1",
+        "title": "指针不等于秒表",
+        "body": "半点口语可以用 반，也可用三十分。先辨这是不是钟点，再按题面指定写法。",
+        "counterExample": "时刻的“几点”不能用小时长度代答。",
+        "backStep": 1
+      },
+      {
+        "id": "trap-2",
+        "title": "五缩形后要看量词",
+        "body": "整二十作为数量修饰才变 스무；二十一只是最后一个“一”变 한，前面的二十保持组合。",
+        "counterExample": "不要把 스물한 改成 스무한。",
+        "backStep": 2
+      },
+      {
+        "id": "trap-3",
+        "title": "今日可带话题标签，不带普通时点的 에",
+        "body": "오늘 可以直接作时间副词，也可作话题 오늘은；若今天后面加小时，则在时刻末尾加 에。几日和几天都写 며칠。",
+        "counterExample": "日期疑问和天数疑问都用 며칠。",
+        "backStep": 3
+      },
+      {
+        "id": "trap-4",
+        "title": "播放失败不能算未答对",
+        "body": "听力只要没有充分听到就记未测。文字卡不用音频也能答，不替代真正盲听。",
+        "counterExample": "看完答案逐字读，不算独立听力。",
+        "backStep": 4
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "为什么六月和十月不直接按其他月份的写法？",
+      "a": "是固定的规范写法，先直接识别，再和普通月份对照。"
+    },
+    {
+      "q": "两点半和两个半小时词序一样吗？",
+      "a": "前者读表；后者说一段时长，时间单位是 시간。当前练习只考已教的整段写法。"
+    },
+    {
+      "q": "要问几天可以写 몇 일 吗？",
+      "a": "不论问日期还是问几天，标准词形都写 며칠。"
+    }
+  ],
+  "l1Trap": "半点口语可以用 반，也可用三十分。先辨这是不是钟点，再按题面指定写法。",
+  "compareJa": {
+    "text": "日语也会区分时刻和时长。本课以已学韩语单位判断。",
+    "examples": [
+      [
+        "午前四時二十分です。",
+        "지금 오전 네 시 이십 분이에요."
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "id": "c1",
+      "targetId": "l1-clinic-numbers-time-cue-1",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "要在活动记录里填写持续时间：一个半钟头，不是下午一点半。先选哪个单位？",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "시간",
+          "correct": true,
+          "backStep": 1,
+          "why": "这是持续量。"
+        },
+        {
+          "text": "시",
+          "correct": false,
+          "backStep": 1,
+          "why": "你填进了钟表的点。先圈“持续”。回看第 1 步。"
+        },
+        {
+          "text": "월",
+          "correct": false,
+          "backStep": 1,
+          "why": "这不是日期。划开时长和月份。回看第 1 步。"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "targetId": "l1-clinic-numbers-time-cue-2",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "写下“今天见”，还没有具体几点。今天用哪项？",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "오늘",
+          "correct": true,
+          "backStep": 3,
+          "why": "本身就能给出时间。"
+        },
+        {
+          "text": "오늘에",
+          "correct": false,
+          "backStep": 3,
+          "why": "你把普通时刻的助词贴给了今天。先找有无具体几点。回看第 3 步。"
+        },
+        {
+          "text": "며칠",
+          "correct": false,
+          "backStep": 3,
+          "why": "你把确定的今天改成日期提问。分清说明和询问。回看第 3 步。"
+        }
+      ]
+    }
+  ],
+  "production": {
+    "id": "p1",
+    "targetId": "time-point-versus-duration",
+    "skill": "write",
+    "inputMode": "ime",
+    "backStep": 4,
+    "trapId": "trap-4",
+    "prompt": "今天下午一点半在公园见。按今天、下午点钟（半点指定用半点词 반，带时间助词）、公园（见面的动作处）、见面写一句日常陈述。",
+    "accepted": [
+      "오늘 오후 한 시 반에 공원에서 만나요."
+    ],
+    "hint": "把点钟和半连成一个时刻，助词在整串末尾。",
+    "modelWhy": "用固有数词表点钟，分钟此处用半点。",
+    "format": "sentence",
+    "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+    "rubric": [
+      "比对原意和句中角色。",
+      "确认词尾、标点与分写。"
+    ],
+    "tier": "transfer",
+    "allowHintBeforeFirst": false
+  },
+  "revisit": [
+    {
+      "id": "d1",
+      "targetId": "time-point-versus-duration",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "更新出发时刻：星期六上午八点十五分出发。按星期六＋上午＋点钟和分钟＋时间助词＋出发。两个数字写韩文；星期六不单加助词，把时间助词放在整串分钟后。",
+      "accepted": [
+        "토요일 오전 여덟 시 십오 분에 출발해요."
+      ],
+      "hint": "这是钟点，不是行程长短。",
+      "modelWhy": "先写固有点钟，再写汉字词分钟，最后才贴时点助词。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    },
+    {
+      "id": "d4",
+      "targetId": "time-point-versus-duration",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 4,
+      "trapId": "trap-4",
+      "prompt": "要记录学习持续量，不记什么时候开始。写“两小时三十五分钟期间＋学习过去礼貌”。用 동안，数字用韩文。",
+      "accepted": [
+        "두 시간 삼십오 분 동안 공부했어요."
+      ],
+      "hint": "这是做多久。",
+      "modelWhy": "用 시간 和分，只在时长整体之后接 동안。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    },
+    {
+      "id": "d11",
+      "targetId": "time-point-versus-duration",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "记下今天花了四十五分钟。今天、韩文四十五分钟、花费（过去礼貌）；分钟后不加主格助词。",
+      "accepted": [
+        "오늘 사십오 분 걸렸어요."
+      ],
+      "hint": "是分钟总量，不是下午几点。",
+      "modelWhy": "分钟用汉字词数词。已经过去，用过去形。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    }
+  ],
+  "repairVariants": [
+    {
+      "id": "v1",
+      "targetId": "time-point-versus-duration",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "原先记的是持续时长，现在改成出发时刻：今天上午六点四十五分出发。用韩文数字，具体时刻后加时间助词。",
+      "accepted": [
+        "오늘 오전 여섯 시 사십오 분에 출발해요."
+      ],
+      "hint": "不要把四十五分钟误填成完整持续时间。",
+      "modelWhy": "时点由早晚加点钟和分钟组成，오늘本身不加 에。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "recall",
+      "allowHintBeforeFirst": false,
+      "use": "same-target-repair",
+      "changeType": "condition"
+    },
+    {
+      "id": "v2",
+      "targetId": "time-point-versus-duration",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 4,
+      "trapId": "trap-4",
+      "prompt": "告诉朋友刚在图书馆学习了两个小时。只写图书馆（活动处）、两个小时、동안、学的礼貌过去。",
+      "accepted": [
+        "도서관에서 두 시간 동안 공부했어요."
+      ],
+      "hint": "时长不要用时点单位。",
+      "modelWhy": "두 시간表示两个小时，동안明确说明持续。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "recall",
+      "allowHintBeforeFirst": false,
+      "use": "same-target-repair",
+      "changeType": "condition"
+    },
+    {
+      "id": "v3",
+      "targetId": "time-calendar-month-six",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "只回答日子：六月十五日。日期用韩文，日常礼貌判断句，不加主语。",
+      "accepted": [
+        "유월 십오 일이에요."
+      ],
+      "hint": "六月有固定词头。",
+      "modelWhy": "月份用 유월，十五是汉字词数词。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v4",
+      "targetId": "time-calendar-month-ten",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "约见日是十月十二日，只写礼貌判断句。不写谁或在哪。",
+      "accepted": [
+        "시월 십이 일이에요."
+      ],
+      "hint": "十月固定词头，日单位前分开。",
+      "modelWhy": "十月是 시월，十二日用汉字词数词。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v5",
+      "targetId": "time-counter-twenty",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "告诉同学，买二十张票。按票（名词不另加助词）、二十、张带宾格、买。",
+      "accepted": [
+        "표 스무 장을 사요."
+      ],
+      "hint": "整二十在量词前的形式。",
+      "modelWhy": "票和数量分开，스무是整二十在量词前的形式。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    }
+  ],
+  "vocabNew": [
+    {
+      "ko": "오전",
+      "zh": "上午",
+      "pos": "名词",
+      "reviewOf": "l1-telling-time",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "시",
+      "zh": "点钟",
+      "pos": "依存名词",
+      "reviewOf": "l1-telling-time",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "시간",
+      "zh": "时间、小时",
+      "pos": "名词",
+      "reviewOf": "l1-itta-eopta-exist",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "스무",
+      "zh": "数量前的整二十",
+      "pos": "冠形数词",
+      "reviewOf": "l1-native-numbers",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "유월",
+      "zh": "六月",
+      "pos": "名词",
+      "reviewOf": "l1-dates-days",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "시월",
+      "zh": "十月",
+      "pos": "名词",
+      "reviewOf": "l1-dates-days",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "며칠",
+      "zh": "几日、几天",
+      "pos": "名词",
+      "reviewOf": "l1-dates-days",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    }
+  ],
+  "vocabLedger": [
+    {
+      "id": "l1-clinic-numbers-time-오전",
+      "ko": "오전",
+      "zh": "上午",
+      "pos": "名词",
+      "reviewOf": "l1-telling-time",
+      "role": "receptive",
+      "firstDemo": 1,
+      "firstRequired": null,
+      "collocation": "오전 네 시",
+      "register": "해요체",
+      "plannedRevisit": [
+        199
+      ],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-numbers-time-시",
+      "ko": "시",
+      "zh": "点钟",
+      "pos": "依存名词",
+      "reviewOf": "l1-telling-time",
+      "role": "receptive",
+      "firstDemo": 1,
+      "firstRequired": null,
+      "collocation": "네 시",
+      "register": "해요체",
+      "plannedRevisit": [
+        200
+      ],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-numbers-time-시간",
+      "ko": "시간",
+      "zh": "时间、小时",
+      "pos": "名词",
+      "reviewOf": "l1-itta-eopta-exist",
+      "role": "receptive",
+      "firstDemo": 1,
+      "firstRequired": null,
+      "collocation": "두 시간",
+      "register": "해요체",
+      "plannedRevisit": [
+        197,
+        200
+      ],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-numbers-time-스무",
+      "ko": "스무",
+      "zh": "数量前的整二十",
+      "pos": "冠形数词",
+      "reviewOf": "l1-native-numbers",
+      "role": "receptive",
+      "firstDemo": 2,
+      "firstRequired": null,
+      "collocation": "스무 장",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-numbers-time-유월",
+      "ko": "유월",
+      "zh": "六月",
+      "pos": "名词",
+      "reviewOf": "l1-dates-days",
+      "role": "receptive",
+      "firstDemo": 3,
+      "firstRequired": null,
+      "collocation": "유월",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-numbers-time-시월",
+      "ko": "시월",
+      "zh": "十月",
+      "pos": "名词",
+      "reviewOf": "l1-dates-days",
+      "role": "receptive",
+      "firstDemo": 3,
+      "firstRequired": null,
+      "collocation": "시월",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-numbers-time-며칠",
+      "ko": "며칠",
+      "zh": "几日、几天",
+      "pos": "名词",
+      "reviewOf": "l1-dates-days",
+      "role": "receptive",
+      "firstDemo": 3,
+      "firstRequired": null,
+      "collocation": "며칠",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    }
+  ],
+  "examMapping": {
+    "topikLevel": 1,
+    "itemTypes": [
+      "原创 TOPIK I 阅读：按语境辨析",
+      "站内书写自查，不是官方考试或口语成绩"
+    ]
+  },
+  "audioPractice": {
+    "source": "tts",
+    "evidence": false,
+    "items": [
+      {
+        "id": "numbers-time-1",
+        "prompt": "以最后确认的安排为准。什么时候见面，一起待多久？",
+        "translation": "甲：周六在图书馆见吗？我想一起学韩语。下午三点有空吗？乙：三点还在公司。我从公司坐公交车到图书馆，下午五点在图书馆见。甲：好，五点见。一块儿学两个小时韩语。乙：好，待到下午七点。",
+        "choices": [
+          {
+            "label": "下午三点见；两个小时",
+            "feedback": "你取了刚提议的三点，不是更正后的开始时刻。"
+          },
+          {
+            "label": "下午五点见；两个小时",
+            "feedback": "五点见面，持续量另说两个小时。七点是活动结束时刻。"
+          },
+          {
+            "label": "下午五点见；三个小时",
+            "feedback": "开始时刻对了；三在对话里是先前提出的三点，不是时长。"
+          },
+          {
+            "label": "下午七点见；三个小时",
+            "feedback": "七点是待到的时刻，不是见面时间。三点是未采用的提议，不能当成三个小时。"
+          }
+        ],
+        "correctIndex": 1,
+        "backStep": 4,
+        "script": "토요일에 도서관에서 만날까요? 한국어를 같이 공부하고 싶어요. 오후 세 시에는 시간이 있어요? 세 시에는 회사에 있어요. 회사에서 도서관까지 버스로 가요. 오후 다섯 시에 도서관에서 만나요. 네. 다섯 시에 만나요. 두 시간 동안 한국어를 공부할 거예요. 네. 오후 일곱 시까지 있어요."
+      },
+      {
+        "id": "numbers-time-2",
+        "prompt": "找出说话人的生日和两人最后定下的见面时刻。别把朋友的生日或先提议的时间混入答案。",
+        "translation": "甲：生日是几月几日？十月吗？我想一起去公园，也在公园拍照好吗？乙：不，是六月十四日。朋友的生日在十月。我也想去公园。甲：六月十四日？下午三点在公园见吗？乙：不，下午三点四十分在公园见。",
+        "choices": [
+          {
+            "label": "十月十四日；下午三点",
+            "feedback": "十月是朋友的生日月份；三点也只是提议。"
+          },
+          {
+            "label": "六月十四日；下午三点",
+            "feedback": "生日对了；乙最后加了四十分钟。"
+          },
+          {
+            "label": "十月十四日；下午三点四十分",
+            "feedback": "时刻对了；十月是另一人的生日月份。"
+          },
+          {
+            "label": "六月十四日；下午三点四十分",
+            "feedback": "说话人的生日是六月十四，最终见面的时刻是下午三点四十。"
+          }
+        ],
+        "correctIndex": 3,
+        "backStep": 3,
+        "script": "생일이 몇 월 며칠이에요? 시월이에요? 같이 공원에 가고 싶어요. 공원에서 사진도 찍을까요? 아니요. 유월 십사 일이에요. 친구 생일은 시월이에요. 저도 공원에 가고 싶어요. 유월 십사 일이에요? 오후 세 시에 공원에서 만날까요? 아니요. 오후 세 시 사십 분에 공원에서 만나요."
+      }
+    ]
+  }
+},
+{
+  "lessonNo": 197,
+  "lessonId": "l1-clinic-negation-hon",
+  "stage": "topik1-1",
+  "unitId": "u1-14",
+  "edition": 1,
+  "title": "不做、做不了、该尊敬谁",
+  "focus": "否定与分写、所在与拥有、试探提议与直接召集",
+  "goal": "先判断原意，再分项修正一段生活短文里的八个典型错点，不把解释或合成演示当口语成绩。",
+  "prerequisites": [
+    "l1-neg-an-vs-mot",
+    "l1-abil-eul-su-itta",
+    "l1-suggest-eulkkayo",
+    "l1-scene-family-home"
+  ],
+  "register": [
+    "해요체"
+  ],
+  "steps": [
+    {
+      "stepNo": 1,
+      "kind": "scene_demo",
+      "title": "能喝但选择不喝",
+      "display": "오늘은 사과 주스를 안 마셔요.",
+      "gloss": "今天我不喝苹果汁。",
+      "body": "안说没做或选择不做；못说明动作实际做不成；-(으)ㄹ 수 없어요更明确地说不可能。不从一个否定词猜所有动机，题目会给限制。",
+      "diagram": [
+        "matrix",
+        "先划开意愿与条件",
+        [
+          "没有选择做",
+          "안＋谓词",
+          "行为否定"
+        ],
+        [
+          "受限做不了",
+          "못＋动作",
+          "做不到"
+        ],
+        [
+          "明确不可行",
+          "-(으)ㄹ 수 없어요",
+          "수前后分开"
+        ]
+      ],
+      "audio": {
+        "text": "오늘은 사과 주스를 안 마셔요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 2,
+      "kind": "contrast",
+      "title": "能把活动单独拎出吗？",
+      "display": "한국어 공부를 안 해요.",
+      "gloss": "不学习韩语。",
+      "body": "공부하다 可拆成学习这件事和“做”，否定放在做之前。좋아하다 是“喜欢”这个整体，短否定在整个词前，不能把 좋아 当名词。",
+      "diagram": [
+        "matrix",
+        "先查结构再放副词",
+        [
+          "学习",
+          "공부를＋안 해요",
+          "否定副词分写"
+        ],
+        [
+          "喜欢",
+          "안＋좋아해요",
+          "动词整体"
+        ]
+      ],
+      "audio": {
+        "text": "한국어 공부를 안 해요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 3,
+      "kind": "morphology",
+      "title": "长辈在哪里，还是长辈有时间",
+      "display": "할아버지께서 공원에 계세요.",
+      "gloss": "爷爷在公园。",
+      "body": "人本人在某处用 계시다。长辈拥有时间用 있으시다；尊敬的不是“时间”本身。自己说有空时不抬高主角，仍可用礼貌句尾。",
+      "diagram": [
+        "matrix",
+        "同一个长辈，两种问题",
+        [
+          "人在哪儿",
+          "地点＋에",
+          "所在"
+        ],
+        [
+          "人有空吗",
+          "시간이…",
+          "拥有"
+        ]
+      ],
+      "audio": {
+        "text": "할아버지께서 공원에 계세요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 4,
+      "kind": "boundary",
+      "title": "提议是问对方，不是替他决定",
+      "display": "함께 갈까요?",
+      "gloss": "要不要一起去？",
+      "body": "这里用 -(으)ㄹ까요? 先听对方的意向。-(으)ㅂ시다 是直接提议，较适合同辈等合适场景；初学给长辈、上司提议，优先用问法留选择。",
+      "diagram": [
+        "matrix",
+        "按对象选分寸",
+        [
+          "向长辈试探",
+          "问要不要一起",
+          "留出选择"
+        ],
+        [
+          "向同辈提议",
+          "可用 -(으)ㅂ시다",
+          "视双方关系"
+        ]
+      ],
+      "audio": {
+        "text": "함께 갈까요?",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    }
+  ],
+  "layers": {
+    "deepDive": [
+      {
+        "title": "只看 안 不能推对方的全部动机",
+        "body": "它也能报告某件事没发生，并非处处强调主观愿望；本课的题面会写清能做但不做或想做却受限。 回看第 1 步，再用自己的话说明判断。",
+        "backStep": 1
+      },
+      {
+        "title": "못 하다 与 못하다 分情况",
+        "body": "本课“没能做”的 못 是副词，和动作词分开。表示不擅长另有词典条目，不能把空格当纯视觉偏好。 回看第 2 步，再用自己的话说明判断。",
+        "backStep": 2
+      },
+      {
+        "title": "礼貌听者和尊敬主角是两层",
+        "body": "跟老师说我有空，句尾要礼貌，但主角“我”不用主语敬语。说奶奶有时间也不是说“时间在”。 回看第 3 步，再用自己的话说明判断。",
+        "backStep": 3
+      },
+      {
+        "title": "提交前先用自己的话说错因",
+        "body": "先列出原意要表达的关系；一个词尾可能合语法却不合这个场景。修完之后分条口头自查，不拿文字勾核代替口语验收。 回看第 4 步，再用自己的话说明判断。",
+        "backStep": 4
+      }
+    ],
+    "traps": [
+      {
+        "id": "trap-1",
+        "title": "只看 안 不能推对方的全部动机",
+        "body": "它也能报告某件事没发生，并非处处强调主观愿望；本课的题面会写清能做但不做或想做却受限。",
+        "counterExample": "不喝咖啡不等于身体不能喝。",
+        "backStep": 1
+      },
+      {
+        "id": "trap-2",
+        "title": "못 하다 与 못하다 分情况",
+        "body": "本课“没能做”的 못 是副词，和动作词分开。表示不擅长另有词典条目，不能把空格当纯视觉偏好。",
+        "counterExample": "공부 안 해요 不是 공부 안해요。",
+        "backStep": 2
+      },
+      {
+        "id": "trap-3",
+        "title": "礼貌听者和尊敬主角是两层",
+        "body": "跟老师说我有空，句尾要礼貌，但主角“我”不用主语敬语。说奶奶有时间也不是说“时间在”。",
+        "counterExample": "对老师客气，不等于把自己的位置写成 계세요。",
+        "backStep": 3
+      },
+      {
+        "id": "trap-4",
+        "title": "提交前先用自己的话说错因",
+        "body": "先列出原意要表达的关系；一个词尾可能合语法却不合这个场景。修完之后分条口头自查，不拿文字勾核代替口语验收。",
+        "counterExample": "把对同辈的直接召集搬给长辈，是语用失误。",
+        "backStep": 4
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "句尾有요，是否就表示尊敬长辈？",
+      "a": "对听者礼貌和抬高句子里的主角是不同层次。要先看句子主角是谁。"
+    },
+    {
+      "q": "可以写 좋아 안 해요 吗？",
+      "a": "本课将 좋아하다 作为一个词练；短否定放在整个词前。"
+    },
+    {
+      "q": "不能做和昨天没做一样吗？",
+      "a": "不同。看题面是否有限制；昨天只是告诉发生的时间。"
+    }
+  ],
+  "l1Trap": "它也能报告某件事没发生，并非处处强调主观愿望；本课的题面会写清能做但不做或想做却受限。",
+  "compareJa": {
+    "text": "日语也会区别人的所在和是否有空，不懂日语不影响按中文归类。",
+    "examples": [
+      [
+        "今日はりんごジュースを飲みません。",
+        "오늘은 사과 주스를 안 마셔요."
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "id": "c1",
+      "targetId": "l1-clinic-negation-hon-cue-1",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "能正常喝咖啡，只是今天决定不喝。哪种意思合题？",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "自己选择不喝",
+          "correct": true,
+          "backStep": 1,
+          "why": "客观上仍然能喝。"
+        },
+        {
+          "text": "想喝但根本做不到",
+          "correct": false,
+          "backStep": 1,
+          "why": "你改变了条件。先查有没有能力障碍。回看第 1 步。"
+        },
+        {
+          "text": "以后永远不能喝",
+          "correct": false,
+          "backStep": 1,
+          "why": "你扩大了时间范围。保留今天。回看第 1 步。"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "targetId": "l1-clinic-negation-hon-cue-2",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "同伴说“奶奶现在有空”。你先归到哪一类？",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "长辈有时间",
+          "correct": true,
+          "backStep": 3,
+          "why": "讲拥有的时间，不是位置。"
+        },
+        {
+          "text": "长辈本人在某处",
+          "correct": false,
+          "backStep": 3,
+          "why": "这换成了位置问题。圈出她拥有什么。回看第 3 步。"
+        },
+        {
+          "text": "时间本身值得尊敬",
+          "correct": false,
+          "backStep": 3,
+          "why": "敬语不是给时段加的。先确认实际人物。回看第 3 步。"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "targetId": "l1-clinic-negation-hon-cue-3",
+      "backStep": 4,
+      "trapId": "trap-4",
+      "prompt": "学生试探要不要和老师一起去。选哪种说话方式？",
+      "skill": "read",
+      "tier": "recall",
+      "audio": null,
+      "choices": [
+        {
+          "text": "先询问意向",
+          "correct": true,
+          "backStep": 4,
+          "why": "给对方拒绝或另作安排的余地。"
+        },
+        {
+          "text": "直接代表两人作决定",
+          "correct": false,
+          "backStep": 4,
+          "why": "题目要求征询。先辨身份关系。回看第 4 步。"
+        },
+        {
+          "text": "只告诉老师自己已走",
+          "correct": false,
+          "backStep": 4,
+          "why": "这不算邀请。读一遍想完成的行动。回看第 4 步。"
+        }
+      ]
+    }
+  ],
+  "production": {
+    "id": "p1",
+    "targetId": "action-noun-short-choice-negation",
+    "skill": "write",
+    "inputMode": "ime",
+    "backStep": 2,
+    "trapId": "trap-2",
+    "prompt": "今天你自己决定不做韩语学习。按今天（话题）、韩语学习（공부作名词带宾格）、短否定、做（现在礼貌）写。",
+    "accepted": [
+      "오늘은 한국어 공부를 안 해요."
+    ],
+    "hint": "否定靠近动作，学习活动可拆。",
+    "modelWhy": "공부를作活动；안与해요分别写。",
+    "format": "sentence",
+    "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+    "rubric": [
+      "比对原意和句中角色。",
+      "确认词尾、标点与分写。"
+    ],
+    "tier": "transfer",
+    "allowHintBeforeFirst": false
+  },
+  "revisit": [
+    {
+      "id": "d1",
+      "targetId": "action-noun-short-choice-negation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "今天选择不散步，不是身体无法做。按今天话题＋散步作名词带宾格＋短否定＋做（现在礼貌）。",
+      "accepted": [
+        "오늘은 산책을 안 해요."
+      ],
+      "hint": "散步是一项可独立带宾格的活动。",
+      "modelWhy": "把 안 紧靠动作前，并与 해요 分写。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    },
+    {
+      "id": "d4",
+      "targetId": "action-noun-short-choice-negation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "计划周末在餐厅吃，所以在家不自己做饭。只写周末时间＋家活动处＋做饭的名词带宾格＋短否定＋做（将来礼貌）。",
+      "accepted": [
+        "주말에 집에서 요리를 안 할 거예요."
+      ],
+      "hint": "这是自己选择，不是不会做饭。",
+      "modelWhy": "요리를把做饭这件事单独提出来；안作为副词分写。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    },
+    {
+      "id": "d11",
+      "targetId": "action-noun-short-choice-negation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "昨天你主动没有在家干活，不是因为不能做。昨天话题＋家活动处＋工作宾格＋短否定＋做的礼貌过去。",
+      "accepted": [
+        "어제는 집에서 일을 안 했어요."
+      ],
+      "hint": "用过去，并保留名词＋做的结构。",
+      "modelWhy": "일单独带宾格，안和过去的 했어요 不连写。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "spaced",
+      "allowHintBeforeFirst": false
+    }
+  ],
+  "repairVariants": [
+    {
+      "id": "v1",
+      "targetId": "action-noun-short-choice-negation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "同伴以为你去游泳是因为很想运动；你只是去看，并不游泳。只说“在这里不游泳”，写给同伴：这里（用 여기 加完整活动处助词에서）＋游泳名词宾格＋短否定＋做。",
+      "accepted": [
+        "여기에서 수영을 안 해요."
+      ],
+      "hint": "说个人选择，不是身体不能。",
+      "modelWhy": "수영这项活动带宾格，안跟在后面，靠近 해요。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "recall",
+      "allowHintBeforeFirst": false,
+      "use": "same-target-repair",
+      "changeType": "condition"
+    },
+    {
+      "id": "v2",
+      "targetId": "action-noun-short-choice-negation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "把“没条件打扫”改成“今天有条件但选择不打扫”。只交代“今天（不用话题）＋家里（活动处）＋打扫（名词宾格）＋短否定＋做”。",
+      "accepted": [
+        "오늘 집에서 청소를 안 해요."
+      ],
+      "hint": "把原因从不可能改成个人选择。",
+      "modelWhy": "청소를作活动，短否定 안 与做分写。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "recall",
+      "allowHintBeforeFirst": false,
+      "use": "same-target-repair",
+      "changeType": "condition"
+    },
+    {
+      "id": "v3",
+      "targetId": "explicit-impossibility",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "今天没时间，想看也无法看电影。按今天、电影宾格、用 -(으)ㄹ 수 없다 表达客观不可行。",
+      "accepted": [
+        "오늘 영화를 볼 수 없어요."
+      ],
+      "hint": "不是兴趣不足，수前后留空。",
+      "modelWhy": "보다变 볼，再说没有可行性。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v4",
+      "targetId": "person-location-vs-availability",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 3,
+      "trapId": "trap-3",
+      "prompt": "用两句说爷爷在家里、奶奶今天有时间。第一句：爷爷敬称主格、家、在。第二句：奶奶已知话题、今天、有时间。",
+      "accepted": [
+        "할아버지께서 집에 계세요. 할머니는 오늘 시간이 있으세요."
+      ],
+      "hint": "第一句本人所在，第二句拥有。",
+      "modelWhy": "对长辈用法随两种命题变化。",
+      "format": "pair",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v5",
+      "targetId": "short-unable-past",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 1,
+      "trapId": "trap-1",
+      "prompt": "昨天耽误了，想去但没能去公园。昨天、公园目的地、短否定实际没能去（过去礼貌）。",
+      "accepted": [
+        "어제 공원에 못 갔어요."
+      ],
+      "hint": "不是自愿；也不是现在。",
+      "modelWhy": "못说明受限，갔어요交代过去。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v6",
+      "targetId": "polite-optional-invitation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 4,
+      "trapId": "trap-4",
+      "prompt": "给老师征询：要不要一起去图书馆？指定 함께，然后图书馆目的地、去的 -(으)ㄹ까요?。",
+      "accepted": [
+        "함께 도서관에 갈까요?"
+      ],
+      "hint": "对老师留选择，不写直接召集。",
+      "modelWhy": "地点是到的地方。用问句结束。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    },
+    {
+      "id": "v7",
+      "targetId": "whole-verb-short-negation",
+      "skill": "write",
+      "inputMode": "ime",
+      "backStep": 2,
+      "trapId": "trap-2",
+      "prompt": "你不喜欢这杯茶：이、茶作宾语、短否定、喜欢。不要把“喜欢”拆开。",
+      "accepted": [
+        "이 차를 안 좋아해요."
+      ],
+      "hint": "短否定放在整个谓词之前。",
+      "modelWhy": "좋아해요整体不拆。",
+      "format": "sentence",
+      "acceptableNotes": "按题面指定的用词、语域、顺序与标点作答；先用自己的话说出判断理由。",
+      "rubric": [
+        "比对原意和句中角色。",
+        "确认词尾、标点与分写。"
+      ],
+      "tier": "transfer",
+      "allowHintBeforeFirst": false,
+      "use": "independent-challenge",
+      "changeType": "context"
+    }
+  ],
+  "vocabNew": [
+    {
+      "ko": "못",
+      "zh": "实际不能完成的否定",
+      "pos": "副词",
+      "reviewOf": "l1-neg-mot",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "공부하다",
+      "zh": "学习",
+      "pos": "动词",
+      "reviewOf": "l1-haeyo-haeyo",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "좋아하다",
+      "zh": "喜欢",
+      "pos": "动词",
+      "reviewOf": "l1-haeyo-haeyo",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "계시다",
+      "zh": "尊敬的人在某处",
+      "pos": "动词",
+      "reviewOf": "l1-honorific-vocab",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "있으시다",
+      "zh": "尊敬的人拥有",
+      "pos": "动词",
+      "reviewOf": "l1-honorific-vocab",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "함께",
+      "zh": "一起",
+      "pos": "副词",
+      "reviewOf": "l1-conj-wa-hago-rang",
+      "role": "receptive",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    }
+  ],
+  "vocabLedger": [
+    {
+      "id": "l1-clinic-negation-hon-못",
+      "ko": "못",
+      "zh": "实际不能完成的否定",
+      "pos": "副词",
+      "reviewOf": "l1-neg-mot",
+      "role": "receptive",
+      "firstDemo": 1,
+      "firstRequired": null,
+      "collocation": "못 가다",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-negation-hon-공부하다",
+      "ko": "공부하다",
+      "zh": "学习",
+      "pos": "动词",
+      "reviewOf": "l1-haeyo-haeyo",
+      "role": "receptive",
+      "firstDemo": 2,
+      "firstRequired": null,
+      "collocation": "공부를 하다",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-negation-hon-좋아하다",
+      "ko": "좋아하다",
+      "zh": "喜欢",
+      "pos": "动词",
+      "reviewOf": "l1-haeyo-haeyo",
+      "role": "receptive",
+      "firstDemo": 2,
+      "firstRequired": null,
+      "collocation": "좋아해요",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-negation-hon-계시다",
+      "ko": "계시다",
+      "zh": "尊敬的人在某处",
+      "pos": "动词",
+      "reviewOf": "l1-honorific-vocab",
+      "role": "receptive",
+      "firstDemo": 3,
+      "firstRequired": null,
+      "collocation": "공원에 계시다",
+      "register": "해요체",
+      "plannedRevisit": [
+        199
+      ],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-negation-hon-있으시다",
+      "ko": "있으시다",
+      "zh": "尊敬的人拥有",
+      "pos": "动词",
+      "reviewOf": "l1-honorific-vocab",
+      "role": "receptive",
+      "firstDemo": 3,
+      "firstRequired": null,
+      "collocation": "시간이 있으시다",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    },
+    {
+      "id": "l1-clinic-negation-hon-함께",
+      "ko": "함께",
+      "zh": "一起",
+      "pos": "副词",
+      "reviewOf": "l1-conj-wa-hago-rang",
+      "role": "receptive",
+      "firstDemo": 4,
+      "firstRequired": null,
+      "collocation": "함께 가다",
+      "register": "해요체",
+      "plannedRevisit": [],
+      "observedRevisit": [],
+      "source": "现有课程复现，非新词。国立国语院《韩国语基础词典》。"
+    }
+  ],
+  "examMapping": {
+    "topikLevel": 1,
+    "itemTypes": [
+      "原创 TOPIK I 阅读：按语境辨析",
+      "站内书写自查，不是官方考试或口语成绩"
+    ]
+  },
+  "repairPractice": {
+    "kind": "eight-repair-cues",
+    "version": 1,
+    "evidence": false,
+    "prompt": "这是你发给搭档的周末行程便笺。按背景定位八处不符合原意或指定写法的地方，先自己改，再逐项打开对照。每次只改题示的一处；解释完再看原因。",
+    "groups": [
+      {
+        "id": "breakfast-plans",
+        "title": "早上给搭档的行程备忘",
+        "lines": [
+          {
+            "id": "repair-1",
+            "tag": "选择",
+            "context": "身体能喝；今天自愿不喝绿茶。",
+            "error": "오늘 아침에는 녹차를 못 마셔요.",
+            "answer": "오늘 아침에는 녹차를 안 마셔요.",
+            "reason": "不是因为外力或能力限制。短副词贴在动作前，和动作分开写。",
+            "backStep": 1
+          },
+          {
+            "id": "repair-2",
+            "tag": "行动受限",
+            "context": "你本来打算去银行，临时没时间，所以去不了。仍练短否定。",
+            "error": "오늘 저녁에는 은행에 안 가요.",
+            "answer": "오늘 저녁에는 은행에 못 가요.",
+            "reason": "不是改变意愿，而是受时间限制。保留银行这个目的地。",
+            "backStep": 1
+          },
+          {
+            "id": "repair-3",
+            "tag": "能力构造分写",
+            "context": "今天条件不允许看这本书；句义不动，只修正“没法”中的分写。",
+            "error": "오늘은 이 책을 읽을수 없어요.",
+            "answer": "오늘은 이 책을 읽을 수 없어요.",
+            "reason": "수是依存名词，这个位置要另写一块。",
+            "backStep": 1
+          },
+          {
+            "id": "repair-4",
+            "tag": "活动名词与短否定",
+            "context": "关于在家打扫：已有 청소를，保留名词宾格，只修否定副词与做之间的分写。",
+            "error": "지금 집에서 청소를 안해요.",
+            "answer": "지금 집에서 청소를 안 해요.",
+            "reason": "청소是打扫这项活动，后面的 안 与 해요 各自成词。",
+            "backStep": 2
+          }
+        ]
+      },
+      {
+        "id": "meeting-plans",
+        "title": "晚些时候与老师见面",
+        "lines": [
+          {
+            "id": "repair-5",
+            "tag": "本人所在",
+            "context": "妈妈人在车站，要告诉搭档可在那里找她，指定用第186课“人在某处”的敬语词。",
+            "error": "어머니께서 역에 있으세요.",
+            "answer": "어머니께서 역에 계세요.",
+            "reason": "问人本人在哪，按礼貌的标准用法要选人的所在，而非物或时间的拥有。",
+            "backStep": 3
+          },
+          {
+            "id": "repair-6",
+            "tag": "拥有时间",
+            "context": "老师晚上有空。不是说老师晚上在哪。",
+            "error": "교수님께서 저녁에 시간이 계세요.",
+            "answer": "교수님께서 저녁에 시간이 있으세요.",
+            "reason": "时间是老师拥有的东西；不能用尊敬的人本人在某处的 계시다。",
+            "backStep": 3
+          },
+          {
+            "id": "repair-7",
+            "tag": "征询提议",
+            "context": "你问老师愿不愿意一起去公园。保留称呼、一起（함께）和地点，必须用 -(으)ㄹ까요? 来询问。",
+            "error": "교수님, 함께 공원에 갑시다.",
+            "answer": "교수님, 함께 공원에 갈까요?",
+            "reason": "需要征询老师的意愿，不直接代表大家宣布行动。",
+            "backStep": 4
+          },
+          {
+            "id": "repair-8",
+            "tag": "不拆整体动词",
+            "context": "老师问要不要买面包。你说明你不喜欢面包。这里必须用短否定。",
+            "error": "저는 빵을 좋아 안 해요.",
+            "answer": "저는 빵을 안 좋아해요.",
+            "reason": "좋아하다是一个词，不把 좋아 当作活动名词拆开。",
+            "backStep": 2
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "lessonNo": 198,
+  "lessonId": "l1-clinic-connectors-irreg",
+  "stage": "topik1-1",
+  "unitId": "u1-14",
+  "edition": 1,
+  "title": "连句诊所：先分关系，再改词干",
+  "focus": "区分原因、紧接的动作、叙列和条件；再核 ㅡ、原生 ㄹ、ㅂ、ㄷ。",
+  "goal": "写一句包含两件事的短句；能把选错连接词尾和改错词干分开处理。",
+  "prerequisites": [
+    "l1-conn-geona-clinic",
+    "l1-irreg-review-stage1"
+  ],
+  "register": [
+    "해요체"
+  ],
+  "steps": [
+    {
+      "stepNo": 1,
+      "kind": "scene_demo",
+      "title": "前半真的是理由吗？",
+      "display": "약이 써서 물을 마셨어요.",
+      "gloss": "因为药苦，我喝了水。",
+      "body": "药苦回答“为什么喝水”，用 -아/어서。这里只把已发生的时态放在末句。如果只列两件事，用 -고；它也能排先后，却不专门表明第一件是第二件的理由。",
+      "diagram": [
+        "parts",
+        "先问关系",
+        [
+          "理由",
+          "써서",
+          "回答为什么"
+        ],
+        [
+          "叙列",
+          "-고",
+          "动作相列"
+        ]
+      ],
+      "audio": {
+        "text": "약이 써서 물을 마셨어요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 2,
+      "kind": "contrast",
+      "title": "去那里做，和做完再做不同",
+      "display": "도서관에 가서 신문을 조금 읽어요.",
+      "gloss": "去图书馆后在那里读一会儿报。",
+      "body": "前一动作给下一动作提供地点或方式，可用 -아/어서。“先读书，再听音乐”可以用 -고。动作先后的 -아/어서 后可以给指令；表示原因时，初学先把理由和请求分成两句。",
+      "diagram": [
+        "matrix",
+        "两种先后",
+        [
+          "到那里才做",
+          "가서",
+          "前半给后半地点"
+        ],
+        [
+          "做完再做",
+          "-고",
+          "勾出两个动作"
+        ],
+        [
+          "请求",
+          "와서 앉으세요.",
+          "先来后坐，不是因为"
+        ]
+      ],
+      "audio": {
+        "text": "도서관에 가서 신문을 조금 읽어요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 3,
+      "kind": "morphology",
+      "title": "条件关系选完，再换收音",
+      "display": "방에서 음악을 들으면 기분이 좋아요.",
+      "gloss": "在房间听音乐的话，心情就好。",
+      "body": "听 듣다 遇条件词尾，ㄷ 换 ㄹ 再接 으면；关 닫다 保留 ㄷ。住 살다 的 ㄹ 本来就有，写 살면。跟在辅音 -고 前时，要从字典形重新判断。",
+      "diagram": [
+        "matrix",
+        "同一条件词尾的三条路",
+        [
+          "听",
+          "듣다 → 들으면",
+          "换 ㄷ，保留 으"
+        ],
+        [
+          "关",
+          "닫다 → 닫으면",
+          "不换"
+        ],
+        [
+          "住",
+          "살다 → 살면",
+          "原生 ㄹ 直接加 면"
+        ]
+      ],
+      "audio": {
+        "text": "방에서 음악을 들으면 기분이 좋아요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 4,
+      "kind": "morphology",
+      "title": "回查 ㅂ 和 ㅡ",
+      "display": "오늘은 외투를 입고 학교에 가요.",
+      "gloss": "今天穿外套去学校。",
+      "body": "“穿”接 고 不变，接元音也不变；“辣”接原因的元音词尾先把 ㅂ 变成 우，接 고 保留。苦 쓰다 接 -아/어 才去 ㅡ，条件则不去 ㅡ。错在哪一步就只回哪一步。",
+      "diagram": [
+        "flow",
+        "两段式订正",
+        [
+          "第一遍",
+          "圈原因、并列、条件",
+          "修连接"
+        ],
+        [
+          "第二遍",
+          "看词条和下一个音",
+          "修词干"
+        ],
+        [
+          "最后",
+          "看时态和空格",
+          "再顺读一次"
+        ]
+      ],
+      "audio": {
+        "text": "오늘은 외투를 입고 학교에 가요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    }
+  ],
+  "layers": {
+    "deepDive": [
+      {
+        "title": "同一个词尾为什么会有两种意思",
+        "body": "-아서/-어서 可以表示理由，也可以表示先后和方法。先观察后半动作是不是在前一动作提供的地方或姿势里进行；不要把场景关系误写成死规则。",
+        "backStep": 2
+      },
+      {
+        "title": "说出来再复核",
+        "body": "先说今天的一件事，补上原因；再把原因改作假设说一遍。听觉和动作关系课内自查，不计真人口语。",
+        "backStep": 4
+      }
+    ],
+    "traps": [
+      {
+        "id": "connector-stem",
+        "title": "先定位关系错还是词形错",
+        "body": "把原因、假设和动作叙列分开，再动笔换词干。",
+        "counterExample": "看到“然后”不自动选唯一词尾。",
+        "backStep": 1
+      },
+      {
+        "id": "clinic-original-l",
+        "title": "两个写着 ㄹ 的中间形不一定同类",
+        "body": "从词典形辨认该收音原先是不是 ㄹ。",
+        "counterExample": "原生 ㄹ 条件不是 살으면。",
+        "backStep": 3
+      }
+    ],
+    "reference": [
+      {
+        "title": "出处与证据",
+        "body": "国立国语院韩国语基础词典：原因、位置与连续动作 https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80220、https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80215；动作叙列 https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=78583。",
+        "backStep": 4
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "旧词两种用法都会出现吗？",
+      "a": "会。题面指定的是语境里想突出的关系，不把另一种可用语境判为违反语言规范。"
+    },
+    {
+      "q": "后句有请求，前句可以是 -아서 吗？",
+      "a": "表连续动作、地点或姿势时可以。不能把这个例子推广为所有原因句都可以。"
+    }
+  ],
+  "compareJa": {
+    "text": "日语「て」也能表先后或原因；不要套一个译词，应看这里的前半句给了事实还是理由。",
+    "examples": [
+      [
+        "ここに来て座ってください。",
+        "여기에 와서 앉으세요."
+      ]
+    ]
+  },
+  "l1Trap": "把原因、假设和动作叙列分开，再动笔换词干。",
+  "vocabLedger": [
+    {
+      "id": "l1-clinic-connectors-irreg-review-0",
+      "ko": "쓰다",
+      "zh": "苦",
+      "pos": "形容词",
+      "firstDemo": 1,
+      "firstRequired": "c1",
+      "collocation": "약이 쓰다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-weather-food-describe",
+      "plannedRevisit": [
+        199,
+        204
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-clinic-connectors-irreg-review-1",
+      "ko": "듣다",
+      "zh": "听",
+      "pos": "动词",
+      "firstDemo": 3,
+      "firstRequired": "d11",
+      "collocation": "음악을 듣다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-irreg-d-basics",
+      "plannedRevisit": [
+        199,
+        200,
+        205
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-clinic-connectors-irreg-review-2",
+      "ko": "살다",
+      "zh": "居住",
+      "pos": "动词",
+      "firstDemo": 3,
+      "firstRequired": "v1",
+      "collocation": "학교 근처에 살다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-haeyo-ayo",
+      "plannedRevisit": [
+        204
+      ],
+      "observedRevisit": [],
+      "needsExposure": true
+    },
+    {
+      "id": "l1-clinic-connectors-irreg-review-3",
+      "ko": "받다",
+      "zh": "收到",
+      "pos": "动词",
+      "firstDemo": 3,
+      "firstRequired": "d4",
+      "collocation": "소포를 받다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-haeyo-ayo",
+      "plannedRevisit": [
+        200,
+        203
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-clinic-connectors-irreg-review-4",
+      "ko": "바쁘다",
+      "zh": "忙",
+      "pos": "形容词",
+      "firstDemo": 4,
+      "firstRequired": "v2",
+      "collocation": "오늘 바쁘다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-haeyo-eu-drop",
+      "plannedRevisit": [
+        199,
+        204
+      ],
+      "observedRevisit": [],
+      "needsExposure": true
+    }
+  ],
+  "vocabNew": [
+    {
+      "ko": "쓰다",
+      "zh": "苦",
+      "pos": "形容词",
+      "role": "productive",
+      "reviewOf": "l1-weather-food-describe",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "듣다",
+      "zh": "听",
+      "pos": "动词",
+      "role": "productive",
+      "reviewOf": "l1-irreg-d-basics",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "살다",
+      "zh": "居住",
+      "pos": "动词",
+      "role": "productive",
+      "reviewOf": "l1-haeyo-ayo",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "받다",
+      "zh": "收到",
+      "pos": "动词",
+      "role": "productive",
+      "reviewOf": "l1-haeyo-ayo",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "바쁘다",
+      "zh": "忙",
+      "pos": "形容词",
+      "role": "productive",
+      "reviewOf": "l1-haeyo-eu-drop",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "targetId": "connector-cause-eu",
+      "tier": "recall",
+      "skill": "grammar",
+      "backStep": 1,
+      "trapId": "connector-stem",
+      "prompt": "前一半要表达“药苦，是我喝水的原因”。只选“因为苦”的词形。",
+      "audio": null,
+      "choices": [
+        {
+          "text": "써서",
+          "correct": true,
+          "why": "先选择原因词尾，再按 쓰다 的接续变 ㅡ。",
+          "backStep": 1
+        },
+        {
+          "text": "쓰고",
+          "correct": false,
+          "why": "你用了叙列。先回答“为什么”再选词尾。回看第 1 步。",
+          "backStep": 1
+        },
+        {
+          "text": "쓰서",
+          "correct": false,
+          "why": "理由方向选对了，词干没处理。从词典形看末格 ㅡ 如何接元音。回看第 1 步。",
+          "backStep": 1
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "targetId": "connector-sequence-location",
+      "tier": "recall",
+      "skill": "grammar",
+      "backStep": 2,
+      "trapId": "connector-stem",
+      "prompt": "请人先到这里，再坐。题中 이리 就是“到这里”，明确用 -아/어서。哪个符合？",
+      "audio": null,
+      "choices": [
+        {
+          "text": "이리 와서 앉으세요.",
+          "correct": true,
+          "why": "前后是紧接动作，“到这里”提供后一步的地方。",
+          "backStep": 2
+        },
+        {
+          "text": "이리 오면 앉으세요.",
+          "correct": false,
+          "why": "你写成了有条件才坐。圈出两个正在向对方提出的动作。回看第 2 步。",
+          "backStep": 2
+        },
+        {
+          "text": "이리 오고 앉았어요.",
+          "correct": false,
+          "why": "你把请求写成了已经做过。检查最后一句是请求还是陈述。回看第 2 步。",
+          "backStep": 2
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "targetId": "connector-condition-d",
+      "tier": "recall",
+      "skill": "grammar",
+      "backStep": 3,
+      "trapId": "clinic-original-l",
+      "prompt": "词典形 묻다 在这里指“问路”。选“如果问”的条件形。",
+      "audio": null,
+      "choices": [
+        {
+          "text": "물으면",
+          "correct": true,
+          "why": "问这一义换收音；不是原生 ㄹ，留着 으。",
+          "backStep": 3
+        },
+        {
+          "text": "묻으면",
+          "correct": false,
+          "why": "你把问错成规则类。先分问和埋，再改收音。回看第 3 步。",
+          "backStep": 3
+        },
+        {
+          "text": "물면",
+          "correct": false,
+          "why": "你见 ㄹ 就删掉 으。看韩文词典形的底部原来是什么。回看第 3 步。",
+          "backStep": 3
+        }
+      ]
+    }
+  ],
+  "production": {
+    "id": "p1",
+    "targetId": "connector-stem",
+    "skill": "write",
+    "tier": "transfer",
+    "inputMode": "ime",
+    "format": "sentence",
+    "trapId": "connector-stem",
+    "backStep": 1,
+    "prompt": "因为下雨，我坐公交上学。用 비가 오다、버스로 학교에 가다，写一个原因礼貌现在句，省略主语。",
+    "accepted": [
+      "비가 와서 버스로 학교에 가요."
+    ],
+    "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+    "modelWhy": "前半是原因，오 加 -아서 缩合。",
+    "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+    "rubric": [
+      "第一遍只核对关系：是理由、动作先后，还是“如果”？若语义错，先换连接词尾，不改别处。",
+      "第二遍把词尾的第一个音圈出，再看词典形是否不规则：若关系已对，单改词干。",
+      "最后读一遍，核对时态和空格。"
+    ],
+    "missCue": "先核对两件事的关系：原因、动作先后，还是条件？关系对了再圈词尾开头，核对词干要不要变。只改错的一处。"
+  },
+  "revisit": [
+    {
+      "id": "d1",
+      "targetId": "connector-stem",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "connector-stem",
+      "backStep": 2,
+      "prompt": "去公园，在那里和朋友一起走了走。用 공원에 가다、친구와 같이 걷다，接 -아/어서，礼貌过去。",
+      "accepted": [
+        "공원에 가서 친구와 같이 걸었어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+      "modelWhy": "去公园给走路提供地点，过去留在结尾。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "第一遍只核对关系：是理由、动作先后，还是“如果”？若语义错，先换连接词尾，不改别处。",
+        "第二遍把词尾的第一个音圈出，再看词典形是否不规则：若关系已对，单改词干。",
+        "最后读一遍，核对时态和空格。"
+      ],
+      "missCue": "先核对两件事的关系：原因、动作先后，还是条件？关系对了再圈词尾开头，核对词干要不要变。只改错的一处。"
+    },
+    {
+      "id": "d4",
+      "targetId": "connector-stem",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "connector-stem",
+      "backStep": 3,
+      "prompt": "如果收到包裹，就给朋友打电话。用 소포를 받다、친구에게 전화하다，末句礼貌现在。",
+      "accepted": [
+        "소포를 받으면 친구에게 전화해요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "收包裹现在还不确定；条件词尾接规则 ㄷ。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "第一遍只核对关系：是理由、动作先后，还是“如果”？若语义错，先换连接词尾，不改别处。",
+        "第二遍把词尾的第一个音圈出，再看词典形是否不规则：若关系已对，单改词干。",
+        "最后读一遍，核对时态和空格。"
+      ],
+      "missCue": "先核对两件事的关系：原因、动作先后，还是条件？关系对了再圈词尾开头，核对词干要不要变。只改错的一处。"
+    },
+    {
+      "id": "d11",
+      "targetId": "connector-stem",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "connector-stem",
+      "backStep": 4,
+      "prompt": "先听广播，然后看电视。用 라디오를 듣다、텔레비전을 보다，只用 -고 连接，礼貌现在。",
+      "accepted": [
+        "라디오를 듣고 텔레비전을 봐요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 4 步的另一例。",
+      "modelWhy": "接 ㄱ 时不把听的 ㄷ 改为 ㄹ。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "第一遍只核对关系：是理由、动作先后，还是“如果”？若语义错，先换连接词尾，不改别处。",
+        "第二遍把词尾的第一个音圈出，再看词典形是否不规则：若关系已对，单改词干。",
+        "最后读一遍，核对时态和空格。"
+      ],
+      "missCue": "先核对两件事的关系：原因、动作先后，还是条件？关系对了再圈词尾开头，核对词干要不要变。只改错的一处。"
+    }
+  ],
+  "repairVariants": [
+    {
+      "id": "v1",
+      "targetId": "connector-stem",
+      "skill": "write",
+      "tier": "recall",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "connector-stem",
+      "backStep": 3,
+      "prompt": "如果住在学校附近，我就步行去。用 학교 근처에 살다，后半给定 걸어서 가다；礼貌现在。",
+      "accepted": [
+        "학교 근처에 살면 걸어서 가요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "살 的 ㄹ 原生，条件直接加 면。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "第一遍只核对关系：是理由、动作先后，还是“如果”？若语义错，先换连接词尾，不改别处。",
+        "第二遍把词尾的第一个音圈出，再看词典形是否不规则：若关系已对，单改词干。",
+        "最后读一遍，核对时态和空格。"
+      ],
+      "missCue": "先核对两件事的关系：原因、动作先后，还是条件？关系对了再圈词尾开头，核对词干要不要变。只改错的一处。",
+      "use": "same-target-repair",
+      "changeType": "lexical"
+    },
+    {
+      "id": "v2",
+      "targetId": "connector-stem",
+      "skill": "write",
+      "tier": "recall",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "connector-stem",
+      "backStep": 4,
+      "prompt": "因为今天忙，所以没法去图书馆。用 오늘 바쁘다、도서관에 못 가다，接原因，礼貌现在。",
+      "accepted": [
+        "오늘 바빠서 도서관에 못 가요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 4 步的另一例。",
+      "modelWhy": "先找词干前一格的 ㅏ，再选元音词尾。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "第一遍只核对关系：是理由、动作先后，还是“如果”？若语义错，先换连接词尾，不改别处。",
+        "第二遍把词尾的第一个音圈出，再看词典形是否不规则：若关系已对，单改词干。",
+        "最后读一遍，核对时态和空格。"
+      ],
+      "missCue": "先核对两件事的关系：原因、动作先后，还是条件？关系对了再圈词尾开头，核对词干要不要变。只改错的一处。",
+      "use": "same-target-repair",
+      "changeType": "lexical"
+    }
+  ],
+  "examMapping": {
+    "topikLevel": 1,
+    "itemTypes": [
+      "TOPIK I：判断短句逻辑关系与语义一致",
+      "句子产出是课程自练，不写入考试分数"
+    ]
+  }
+},
+{
+  "lessonNo": 199,
+  "lessonId": "l1-fluency-extensive-reading",
+  "stage": "topik1-1",
+  "unitId": "u1-14",
+  "edition": 1,
+  "title": "读完能讲：把一段话缩成三句",
+  "focus": "两篇短文先听大意，再看文字和事实，最后自己说三句。用已经学过的词。",
+  "goal": "能抓住谁、发生什么和计划怎么变，能用自己的三句话复述并自行核对。",
+  "prerequisites": [
+    "l1-midstage-fluency-bridge",
+    "l1-scene-phone-msg",
+    "l1-clinic-connectors-irreg"
+  ],
+  "register": [
+    "해요체"
+  ],
+  "steps": [
+    {
+      "stepNo": 1,
+      "kind": "scene_demo",
+      "title": "第一遍抓谁、何时、在哪儿",
+      "display": "오전에 친구하고 학교 앞에서 만났어요.",
+      "gloss": "上午在校门前跟朋友碰面。",
+      "body": "先把整段听完，不追着漏掉的音跑。抓到朋友、上午、校门前，你已经有了骨架。没声可以先做阅读，但不能当成听过。",
+      "diagram": [
+        "matrix",
+        "留三格",
+        [
+          "谁",
+          "我和朋友",
+          "不补姓名"
+        ],
+        [
+          "何时",
+          "上午",
+          "和下午分开"
+        ],
+        [
+          "在哪儿",
+          "校门前",
+          "看动作是不是在那里"
+        ]
+      ],
+      "audio": {
+        "text": "오전에 친구하고 학교 앞에서 만났어요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 2,
+      "kind": "text_analysis",
+      "title": "读的时候，给原因和变化画线",
+      "display": "시간이 없어서 집으로 가요.",
+      "gloss": "因为没时间，所以回家。",
+      "body": "完成听题才看文字。先找新的决定，再回去圈为什么改计划。原文若只是假设，不能在复述时写成已经发生。看完以后可以边看边听，不再计入陌生首听。",
+      "diagram": [
+        "timeline",
+        "前因后果",
+        [
+          "理由",
+          "시간이 없어서",
+          "没时间"
+        ],
+        [
+          "行动",
+          "집으로 가요",
+          "回家"
+        ],
+        [
+          "不要补",
+          "哪里耗的时间",
+          "留白"
+        ]
+      ],
+      "audio": {
+        "text": "시간이 없어서 집으로 가요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 3,
+      "kind": "decompose",
+      "title": "合上正文，自己说三句",
+      "display": "저녁에 가게에서 우유를 샀어요.",
+      "gloss": "晚上在商店买了牛奶。",
+      "body": "第一句交代人和时间，第二句交代实际行动，第三句交代结果或下一步。不要背原句，保住事实即可。复述后打开核对表；只纠正错的那一格。",
+      "diagram": [
+        "flow",
+        "自己话里的三句",
+        [
+          "一",
+          "是谁、什么时候",
+          "时间事实"
+        ],
+        [
+          "二",
+          "最终去了哪里、做了什么",
+          "计划变化"
+        ],
+        [
+          "三",
+          "结果或下一步",
+          "不添加猜测"
+        ]
+      ],
+      "audio": {
+        "text": "저녁에 가게에서 우유를 샀어요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 4,
+      "kind": "boundary",
+      "title": "菜单也能快速抓住关键",
+      "display": "차는 삼천 원이고 커피는 이천 원이에요.",
+      "gloss": "茶三千、咖啡两千韩元。",
+      "body": "菜单先配品名和金额，公告先看日期和开放时段，再找例外。本课材料都是原创情境；想继续可去站内听读小馆，课堂练习不要求外查。",
+      "diagram": [
+        "matrix",
+        "不同文体找不同事实",
+        [
+          "故事",
+          "人物和变化",
+          "用三句复述"
+        ],
+        [
+          "告示",
+          "日期、时段与例外",
+          "找实际可做的事"
+        ],
+        [
+          "菜单",
+          "名称、数量、价格",
+          "一行一行读"
+        ]
+      ],
+      "audio": {
+        "text": "차는 삼천 원이고 커피는 이천 원이에요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    }
+  ],
+  "layers": {
+    "deepDive": [
+      {
+        "title": "第二次听，不做第一次的重复劳动",
+        "body": "第一次抓场景，第二次只核对没听到的信息。可以用慢速后回到常速，但已见原文时不再记为独立盲听。",
+        "backStep": 1
+      },
+      {
+        "title": "复述既不是翻译，也不是表演",
+        "body": "事实不变，可以换短句。若仍有一项想不起，先放空，之后再看，不拿自己的事补到文章里。",
+        "backStep": 3
+      }
+    ],
+    "traps": [
+      {
+        "id": "retell-facts",
+        "title": "计划不等于实际发生",
+        "body": "先找不能做、打算做和真正做，这三项分别标。",
+        "counterExample": "“想喝咖啡”不能直接复述成“买了咖啡”。",
+        "backStep": 2
+      },
+      {
+        "id": "retell-person",
+        "title": "主语不能顺手沿用",
+        "body": "每碰到由话题助词重新标明一个人，给角色另开一行。",
+        "counterExample": "朋友读报，不等于说话者读书。",
+        "backStep": 3
+      }
+    ],
+    "reference": [
+      {
+        "title": "出处与证据",
+        "body": "两篇为原创学习素材，不引用实际商户菜单。站内听读小馆有配音选段及许可来源，课堂练习不依赖外站。",
+        "backStep": 4
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "先读再听能做吗？",
+      "a": "可以，标为已读后的练习，不写成陌生首听。"
+    },
+    {
+      "q": "少说一句是不是不算？",
+      "a": "自查先定位遗漏再补。三句是整理信息的提示，不是自动分数。"
+    },
+    {
+      "q": "站内哪里有实际告示？",
+      "a": "听读小馆打开“周末去图书馆”或“赶上最后入场”，可比较实际日期和时段的写法；课堂的自编样本不代表真实营业。"
+    }
+  ],
+  "compareJa": {
+    "text": "日语和韩语都能省主语；依已出现的人物线索复述，不把前一句主语强行搬到后一句。",
+    "examples": [
+      [
+        "ゆうべ、店で牛乳を買いました。",
+        "저녁에 가게에서 우유를 샀어요."
+      ]
+    ]
+  },
+  "l1Trap": "先找不能做、打算做和真正做，这三项分别标。",
+  "vocabLedger": [
+    {
+      "id": "l1-fluency-extensive-reading-review-0",
+      "ko": "친구",
+      "zh": "朋友",
+      "pos": "名词",
+      "firstDemo": 1,
+      "firstRequired": "p1",
+      "collocation": "친구와 만나다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-pronouns-names",
+      "plannedRevisit": [
+        200,
+        204,
+        205
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-fluency-extensive-reading-review-1",
+      "ko": "도서관",
+      "zh": "图书馆",
+      "pos": "名词",
+      "firstDemo": 1,
+      "firstRequired": "p1",
+      "collocation": "도서관에서 공부하다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-topic-contrast-object",
+      "plannedRevisit": [
+        200,
+        202
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-fluency-extensive-reading-review-2",
+      "ko": "우유",
+      "zh": "牛奶",
+      "pos": "名词",
+      "firstDemo": 3,
+      "firstRequired": "c3",
+      "collocation": "우유를 사다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-topic-contrast-object",
+      "plannedRevisit": [
+        202,
+        205
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-fluency-extensive-reading-review-3",
+      "ko": "차",
+      "zh": "茶",
+      "pos": "名词",
+      "firstDemo": 4,
+      "firstRequired": "c2",
+      "collocation": "차를 사다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-topic-eun-neun",
+      "plannedRevisit": [
+        200,
+        205
+      ],
+      "observedRevisit": []
+    }
+  ],
+  "vocabNew": [
+    {
+      "ko": "친구",
+      "zh": "朋友",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-pronouns-names",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "도서관",
+      "zh": "图书馆",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-topic-contrast-object",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "우유",
+      "zh": "牛奶",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-topic-contrast-object",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "차",
+      "zh": "茶",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-topic-eun-neun",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "targetId": "retell-causal-summary",
+      "tier": "recall",
+      "skill": "read",
+      "backStep": 2,
+      "trapId": "retell-facts",
+      "prompt": "给定事实：“因为没时间，没去公园，后来在家学习。”哪句复述保留了事实？（文字诊断）",
+      "audio": null,
+      "choices": [
+        {
+          "text": "没去公园，改在家学习。",
+          "correct": true,
+          "why": "地点与否定对应，真实行动保留。",
+          "backStep": 2
+        },
+        {
+          "text": "先去公园，再回家学习。",
+          "correct": false,
+          "why": "把没发生的活动当成事实。先圈否定，再找实际发生的动词。回看第 2 步。",
+          "backStep": 2
+        },
+        {
+          "text": "朋友在家学习。",
+          "correct": false,
+          "why": "材料没说明是朋友。人物不明时不要凭空补。回看第 2 步。",
+          "backStep": 2
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "targetId": "retell-action-actor",
+      "tier": "recall",
+      "skill": "read",
+      "backStep": 3,
+      "trapId": "retell-person",
+      "prompt": "读：친구는 학교에서 신문을 읽었어요. 저는 가게에서 차를 샀어요. 谁买茶？",
+      "audio": null,
+      "choices": [
+        {
+          "text": "说话者",
+          "correct": true,
+          "why": "저는 引出第二个主语。",
+          "backStep": 3
+        },
+        {
+          "text": "朋友",
+          "correct": false,
+          "why": "你把第一句主语带入第二句。分别找每句的人物。回看第 3 步。",
+          "backStep": 3
+        },
+        {
+          "text": "两人都买了",
+          "correct": false,
+          "why": "两句动作各有一人。比较句尾动作，不把它们并成两人都做。回看第 3 步。",
+          "backStep": 3
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "targetId": "retell-menu-price",
+      "tier": "recall",
+      "skill": "read",
+      "backStep": 4,
+      "trapId": "retell-facts",
+      "prompt": "菜单写 물 1000원, 우유 2000원, 차 3000원。只买牛奶一份，应记哪个金额？",
+      "audio": null,
+      "choices": [
+        {
+          "text": "2000 韩元",
+          "correct": true,
+          "why": "名称和同一行的金额相配。",
+          "backStep": 4
+        },
+        {
+          "text": "1000 韩元",
+          "correct": false,
+          "why": "你抄成水的价格。先圈牛奶，再沿一行读。回看第 4 步。",
+          "backStep": 4
+        },
+        {
+          "text": "3000 韩元",
+          "correct": false,
+          "why": "你抄成茶的价格。最后一眼只看牛奶那一行。回看第 4 步。",
+          "backStep": 4
+        }
+      ]
+    }
+  ],
+  "production": {
+    "id": "p1",
+    "targetId": "retell-facts",
+    "skill": "write",
+    "tier": "transfer",
+    "inputMode": "ime",
+    "format": "sentence",
+    "trapId": "retell-facts",
+    "backStep": 3,
+    "prompt": "事实卡：朋友、昨天、在图书馆学韩语。用 친구가、어제、도서관에서、한국어를 공부하다；按顺序写礼貌过去。",
+    "accepted": [
+      "친구가 어제 도서관에서 한국어를 공부했어요."
+    ],
+    "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+    "modelWhy": "四栏分别是人、时间、地、动作，动词写过去。",
+    "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+    "rubric": [
+      "保留题面给定的关系与内容。",
+      "核对词干、词尾、半角标点和词界分写。"
+    ]
+  },
+  "revisit": [
+    {
+      "id": "d1",
+      "targetId": "retell-facts",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "retell-facts",
+      "backStep": 2,
+      "prompt": "事实卡：今天下午、因为下雨、在家读了一点报纸。用 오늘 오후에는、비가 오다、집에서 신문을 조금 읽다，礼貌过去。",
+      "accepted": [
+        "오늘 오후에는 비가 와서 집에서 신문을 조금 읽었어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+      "modelWhy": "保留下雨与在家读书的原因关系。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    {
+      "id": "d4",
+      "targetId": "retell-facts",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "retell-facts",
+      "backStep": 3,
+      "prompt": "事实卡：昨天、我、在店里、买了两瓶水。用 어제、저는、가게에서、물 두 병을 사다，礼貌过去。",
+      "accepted": [
+        "어제 저는 가게에서 물 두 병을 샀어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "瓶数是原话明确说出的事实。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    {
+      "id": "d11",
+      "targetId": "retell-facts",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "retell-facts",
+      "backStep": 2,
+      "prompt": "计划卡：明天下午两点、在学校门前、和朋友见面。用 내일 오후 두 시에、학교 앞에서、친구하고 만나다，礼貌预测。",
+      "accepted": [
+        "내일 오후 두 시에 학교 앞에서 친구하고 만날 거예요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+      "modelWhy": "明确是将来计划，不写作已见过。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    }
+  ],
+  "repairVariants": [
+    {
+      "id": "v1",
+      "targetId": "retell-facts",
+      "skill": "write",
+      "tier": "recall",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "retell-facts",
+      "backStep": 3,
+      "prompt": "事实卡：今天上午、弟妹、在家听音乐。用 오늘 오전에、동생이、집에서、음악을 듣다，礼貌过去。",
+      "accepted": [
+        "오늘 오전에 동생이 집에서 음악을 들었어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "上午与在家两个字段都要保留。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ],
+      "use": "same-target-repair",
+      "changeType": "lexical"
+    },
+    {
+      "id": "v2",
+      "targetId": "retell-facts",
+      "skill": "write",
+      "tier": "recall",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "retell-facts",
+      "backStep": 3,
+      "prompt": "事实卡：星期天、在公园、和朋友走路。用 일요일에、공원에서、친구와 걷다，礼貌过去；省略主语。",
+      "accepted": [
+        "일요일에 공원에서 친구와 걸었어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 3 步的另一例。",
+      "modelWhy": "走路是过去的动作，不要换成新的计划。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ],
+      "use": "same-target-repair",
+      "changeType": "lexical"
+    }
+  ],
+  "examMapping": {
+    "topikLevel": 1,
+    "itemTypes": [
+      "TOPIK I：理解叙述中心与生活材料的对应细节",
+      "复述是本地自查，不是考试分数"
+    ]
+  },
+  "audioPractice": {
+    "source": "tts",
+    "evidence": false,
+    "items": [
+      {
+        "id": "retell-library",
+        "backStep": 2,
+        "prompt": "故事 A：两人见面后为什么换地方？在新地方各做了什么？完整听完再选。",
+        "script": "어제 오후에 친구하고 학교 앞에서 만났어요. 비가 와서 공원에 못 갔어요. 그래서 친구하고 도서관에 갔어요. 친구는 도서관에서 신문을 읽었어요. 저는 도서관에서 한국어를 공부했어요. 저녁에는 집에 갔어요. 집에서 친구에게 전화했어요. 오늘은 비가 안 와요.",
+        "translation": "昨天下午，我和朋友在学校门前见面。下雨，去不了公园，于是去了图书馆。朋友读报，我学韩语。晚上我回家给朋友打了电话。今天没有下雨。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "label": "因下雨去了图书馆，两人做了不同的事。",
+            "feedback": "公园没去；朋友读报，说话者在图书馆学韩语。"
+          },
+          {
+            "label": "两人没有见面，因为下雨都回了家。",
+            "feedback": "下午先见，晚上才回家。把两个时段分开。"
+          },
+          {
+            "label": "朋友在学校读书，说话者去了公园。",
+            "feedback": "学校门前是碰面点；公园出现在没能去的句子里。"
+          }
+        ]
+      },
+      {
+        "id": "retell-menu",
+        "backStep": 4,
+        "prompt": "故事 B：完整听一遍，再选哪两件事真实发生了。",
+        "script": "오늘 아침에 동생하고 가게에 갔어요. 동생은 우유를 사고 싶었어요. 우유는 한 병에 이천 원이에요. 저는 처음에는 커피를 사고 싶었어요. 커피는 한 잔에 사천 원이에요. 하지만 오늘은 커피를 마시지 않아요. 그래서 차를 한 잔 샀어요. 동생은 우유 두 병을 샀어요. 차는 한 잔에 삼천 원이에요.",
+        "translation": "今天早晨我和弟妹去了店里。弟妹想买牛奶，牛奶每瓶两千韩元。我起先想买咖啡，它每杯四千韩元。但今天我不喝咖啡，于是买了一杯茶。弟妹买了两瓶牛奶。茶三千韩元一杯。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "label": "我买了一杯咖啡，弟妹买了两瓶牛奶。",
+            "feedback": "咖啡是早先的计划，末尾买的是茶。"
+          },
+          {
+            "label": "我买了一杯茶，弟妹买了两瓶牛奶。",
+            "feedback": "区别最初计划和实际选择，角色也正确。"
+          },
+          {
+            "label": "我买了两瓶牛奶，弟妹买了一杯茶。",
+            "feedback": "角色交换了，重听两次明确出现的人物。"
+          }
+        ]
+      }
+    ]
+  },
+  "extensivePractice": {
+    "version": 1,
+    "id": "retell-two",
+    "title": "两篇短文，各用三句复述",
+    "officialEvidence": false,
+    "clips": [
+      {
+        "id": "retell-library",
+        "backStep": 2,
+        "prompt": "故事 A：两人见面后为什么换地方？在新地方各做了什么？完整听完再选。",
+        "script": "어제 오후에 친구하고 학교 앞에서 만났어요. 비가 와서 공원에 못 갔어요. 그래서 친구하고 도서관에 갔어요. 친구는 도서관에서 신문을 읽었어요. 저는 도서관에서 한국어를 공부했어요. 저녁에는 집에 갔어요. 집에서 친구에게 전화했어요. 오늘은 비가 안 와요.",
+        "translation": "昨天下午，我和朋友在学校门前见面。下雨，去不了公园，于是去了图书馆。朋友读报，我学韩语。晚上我回家给朋友打了电话。今天没有下雨。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "label": "因下雨去了图书馆，两人做了不同的事。",
+            "feedback": "公园没去；朋友读报，说话者在图书馆学韩语。"
+          },
+          {
+            "label": "两人没有见面，因为下雨都回了家。",
+            "feedback": "下午先见，晚上才回家。把两个时段分开。"
+          },
+          {
+            "label": "朋友在学校读书，说话者去了公园。",
+            "feedback": "学校门前是碰面点；公园出现在没能去的句子里。"
+          }
+        ]
+      },
+      {
+        "id": "retell-menu",
+        "backStep": 4,
+        "prompt": "故事 B：完整听一遍，再选哪两件事真实发生了。",
+        "script": "오늘 아침에 동생하고 가게에 갔어요. 동생은 우유를 사고 싶었어요. 우유는 한 병에 이천 원이에요. 저는 처음에는 커피를 사고 싶었어요. 커피는 한 잔에 사천 원이에요. 하지만 오늘은 커피를 마시지 않아요. 그래서 차를 한 잔 샀어요. 동생은 우유 두 병을 샀어요. 차는 한 잔에 삼천 원이에요.",
+        "translation": "今天早晨我和弟妹去了店里。弟妹想买牛奶，牛奶每瓶两千韩元。我起先想买咖啡，它每杯四千韩元。但今天我不喝咖啡，于是买了一杯茶。弟妹买了两瓶牛奶。茶三千韩元一杯。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "label": "我买了一杯咖啡，弟妹买了两瓶牛奶。",
+            "feedback": "咖啡是早先的计划，末尾买的是茶。"
+          },
+          {
+            "label": "我买了一杯茶，弟妹买了两瓶牛奶。",
+            "feedback": "区别最初计划和实际选择，角色也正确。"
+          },
+          {
+            "label": "我买了两瓶牛奶，弟妹买了一杯茶。",
+            "feedback": "角色交换了，重听两次明确出现的人物。"
+          }
+        ]
+      }
+    ],
+    "flow": [
+      "先听一整段，完成意思题；提交前不展示韩语原文。",
+      "看文字核对人物、时间地点和最终动作；合上原文再说三句。",
+      "主动展开自查。只确认关键事实，没有自动语言分或真人口语证据。"
+    ],
+    "checks": [
+      {
+        "clipId": "retell-library",
+        "items": [
+          {
+            "id": "who-time",
+            "question": "先说哪天什么时候、谁和谁见面。",
+            "fact": "昨天下午，和朋友在学校前见面。"
+          },
+          {
+            "id": "where-change",
+            "question": "为什么换地方？实际去哪儿？",
+            "fact": "下雨没去公园，改去图书馆。"
+          },
+          {
+            "id": "actions",
+            "question": "在那里，谁读书、谁学习？",
+            "fact": "朋友读报，讲述者学韩语。"
+          }
+        ]
+      },
+      {
+        "clipId": "retell-menu",
+        "items": [
+          {
+            "id": "who-time",
+            "question": "他们什么时候去了哪里？",
+            "fact": "今天早上，讲述者和弟妹去了店里。"
+          },
+          {
+            "id": "change",
+            "question": "起初想买什么，实际买了什么？",
+            "fact": "本想买咖啡，后来买茶。"
+          },
+          {
+            "id": "other",
+            "question": "补弟妹买的东西和数量。",
+            "fact": "弟妹买了两瓶牛奶。"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "lessonNo": 200,
+  "lessonId": "l1-reading-listening-bridge",
+  "stage": "topik1-1",
+  "unitId": "u1-14",
+  "edition": 1,
+  "title": "速读与常速聆听，分别查漏",
+  "focus": "分别抓不同文本或录音里的时间、地点、人物、原因和行动；不从阅读猜听力。",
+  "goal": "独立看两篇短文，常速听两段没看过的音频，找准事实并定向订正。",
+  "prerequisites": [
+    "l1-clinic-particles",
+    "l1-clinic-numbers-time",
+    "l1-clinic-negation-hon",
+    "l1-fluency-extensive-reading"
+  ],
+  "register": [
+    "해요체"
+  ],
+  "steps": [
+    {
+      "stepNo": 1,
+      "kind": "scene_demo",
+      "title": "先扫描时间和动作地点",
+      "display": "토요일에는 공원 앞에서 민수를 만나요.",
+      "gloss": "星期六在公园门前见敏秀。",
+      "body": "第一遍不用翻译全文。先找时间、人物、地点三个词块，再回到动词。缺一栏先留白。第二遍对着问题回找一条依据。",
+      "diagram": [
+        "matrix",
+        "阅读三栏",
+        [
+          "时间",
+          "星期六",
+          "别读成上周"
+        ],
+        [
+          "地点",
+          "公园门前",
+          "和公园内部不同"
+        ],
+        [
+          "动作",
+          "见敏秀",
+          "不是打电话"
+        ]
+      ],
+      "audio": {
+        "text": "토요일에는 공원 앞에서 민수를 만나요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 2,
+      "kind": "text_analysis",
+      "title": "旧安排不等于最后决定",
+      "display": "오늘은 시간이 없어서 내일 전화해요.",
+      "gloss": "今天没时间，所以明天打电话。",
+      "body": "同时出现两个时间时，先找哪天受限，哪天实际会做。原因解释变动，不是行动本身。写“今天：没空；明天：打电话”比记一堆词更有用。",
+      "diagram": [
+        "timeline",
+        "标两个时点",
+        [
+          "受限",
+          "오늘은 시간이 없어서",
+          "今天没时间"
+        ],
+        [
+          "决定",
+          "내일 전화해요",
+          "明天才打电话"
+        ]
+      ],
+      "audio": {
+        "text": "오늘은 시간이 없어서 내일 전화해요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 3,
+      "kind": "register_switch",
+      "title": "示范先慢再常速，新题不看正文",
+      "display": "저녁 여덟 시에 사무실에 와요.",
+      "gloss": "晚上八点到办公室。",
+      "body": "这句可以慢速试听，再回常速。接下来的两段用常速先完整听一次，提交前不显示原文；卡住才重听。音频放不了就做阅读，不把没听算错。",
+      "diagram": [
+        "flow",
+        "慢速与常速分轨",
+        [
+          "示范",
+          "慢听再加回常速",
+          "支架"
+        ],
+        [
+          "陌生段落",
+          "常速完整听完",
+          "再选事实"
+        ],
+        [
+          "核对",
+          "听后才看文字",
+          "不回填独立首听"
+        ]
+      ],
+      "audio": {
+        "text": "저녁 여덟 시에 사무실에 와요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    },
+    {
+      "stepNo": 4,
+      "kind": "boundary",
+      "title": "答后只修漏掉的一栏",
+      "display": "오전에는 안 가요. 오후에 가요.",
+      "gloss": "上午不去，下午去。",
+      "body": "先问错的是时段、地点、人还是原因。读对不代表听对；听过讲解后的改答不当成独立首听。录音合成练习也不是正式听力证据。",
+      "diagram": [
+        "matrix",
+        "两类证据",
+        [
+          "阅读",
+          "回指原文",
+          "找支持的条目"
+        ],
+        [
+          "听力",
+          "先听后答",
+          "播放失败仍未测"
+        ],
+        [
+          "订正",
+          "只复查漏项",
+          "别记答案位置"
+        ]
+      ],
+      "audio": {
+        "text": "오전에는 안 가요. 오후에 가요.",
+        "clipId": null,
+        "blind": false,
+        "speed": [
+          "1.0",
+          "0.8"
+        ],
+        "evidence": false
+      }
+    }
+  ],
+  "layers": {
+    "deepDive": [
+      {
+        "title": "听到了数字，还没有听全",
+        "body": "数字要跟上午下午一起存。只记住“两点”时，下一遍就找前面的时段。",
+        "backStep": 2
+      },
+      {
+        "title": "速读不等于强制倒计时",
+        "body": "先把时间、地点、人物、原因读对，再缩短来回看的次数。错时可以慢看，不以快慢锁住学习。",
+        "backStep": 1
+      }
+    ],
+    "traps": [
+      {
+        "id": "bridge-details",
+        "title": "不选择出现过但被否定的计划",
+        "body": "先区分先提出与实际做。再次听一遍只核那一个变化。",
+        "counterExample": "上午没去，不等于下午也不去。",
+        "backStep": 2
+      },
+      {
+        "id": "bridge-place",
+        "title": "把地点跟动作配对",
+        "body": "先看谁在哪里进行了哪一件事。",
+        "counterExample": "早晨人在学校，不自动说明下午见面也在学校。",
+        "backStep": 1
+      },
+      {
+        "id": "bridge-audio",
+        "title": "读稿改变证据类别",
+        "body": "可以看稿补听，但不能把看过字的作答记成陌生首听。",
+        "counterExample": "静音仅阅读时，听力仍未测。",
+        "backStep": 3
+      }
+    ],
+    "reference": [
+      {
+        "title": "出处与证据",
+        "body": "读写材料和原创听力所描述的是不同场景，答题后的录音文字不当作新材料。",
+        "backStep": 4
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "可以先读两篇吗？",
+      "a": "可以。两篇读材和两段听材都不同，不用担心读题先看到听力稿。"
+    },
+    {
+      "q": "常速练对能换算成等级吗？",
+      "a": "不能。它只说明完成这个合成练习，真实听力和正式成绩另计。"
+    }
+  ],
+  "compareJa": {
+    "text": "两种语言都经常先说明原因再改决定；读时先找日期改变，再看谁要去哪里。",
+    "examples": [
+      [
+        "今日は時間がないので明日電話します。",
+        "오늘은 시간이 없어서 내일 전화해요."
+      ]
+    ]
+  },
+  "l1Trap": "先区分先提出与实际做。再次听一遍只核那一个变化。",
+  "vocabLedger": [
+    {
+      "id": "l1-reading-listening-bridge-review-0",
+      "ko": "오전",
+      "zh": "上午",
+      "pos": "名词",
+      "firstDemo": 1,
+      "firstRequired": "d1",
+      "collocation": "오전 열한 시에",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-telling-time",
+      "plannedRevisit": [
+        201,
+        202
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-reading-listening-bridge-review-1",
+      "ko": "오후",
+      "zh": "下午",
+      "pos": "名词",
+      "firstDemo": 1,
+      "firstRequired": "d11",
+      "collocation": "오후 네 시에",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-telling-time",
+      "plannedRevisit": [
+        201,
+        205
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-reading-listening-bridge-review-2",
+      "ko": "학교",
+      "zh": "学校",
+      "pos": "名词",
+      "firstDemo": 1,
+      "firstRequired": "c1",
+      "collocation": "학교 앞에서 만나다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-topic-contrast-object",
+      "plannedRevisit": [
+        202,
+        204
+      ],
+      "observedRevisit": []
+    },
+    {
+      "id": "l1-reading-listening-bridge-review-3",
+      "ko": "전화하다",
+      "zh": "打电话",
+      "pos": "动词",
+      "firstDemo": 2,
+      "firstRequired": "p1",
+      "collocation": "선생님께 전화하다",
+      "role": "productive",
+      "register": "해요체",
+      "source": "https://krdict.korean.go.kr/",
+      "reviewOf": "l1-prohibit-ji-maseyo",
+      "plannedRevisit": [
+        201,
+        205
+      ],
+      "observedRevisit": []
+    }
+  ],
+  "vocabNew": [
+    {
+      "ko": "오전",
+      "zh": "上午",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-telling-time",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "오후",
+      "zh": "下午",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-telling-time",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "학교",
+      "zh": "学校",
+      "pos": "名词",
+      "role": "productive",
+      "reviewOf": "l1-topic-contrast-object",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    },
+    {
+      "ko": "전화하다",
+      "zh": "打电话",
+      "pos": "动词",
+      "role": "productive",
+      "reviewOf": "l1-prohibit-ji-maseyo",
+      "hanja": null,
+      "reading": null,
+      "ruleRef": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "targetId": "bridge-meeting-location",
+      "tier": "recall",
+      "skill": "read",
+      "backStep": 1,
+      "trapId": "bridge-place",
+      "prompt": "读：민수 씨는 집에서 전화를 했어요. 저녁에 학교 앞에서 지수를 만났어요. 在哪见志秀？",
+      "audio": null,
+      "choices": [
+        {
+          "text": "学校门前",
+          "correct": true,
+          "why": "后一句的地点对应见面动作。",
+          "backStep": 1
+        },
+        {
+          "text": "家里",
+          "correct": false,
+          "why": "你找到打电话的地点。只看标见面的动词和同句地点。回看第 1 步。",
+          "backStep": 1
+        },
+        {
+          "text": "学校里面",
+          "correct": false,
+          "why": "你漏看门前这个方位。把 앞 和学校合在一起读。回看第 1 步。",
+          "backStep": 1
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "targetId": "bridge-cause-result",
+      "tier": "recall",
+      "skill": "read",
+      "backStep": 2,
+      "trapId": "bridge-details",
+      "prompt": "读：아침부터 비가 왔어요. 비가 와서 공원에 못 갔어요. 점심에는 집에서 공부했어요. 哪一项是原因和结果？",
+      "audio": null,
+      "choices": [
+        {
+          "text": "因为下雨，没去公园。",
+          "correct": true,
+          "why": "选的是原因词尾和同句结果。",
+          "backStep": 2
+        },
+        {
+          "text": "因为学习，所以没有下雨。",
+          "correct": false,
+          "why": "你把后面一条新事实挪成原因。圈包含连接词尾的一句。回看第 2 步。",
+          "backStep": 2
+        },
+        {
+          "text": "因为下雨，中午去了公园。",
+          "correct": false,
+          "why": "你漏看了公园前的否定。把 못 和实际去向一起核对。回看第 2 步。",
+          "backStep": 2
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "targetId": "bridge-listening-strategy",
+      "tier": "recall",
+      "skill": "read",
+      "backStep": 3,
+      "trapId": "bridge-audio",
+      "prompt": "一段新录音听完只记得“两点”。怎样核对？",
+      "audio": null,
+      "choices": [
+        {
+          "text": "再听，核上午或下午。",
+          "correct": true,
+          "why": "复听针对一个漏项，不猜。",
+          "backStep": 3
+        },
+        {
+          "text": "直接按下午选。",
+          "correct": false,
+          "why": "你凭习惯补入时段。再找时段词。回看第 3 步。",
+          "backStep": 3
+        },
+        {
+          "text": "先读听力稿，再记为独立首听。",
+          "correct": false,
+          "why": "你混合了读和听。读稿作为订正，不回填首听证据。回看第 3 步。",
+          "backStep": 3
+        }
+      ]
+    }
+  ],
+  "production": {
+    "id": "p1",
+    "targetId": "bridge-details",
+    "skill": "write",
+    "tier": "transfer",
+    "inputMode": "ime",
+    "format": "sentence",
+    "trapId": "bridge-details",
+    "backStep": 2,
+    "prompt": "今天上午没时间，改为晚上给老师打电话。用 오전에는 시간이 없다、저녁에 선생님께 전화하다，写原因关系，礼貌现在。",
+    "accepted": [
+      "오전에는 시간이 없어서 저녁에 선생님께 전화해요."
+    ],
+    "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+    "modelWhy": "缺时间是原因；用敬称对象 께 而不是给老师加主语。",
+    "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+    "rubric": [
+      "保留题面给定的关系与内容。",
+      "核对词干、词尾、半角标点和词界分写。"
+    ]
+  },
+  "revisit": [
+    {
+      "id": "d1",
+      "targetId": "bridge-details",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "bridge-details",
+      "backStep": 1,
+      "prompt": "计划卡：明天上午十一点、和弟妹、在银行前见。用 내일 오전 열한 시에、동생하고、은행 앞에서、만나다，礼貌预测。",
+      "accepted": [
+        "내일 오전 열한 시에 동생하고 은행 앞에서 만날 거예요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+      "modelWhy": "时间、地点和人物各留一栏。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    {
+      "id": "d4",
+      "targetId": "bridge-details",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "bridge-details",
+      "backStep": 2,
+      "prompt": "今天因为忙，在家里喝了茶。用 오늘、바쁘다、집에서 차를 마시다，礼貌过去。",
+      "accepted": [
+        "오늘 바빠서 집에서 차를 마셨어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+      "modelWhy": "忙是原因，喝茶才是发生的动作。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    },
+    {
+      "id": "d11",
+      "targetId": "bridge-details",
+      "skill": "write",
+      "tier": "spaced",
+      "inputMode": "ime",
+      "format": "pair",
+      "trapId": "bridge-details",
+      "backStep": 4,
+      "prompt": "两条事实：“昨天我下午没去公园。今天我上午去公园。”用 어제 오후에、오늘 오전에、공원에、안 가다，省略主语。首句过去，第二句礼貌现在。",
+      "accepted": [
+        "어제 오후에 공원에 안 갔어요. 오늘 오전에 공원에 가요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 4 步的另一例。",
+      "modelWhy": "第一句否定，第二句肯定；不要把否定带到今天。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ]
+    }
+  ],
+  "repairVariants": [
+    {
+      "id": "v1",
+      "targetId": "bridge-details",
+      "skill": "write",
+      "tier": "recall",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "bridge-details",
+      "backStep": 2,
+      "prompt": "因为外面冷，所以我回家去了。用 밖이 춥다、집으로 가다，礼貌过去，省略主语。",
+      "accepted": [
+        "밖이 추워서 집으로 갔어요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 2 步的另一例。",
+      "modelWhy": "前半触发不规则变干，末句给实际行动。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ],
+      "use": "same-target-repair",
+      "changeType": "lexical"
+    },
+    {
+      "id": "v2",
+      "targetId": "bridge-details",
+      "skill": "write",
+      "tier": "recall",
+      "inputMode": "ime",
+      "format": "sentence",
+      "trapId": "bridge-details",
+      "backStep": 1,
+      "prompt": "事实卡：星期二下午四点、说话人、在办公室见老师。用 화요일 오후 네 시에、저는、사무실에서、선생님을 만나다，礼貌预测。",
+      "accepted": [
+        "화요일 오후 네 시에 저는 사무실에서 선생님을 만날 거예요."
+      ],
+      "hint": "先写出中文里要保留的事实或关系；卡住时回看第 1 步的另一例。",
+      "modelWhy": "时间、说话人、地点、动作分开核对。",
+      "acceptableNotes": "这一小题只检验题面指定的关系和自写词形，不将同意思的自然表达一概判错。",
+      "rubric": [
+        "保留题面给定的关系与内容。",
+        "核对词干、词尾、半角标点和词界分写。"
+      ],
+      "use": "same-target-repair",
+      "changeType": "lexical"
+    }
+  ],
+  "examMapping": {
+    "topikLevel": 1,
+    "itemTypes": [
+      "TOPIK I：日常文体细节一致、短段关键行动",
+      "合成常速仅作练习，不与官方成绩互换"
+    ]
+  },
+  "audioPractice": {
+    "source": "tts",
+    "evidence": false,
+    "items": [
+      {
+        "id": "listen-rail",
+        "backStep": 3,
+        "prompt": "音频 A：完整听完，再选最后决定的出行方式及理由。",
+        "script": "오늘 아침에 학교에 가요. 학교에서 친구하고 공부해요. 친구는 지금 도서관 앞에 있어요. 아까 친구에게 전화했어요. 아버지하고 버스로 가고 싶었어요. 그런데 버스를 오래 기다렸어요. 오늘은 시간이 없어요. 그래서 지하철로 학교에 갈 거예요. 지하철은 십 분 걸려요. 아버지는 집에 계세요. 저는 혼자 지하철을 타요.",
+        "translation": "今天早上我去学校和朋友一起学习。朋友现在在图书馆门前，我刚才给朋友打过电话。我本来想和爸爸一起坐公交车，可是等公交等了很久。今天没有时间了，所以我要坐地铁去学校。地铁要十分钟。爸爸在家，我自己坐地铁。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "label": "坐公交，因为地铁太慢。",
+            "feedback": "等得久的是公交，不是地铁。"
+          },
+          {
+            "label": "坐地铁，因为没时间等公交。",
+            "feedback": "新的方式与说出的理由都保留了。"
+          },
+          {
+            "label": "和爸爸步行，因为没车。",
+            "feedback": "没有说没车，且爸爸留在家。"
+          }
+        ]
+      },
+      {
+        "id": "listen-cafe",
+        "backStep": 4,
+        "prompt": "音频 B：完整听完，再选今天的地点与行动。",
+        "script": "여보세요? 저는 수진이에요. 오전에는 집에서 한국어를 공부했어요. 지금은 가게에 있어요. 가게에서 차를 두 잔 샀어요. 차는 한 잔에 이천오백 원이었어요. 여기에서 빵도 하나 샀어요. 하지만 저는 여기에서 차를 안 마셔요. 집에 가서 어머니하고 마실 거예요. 빵도 집에서 먹을 거예요. 어머니는 지금 집에 계세요.",
+        "translation": "喂，我是秀珍。上午我在家学韩语，现在在店里。我在店里买了两杯茶，一杯两千五百韩元，还买了一个面包。不过我不会在这里喝茶，会回家跟妈妈喝，面包也会在家吃。妈妈现在在家。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "label": "现在在家学习，之后再去商店。",
+            "feedback": "在家学韩语是上午的事情；现在她在店里。"
+          },
+          {
+            "label": "在商店买了茶，打算和妈妈当场喝。",
+            "feedback": "第一项地点正确，但喝茶不是在店里。"
+          },
+          {
+            "label": "在商店买了茶，打算回家和妈妈喝。",
+            "feedback": "买和喝分别在两个地点，定位正确。"
+          }
+        ]
+      }
+    ]
+  },
+  "readingPractice": {
+    "version": 1,
+    "kind": "notice-actions",
+    "officialEvidence": false,
+    "items": [
+      {
+        "id": "read-lib-hours",
+        "backStep": 2,
+        "prompt": "阅读 A：星期六要去图书馆，下面哪个实际开放？",
+        "translation": "星期一图书馆上午九点开门，下午六点以前可看书。星期六上午不开放，下午一点开门，下午五点关门。周日全天关闭，下周一上午九点再开放。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "label": "上午九点",
+            "feedback": "这个时刻属于星期一，星期六上午不开。"
+          },
+          {
+            "label": "下午一点半",
+            "feedback": "星期六一点至五点间开放，一点半符合。"
+          },
+          {
+            "label": "下午六点",
+            "feedback": "当天五点关门；六点是星期一的结束时间。"
+          }
+        ],
+        "text": "월요일에는 도서관이 오전 아홉 시에 문을 열어요. 오후 여섯 시까지 책을 읽을 수 있어요. 토요일에는 오전에 문을 안 열어요. 오후 한 시에 문을 열어요. 토요일에는 오후 다섯 시에 문을 닫아요. 일요일에는 하루 동안 문을 닫아요. 월요일 오전 아홉 시에 다시 문을 열어요."
+      },
+      {
+        "id": "read-change",
+        "backStep": 1,
+        "prompt": "阅读 B：哪句保留了今天改过的计划或真正做的事？",
+        "translation": "今早爸爸想去公园，但从早上下雨，没去成。爸妈在家喝茶。我上午去了学校，下午在学校读了一点报纸，晚上回家。妈妈在家吃晚饭。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "label": "爸爸因下雨没有去公园，和妈妈在家喝茶。",
+            "feedback": "一处地点被否定，另一个地点实际发生了喝茶这一动作。"
+          },
+          {
+            "label": "爸爸下午去了学校看书。",
+            "feedback": "下午在校看书的人是叙述者。"
+          },
+          {
+            "label": "妈妈和爸爸早上到公园喝茶。",
+            "feedback": "人对了，公园却是被取消的去向。"
+          }
+        ],
+        "text": "오늘 아침에 아버지는 공원에 가고 싶었어요. 아침부터 비가 와서 공원에 못 갔어요. 어머니하고 아버지는 집에서 차를 마셨어요. 저는 아침에 학교에 갔어요. 오후에는 학교에서 신문을 조금 읽었어요. 저녁에는 집에 왔어요. 어머니는 집에서 저녁을 먹었어요."
+      }
+    ]
+  }
+}
 ]

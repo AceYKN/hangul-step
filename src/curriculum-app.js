@@ -607,14 +607,21 @@
  // partly heard or failed attempt must replay after loading.
  function scenarioListening(lesson,active,renderBackStep){
   const scene=lesson.audioPractice
+  const normalFirst=lesson.no===200
+  const retell=lesson.extensivePractice
   const cards=scene.items.map((item,i)=>{
    const revision=clipPath(JSON.stringify(item)).split('/').at(-1)
    const key='hangul-step.dialogue.v1:'+lesson.lessonId+':'+lesson.edition+':'+item.id+':'+revision
-   let choice=null,skipped=false,box,gate,error=false,token=0
+   const study=retell?.checks.find(panel=>panel.clipId===item.id)
+   let choice=null,skipped=false,readOnly=false,usedSlow=false,retellPhase=0,box,gate,error=false,token=0
    try{
     const saved=localStorage.getItem(key)
     if(saved==='skip')skipped=true
-    else if(/^\d$/.test(saved??'')&&Number(saved)<item.choices.length)choice=Number(saved)
+    else if(saved==='read'&&study)readOnly=true
+    else if(/^\d(?::slow)?$/.test(saved??'')&&Number(saved[0])<item.choices.length){
+     choice=Number(saved[0])
+     usedSlow=saved.endsWith(':slow')
+    }
    }catch{} // Private/busy storage does not prevent the practice.
    const remember=value=>{
     try{
@@ -629,7 +636,7 @@
      kind:'listen_pick_meaning',audioSource:scene.source,audioText:item.script,
      prompt:item.prompt,options,
      correctIndex:options.findIndex(o=>o.index===item.correctIndex),
-     rates:[0.85,1],initialRate:0.85,requireLastPlay:true,maxPlays:3
+     rates:[0.85,1],initialRate:normalFirst?1:0.85,requireLastPlay:true,maxPlays:3
     },(text,rate,done)=>playClip(text,rate,done,{maxPlaybackMs:65000,clipSeconds:[20,45]}))
     return options
    }
@@ -640,17 +647,30 @@
     const replay='<button type="button" class="back" data-dialogue-restart>重新听这段</button>'
     const again='<button type="button" class="back" data-dialogue-restart>隐藏原文，重新听</button>'
     const skip='<button type="button" class="back" data-dialogue-skip>跳过本段听音</button>'
-    if(choice!==null){
+    const readingButton=study?'<button type="button" class="back" data-dialogue-onlyread>只读原文，听力未测</button>':''
+    const say=study?'<button type="button" class="back" data-dialogue-retell>合上原文，试说三句</button>':''
+    const transcript=()=>'<p><strong>韩语原文</strong></p><p lang="ko" data-dialogue-script>'+esc(item.script)+'</p>'+
+     '<p><strong>中文对照</strong></p><p>'+esc(item.translation)+'</p>'
+    if(retellPhase>0&&study&&(choice!==null||readOnly)){
+     box.innerHTML='<h3 tabindex="-1" data-dialogue-retell-heading>先自己复述，再核对要点</h3>'+
+      '<p class="tip">'+(readOnly?'只读复述 · 听力未测。':'跟着故事复述 · 不计口语成绩。')+'不录音、不评分。</p>'+
+      '<ul>'+study.items.map(t=>retellPhase===1?'<li>'+esc(t.question)+'</li>':
+       '<li><label><input type="checkbox"> '+esc(t.question)+' '+esc(t.fact)+'</label></li>').join('')+'</ul>'+
+      '<div class="line actions">'+(retellPhase===1?'<button type="button" class="primary" data-dialogue-facts>我已试着说，核对要点</button>':'')+
+      '<button type="button" class="back" data-dialogue-return-text>再看原文</button></div>'
+    }else if(readOnly&&study){
+     box.innerHTML='<p class="tip" tabindex="-1" data-dialogue-result>只读模式。本段听力未测；读后复述也不计听力或口语验收。</p>'+
+      transcript()+'<div class="line actions">'+say+again+'</div>'
+    }else if(choice!==null){
      const right=choice===item.correctIndex
      box.innerHTML='<h3>'+esc(item.prompt)+'</h3><div class="'+(right?'good':'bad')+
       '" tabindex="-1" data-dialogue-result><strong>'+(right?'选对了：':'先核对答案：')+
       esc(item.choices[item.correctIndex].label)+'</strong><p>'+markKo(item.choices[choice].feedback)+'</p>'+
-      '<p><strong>韩语原文</strong></p><p lang="ko" data-dialogue-script>'+esc(item.script)+'</p>'+
-      '<p><strong>中文对照</strong></p><p>'+esc(item.translation)+'</p></div>'+
-      renderBackStep(item.choices[choice].backStep??item.backStep)+'<div class="line actions">'+again+'</div>'
+      (normalFirst&&usedSlow?'<p class="tip">本次用了慢速跟练，不作常速自测记录。</p>':'')+
+      transcript()+'</div>'+renderBackStep(item.choices[choice].backStep??item.backStep)+'<div class="line actions">'+say+again+'</div>'
     }else if(skipped){
      box.innerHTML='<h3>'+esc(item.prompt)+'</h3><p class="tip" tabindex="-1" data-dialogue-result>本段听力未测。你可以继续本课读写，或稍后回来补练。</p>'+
-      '<div class="line actions">'+replay+'</div>'
+      '<div class="line actions">'+replay+readingButton+'</div>'
     }else{
      box.innerHTML=gate.renderHtml()+
       (error?'<p class="bad" role="alert">音频没能完整播放，本段听力未测。请检查音量或网络后再试。</p>':'')+
@@ -670,10 +690,25 @@
     if(d.dialogueRestart!==undefined){
      token++
      choice=null
-     skipped=error=false
+     skipped=error=readOnly=usedSlow=false
+     retellPhase=0
      remember(null)
      shown=reset()
      render('[data-gate-play]')
+    }else if(d.dialogueOnlyread!==undefined&&study&&skipped){
+     readOnly=true
+     skipped=false
+     remember('read')
+     render('[data-dialogue-result]')
+    }else if(d.dialogueRetell!==undefined&&study&&(readOnly||choice!==null)){
+     retellPhase=1
+     render('[data-dialogue-retell-heading]')
+    }else if(d.dialogueFacts!==undefined&&study&&retellPhase===1){
+     retellPhase=2
+     render('[data-dialogue-retell-heading]')
+    }else if(d.dialogueReturnText!==undefined&&retellPhase>0){
+     retellPhase=0
+     render('[data-dialogue-result]')
     }else if(d.dialogueSkip!==undefined){
      token++
      skipped=true
@@ -688,6 +723,7 @@
      gate.play(snapshot=>{
       if(epoch!==token||skipped||!active()||!box?.isConnected)return
       error=Boolean(snapshot.invalidReason)
+      if(normalFirst&&snapshot.lastPlayOk&&snapshot.rate<1)usedSlow=true
       const keep=box.contains(document.activeElement)
       render(keep?(snapshot.busy?'.gate-status':snapshot.lastPlayOk?'[data-gate-choice]':'[data-gate-play]'):null)
      })
@@ -696,7 +732,7 @@
      const outcome=gate.choose(index)
      if(!outcome.accepted)return
      choice=shown[index].index
-     remember(choice)
+     remember(usedSlow?choice+':slow':choice)
      render('[data-dialogue-result]')
     }
    }
@@ -708,7 +744,9 @@
    }
   })
   return host=>{
-   host.innerHTML='<h2>听对话抓信息 · 选练</h2><p class="tip">预制合成音，仅作练习。两段可分开练；成绩不计真人听力，也不影响读写进度。</p>'+
+   const headline=retell?'听、读、再试着说 · 两则故事':normalFirst?'独立听音 · 默认常速 · 选练':'听对话抓信息 · 选练'
+   host.innerHTML='<h2>'+headline+'</h2><p class="tip">预制合成音，仅作练习。两段可分开练；成绩不计真人听力，也不影响读写进度。</p>'+
+    (retell?'<details><summary>'+esc(retell.title)+'</summary><ol>'+retell.flow.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol></details>':'')+
     cards.map((_,i)=>'<section class="card pad" aria-label="第 '+(i+1)+' 段听音" data-dialogue-slot="'+i+'"></section>').join('')
    cards.forEach((mount,i)=>mount(host.querySelector('[data-dialogue-slot="'+i+'"]')))
   }
@@ -743,6 +781,10 @@
    if(h){h.tabIndex=-1;h.focus()}
   }}):null
   const mountRoute=lesson.routePractice?routePractice(lesson.routePractice,active):null
+  const mountRepair=lesson.repairPractice?createRepairPractice(lesson,active,{esc,markKo,goBackStep:n=>{
+   const h=main.querySelectorAll('.cur-core .cur-ex-row h4')[n-1]
+   if(h){h.tabIndex=-1;h.focus()}
+  }}):null
   const mountNotices=lesson.readingPractice?createNoticePractice(lesson.readingPractice,active):null
   const mountDialogues=lesson.audioPractice?scenarioListening(lesson,active,revisitStep):null
   const mountWriting=lesson.writingPractice?learnerWriting(lesson.writingPractice,lesson.lessonId,active):null
@@ -1044,6 +1086,7 @@
     ${mountNotices?'<article class="card pad cur-notices" data-cur-notices></article>':''}
     ${mountDialogues?'<article class="card pad cur-dialogues" data-cur-dialogues></article>':''}
     ${mountMorphology?'<article class="card pad cur-morph" data-cur-morph></article>':''}
+    ${mountRepair?'<article class="card pad cur-repair" data-cur-repair></article>':''}
     <section class="cur-practice">
      <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
      ${exercises.map(renderExerciseCard).join('')}
@@ -1084,6 +1127,7 @@
    })
 
    if(mountMorphology)mountMorphology(main.querySelector('[data-cur-morph]'))
+   if(mountRepair)mountRepair(main.querySelector('[data-cur-repair]'))
    // Bind choice exercises
    main.querySelectorAll('[data-cur-choice]').forEach(btn=>{
     btn.onclick=event=>{

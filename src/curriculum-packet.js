@@ -35,7 +35,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-10',title:'将来计划、能力可能、愿望目的与场景 6',first:168,last:173},
   {code:'u1-11',title:'核心连接词尾与条件选择',first:174,last:179},
   {code:'u1-12',title:'礼貌请求、主语敬语与场景 7–9',first:180,last:187},
-  {code:'u1-13',title:'高频不规则活用与购物、电话场景',first:188,last:194}
+  {code:'u1-13',title:'高频不规则活用与购物、电话场景',first:188,last:194},
+  {code:'u1-14',title:'语法诊所与读听流利度桥',first:195,last:200}
  ]
  async function catalog(){
   const data=await receive('./curriculum/manifest.json',manifestSha)
@@ -120,6 +121,34 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   return {source:'tts',evidence:false,items}
  }
 
+
+ // A paired reading/retelling scaffold can only reference the exact listening
+ // scripts in this lesson; it cannot independently publish their answers.
+ function retellPlan(r,l){
+  const only=(v,names)=>v&&typeof v==='object'&&!Array.isArray(v)&&
+   Object.keys(v).length===names.length&&names.every(k=>Object.hasOwn(v,k))
+  const id=s=>typeof s==='string'&&/^[a-z][a-z0-9-]{2,31}$/.test(s)
+  const plain=(v,max)=>text(v)&&v===v.trim().normalize('NFC')&&v.length<=max&&!/[<>&\p{Cc}\p{Cf}]/u.test(v)
+  requirePacket(l.lessonNo===199&&l.lessonId==='l1-fluency-extensive-reading'&&
+   only(r,['version','id','title','officialEvidence','clips','flow','checks'])&&r.version===1&&r.officialEvidence===false&&
+   id(r.id)&&plain(r.title,90)&&Array.isArray(r.flow)&&r.flow.length===3&&r.flow.every(v=>plain(v,205))&&
+   Array.isArray(r.clips)&&r.clips.length===2&&JSON.stringify(r.clips)===JSON.stringify(l.audioPractice?.items)&&
+   Array.isArray(r.checks)&&r.checks.length===2)
+  const seen=new Set()
+  const checks=r.checks.map(set=>{
+   requirePacket(only(set,['clipId','items'])&&r.clips.some(clip=>clip.id===set.clipId)&&!seen.has(set.clipId)&&
+    Array.isArray(set.items)&&set.items.length===3)
+   seen.add(set.clipId)
+   const itemIds=new Set()
+   return {clipId:set.clipId,items:set.items.map(item=>{
+    requirePacket(only(item,['id','question','fact'])&&id(item.id)&&!itemIds.has(item.id)&&
+     plain(item.question,105)&&plain(item.fact,145)&&item.question!==item.fact)
+    itemIds.add(item.id)
+    return {id:item.id,question:item.question,fact:item.fact}
+   })}
+  })
+  return {title:r.title,flow:r.flow.slice(),checks}
+ }
 
  // Optional personal writing has its own projection, distinct from marked
  // exercises. No authored grade, unlocking rule, HTML or URLs enter this path.
@@ -317,6 +346,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    ...(l.routePractice===undefined?{}:{routePractice:routeMap(l.routePractice)}),
    ...(l.readingPractice===undefined?{}:{readingPractice:projectNoticePractice(l.readingPractice,l,requirePacket)}),
    ...(l.audioPractice===undefined?{}:{audioPractice:scenarioAudio(l.audioPractice,anchor)}),
+   ...(l.extensivePractice===undefined?{}:{extensivePractice:retellPlan(l.extensivePractice,l)}),
+   ...(l.repairPractice===undefined?{}:{repairPractice:projectRepairPractice(l.repairPractice,l,requirePacket)}),
    ...(l.morphologyPractice===undefined?{}:{morphologyPractice:morphologyGrid(l.morphologyPractice,anchor)}),
    vocabNew,exercises,revisit,repairVariants}
  }

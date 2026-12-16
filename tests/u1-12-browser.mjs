@@ -3,12 +3,22 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
+import {createHash} from 'node:crypto'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const base='https://hangul-step.invalid/hangul-step/'
+// Use one deployment snapshot for the entire run. Reloading from disk can
+// otherwise mix a newly built shell/catalogue with the initial packet.
+const html=readFileSync('index.html')
+const manifest=readFileSync('curriculum/manifest.json')
 const packet=readFileSync('stages/stage-1.json')
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const lessons=JSON.parse(packet).lessons.filter(l=>l.lessonNo>=180&&l.lessonNo<=187)
 assert.deepEqual(lessons.map(l=>l.lessonNo),[180,181,182,183,184,185,186,187],'U1.12 is not fully built')
-const stage=JSON.parse(readFileSync('curriculum/manifest.json')).stages.find(s=>s.stage===1)
+const stage=JSON.parse(manifest).stages.find(s=>s.stage===1)
+assert(html.includes('createCurriculumPackets("'+digest(manifest)+'")'),
+ 'test snapshot has mixed index.html and curriculum/manifest.json; finish building before running the test')
+assert(stage?.sha===digest(packet)&&stage.bytes===packet.byteLength,
+ 'test snapshot has mixed curriculum/manifest.json and stages/stage-1.json; finish building before running the test')
 const key='hangul-step.curriculum.v1'
 const compact=s=>s.normalize('NFC').replace(/[^가-힣]/gu,'')
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
@@ -20,8 +30,8 @@ try{
   page.setDefaultTimeout(5000)
   await page.route('**/*',r=>{
    const url=r.request().url()
-   if(url===base)return r.fulfill({path:'index.html',contentType:'text/html; charset=utf-8'})
-   if(url===base+'curriculum/manifest.json')return r.fulfill({path:'curriculum/manifest.json',contentType:'application/json'})
+   if(url===base)return r.fulfill({body:html,contentType:'text/html; charset=utf-8'})
+   if(url===base+'curriculum/manifest.json')return r.fulfill({body:manifest,contentType:'application/json'})
    if(url===new URL(stage.url,base).href)return r.fulfill({body:packet,contentType:'application/json'})
    return r.abort() // Even without media, written learning stays usable.
   })

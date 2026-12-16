@@ -21,9 +21,11 @@ const make=(request=get,listing=copy(manifest))=>factory(listing,request)
 const sums=listing=>listing.map(x=>[x.stage,x.first,x.last])
 assert.deepEqual(sums(manifest.published),[['stage-0a',1,76],['stage-0b',77,N]])
 assert.deepEqual(sums(manifest.planned),[
- ['stage-1',195,206],['stage-2',207,302],['stage-3',303,402],['stage-4',403,498],
+ ['stage-1',201,206],['stage-2',207,302],['stage-3',303,402],['stage-4',403,498],
  ['stage-5',499,590],['stage-6',591,666]])
 assert(manifest.planned.every(p=>!('url'in p)))
+const stageOne=JSON.parse(packets['stage-1.json'])
+assert.equal(stageOne.last+1,manifest.planned[0].first,'no overlap or hole between packaged and planned Stage 1')
 assert(!html.includes(read('guide'))&&!html.includes(read('course'))&&!html.includes('stage-1.json'))
 for(const r of manifest.lessons)assert.deepEqual(Object.keys(r),[
  'lessonId','edition','title','word','meaning','ja','add','goal','stepCount','checkCount','revisitCount','extraCount'])

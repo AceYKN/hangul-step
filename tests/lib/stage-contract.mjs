@@ -130,7 +130,7 @@ export function lessonPanels(l){
   add([deep,refs],'classroom drawers without traps')
  }
  if(l.readingPractice){
-  assert(l.lessonNo===194&&l.lessonId==='l1-scene-phone-msg'&&l.readingPractice.version===1&&
+  assert(((l.lessonNo===194&&l.lessonId==='l1-scene-phone-msg')||(l.lessonNo===200&&l.lessonId==='l1-reading-listening-bridge'))&&l.readingPractice.version===1&&
     l.readingPractice.kind==='notice-actions'&&l.readingPractice.officialEvidence===false&&
     l.readingPractice.items?.length===2,fail(n,'notice reader admission'))
   for(const t of l.readingPractice.items){
@@ -168,6 +168,28 @@ export function lessonPanels(l){
   assert(Array.isArray(t.choices)&&t.choices.length>=2&&t.choices.length<=4,fail(n,'dialogue choice count'))
   visit([],t.choices)
   for(const o of t.choices)add([t.prompt,t.choices[t.correctIndex]?.label,o.feedback,t.script,t.translation],t.id+' audio reveal')
+ }
+ if(l.repairPractice){
+  const r=l.repairPractice
+  assert(n===197&&l.lessonId==='l1-clinic-negation-hon'&&r.version===1&&r.kind==='eight-repair-cues'&&
+   r.evidence===false&&r.groups?.length===2&&r.groups.every(g=>g.lines?.length===4),fail(n,'eight repair prompts'))
+  add(r.prompt,'repair workbook opening')
+  for(const g of r.groups)for(const t of g.lines){
+   assert(Number.isInteger(t.backStep)&&t.backStep>=1&&t.backStep<=l.steps.length,fail(n,'repair anchor'))
+   add([r.prompt,g.title,t.tag,t.context,t.error],t.id+' repair before')
+   add([g.title,t.tag,t.context,t.error,t.reason,t.answer],t.id+' repair after')
+  }
+ }
+ if(l.extensivePractice){
+  const e=l.extensivePractice
+  assert(n===199&&l.lessonId==='l1-fluency-extensive-reading'&&e.version===1&&e.officialEvidence===false&&
+   e.checks?.length===2&&e.checks.every(c=>c.items?.length===3)&&
+   JSON.stringify(e.clips)===JSON.stringify(l.audioPractice?.items),fail(n,'paired retell worksheet'))
+  add([e.title,e.flow],'retell directions')
+  for(const set of e.checks){
+   add(set.items.map(i=>i.question),set.clipId+' retell prompts')
+   add(set.items.map(i=>[i.question,i.fact]),set.clipId+' retell self-check')
+  }
  }
  if(l.morphologyPractice){
   const m=l.morphologyPractice

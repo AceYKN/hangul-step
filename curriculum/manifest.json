@@ -6,12 +6,12 @@
    "code": "stage-1",
    "title": "阶段 1 · 基础生活交际",
    "first": 117,
-   "last": 194,
-   "count": 78,
-   "units": 13,
-   "url": "./stages/stage-1.json?v=810d8bbcc726a4e9",
-   "sha": "810d8bbcc726a4e9d39f9f5f4344a977f584ccf993f028c46c9b35e0be75efe3",
-   "bytes": 1219993
+   "last": 200,
+   "count": 84,
+   "units": 14,
+   "url": "./stages/stage-1.json?v=ff0520a3f02dfcb9",
+   "sha": "ff0520a3f02dfcb93c13123962b288ff1b1d9d800f88a1fe34ea104c8a981f5a",
+   "bytes": 1335760
   }
  ],
  "index": [
@@ -716,6 +716,60 @@
    "kind": "core",
    "title": "接电话、读通知：只抓下一步",
    "pattern": "区分电话开场、确认找谁、听不清求助、号码拨错；提取通知的人、时间、地点和动作。"
+  },
+  {
+   "no": 195,
+   "lessonId": "l1-clinic-particles",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "同一个“在、和、只”，助词的工作不同",
+   "pattern": "话题与焦点；所在／动作／出发；名词并列；附加／限定；工具／比较"
+  },
+  {
+   "no": 196,
+   "lessonId": "l1-clinic-numbers-time",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "先认单位，再选数字读法",
+   "pattern": "两套数词、五缩形、日期正字、今日时间边界、时刻与时长"
+  },
+  {
+   "no": 197,
+   "lessonId": "l1-clinic-negation-hon",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "不做、做不了、该尊敬谁",
+   "pattern": "否定与分写、所在与拥有、试探提议与直接召集"
+  },
+  {
+   "no": 198,
+   "lessonId": "l1-clinic-connectors-irreg",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "连句诊所：先分关系，再改词干",
+   "pattern": "区分原因、紧接的动作、叙列和条件；再核 ㅡ、原生 ㄹ、ㅂ、ㄷ。"
+  },
+  {
+   "no": 199,
+   "lessonId": "l1-fluency-extensive-reading",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "读完能讲：把一段话缩成三句",
+   "pattern": "两篇短文先听大意，再看文字和事实，最后自己说三句。用已经学过的词。"
+  },
+  {
+   "no": 200,
+   "lessonId": "l1-reading-listening-bridge",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "速读与常速聆听，分别查漏",
+   "pattern": "分别抓不同文本或录音里的时间、地点、人物、原因和行动；不从阅读猜听力。"
   }
  ]
 }

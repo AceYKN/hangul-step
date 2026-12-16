@@ -40,7 +40,7 @@ function repin(packet){
 const {body,index,shell}=repin(stage)
 if(real){assert.equal(shell,html);assert.equal(index,catalogText)}
 assert(!index.includes(practice.example.text)&&!shell.includes(practice.example.text))
-const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
+const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
  const pack=structuredClone(stage),w=pack.lessons.find(l=>l.lessonNo===lesson.lessonNo).writingPractice
  change(w)

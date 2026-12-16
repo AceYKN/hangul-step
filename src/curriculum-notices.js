@@ -4,10 +4,11 @@ function projectNoticePractice(source,lesson,requirePacket){
  const plain=(s,max)=>typeof s==='string'&&s===s.trim()&&s===s.normalize('NFC')&&
   s.length>0&&s.length<=max&&!/[<>\u0000-\u001f\u007f-\u009f]/u.test(s)
  const ko=s=>plain(s,320)&&/^[가-힣]+(?:[.,?]? [가-힣]+)*[.?]$/u.test(s)
- requirePacket(lesson.lessonNo===194&&lesson.lessonId==='l1-scene-phone-msg'&&
+ const bridge=lesson.lessonNo===200&&lesson.lessonId==='l1-reading-listening-bridge'
+ requirePacket((bridge||(lesson.lessonNo===194&&lesson.lessonId==='l1-scene-phone-msg'))&&
   source?.version===1&&source.kind==='notice-actions'&&source.officialEvidence===false&&
   Array.isArray(source.items)&&source.items.length===2)
- const ids=['notice-shop','notice-parcel']
+ const ids=bridge?['read-lib-hours','read-change']:['notice-shop','notice-parcel']
  const items=source.items.map((item,i)=>{
   requirePacket(item?.id===ids[i]&&plain(item.prompt,140)&&ko(item.text)&&plain(item.translation,360)&&
    Number.isInteger(item.backStep)&&item.backStep>=1&&item.backStep<=lesson.steps.length&&
@@ -21,7 +22,7 @@ function projectNoticePractice(source,lesson,requirePacket){
   return {id:item.id,prompt:item.prompt,text:item.text,translation:item.translation,
    backStep:item.backStep,choices,correctIndex:item.correctIndex}
  })
- return {items}
+ return {items,...(bridge?{bridge:true}:{})}
 }
 function createNoticePractice(practice,active){
  const state=new Map(practice.items.map(t=>[t.id,{selection:null,mode:'open'}]))
@@ -47,7 +48,7 @@ function createNoticePractice(practice,active){
    const redraw=(focus)=>{
     if(!card.isConnected||!active())return
     card.replaceChildren()
-    const title=idx===0?'商店营业公告':'包裹领取通知'
+    const title=practice.bridge?'短文 '+(idx===0?'A':'B'):(idx===0?'商店营业公告':'包裹领取通知')
     const h=el(card,'h3',{id:item.id+'-heading',tabindex:'-1'},'第 '+(idx+1)+' 条 · '+title)
     if(s.mode!=='skipped'){
      el(card,'p',{lang:'ko',class:'cur-notice-text','data-notice-text':''},item.text)
@@ -60,11 +61,11 @@ function createNoticePractice(practice,active){
      el(pane,'p',{},'应选：'+item.choices[item.correctIndex].label)
      el(pane,'p',{},item.choices[s.selection].feedback)
      if(!hit)el(pane,'p',{},item.choices[item.correctIndex].feedback)
-     el(pane,'p',{'data-notice-translation':''},'公告译文：'+item.translation)
+     el(pane,'p',{'data-notice-translation':''},(practice.bridge?'短文译文：':'公告译文：')+item.translation)
      el(pane,'p',{},'想回看重点？本课第 '+item.backStep+' 步。')
      button(card,'重做这条','reset',title).onclick=reset
     }else if(s.mode==='skipped'){
-     el(card,'p',{tabindex:'-1','data-notice-skipped':'',class:'tip'},'已跳过这条公告。不计入本课进度。')
+     el(card,'p',{tabindex:'-1','data-notice-skipped':'',class:'tip'},(practice.bridge?'已跳过这篇短文。不计入本课进度。':'已跳过这条公告。不计入本课进度。'))
      button(card,'打开这条','reset',title).onclick=reset
     }else{
      const form=el(card,'form',{'aria-label':'作答 · '+title})
