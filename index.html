@@ -7744,6 +7744,20 @@ function createCurriculumPractice(R,lesson,normalizeIme){
    ['context_transfer','condition_transfer'].includes(h.category))
   return decision?.result==='miss'
  }
+ // #206 edition 1 supplies the time/location template. These are
+ // corrections, not evidence that the learner chose a new condition.
+ // Keep the original condition tag in the verified packet: track-backup
+ // needs it to replay old events exactly. Never rewrite the stored flag.
+ const timeLink='stage1-capstone:stage-one-written-time-link:write:1'
+ const scaffolded=(key,id)=>key===timeLink&&(id==='v1'||id==='v2')
+ function transferChange({key,id,ex}){
+  return !scaffolded(key,id)&&ex.use&&['condition','context'].includes(ex.changeType)?ex.changeType:'none'
+ }
+ function historicalDrillOnly(key,t){
+  if(key!==timeLink||!t.transferPassed)return false
+  const credits=t.history.filter(h=>['condition_transfer','context_transfer'].includes(h.category))
+  return credits.length>0&&credits.every(h=>scaffolded(key,h.taskId))
+ }
  function plan(state,day){
   if(!R.isValidDay(day)||state?.schema!==R.RETRIEVAL_SCHEMA||!state.targets||Array.isArray(state.targets)||
    !Array.isArray(state.seenSubmissions)||(state.latestDay!==null&&!R.isValidDay(state.latestDay)))throw Error('复习记录或日期无效')
@@ -7764,11 +7778,11 @@ function createCurriculumPractice(R,lesson,normalizeIme){
    const fresh=group.variants.filter(x=>x.ex.use!=='independent-challenge'&&!seen.has(x.id))
    const last=t.history.findLast(h=>h.category!=='invalid')
    const retry=last?.day===day&&['miss','retry','practice_miss','assisted_retry'].includes(last.result)
-   const pending=write&&(t.pendingTransfer||outstandingClassMiss(t))
+   const pending=write&&(t.pendingTransfer||outstandingClassMiss(t)||historicalDrillOnly(key,t))
    // Do not burn the whole pool on a successful but untagged variant.
    // A later explicit change, however, can still supply missing evidence.
    const passedDrill=last?.queueMode==='repair'&&['practice_ok','assisted_ok'].includes(last.result)
-   const nextRepair=passedDrill?fresh.find(v=>['condition','context'].includes(v.ex.changeType)):fresh[0]
+   const nextRepair=passedDrill?fresh.find(v=>transferChange(v)!=='none'):fresh[0]
    const due=R.isTargetDue(t,day)
    const slot=key===mainKey&&t.phase==='active'?slots[t.round]:null
    let item,mode,uncovered=null
@@ -7861,8 +7875,7 @@ function createCurriculumPractice(R,lesson,normalizeIme){
   const supported=Boolean(assisted||answerShown||(previous.help?.day===day&&previous.help.taskId===taskId)||
    previous.history.some(h=>h.day===day&&h.taskId===taskId&&h.revealed))
   // The tier name alone never proves that a new condition was tested.
-  const changeType=(mode==='repair'||mode==='extra')&&role==='variant'&&ex.use&&
-   ['condition','context'].includes(ex.changeType)?ex.changeType:'none'
+  const changeType=(mode==='repair'||mode==='extra')&&role==='variant'?transferChange(tasks.get(taskId)):'none'
   const event=R.recordAttempt(state,{...groups.get(key).desc,taskId,day,zone,submissionId:token,
    correct,invalidReason,assisted:supported,answerShown,changeType,isCorrection})
   if(event.duplicate)return {state,status:'stale'}
