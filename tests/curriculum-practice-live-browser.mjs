@@ -8,6 +8,8 @@ const key='hangul-step.curriculum.v1'
 const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
 try{
  const scenarios=[[0,320],[lessons.length-1,390],[Math.floor(lessons.length/2),1280]]
+ const writingIndex=lessons.findIndex(l=>l.lessonNo===204&&l.production.targetId==='coherent-diary-timeline')
+ if(writingIndex>=0)scenarios.push([writingIndex,390])
  const clinicIndex=lessons.findIndex(l=>l.lessonNo===173&&l.production.targetId==='future-plan')
  if(clinicIndex>=0&&!scenarios.some(([index])=>index===clinicIndex))scenarios.push([clinicIndex,390])
  for(const [index,width] of scenarios){

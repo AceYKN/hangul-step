@@ -267,13 +267,14 @@ console.log('private practice: digest-verified synthetic packet / D1-D4-D11 / 30
   assert.equal(stateAt(retrying).transferPassed,false)
   ticket(engine,retrying,1,'d1')
  }
- const cap=curriculum.lessons.find(l=>l.no===206)
- if(cap){
-  const planner=create(cap),point=desc(cap,'stage-one-written-time-link'),key=R.targetKey(point)
+ for(const [no,lessonId,pointId] of [[204,'l1-write-capstone','coherent-diary-timeline'],[206,'stage1-capstone','stage-one-written-time-link']]){
+  const cap=curriculum.lessons.find(l=>l.no===no)
+  if(!cap)continue
+  const planner=create(cap),point=desc(cap,pointId),key=R.targetKey(point)
   const backup=runInNewContext(readFileSync('src/track-backup.js','utf8')+'\n;createTrackBackup',{crypto:webcrypto,TextEncoder})
   const stable=s=>s.targets[key]
   const answer=id=>correctOf(cap,id)
-  assert.equal(key,'stage1-capstone:stage-one-written-time-link:write:1')
+  assert.equal(key,lessonId+':'+pointId+':write:1')
   const fixed=submit(planner,start(cap,false),0,'p1',answer('p1'),'correction').state
   for(const id of ['v1','v2']){
    let before=fixed
@@ -310,14 +311,14 @@ console.log('private practice: digest-verified synthetic packet / D1-D4-D11 / 30
      assert.match(planner.plan(more.state,day(1)).waiting[0].label,/迁移待测/)
     }else assert.match(planner.plan(d1,day(1)).waiting[0].label,/迁移待测/)
     assert.equal(JSON.stringify(state),snapshot)
-    const raw=JSON.stringify({version:1,completed:{},srs:{206:{round:0,dueDate:day(1),retrieval:state}}})
+    const raw=JSON.stringify({version:1,completed:{},srs:{[no]:{round:0,dueDate:day(1),retrieval:state}}})
     const view=await backup('curriculum',[cap],{getItem:()=>raw,setItem(){assert.fail('read-only')}},R).open()
     const parts=await view.backupParts()
     assert.equal((await view.inspect(parts)).after.targets,1)
-    assert.equal(JSON.stringify(JSON.parse(parts[0]).data.srs['206'].retrieval),snapshot)
+    assert.equal(JSON.stringify(JSON.parse(parts[0]).data.srs[no].retrieval),snapshot)
    }
   }
-  console.log('PASS · #206 v1/v2 recall, legacy flags preserved on read and backup, pending transfer independent of D1')
+  console.log('PASS · #'+no+' v1/v2 recall, legacy flags preserved on read and backup, pending transfer independent of D1')
  }
  const clinic=curriculum.lessons.find(l=>l.no===173)
  if(clinic){

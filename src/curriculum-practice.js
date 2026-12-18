@@ -60,17 +60,18 @@ function createCurriculumPractice(R,lesson,normalizeIme){
    ['context_transfer','condition_transfer'].includes(h.category))
   return decision?.result==='miss'
  }
- // #206 edition 1 supplies the time/location template. These are
- // corrections, not evidence that the learner chose a new condition.
- // Keep the original condition tag in the verified packet: track-backup
- // needs it to replay old events exactly. Never rewrite the stored flag.
- const timeLink='stage1-capstone:stage-one-written-time-link:write:1'
- const scaffolded=(key,id)=>key===timeLink&&(id==='v1'||id==='v2')
+ // These version-1 prompts hand the learner the time/role decisions.
+ // Keep their packet tags for byte-exact replay of old backups.
+ const guidedTimelines=new Set([
+  'l1-write-capstone:coherent-diary-timeline:write:1',
+  'stage1-capstone:stage-one-written-time-link:write:1'
+ ])
+ const scaffolded=(key,id)=>guidedTimelines.has(key)&&(id==='v1'||id==='v2')
  function transferChange({key,id,ex}){
   return !scaffolded(key,id)&&ex.use&&['condition','context'].includes(ex.changeType)?ex.changeType:'none'
  }
  function historicalDrillOnly(key,t){
-  if(key!==timeLink||!t.transferPassed)return false
+  if(!guidedTimelines.has(key)||!t.transferPassed)return false
   const credits=t.history.filter(h=>['condition_transfer','context_transfer'].includes(h.category))
   return credits.length>0&&credits.every(h=>scaffolded(key,h.taskId))
  }
