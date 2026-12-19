@@ -293,7 +293,26 @@
   const warning='记录已变化或本机未能保存。请返回目录重新打开本课。'
   let pos=retry?lesson.coreSteps.length+lesson.exercises.indexOf(retry):0
 
-  function renderStep(){
+  // Native buttons deliver detail=0 on keyboard or assistive-technology
+  // activation. Never move a pointer user's focus to a different control.
+  const fromKeyboard=event=>event?.detail===0
+  function exerciseFocus(...selectors){
+   for(const selector of selectors){
+    const el=main.querySelector(selector)
+    if(el&&!el.matches(':disabled,[hidden]')){
+     el.focus()
+     return true
+    }
+   }
+   return false
+  }
+  function guardRepeat(button){
+   button.addEventListener('keydown',event=>{
+    if(event.repeat&&(event.key==='Enter'||event.key===' '))event.preventDefault()
+   })
+  }
+
+  function renderStep(keyboardEntry=false){
    if(review&&pos<0){location.hash='spiral-review';return}
    const isExplain=pos<lesson.coreSteps.length
    const meter=Array.from({length:totalSteps},(_,n)=>'<i class="'+(n<=pos?'filled':'')+'"></i>').join('')
@@ -336,7 +355,7 @@
     const prevBtn=$('#sp-prev')
     if(prevBtn)prevBtn.onclick=()=>{pos--;renderStep()}
     const nextBtn=$('#sp-next')
-    if(nextBtn)nextBtn.onclick=()=>{pos++;renderStep()}
+    if(nextBtn)nextBtn.onclick=event=>{pos++;renderStep(fromKeyboard(event))}
     const jaBtn=main.querySelector('[data-act="spiral-ja"]')
     if(jaBtn)jaBtn.onclick=()=>{
      japanese=!japanese
@@ -366,27 +385,27 @@
     $('#sp-prev').textContent='返回复习列表'
    }
 
-   function finishExercise(nextLabel){
+   function finishExercise(nextLabel,{keyboard=false,feedback=null}={}){
     const adv=$('#sp-next')
-    if(adv){
-     adv.hidden=false
-     if(retry){
-      adv.textContent='返回螺旋目录'
-      adv.onclick=()=>{location.hash='#spiral'}
-      return
-     }
-     if(review){
-      const next=reviewRows(loadSpiralSave(),spiralToday()).find(r=>r.idx!==idx||r.target.skill!==review.skill)
-      adv.textContent=next?'下一项复习':'返回今日复习'
-      adv.onclick=()=>{location.hash=next?next.route:'spiral-review'}
-      return
-     }
+    if(!adv)return
+    adv.hidden=false
+    if(retry){
+     adv.textContent='返回螺旋目录'
+     adv.onclick=()=>{location.hash='#spiral'}
+    }else if(review){
+     const next=reviewRows(loadSpiralSave(),spiralToday()).find(r=>r.idx!==idx||r.target.skill!==review.skill)
+     adv.textContent=next?'下一项复习':'返回今日复习'
+     adv.onclick=()=>{location.hash=next?next.route:'spiral-review'}
+    }else{
      adv.textContent=nextLabel||(pos===totalSteps-1?'完成本课':'下一题')
-     adv.onclick=()=>{
+     adv.onclick=event=>{
       if(pos===totalSteps-1)renderComplete()
-      else{pos++;renderStep()}
+      else{pos++;renderStep(fromKeyboard(event))}
      }
     }
+    if(feedback)adv.setAttribute('aria-describedby',feedback)
+    guardRepeat(adv)
+    if(keyboard)exerciseFocus('#sp-next')
    }
 
    function logRetrieval(attempt){
@@ -422,8 +441,8 @@
     const gate=HangulV2UI.createAudioGateController(ex,(text,rate,done)=>playClip(text,rate,done))
     const originalHash=location.hash,rates=[]
     let left=false,skipped=false
-    function drawGate(fbHtml='',openTrap=null){
-     const answered=gate.getSnapshot().answered
+    function drawGate(fbHtml='',openTrap=null,keepFocus=null){
+     const {answered,unlocked}=gate.getSnapshot()
      // Even a closed drawer exposes the transcript to readers and page search.
      const curDrawers=answered?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese,openTrapId:openTrap}):''
      const skip=answered||skipped?'':'<button type="button" class="text" id="sp-skip-listen">暂时不方便听，跳过这题</button>'
@@ -432,39 +451,85 @@
       <article class="card pad">${badge}${skipped?'':player}${fbHtml}${curDrawers}${skip}</article>
       <div class="line actions">${retry?'':'<button type="button" class="back" id="sp-prev">'+icon('left')+' 上一步</button>'}
       <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
-     if(!retry)$('#sp-prev').onclick=()=>{left=true;pos--;renderStep()}
-     if(skip)$('#sp-skip-listen').onclick=()=>{
-      skipped=true
-      logRetrieval({skill:'listen',correct:false,invalidReason:'skipped',audioSource:ex.audioSource,rates})
-      drawGate(review?'<p class="tip" role="status">本次未听，不记错，仍可从今日复习再试。</p>':'<p class="tip" role="status">这题听力未测，不记错。可从螺旋目录的「待补听辨」再试。</p>')
-      finishExercise()
+     const prompt=main.querySelector('.audio-gate h3')
+     if(prompt)prompt.tabIndex=-1
+     if(!skipped&&unlocked&&!answered){
+      const choices=main.querySelector('[data-gate-options]')
+      choices.tabIndex=-1
+      choices.setAttribute('role','group')
+      choices.setAttribute('aria-label','听辨选项')
      }
-     main.querySelectorAll('[data-gate-rate]').forEach(b=>{b.onclick=()=>{if(gate.setRate(Number(b.dataset.gateRate)))drawGate()}})
-     const playBtn=main.querySelector('[data-gate-play]')
-     if(playBtn)playBtn.onclick=()=>{
-      gate.play(snap=>{
-       if(left||skipped||location.hash!==originalHash)return
-       if(review&&!review.active())return
-       if(snap.lastPlayOk)rates.push(snap.rate)
-       if(snap.invalidReason==='audio_error'){
-        logRetrieval({skill:'listen',correct:false,invalidReason:'audio_error',audioSource:ex.audioSource,rates})
-        drawGate('<div class="bad"><strong>播放未完成</strong><p>本次不扣次数、不记错，请检查网络后再点播放。</p></div>')
-       }else drawGate()
-      })
+     if(!retry)$('#sp-prev').onclick=event=>{left=true;pos--;renderStep(fromKeyboard(event))}
+     if(skip){
+      const skipBtn=$('#sp-skip-listen')
+      guardRepeat(skipBtn)
+      skipBtn.onclick=event=>{
+       skipped=true
+       logRetrieval({skill:'listen',correct:false,invalidReason:'skipped',audioSource:ex.audioSource,rates})
+       const text=review?'本次未听，不记错，仍可从今日复习再试。':'这题听力未测，不记错。可从螺旋目录的「待补听辨」再试。'
+       drawGate('<p id="sp-gate-feedback" class="tip" role="status">'+text+'</p>')
+       finishExercise(undefined,{keyboard:fromKeyboard(event),feedback:'sp-gate-feedback'})
+      }
      }
-     main.querySelectorAll('[data-gate-choice]').forEach(b=>{
-      b.onclick=()=>{
-       const res=gate.choose(Number(b.dataset.gateChoice))
-       if(!res.accepted)return
-       logRetrieval({skill:'listen',correct:res.correct,audioSource:res.audioSource,rates})
-       const fb='<div class="'+(res.correct?'good':'bad')+'"><strong>'+(res.correct?'听辨正确':'再对照一遍')+'</strong><p>刚才播的是 '+ko(res.reveal.word)+(res.reveal.meaning?'（'+res.reveal.meaning+'）':'')+'。'+mark(res.reveal.why)+'</p></div>'
-       drawGate(fb+(review&&!res.correct?'<button type="button" id="sp-replay" class="back">再听一次并订正</button>':''),!res.correct?ex.trapId:null)
-       if(review&&!res.correct)$('#sp-replay').onclick=()=>renderStep()
-       finishExercise()
+     main.querySelectorAll('[data-gate-rate]').forEach(b=>{
+      guardRepeat(b)
+      b.onclick=event=>{
+       const rate=Number(b.dataset.gateRate)
+       if(gate.setRate(rate))drawGate('',null,fromKeyboard(event)?'[data-gate-rate="'+rate+'"]':null)
       }
      })
+     const playBtn=main.querySelector('[data-gate-play]')
+     if(playBtn){
+      guardRepeat(playBtn)
+      playBtn.onclick=event=>{
+       const keyboard=fromKeyboard(event)
+       gate.play(snap=>{
+        if(left||skipped||location.hash!==originalHash||!playBtn.isConnected)return
+        if(review&&!review.active())return
+        if(snap.busy){
+         // Keep the same focusable button mounted. Controller guards both
+         // re-activation and choices while busy; the other buttons are native-disabled.
+         playBtn.setAttribute('aria-disabled','true')
+         playBtn.classList.add('playing')
+         main.querySelector('.gate-status').textContent='正在播放…'
+         main.querySelectorAll('[data-gate-rate],[data-gate-choice]').forEach(b=>{b.disabled=true})
+         return
+        }
+        const active=document.activeElement
+        // Async audio must not steal focus from a header or a later action.
+        // If its redraw will replace a focused Skip/Back, restore only that same control.
+        const next=keyboard&&active===playBtn?'[data-gate-play]':
+         active===$('#sp-skip-listen')?'#sp-skip-listen':active===$('#sp-prev')?'#sp-prev':null
+        if(snap.lastPlayOk)rates.push(snap.rate)
+        if(snap.invalidReason==='audio_error'){
+         logRetrieval({skill:'listen',correct:false,invalidReason:'audio_error',audioSource:ex.audioSource,rates})
+         drawGate('<div class="bad" role="status"><strong>播放未完成</strong><p>本次不扣次数、不记错，请检查网络后再点播放。</p></div>',null,next)
+        }else drawGate('',null,next)
+       })
+      }
+     }
+     main.querySelectorAll('[data-gate-choice]').forEach(b=>{
+      guardRepeat(b)
+      b.onclick=event=>{
+       const res=gate.choose(Number(b.dataset.gateChoice))
+       if(!res.accepted)return
+       const keyboard=fromKeyboard(event),canCorrect=review&&!res.correct
+       logRetrieval({skill:'listen',correct:res.correct,audioSource:res.audioSource,rates})
+       const fb='<div id="sp-gate-feedback" class="'+(res.correct?'good':'bad')+'" role="status"><strong>'+(res.correct?'听辨正确':'再对照一遍')+'</strong><p>刚才播的是 '+ko(res.reveal.word)+(res.reveal.meaning?'（'+res.reveal.meaning+'）':'')+'。'+mark(res.reveal.why)+'</p></div>'
+       drawGate(fb+(canCorrect?'<button type="button" id="sp-replay" class="back" aria-describedby="sp-gate-feedback">再听一次并订正</button>':''),!res.correct?ex.trapId:null)
+       if(canCorrect){
+        const replay=$('#sp-replay')
+        guardRepeat(replay)
+        replay.onclick=event=>renderStep(fromKeyboard(event))
+        if(keyboard)exerciseFocus('#sp-replay')
+       }
+       finishExercise(undefined,{keyboard:keyboard&&!canCorrect,feedback:'sp-gate-feedback'})
+      }
+     })
+     if(keepFocus==='[data-gate-play]')exerciseFocus(keepFocus,'[data-gate-options]')
+     else if(keepFocus)exerciseFocus(keepFocus)
     }
-    drawGate()
+    drawGate('',null,keyboardEntry?'.audio-gate h3':null)
     return
    }
 
@@ -662,7 +727,7 @@
     return {bi,role,label:['开头','元音','收音'][role],actual:got[role],expected:want[role]}
    }
 
-   function judge(problem){
+   function judge(problem,keyboard=false){
     if(solvedEx)return
     const right=!problem
     helped=helped||hasAid()
@@ -674,8 +739,8 @@
      const tag=(unsaved||review?.failed?'这次拼写正确，未保存。':ex.tier==='guided'?'跟练完成。':result?.outcome?.isCorrection?'已订正，保留首次作答记录。'
       :attempt.assisted||helped||review?.hinted||result?.outcome?.category==='guided'?'借助提示拼对了。':'独立拼写正确。')+
       (nativeFirst&&!usingIme?'这次练的是点选字母，不计输入法实打。':'')
-     drawSpell('<div class="good"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
-     finishExercise()
+     drawSpell('<div class="good" id="sp-writing-feedback" role="status"><strong>'+tag+'</strong><p>'+ko(written)+' · '+units.map(ch=>parts(ch).split('').join(' + ')+' → '+ch).join('　')+'</p>'+audio(ex.audioWord||written)+'</div>')
+     finishExercise(undefined,{keyboard,feedback:'sp-writing-feedback'})
      return
     }
     const where=problem.id||problem.bi+':'+problem.role
@@ -693,10 +758,10 @@
       else detail+=LETTER_CUES[problem.expected]||'再听一次，按原字形写。'
      }
     }
-    drawSpell('<div class="bad" role="status"><strong>再试一次</strong><p>'+mark(detail)+'</p></div>')
+    drawSpell('<div class="bad" id="sp-writing-feedback" role="status"><strong>再试一次</strong><p>'+mark(detail)+'</p></div>',keyboard?'correct':null)
    }
 
-   function drawSpell(fbHtml=''){
+   function drawSpell(fbHtml='',keepFocus=null){
     // A regular beginner keypad is the input method, not a requested clue.
     // Daily reviews already persist requested hints on their own target.
     const keyedHelp=nativeFirst?(!usingIme||scaf.hintsUsed>0):(!review&&scaf.hintsUsed>0)
@@ -722,7 +787,7 @@
     // and a contrast only. A second miss at that position earns a clue.
     const drawers=solvedEx?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese}):''
     showExercise(`<section class="narrow">${topBar}
-     <article class="card pad">${badge}<h2>${mark(ex.prompt)}</h2>${modelBox}${sceneCards(ex)}
+     <article class="card pad">${badge}<h2 id="sp-writing-prompt" tabindex="-1">${mark(ex.prompt)}</h2>${modelBox}${sceneCards(ex)}
      <div class="builder spiral-builder${solvedEx?' complete':''}">
       ${recallAudio}${switchBtn}
       ${usingIme?imeBox:spellPad(activeSlot)}
@@ -738,63 +803,90 @@
      <button type="button" class="primary" id="sp-next" hidden>下一题</button></div></section>`,false)
     const field=$('#ime-field')
     if(field)field.value=imeDraft
+    if(keepFocus){
+     // A fallback chooses a visible control, never the expected letter.
+     const keyboardStart='[data-sp-key]:enabled'
+     const input=usingIme?'#ime-field':full&&keepFocus!=='correct'?'#sp-check':keyboardStart
+     const preferred=keepFocus==='input'||keepFocus==='correct'?input:keepFocus
+     const target=main.querySelector(preferred)
+     if(fbHtml&&keepFocus==='correct'&&target){
+      const existing=target.getAttribute('aria-describedby')
+      target.setAttribute('aria-describedby',(existing?existing+' ':'')+'sp-writing-feedback')
+     }
+     exerciseFocus(preferred,input,keyboardStart)
+    }
     main.querySelectorAll('[data-sp-listen]').forEach(b=>{
      b.onclick=()=>speak(ex.audioWord||written,b.dataset.spListen==='slow',b)
     })
     if(solvedEx){
-     $('#sp-prev').onclick=()=>{pos--;renderStep()}
+     $('#sp-prev').onclick=event=>{pos--;renderStep(fromKeyboard(event))}
      return
     }
     const binder=field?bindIme(field,$('#ime-status')):null
+    function captureActivation(button){
+     let keyboard=false
+     guardRepeat(button)
+     button.addEventListener('click',event=>{keyboard=fromKeyboard(event)},true)
+     return ()=>keyboard
+    }
     const bind=(selector,callback)=>{
      const btn=$(selector)
      if(!btn)return
-     if(binder)binder.guard(btn,()=>{imeDraft=field.value;callback()})
-     else btn.onclick=callback
+     const keyboard=captureActivation(btn)
+     if(binder)binder.guard(btn,()=>{imeDraft=field.value;callback(keyboard())})
+     else btn.onclick=()=>callback(keyboard())
     }
-    bind('#sp-prev',()=>{pos--;renderStep()})
-    bind('#sp-swap',()=>{usingIme=!usingIme;drawSpell()})
-    bind('#sp-hint',()=>{
+    bind('#sp-prev',keyboard=>{pos--;renderStep(keyboard)})
+    bind('#sp-swap',keyboard=>{usingIme=!usingIme;drawSpell('',keyboard?'input':null)})
+    bind('#sp-hint',keyboard=>{
      const r=scaf.requestHint()
      if(r.allowed&&review)review.rememberHint()
      hintHtml=r.allowed?'<p id="clue" role="status">提示：'+mark(r.hint)+'</p>':'<p class="bad">'+r.reason+'</p>'
-     drawSpell(fbHtml)
+     drawSpell(fbHtml,keyboard?'#sp-hint':null)
     })
     if(binder){
-     binder.check($('#sp-check'),text=>{imeDraft=field.value;judge(errorOnIme(text))})
+     const check=$('#sp-check'),keyboard=captureActivation(check)
+     binder.check(check,text=>{imeDraft=field.value;judge(errorOnIme(text),keyboard())})
      return
     }
     main.querySelectorAll('[data-sp-block]').forEach(btn=>{
-     btn.onclick=()=>{
+     guardRepeat(btn)
+     btn.onclick=event=>{
       const bi=Number(btn.dataset.spBlock)
       const empty=firstEmpty()
       cursor=slotMeta[empty]?.bi===bi?empty:slotMeta.findIndex(m=>m.bi===bi)
-      drawSpell()
+      drawSpell('',fromKeyboard(event)?'[data-sp-block="'+bi+'"]':null)
      }
     })
     main.querySelectorAll('[data-sp-slot]').forEach(btn=>{
-     btn.onclick=()=>{cursor=Number(btn.dataset.spSlot);drawSpell()}
-    })
-    bind('#sp-undo',()=>{
-     const last=values.findLastIndex(Boolean)
-     if(last>=0){values[last]='';cursor=last}
-     drawSpell()
-    })
-    main.querySelectorAll('[data-sp-key]').forEach(b=>{
-     b.onclick=()=>{
-      values[cursor]=b.dataset.spKey
-      const next=firstEmpty()
-      if(next>=0)cursor=next
-      drawSpell()
+     guardRepeat(btn)
+     btn.onclick=event=>{
+      cursor=Number(btn.dataset.spSlot)
+      drawSpell('',fromKeyboard(event)?'[data-sp-slot="'+cursor+'"]':null)
      }
     })
-    bind('#sp-check',()=>{
+    bind('#sp-undo',keyboard=>{
+     const last=values.findLastIndex(Boolean)
+     if(last>=0){values[last]='';cursor=last}
+     drawSpell('',keyboard?'#sp-undo':null)
+    })
+    main.querySelectorAll('[data-sp-key]').forEach(b=>{
+     guardRepeat(b)
+     b.onclick=event=>{
+      const key=b.dataset.spKey
+      values[cursor]=key
+      const next=firstEmpty()
+      if(next>=0)cursor=next
+      drawSpell('',fromKeyboard(event)?(next<0?'input':'[data-sp-key="'+key+'"]'):null)
+     }
+    })
+    bind('#sp-check',keyboard=>{
      const badIdx=slotMeta.findIndex((m,idx)=>values[idx]!==m.expected)
      if(badIdx>=0)cursor=badIdx
-     judge(badIdx<0?null:{...slotMeta[badIdx],actual:values[badIdx]})
+     judge(badIdx<0?null:{...slotMeta[badIdx],actual:values[badIdx]},keyboard)
     })
    }
-   drawSpell()
+   drawSpell('',keyboardEntry?'#sp-writing-prompt':null)
   }
 
   function renderComplete(){
