@@ -123,17 +123,17 @@
   {
    code:'S25',unit:6,stage:0,lessonId:'s25-aspirated-kpt',edition:1,
    title:'送气声母与菜单饮品：咖啡、可可、吐司',word:'커피',meaning:'咖啡',add:'ㅋㅍㅌ',
-   goal:'掌握送气声母 ㅋ / ㅍ / ㅌ，听辨松音与送气音，拼出咖啡店高频词「커피」「토스트」。',
+   goal:'分辨 ㅋ、ㅍ、ㅌ 起音时哪里先合住，再打开送气；对照听音，拼写咖啡和吐司。',
    coreSteps:[
-    {word:'커피',title:'咖啡店双送气：ㅋ 与 ㅍ',body:'「커피」（咖啡）里有两个送气字母：ㅋ 是 ㄱ 多加一横（吹气 k），ㅍ 像两横夹两竖（吹气 p）。',gloss:'咖啡'},
-    {word:'토스트',title:'舌尖送气 ㅌ：吐司',body:'「토스트」（吐司）开头和末尾都是 ㅌ——在 ㄷ 中间加一横，放开时明显吹出一口气。',gloss:'吐司'},
-    {word:'코코아',title:'对比听：松音 vs 送气音',body:'点下方感受三组送气：松音轻柔偏低，送气音气流强且音高略扬。',gloss:'可可',contrastPairs:[['고','松音 · ㄱ'],['코','送气 · ㅋ'],['바','松音 · ㅂ'],['파','送气 · ㅍ']]}
+    {word:'커피',title:'咖啡店双送气：ㅋ 与 ㅍ',body:'咖啡有两格：커 把 ㅋ 和 ㅓ 拼在一起，피 把 ㅍ 和 ㅣ 拼在一起。发 ㅋ 时舌面后部先碰上腭后方，发 ㅍ 时先合上双唇；松开后，气跟着出来。',gloss:'咖啡'},
+    {word:'토스트',title:'舌尖送气 ㅌ：吐司',body:'把吐司拆成 토、스、트。第一格和第三格都是用 ㅌ 起音：舌尖先抵住上齿背附近，再放开送气。中间一格从 ㅅ 的摩擦起音。三格字底都空着，末格的 ㅌ 不是收音。',gloss:'吐司'},
+    {word:'코코아',title:'对比听：松音 vs 送气音',body:'先听 고／코，再听 바／파。每对只换开头：第一对用舌面后部，第二对用双唇。留意放开到元音开始的那一下；同一对也可能听到元音开头的高低不同。不要只凭音量或音高猜。',gloss:'可可',contrastPairs:[['고','松音 · ㄱ'],['코','送气 · ㅋ'],['바','松音 · ㅂ'],['파','送气 · ㅍ']]}
    ],
    layers:{
-    deepDive:[{title:'韩语造字太讲逻辑了！',body:'ㄱ→ㅋ、ㄷ→ㅌ、ㅂ→ㅍ、ㅈ→ㅊ 全都是“在松音上多加一笔表示强送气”！'}],
+    deepDive:[{title:'哪些形状可以成对记？',body:'把 ㄱ／ㅋ、ㄷ／ㅌ、ㅂ／ㅍ、ㅈ／ㅊ 成对记。每对在口中起音的位置相近，但放开时的送气不同。ㅋ、ㅌ 可用多一横来记；ㅂ 和 ㅍ 则要看清横竖的位置，不用数笔画。'}],
     traps:[{id:'s25-asp',title:'别把 커피 写成 거비',body:'咖啡两格都是强送气音：ㅋ + ㅓ、ㅍ + ㅣ。',counterExample:'거비（错）→ 커피（对）'}],
-    reference:[{kind:'faq',title:'为什么外卖和菜单上这么多送气字母？',body:'英语外来词里的 k / p / t（coffee, toast, cocoa）在韩语里几乎全用送气音 ㅋ / ㅍ / ㅌ 拼写！'}],
-    jaNote:'外来词可类比日语片假名「コーヒー」「トースト」，但注意韩语送气更强。'
+    reference:[{kind:'faq',title:'菜单上的外来词能靠原文猜拼法吗？',body:'不能逐个字母照搬。先把常见词当成一整个词认，再用本课的方法按格拆开。看菜单和拼词时都以韩语词形为准。'}],
+    jaNote:'外来词可类比日语片假名「コーヒー」「トースト」；这个对照只帮你认词，送气请听韩语示范。'
    },
    vocabNew:[
     {word:'커피',meaning:'咖啡',role:'productive'},
@@ -141,7 +141,7 @@
     {word:'코코아',meaning:'可可',role:'receptive'}
    ],
    exercises:[
-    {id:'s25-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'코',meaning:'音节 ko',audioSource:'tts',prompt:'盲听辨送气：先听清声母气流强弱，再选出你听到的那一格。',options:[{label:'고',why:'고 是轻柔不送气的 ㄱ。'},{label:'코',why:'正确！코 气流明显且音高略扬。'}],correctIndex:1,trapId:'s25-asp'},
+    {id:'s25-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'코',meaning:'练习音节',audioSource:'tts',prompt:'先播练习音，再在两个字形里选。留意开头放开时的气流；这是练习音节，不需要猜词义。',options:[{label:'고',why:'고 从松音 ㄱ 开始；这次示范用的是送气音。'},{label:'코',why:'코 从送气音 ㅋ 开始。再和 고 对听，注意释放后的气流。'}],correctIndex:1,trapId:'s25-asp'},
     {id:'s25-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「커피」，跟拼一遍“咖啡”。',answer:'커피',modelWord:'커피',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
     {id:'s25-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'读菜单记忆：听音独立拼出“咖啡”。',answer:'커피',hints:['两格开头都送气。先听哪一格用舌根起音，哪一格用双唇起音。','第一格元音的短横朝左，第二格元音只有一竖。第二格开头找两横夹两竖的字母。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'},
     {id:'s25-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“吐司”。',answer:'토스트',hints:['分三格写。第一和第三格开头相同，第二和第三格元音相同。','两头用舌尖送气，中间用人字形起音。第一格元音有一根短竖朝上，后两格只留平横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s25-asp'}
@@ -150,16 +150,16 @@
   {
    code:'S26',unit:6,stage:0,lessonId:'s26-tense-onsets',edition:1,
    title:'分清松音、送气与紧音：兔子、草莓、面包、米',word:'토끼',meaning:'兔子',add:'ㄲㄸㅃㅆㅉ',
-   goal:'掌握 5 个双写紧音 ㄲ / ㄸ / ㅃ / ㅆ / ㅉ 的憋气发力感，听辨三阶并拼出「토끼」「빵」。',
+   goal:'认出 5 个双写紧音，知道它们各占一个起音位；在同一元音前对照松音、送气音、紧音。',
    coreSteps:[
-    {word:'토끼',title:'憋一下再短促弹出：紧音 ㄲ ㄸ',body:'「토끼」（兔子）的 ㄲ 和「딸기」（草莓）的 ㄸ 都是双写紧音：起音先憋紧喉部，不吹大气，短促干脆地弹出元音！',gloss:'兔子'},
-    {word:'빵',title:'双唇与擦气紧音：ㅃ ㅆ ㅉ',body:'「빵」（面包）用 ㅃ，「쌀」（米）用 ㅆ，还有双写的 ㅉ（如 찌개 汤锅，下课学 ㅐ 后再写）。双写只占一个开头位！',gloss:'面包'},
-    {word:'기',title:'三阶最小对立：기 vs 키 vs 끼',body:'点下方逐个对比：松音（轻柔）→ 送气（吹大气）→ 紧音（不吹气但很紧脆）。',gloss:'三阶对比',contrastPairs:[['기','松音 · 轻柔'],['키','送气 · 吹气'],['끼','紧音 · 紧脆']]}
+    {word:'토끼',title:'同一位置，换成紧音 ㄲ、ㄸ',body:'兔子的第二格 끼 用舌面后部起音，草莓的第一格 딸 用舌尖起音。先按各自的位置合住再放开。紧音通常很快接上元音，不必憋气，也别把嗓子越绷越紧。',gloss:'兔子'},
+    {word:'빵',title:'合唇、摩擦与先堵后擦：ㅃ、ㅆ、ㅉ',body:'面包 빵 的 ㅃ 从闭唇开始；大米 쌀 的 ㅆ 从窄缝里的摩擦声开始；只听一个音节 찌，感受 ㅉ 先挡住气流再放出摩擦声。双写的字母只占一格里的一个起音位。',gloss:'面包'},
+    {word:'기',title:'三阶最小对立：기 vs 키 vs 끼',body:'点下方逐个对比：三个音节的元音都是 ㅣ，只换开头。听 키 放开后的气流，再听 끼 怎样迅速接上元音，最后回听 기。别把这三种音当成从小声到大声。',gloss:'三阶对比',contrastPairs:[['기','松音 · 轻柔'],['키','送气 · 吹气'],['끼','紧音 · 紧脆']]}
    ],
    layers:{
-    deepDive:[{title:'紧音和中文什么音最像？',body:'紧音不送气且发力紧实，接近汉语普通话第一声里的不送气清音 b/d/g（如“爸/答/哥”的声母，但起音瞬间更紧脆）。'}],
+    deepDive:[{title:'要用力把紧音喊出来吗？',body:'不用。把音量保持舒服，先分清发音位置，再跟示范练开头怎么接上元音。松音和送气音有时也靠元音开头的高低帮助区别；不能把紧音当成普通话声调。'}],
     traps:[{id:'s26-tense',title:'双写紧音是一个整体，不拆两格',body:'写「빵」时开头直接选 ㅃ，不是按两次 ㅂ。',counterExample:'방（房间）vs 빵（面包）'}],
-    reference:[{kind:'faq',title:'为什么 찌개 留到下课再写？',body:'因为 개 里带着复合元音 ㅐ，下课 S27 教完复合元音你就能自己拼出 찌개 了！'}],
+    reference:[{kind:'faq',title:'看起来是两个字母，要按两次吗？',body:'不用。拼读台上直接点双写的那一键。例如写面包时，第一下点 ㅃ，第二下选元音，最后再放字底的 ㅇ；开头不是两个分开的起音。'}],
     jaNote:'不要把韩语紧音等同于日语促音「っ」——韩语紧音可以稳稳站在词首！'
    },
    vocabNew:[
@@ -169,7 +169,7 @@
     {word:'쌀',meaning:'大米',role:'receptive'}
    ],
    exercises:[
-    {id:'s26-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'끼',meaning:'一餐（紧音）',audioSource:'tts',prompt:'盲听三阶：听出哪一个是起音紧脆、不吹大气的紧音？',options:[{label:'기',why:'기 是轻柔松音。'},{label:'키',why:'키 有明显送气气流。'},{label:'끼',why:'正确！끼 起音紧脆且不送气。'}],correctIndex:2,trapId:'s26-tense'},
+    {id:'s26-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'끼',meaning:'一餐（紧音）',audioSource:'tts',prompt:'盲听三阶：听完再选与示范音相同的字形。三个选项元音相同，开头不同。',options:[{label:'기',why:'기 的开头是松音 ㄱ；再对照元音接上之前的起音。'},{label:'키',why:'키 有明显送气气流。'},{label:'끼',why:'끼 的开头是紧音 ㄲ；示范里元音紧接着起音出来。'}],correctIndex:2,trapId:'s26-tense'},
     {id:'s26-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“面包”（一格）。',answer:'빵',hints:['一格。开头双唇闭紧后短促地放开，不是用力往外吹气。','开头要双写，底下用圆圈收住鼻音。别把底下的圆圈当作开头。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
     {id:'s26-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“兔子”。',answer:'토끼',hints:['前一格送气，后一格发得紧。读快一点也别把两个开头都双写。','第一格和“吐司”的第一格一样。第二格选双写的舌根音，元音只用一竖。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s26-tense'},
     {id:'s26-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面包店的柜台上有面包和草莓。依次说出这两样东西的名字。',cue:'示范只读“面包”。留意开头紧住又短促放开的感觉。',modelText:'빵',meaning:'面包'}
@@ -177,18 +177,18 @@
   },
   {
    code:'S27',unit:6,stage:0,lessonId:'s27-compound-vowels',edition:1,
-   title:'从水果标签补齐复合元音：梨、猕猴桃、猪、椅子',word:'배',meaning:'梨 / 肚子 / 船',add:'ㅐㅟㅞㅚㅒㅙㅢ',
-   goal:'补齐剩余 7 个复合元音（完成全部 40 字母初识！），结合词义拼出「배」「키위」「돼지」「의자」。',
+   title:'补齐七个元音字形：梨、猕猴桃、猪、椅子',word:'배',meaning:'梨 / 肚子 / 船',add:'ㅐㅟㅞㅚㅒㅙㅢ',
+   goal:'认齐最后七个元音字形。能看着字形拆开四个例词，不把发音相近的元音当作同一个拼法。',
    coreSteps:[
-    {word:'배',title:'第一组复合元音：ㅐ ㅟ ㅞ ㅚ',body:'「배」（梨）的 ㅐ 现代口语与 ㅔ 几乎同音，靠词义记写法；「키위」（猕猴桃）的 ㅟ 是 ㅜ + ㅣ 合体。',gloss:'梨'},
-    {word:'돼지',title:'第二组复合元音：ㅙ ㅒ ㅢ',body:'「돼지」（猪）用 ㅙ；「의자」（椅子）词首 ㅢ 读 ui（先 ㅡ 快速滑向 ㅣ）。顺带认读 ㅒ（얘기 故事）与助词 의。',gloss:'猪'},
-    {word:'의자',title:'恭喜！40 个韩文字母全部见过啦',body:'对比听一下：现代口语里 ㅚ / ㅙ / ㅞ 听感极近，记住词形就稳了；의 的 4 种完整读法留作专题 R15 随时查。',gloss:'椅子',contrastPairs:[['배','梨 · ㅐ'],['키위','猕猴桃 · ㅟ'],['돼지','猪 · ㅙ'],['의자','椅子 · ㅢ']]}
+    {word:'배',title:'先会拆格：梨的 ㅐ、猕猴桃的 ㅟ',body:'梨 배 左边是 ㅂ，右边是 ㅐ。猕猴桃 키위 的第二格从元音起音，先放不发声的 ㅇ，再把 ㅟ 的 ㅜ 放下方、ㅣ 放右边。两个字都不是分开念字母的名字。',gloss:'梨'},
+    {word:'돼지',title:'下方与右边一起用：ㅙ、ㅢ',body:'猪 돼지 的第一格，ㄷ 起音，ㅙ 是下边 ㅗ 加右边 ㅐ。椅子 의자 的第一格从元音起音：放占位 ㅇ，下面 ㅡ、右边 ㅣ；听示范，把两个口形连在同一格里。',gloss:'猪'},
+    {word:'의자',title:'听一遍四个标签，再找各自的元音',body:'跟着按钮听梨、猕猴桃、猪和椅子。每听一个，先找它在示例里的关键元音，再对回整词。音近时不靠耳朵硬猜。认形补齐三个：ㅒ 在右边有两道短横；ㅞ 是下边 ㅜ 加右边 ㅔ；ㅚ 是下边 ㅗ 加右边 ㅣ。连同前两步共七个，本课只要求拼示范过的词。',gloss:'椅子',contrastPairs:[['배','梨 · ㅐ'],['키위','猕猴桃 · ㅟ'],['돼지','猪 · ㅙ'],['의자','椅子 · ㅢ']]}
    ],
    layers:{
-    deepDive:[{title:'为什么 ㅐ/ㅔ、ㅚ/ㅙ/ㅞ 听起来几乎一样？',body:'现代首尔话已经发生元音合流：ㅐ 与 ㅔ 同音，ㅚ/ㅙ/ㅞ 极近。所以不必焦虑耳朵听不出差别，结合具体单词词形记忆最科学！'}],
+    deepDive:[{title:'为什么 ㅐ/ㅔ、ㅚ/ㅙ/ㅞ 听起来几乎一样？',body:'不少现代首尔话使用者会把 ㅐ、ㅔ 读得很接近；标准允许 ㅚ、ㅟ 读成单元音（口形不滑动）或带滑动的音；ㅚ 的滑音读法可能和 ㅙ、ㅞ 接近。听起来近不等于拼法相同。本课按四个有词义的例子记字形，不考单靠听音选拼写。'}],
     traps:[{id:'s27-ae',title:'别把「돼지」和「배」拼混',body:'梨写作 배（ㅂ + ㅐ），猪第一格写作 돼（ㄷ + ㅙ）。',counterExample:'베（错）→ 배（梨，对）'}],
-    reference:[{kind:'faq',title:'의 什么时候读作 [이] 或 [에]？',body:'辅音后读 [이]（如 희망），作所属助词“……的”常读 [에]；点开按需专题 R15 可一次看清全部 4 种读法。'}],
-    jaNote:'키위、웨이퍼 等外来词也可对照片假名记忆，但拼写严格遵循韩文正字。'
+    reference:[{kind:'faq',title:'의 什么时候读作 [이] 或 [에]？',body:'同一字格内，ㅢ 前有辅音时读 [이]；字格 의 不在词首时也允许读 [이]，表示所属的助词 의 也允许读 [에]。本课先学词首的 의자；其余位置按需查 R15，不是本课必答。'}],
+    jaNote:'키위 可以用「キウイ」辅助认词，写法仍按韩文字格；关掉对照也不影响练习。'
    },
    vocabNew:[
     {word:'배',meaning:'梨',role:'productive'},
@@ -206,17 +206,17 @@
   {
    code:'S28',unit:6,stage:0,lessonId:'s28-first-verbs',edition:1,
    title:'谁在看什么：常用动词与主宾语序',word:'나무가 커요.',meaning:'树很大。',add:'',
-   goal:'用「커요」（大）和「봐요」（看）初识韩语“主语 + 宾语 + 动词”语序与 이/가、을/를，并完成第七单元流利度。',
+   goal:'用「커요」（大）和「봐요」（看）初识韩语“主语 + 宾语 + 动词”语序与 이/가、을/를；先确定名词在说谁或指向什么，再按收音选标记。',
    coreSteps:[
-    {word:'나무가 커요.',title:'先说谁很大：主语标记 이 / 가',body:'「나무가 커요.」（树很大）里，无收音的 나무 贴「가」，有收音的 빵 贴「이」（빵이 커요.）。「커요」意思是“大”。',gloss:'树很大。'},
-    {word:'토끼가 봐요.',title:'动词永远站句末：봐요（看）',body:'「토끼가 봐요.」（兔子在看）。韩语把动作词放到句子最后；看什么东西时，给被看的对象贴上「을 / 를」。',gloss:'兔子在看。'},
-    {word:'나무를 봐요.',title:'贴上宾语标记：无收音 를 / 有收音 을',body:'「나무를 봐요.」（看树），「빵을 봐요.」（看面包）。分清：有收音贴 이/을，无收音贴 가/를！',gloss:'看树。'}
+    {word:'나무가 커요.',title:'先说谁很大：主语标记 이 / 가',body:'树很大：先认 나무 是“树”，커요 是礼貌地说“大”。句子在说树的特点，所以树是主语。나무 最后一格字底空着，贴 가；如果换成最后一格有字底的 빵，就贴 이，写成 빵이 커요.',gloss:'树很大。'},
+    {word:'토끼가 봐요.',title:'用 봐요 说动作：兔子在看',body:'「토끼가 봐요.」（兔子在看）。这句里先说谁在看，再把动作 봐요 放最后。没说看什么也可以；要把看的东西说出来，先说那个名词，给它贴上 을 或 를，再说动作。',gloss:'兔子在看。'},
+    {word:'나무를 봐요.',title:'贴上宾语标记：无收音 를 / 有收音 을',body:'先找看的对象，再看它最后一格的字底。树 나무 的字底空着，贴 를；面包 빵 字底有 ㅇ，贴 을。和表示“谁很大”的主语标记不是一回事。',gloss:'看树。'}
    ],
    layers:{
-    deepDive:[{title:'为什么韩语是“主—宾—动”顺序？',body:'中文说“兔子看树”，韩语说“兔子 + 树 + 看”（토끼가 나무를 봐요.）。助词像彩色名牌，贴在名词身上标明谁是动作发出者、谁是被看的对象。'}],
+    deepDive:[{title:'如果三部分都说，要怎样排？',body:'中文说“兔子看树”，韩语说“兔子 + 树 + 看”（토끼가 나무를 봐요.）。这是一种基本语序。标谁在看用主语标记，标看什么用宾语标记；说树很大时，树也是主语，但它没做动作。两种标记都贴着名词写，跟下一个词隔开。'}],
     traps:[{id:'s28-obj',title:'别把主语标记 이/가 和宾语标记 을/를 贴反',body:'有收音用 이 / 을（빵이 / 빵을），无收音用 가 / 를（나무가 / 나무를）。',counterExample:'나무을 봐요.（错）→ 나무를 봐요.（对）'}],
-    reference:[{kind:'faq',title:'커요 和 봐요 的原形是什么？',body:'分别是 크다（大，ㅡ 脱落）和 보다（看，元音缩约），第 1 级单元 1.1–1.2 会系统推导全部动词变形！'}],
-    jaNote:'语序和日语「うさぎが木を見ます」完全一致，이/가 近似「が」，을/를 近似「を」。'
+    reference:[{kind:'faq',title:'커요 和 봐요 的原形是什么？',body:'分别是 크다（大，ㅡ 脱落）和 보다（看，元音缩约），这两种变法在第 1 级继续展开；本课先把两种礼貌说法当成整块使用。'}],
+    jaNote:'这个例子的语序可和日语「うさぎが木を見ます」对照，이/가 近似「が」，을/를 近似「を」。'
    },
    vocabNew:[
     {word:'커요',meaning:'大（礼貌）',role:'productive'},
@@ -224,9 +224,9 @@
    ],
    exercises:[
     {id:'s28-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'想表达“看面包”（빵 有收音），应该选哪一句？',options:[{label:'빵을 봐요.',why:'正确！빵 底部有收音 ㅇ，宾语助词用 을。'},{label:'빵를 봐요.',why:'를 只跟在没有收音的名词后面。'}],correctIndex:0,trapId:'s28-obj'},
-    // Transfer: unexposed '토끼가 커요' or '바지를 봐요' -> use '모자를 봐요' (모자 taught in S21, never shown in S28!)
-    {id:'s28-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用今天学的宾语标记和“看”，写出“看帽子”。',answer:'모자를봐요',orthography:'모자를 봐요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s28-obj'},
-    {id:'s28-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'토끼가 봐요.',meaning:'兔子在看。',audioSource:'tts',prompt:'第七单元短句快听：听完立刻选出画面意思。',options:[{label:'树很大',why:'树很大是 나무가 커요.。'},{label:'兔子在看',why:'正确！토끼가 봐요.。'},{label:'这是牛奶',why:'是牛奶是 우유예요.。'}],correctIndex:1},
+    // The legacy #71 review already uses this exact answer; keep the task as recall.
+    {id:'s28-t1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'闭卷练习：用今天学的宾语标记和“看”，写出“看帽子”。',answer:'모자를봐요',orthography:'모자를 봐요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s28-obj'},
+    {id:'s28-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'토끼가 봐요.',meaning:'兔子在看。',audioSource:'tts',prompt:'听示范过的短句，再选对应画面。这是回想学过的句子，不用抢时间。',options:[{label:'树很大',why:'听到表示“大”的词，才选树很大。'},{label:'兔子在看',why:'这次听到兔子和表示“看”的词。'},{label:'这是牛奶',why:'这段没有在介绍物品是什么。'}],correctIndex:1},
     {id:'s28-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看到一棵很大的树，用一句礼貌的话说“树很大”。',cue:'用本课的说法把特点放在句末。',modelText:'나무가 커요.',meaning:'树很大。'}
    ]
   },

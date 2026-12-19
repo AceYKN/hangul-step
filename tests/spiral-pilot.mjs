@@ -205,6 +205,27 @@ assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
  assert.throws(()=>clearBeforeTransfer(seeded),{code:'ERR_ASSERTION'})
 }
 
+// S25–S28: what the learner hears, writes, and earns credit for are separate.
+{
+ const [a,b,c,d]=movements(['S25','S26','S27','S28'])
+ assert.deepEqual(a.coreSteps[2].contrastPairs.map(pair=>pair[0]),['고','코','바','파'])
+ assert.match(a.coreSteps[1].body,/第一格和第三格.*不是收音/u)
+ assert.match(b.coreSteps[1].body,/双写的字母只占.*一个起音位/u)
+ assert.doesNotMatch(JSON.stringify([a,b]),/先憋紧喉部|第一声里的|三组送气|几乎全用/u)
+ assert.match(c.coreSteps[2].body,/ㅒ.*ㅞ.*ㅚ/u)
+ assert.match(c.layers.reference[0].body,/同一字格内.*也允许读/u)
+ assert.doesNotMatch(JSON.stringify(c),/已经发生元音合流|读 ui/u)
+ assert.doesNotMatch(JSON.stringify(d),/动词永远站句末|全部动词变形/u)
+ const t=d.exercises.find(e=>e.id==='s28-t1')
+ assert.equal(t.tier,'recall','the exact legacy #71 answer is already exposed outside the Spiral route')
+ assert.ok(readFileSync('src/course.js','utf8').includes(t.orthography))
+ assert.equal(t.allowHintBeforeFirst,false)
+ assert.doesNotMatch(JSON.stringify([d.coreSteps,d.layers,d.vocabNew]),/모자를\s*봐요/u)
+ const item=d.exercises.find(e=>e.id==='s28-fl1')
+ assert.equal(item.tier,'recall','reusing the demonstrated sentence cannot establish fluency')
+ assert.equal(item.audioText,d.coreSteps[1].word)
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
