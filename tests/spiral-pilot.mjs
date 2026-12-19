@@ -267,6 +267,30 @@ assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
  assert.match(repair.cue,/只读点单句/u)
 }
 
+// S37–S44: distinguish units and rehearsed answers across both public routes.
+{
+ const [a,b,c,d,e,f,g,h]=movements(['S37','S38','S39','S40','S41','S42','S43','S44'])
+ const oldStage1=readFileSync('src/stages/stage-1.js','utf8')
+ for(const [lesson,id] of [[a,'s37-t1'],[e,'s41-t1']]){
+  const item=lesson.exercises.find(e=>e.id===id)
+  assert.equal(item.tier,'recall')
+  assert.ok(oldStage1.includes(item.orthography),'same answer already exists in the other public route')
+  assert.equal(item.allowHintBeforeFirst,false)
+ }
+ for(const lesson of [d,h]) assert.ok(lesson.exercises.filter(e=>e.audioGate).every(e=>e.tier==='recall'))
+ assert.match(a.layers.reference[0].body,/한 잔.*2잔.*不.*连起来/u)
+ assert.match(b.coreSteps[1].body,/삼천.*원.*3,000/u)
+ assert.match(c.coreSteps[0].body,/이거.*这个.*마.*没有收音.*예요/u)
+ assert.match(e.coreSteps[1].body,/삼십.*분.*반 不需要再接 분/u)
+ assert.match(e.layers.reference[0].body,/두시 삼십분 也允许.*한 잔 是普通数量/u)
+ assert.match(d.layers.reference[0].body,/第 148 课练电话号码.*第 149 课练/u)
+ assert.match(f.coreSteps[1].body,/晚上八点结束/u)
+ assert.match(f.exercises.find(e=>e.id==='s42-c1').prompt,/每日.*没有另外安排休息或停业/u)
+ assert.match(g.coreSteps[1].body,/钟点单位 시 后.*만나요.*见面/u)
+ assert.match(h.coreSteps[0].body,/第一条.*第二条.*猜.*地点/u)
+ assert.doesNotMatch(JSON.stringify([a,b,c,d,e,f,g,h]),/全韩国商店通用|3 分钟就能认全|一耳朵听清|真实语音.*立刻/u)
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
