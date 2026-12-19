@@ -2955,6 +2955,15 @@ function createAssessmentSession(section,mock,storage,key){
  const entry=id=>s.answers[id]??{heard:0,status:'open',selected:null,choice:null}
  const save=()=>{try{storage.setItem(key,JSON.stringify(s))}catch{}}
  const update=(id,fields)=>{if(ids.has(id)){s.answers[id]={...entry(id),...fields};save()}}
+ function recordAudio(id,ok){
+  if(!listen||!ids.has(id)||s.phase!=='active')return null
+  const e=entry(id)
+  if(e.status==='answered'||e.heard>=(mock?1:2))return null
+  // A failed replay does not invalidate a previous complete listen or its selection.
+  if(ok||e.heard)update(id,{status:'open',heard:e.heard+Number(ok)})
+  else update(id,{status:'unmeasured',selected:null,choice:null})
+  return entry(id)
+ }
  function finish(reason){
   if(s.phase==='submitted')return false
   s.phase='submitted';s.end=reason;save();return true
@@ -2990,7 +2999,7 @@ function createAssessmentSession(section,mock,storage,key){
   }
   return out
  }
- return {get:()=>s,entry,save,update,finish,expire,start,commit,restart,metrics}
+ return {get:()=>s,entry,save,update,recordAudio,finish,expire,start,commit,restart,metrics}
 }
 
 function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,goBackStep,practicePreview=false,onTrackPhase}){
@@ -3150,7 +3159,7 @@ function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,go
   }
   function play(probe){
    const q=item(),before=session.entry(q.id)
-   if(busy||(!probe&&(!listen||before.heard>=(bank.mock?1:2))))return
+   if(busy||(!probe&&(!listen||before.status==='answered'||before.heard>=(bank.mock?1:2))))return
    busy=true;message=probe?'试听中…':'正在播放，请听完…'
    const id=++epoch
    render('[data-assess-status]')
@@ -3158,10 +3167,14 @@ function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,go
     if(id!==epoch||!live()||expire())return
     const keep=host.contains(document.activeElement)
     busy=false
-    message=ok?(probe?'试听完整播放。':'本题已完整播放，可以作答。'):'音频没有完整播放，听力未测。可重试、跳过或独立阅读。'
+    const r=probe?null:session.recordAudio(q.id,Boolean(ok))
+    message=ok?(probe?'试听完整播放。':'本题已完整播放，可以作答。'):
+     r?.heard?'此次重听没有完整播放；先前已完整听过，可以继续作答。':
+     '音频没有完整播放，听力未测。可重试、跳过或独立阅读。'
     if(probe){session.get().probe=ok;session.save()}
-    else session.update(q.id,{status:ok?'open':'unmeasured',heard:before.heard+Number(Boolean(ok)),selected:null,choice:null})
-    render(keep?(ok?(probe?'[data-assess-start]':'[data-assess-choice]'):(probe?'[data-assess-probe]':'[data-assess-play]')):null)
+    const focus=probe?(ok?'[data-assess-start]':'[data-assess-probe]'):
+     r?.heard?(r.selected===null?'[data-assess-choice]':'[data-assess-commit]'):'[data-assess-play]'
+    render(keep?focus:null)
    },{maxPlaybackMs:39000,clipSeconds:[0.25,35]})
   }
   function activate(event){
@@ -5271,8 +5284,8 @@ function question(i,q){
    title:'第一格韩文：孩子',word:'아이',meaning:'孩子',add:'ㅇㅏㅣ',
    goal:'认出韩文方块结构，听懂、说出并拼出「아이」（孩子）。',
    coreSteps:[
-    {word:'아이',title:'先听第一个韩语词',body:'先听「아이」，意思是“孩子”。这是一个词。你听到两拍，看到两个方块。每一拍叫一个音节，写成一格。拼出一格的小零件叫字母。',gloss:'孩子'},
-    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'听 아。自然张口，舌头放低，双唇不拢圆（不收成圆孔），跟读一遍。能像这样直接发出的音叫元音。ㅏ 是写这个元音的字母。开头空着怎么办？先点圆圈 ㅇ 占位，它在开头不发音。再点 ㅏ，两个字母就拼成 아。',gloss:'音节 a'},
+    {word:'아이',title:'先听第一个韩语词',body:'点喇叭听「아이」，意思是“孩子”。这是一个词，有两拍，写成两格：从左到右，先 아、再 이。一拍叫一个音节，一格由几个字母拼成。',gloss:'孩子'},
+    {word:'아',title:'第一格：占位圆圈 + ㅏ',body:'听 아。自然张口，舌头放低，双唇不拢圆（不收成圆孔），跟读一遍。能像这样直接发出的音叫元音。ㅏ 是写这个元音的字母。开头空着怎么办？先点圆圈 ㅇ 占位，它在开头不发音。再点 ㅏ，两个字母就拼成 아。',gloss:'开口的那一格'},
     {word:'이',title:'第二格：占位圆圈 + ㅣ',body:'从 아 换到 이：嘴张小一些，把舌面（舌头朝上的那一面）的前部抬高，双唇仍不拢圆。这个元音写作一条竖线 ㅣ。第二格也先点 ㅇ，再点 ㅣ，拼成 이。下一页用屏幕上的字母键试试：每填完一格，光标会自动移到下一格。',gloss:'音节 i'}
    ],
    layers:{
@@ -5284,9 +5297,9 @@ function question(i,q){
    vocabNew:[{word:'아이',meaning:'孩子',role:'productive'}],
    exercises:[
     {id:'s01-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'跟着拼“孩子”：先点 ㅇ、ㅏ，再点 ㅇ、ㅣ。两格填好，点“检查拼写”。',answer:'아이',modelWord:'아이',padLetters:'ㅇㅏㅣ'},
-    {id:'s01-r1',scenes:['child'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'这次没有示范。看图，用韩文拼出“孩子”。',answer:'아이',hints:['两格都从元音直接读起，想想开头要用什么占位。','第一格张嘴，第二格嘴角向两边展开。两格的元音都放在右边。'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
-    {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-demo',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'嘴角展开的 i 写作 이。'}],correctIndex:0},
-    {id:'s01-sp1',scenes:['child'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'想象有人指着一个小朋友，问你这是谁。只说“孩子”这个词。',cue:'分两拍说，别把两格挤成一拍。',modelText:'아이',meaning:'孩子'}
+    {id:'s01-r1',scenes:['child'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'看图，用下方的字母键拼出“孩子”。从左到右填两格。',answer:'아이',hints:['两格都从元音直接读起，想想开头要用什么占位。','第一格张嘴，第二格嘴角向两边展开。两格的元音都放在右边。'],padLetters:'ㅇㅏㅣ',trapId:'s01-zero'},
+    {id:'s01-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'아',meaning:'音节 a',audioSource:'licensed-demo',prompt:'先听音频，再选出刚才听到的那一格。',options:[{label:'아',why:'张嘴的 a 写作 아。'},{label:'이',why:'这个选项把舌面前部抬高，嘴张得较小。重听时先看自己有没有自然张口，再选听到的一格。'}],correctIndex:0},
+    {id:'s01-sp1',scenes:['child'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'想象有人指着一个小朋友，问你这是谁。只说“孩子”这个词。',cue:'分两拍说，别把两格挤成一拍。',modelText:'아이',meaning:'孩子',checklist:['我先自己说，再听示范。','我说了两拍，没有把两格挤成一拍。','第一拍自然张口，第二拍嘴张小一些、舌面前部抬高。']}
    ]
   },
   {
@@ -5295,8 +5308,8 @@ function question(i,q){
    goal:'分清圆唇元音 ㅗ 与 ㅜ 的短竖朝向，听辨并拼出「오이」（黄瓜）。',
    coreSteps:[
     {word:'오이',title:'听一听“黄瓜”',body:'这次听到的两拍是「오이」（黄瓜）。第二格你刚学过，新面孔在第一格。',gloss:'黄瓜'},
-    {word:'오',title:'横着放下面的 ㅗ',body:'ㅗ 有一条长横和朝上的短竖，所以它写在 ㅇ 的正下方。拢圆双唇，跟读 오。先摆好口型再出声，一格只发一个稳定的音。',gloss:'音节 o'},
-    {word:'우',title:'短竖朝下的 ㅜ',body:'把短竖翻到横线下方就是 ㅜ。先听 오，再听 우。两次都拢圆双唇，读 우 时试着把舌面后部稍抬高。两音可能听着很近，交替听读，不必用力噘嘴。',gloss:'音节 u'}
+    {word:'오',title:'横着放下面的 ㅗ',body:'ㅗ 有一条长横和朝上的短竖，所以它写在 ㅇ 的正下方。双唇拢成圆孔，跟读 오。先摆好口型再出声，中途不变口型。',gloss:'音节 o'},
+    {word:'우',title:'短竖朝下的 ㅜ',body:'把短竖翻到横线下方就是 ㅜ。点下面两个按钮交替听。两次都把双唇拢圆；从 오 换到 우 时，试着把舌面后部稍抬高，不必用力噘嘴。',gloss:'音节 u',contrastPairs:[['오','短竖朝上'],['우','短竖朝下']]}
    ],
    layers:{
     deepDive:[{title:'元音放右边还是放下面？',body:'以竖线为主的元音（ㅏ、ㅣ）站在开头右边；以横线为主的元音（ㅗ、ㅜ）躺在开头下面。'}],
@@ -5306,10 +5319,10 @@ function question(i,q){
    },
    vocabNew:[{word:'오이',meaning:'黄瓜',role:'productive'}],
    exercises:[
-    {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先听音频（遮住文字），选出你听到的圆唇音节。',options:[{label:'오',why:'ㅗ 短竖朝上。两音都圆唇，请再听一遍开头。'},{label:'우',why:'ㅜ 短竖朝下。读 우 时试着把舌面后部稍抬高。'}],correctIndex:1,trapId:'s02-dir'},
+    {id:'s02-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'우',meaning:'音节 u',audioSource:'tts',prompt:'先点播放，听完才会出现选项。选刚才听到的那一格。',options:[{label:'오',why:'你选的是短竖朝上的 ㅗ。两音都圆唇，不能只看嘴唇；回看 S02 第 3 步，交替听，再比舌面后部的高低。'},{label:'우',why:'听到的是短竖朝下的 ㅜ。保持圆唇，试着比 ㅗ 再抬高一点舌面后部。'}],correctIndex:1,trapId:'s02-dir'},
     {id:'s02-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「오이」，跟着拼出“黄瓜”。',answer:'오이',modelWord:'오이',padLetters:'ㅇㅏㅣㅗㅜ'},
     {id:'s02-r1',scenes:['cucumber'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'看图，自己给“黄瓜”写个韩文标签。',answer:'오이',hints:['第一格先拢圆嘴唇，元音放在开头下面。','第一格的短竖朝上。第二格和“孩子”的第二格相同。'],padLetters:'ㅇㅏㅣㅗㅜ',trapId:'s02-dir'},
-    {id:'s02-sp1',scenes:['cucumber'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面前放着一根黄瓜。用韩语说出它的名字。',cue:'听示范时留意第一拍嘴唇的形状。',modelText:'오이',meaning:'黄瓜'}
+    {id:'s02-sp1',scenes:['cucumber'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面前放着一根黄瓜。用韩语说出它的名字。',cue:'听示范时留意第一拍嘴唇的形状。',modelText:'오이',meaning:'黄瓜',checklist:['我先自己说，再听示范。','我说了两拍，第一拍先拢圆嘴唇。','第二拍的嘴唇不再拢圆。']}
    ]
   },
   {
@@ -5317,8 +5330,8 @@ function question(i,q){
    title:'舌尖起音：我（熟人间）',word:'나',meaning:'我（熟人间）',add:'ㄴ',
    goal:'分清 아 与 나，拼出熟人之间说的“我”，再试着用 ㄴ 给学过的一格换个开头。',
    coreSteps:[
-    {word:'나',title:'舌尖轻碰的 ㄴ',body:'ㄴ 像一个直角，形状很像舌尖抵住上牙龈的样子。用它代替占位圆圈，读作「나」，意思是熟人之间的“我”。',gloss:'我（熟人间）'},
-    {word:'아',title:'对比听：아 vs 나',body:'听一遍没有辅音的 아，再听一遍带舌尖起音的 나。开头的圆圈换成 ㄴ，声音就有了起点。',gloss:'音节 a'}
+    {word:'나',title:'舌尖轻碰的 ㄴ',body:'先让舌尖轻碰上门牙后面的凸起处。一边出声，一边让气从鼻子出来；再放下舌尖、张口读 ㅏ。开头写直角形的 ㄴ，不写占位圆圈。拼成「나」，是熟人间的“我”。',gloss:'我（熟人间）'},
+    {word:'아',title:'对比听：아 和 나',body:'点下面两个按钮，先听 아，再听 나。아 直接张口；나 张口前先用舌尖起音。两格右边都是 ㅏ，只换左边。',gloss:'开头不一样',contrastPairs:[['아','直接张口'],['나','舌尖先轻碰']]}
    ],
    layers:{
     deepDive:[{title:'为什么只教“熟人间的我”？',body:'对长辈或初次见面要说谦称 저（单元 S06 的 S23 会学）。先记住 나 用在平辈熟人或自言自语。'}],
@@ -5328,7 +5341,7 @@ function question(i,q){
    },
    vocabNew:[{word:'나',meaning:'我（熟人间）',role:'productive'}],
    exercises:[
-    {id:'s03-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'나',meaning:'我（熟人间）',audioSource:'licensed-demo',prompt:'听音频，分辨有没有舌尖起音。',options:[{label:'아',why:'아 开头无声，直接发元音。'},{label:'나',why:'나 开头有舌尖鼻音 ㄴ。'}],correctIndex:1},
+    {id:'s03-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'나',meaning:'我（熟人间）',audioSource:'licensed-demo',prompt:'点播放，听清张口前有没有舌尖起的鼻音，再选所听到的一格。',options:[{label:'아',why:'这个音节直接张口，没有舌尖起音。回看 S03 第 2 步，轮流听两格，只比较张口前那一小段。'},{label:'나',why:'听到的是舌尖轻碰后再张口的一格，左边用 ㄴ。'}],correctIndex:1},
     {id:'s03-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'指着自己，写出熟人间说的“我”。',answer:'나',hints:['先读第一课的 아，再试试“我”。这次发声之前舌尖要先轻碰上牙龈。','开头找直角形的字母，不用占位圆圈。元音放在右边，短横朝右。'],padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'},
     {id:'s03-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则小迁移：把「오」的开头换成 ㄴ，拼出新音节。',answer:'노',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅏㅣㅗㅜ',trapId:'s03-n'}
    ]
@@ -5336,23 +5349,23 @@ function question(i,q){
   {
    code:'S04',unit:0,stage:0,lessonId:'s04-onset-m',edition:1,
    title:'双唇起音与首轮流利度：树',word:'나무',meaning:'树',add:'ㅁ',
-   goal:'学会双唇辅音 ㅁ，拼出「나무」（树），并完成第一单元 4 词流利度快听快说。',
+   goal:'会用双唇起音读出 ㅁ，能拼出「나무」（树），再看图回想本单元的四个词。',
    coreSteps:[
-    {word:'나무',title:'听一听“树”',body:'「나무」意思是“树”。第一格 나 你已经会了，第二格闭上双唇再放开，读作 무。',gloss:'树'},
-    {word:'무',title:'像嘴巴的小方框 ㅁ',body:'ㅁ 是闭唇起音 m，字形正好就像一张合拢的嘴。下面放 ㅜ，合起来就是 무。',gloss:'音节 mu'}
+    {word:'나무',title:'听一听“树”',body:'「나무」意思是“树”。第一格是熟悉的 나，第二格下半部还是 ㅜ，上面换成新的 ㅁ。',gloss:'树'},
+    {word:'무',title:'像嘴巴的小方框 ㅁ',body:'发 ㅁ 时先轻轻合上双唇，让声音从鼻子出来，像哼一声；再把嘴唇打开成圆口，接着读 ㅜ，中间不停。写的时候，上面是方框 ㅁ、下面是 ㅜ。点下面两格，听开头哪里不同。',gloss:'音节 mu',contrastPairs:[['우','直接圆唇发声'],['무','先合唇出声']]}
    ],
    layers:{
-    deepDive:[{title:'对比 누 与 무',body:'两格元音都是 ㅜ：舌尖轻碰发 누，双唇合拢发 무。'}],
-    traps:[{id:'s04-m',title:'别把 ㅁ 和 ㅇ 混成同一种圆',body:'ㅇ 是无声占位圆圈，ㅁ 是有四条直边的方框，发闭唇鼻音 m。',counterExample:'把树写成 나우（错）→ 나무（对）'}],
+    deepDive:[{title:'对比 누 与 무',body:'两格的后半都是 ㅜ。读 누 前先用舌尖轻碰上门牙后方；读 무 前先合住双唇出声。轮流试两格，不改变后面的圆唇动作。'}],
+    traps:[{id:'s04-m',title:'开头的圆圈和方框不是一回事',body:'放在开头时，圆圈 ㅇ 只占位，不发音；方框 ㅁ 不是占位，它要先合唇出声。',counterExample:'把树写成 나우（错）→ 나무（对）'}],
     reference:[{kind:'faq',title:'刚学了 ㅁ，为什么还要把四个词连着说？',body:'单看“树”时，你知道要用 ㅁ。换着看四幅图，还能顺利想起每个词吗？先慢慢说准，再试着缩短看图和开口之间的停顿。'}],
     jaNote:'ㅁ 对应日语「ま行」的闭唇辅音。'
    },
    vocabNew:[{word:'나무',meaning:'树',role:'productive'}],
    exercises:[
-    {id:'s04-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'무',meaning:'音节 mu',audioSource:'tts',prompt:'听音频，找出“树”的第二格。',options:[{label:'누',why:'누 是舌尖起音 ㄴ。'},{label:'무',why:'무 是双唇合拢的 ㅁ。'}],correctIndex:1,trapId:'s04-m'},
+    {id:'s04-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'무',meaning:'音节 mu',audioSource:'tts',prompt:'这次只播一个音节。听完后，选出你听到的那一格。',options:[{label:'누',why:'你选的是舌尖先碰的起音。实际先合唇出声；回看 S04 第 2 步，先做合唇动作，再接圆唇音。'},{label:'무',why:'听到的开头要先合唇出声。两格下面都是 ㅜ，区别在开头。'}],correctIndex:1,trapId:'s04-m'},
     {id:'s04-r1',scenes:['tree'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“树”图写上韩文标签。',answer:'나무',hints:['第一格就是和朋友聊天时说的“我”。','第二格先闭拢双唇。用小方框开头，下面的元音有一根朝下的短竖。'],padLetters:'ㅇㄴㅁㅏㅣㅗㅜ',trapId:'s04-m'},
-    {id:'s04-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오이',meaning:'黄瓜',audioSource:'tts',prompt:'第一单元熟词快听：听完立刻选出对应中文。',options:[{label:'孩子',why:'아이 才是孩子。'},{label:'黄瓜',why:'正确！오이 是黄瓜。'},{label:'树',why:'나무 才是树。'}],correctIndex:1},
-    {id:'s04-sp1',scenes:['child','cucumber','self','tree'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'按图上的序号说出四个词：孩子、黄瓜、我、树。第 3 幅图指的是和朋友聊天时说的“我”。',cue:'示范只读最后一个词“树”，对照第二拍的双唇动作。',modelText:'나무',meaning:'树'}
+    {id:'s04-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오이',meaning:'黄瓜',audioSource:'tts',prompt:'第一单元熟词听辨：先听清，再选对应的中文；不计时。',options:[{label:'孩子',why:'아이 才是孩子。'},{label:'黄瓜',why:'正确！오이 是黄瓜。'},{label:'树',why:'나무 才是树。'}],correctIndex:1},
+    {id:'s04-sp1',scenes:['child','cucumber','self','tree'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'按图上的序号说出四个词：孩子、黄瓜、我、树。第 3 幅图指的是和朋友聊天时说的“我”。',cue:'示范只读最后一个词“树”。前面三个先回想，不用这个示范给它们打分。',modelText:'나무',meaning:'树',checklist:['我先按图说了一遍，再听“树”的示范。','我最后一个词说了两拍。','最后一拍先合住双唇出声，再把嘴唇打开成圆口。']}
    ]
   },
 

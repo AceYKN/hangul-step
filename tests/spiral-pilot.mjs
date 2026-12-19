@@ -64,6 +64,33 @@ for(const l of vowelSet){
 const legacyVowels = runInNewContext(readFileSync('src/course.js','utf8')+';course.slice(0,6)')
 assert.doesNotMatch(JSON.stringify(legacyVowels),/像说“[啊衣]”|比读日语「う」时更圆/u)
 
+// First-time learners can hear both samples in place and do the first-unit
+// listening exercise from audio alone. In particular, the old "树的第二格"
+// instruction disclosed the correct choice even if the audio was not understood.
+const [intro1,intro2,intro3,intro4]=SPIRAL_LESSONS
+const introTask=(lesson,id)=>lesson.exercises.find(ex=>ex.id===id)
+const checkS04Prompt=ex=>{
+ assert.doesNotMatch(ex.prompt,/树|第[二2]格|后[一1]格|合唇|闭唇|双唇|舌尖|[가-힣ㄱ-ㅣ]/u,'The listening prompt must not tell which of the two sounds to select')
+}
+const s04Listen=introTask(intro4,'s04-l1')
+checkS04Prompt(s04Listen)
+assert.throws(()=>checkS04Prompt({...s04Listen,prompt:'听音频，找出“树”的第二格。'}),/must not tell/)
+assert.deepEqual(intro2.coreSteps[2].contrastPairs.map(([word])=>word),['오','우'])
+assert.deepEqual(intro3.coreSteps[1].contrastPairs.map(([word])=>word),['아','나'])
+assert.deepEqual(intro4.coreSteps[1].contrastPairs.map(([word])=>word),['우','무'])
+assert.match(intro3.coreSteps[0].body,/上门牙.*鼻子.*张口/u)
+assert.match(intro4.coreSteps[1].body,/合上双唇.*鼻子.*再把嘴唇打开/u)
+assert.equal(introTask(intro4,'s04-fl1').tier,'recall','in-class review is not proof of delayed recall')
+for(const test of [introTask(intro1,'s01-sp1'),introTask(intro2,'s02-sp1'),introTask(intro4,'s04-sp1')]){
+ assert.equal(test.checklist.length,3,test.id)
+ assert.doesNotMatch(test.checklist.join(' '),/收音|敬语|语调|礼貌句尾/u,test.id)
+}
+assert.match(introTask(intro4,'s04-sp1').cue,/示范只读最后一个词/u)
+for(const [lesson,id,source] of [[intro1,'s01-l1','licensed-demo'],[intro2,'s02-l1','tts'],
+ [intro3,'s03-l1','licensed-demo'],[intro4,'s04-l1','tts'],[intro4,'s04-fl1','tts']]){
+ assert.equal(introTask(lesson,id).audioSource,source,id)
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)

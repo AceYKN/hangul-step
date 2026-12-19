@@ -144,6 +144,15 @@ function createAssessmentSession(section,mock,storage,key){
  const entry=id=>s.answers[id]??{heard:0,status:'open',selected:null,choice:null}
  const save=()=>{try{storage.setItem(key,JSON.stringify(s))}catch{}}
  const update=(id,fields)=>{if(ids.has(id)){s.answers[id]={...entry(id),...fields};save()}}
+ function recordAudio(id,ok){
+  if(!listen||!ids.has(id)||s.phase!=='active')return null
+  const e=entry(id)
+  if(e.status==='answered'||e.heard>=(mock?1:2))return null
+  // A failed replay does not invalidate a previous complete listen or its selection.
+  if(ok||e.heard)update(id,{status:'open',heard:e.heard+Number(ok)})
+  else update(id,{status:'unmeasured',selected:null,choice:null})
+  return entry(id)
+ }
  function finish(reason){
   if(s.phase==='submitted')return false
   s.phase='submitted';s.end=reason;save();return true
@@ -179,7 +188,7 @@ function createAssessmentSession(section,mock,storage,key){
   }
   return out
  }
- return {get:()=>s,entry,save,update,finish,expire,start,commit,restart,metrics}
+ return {get:()=>s,entry,save,update,recordAudio,finish,expire,start,commit,restart,metrics}
 }
 
 function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,goBackStep,practicePreview=false,onTrackPhase}){
@@ -339,7 +348,7 @@ function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,go
   }
   function play(probe){
    const q=item(),before=session.entry(q.id)
-   if(busy||(!probe&&(!listen||before.heard>=(bank.mock?1:2))))return
+   if(busy||(!probe&&(!listen||before.status==='answered'||before.heard>=(bank.mock?1:2))))return
    busy=true;message=probe?'试听中…':'正在播放，请听完…'
    const id=++epoch
    render('[data-assess-status]')
@@ -347,10 +356,14 @@ function mountAssessmentPractice(lesson,active,{esc,markKo,playClip,stopSound,go
     if(id!==epoch||!live()||expire())return
     const keep=host.contains(document.activeElement)
     busy=false
-    message=ok?(probe?'试听完整播放。':'本题已完整播放，可以作答。'):'音频没有完整播放，听力未测。可重试、跳过或独立阅读。'
+    const r=probe?null:session.recordAudio(q.id,Boolean(ok))
+    message=ok?(probe?'试听完整播放。':'本题已完整播放，可以作答。'):
+     r?.heard?'此次重听没有完整播放；先前已完整听过，可以继续作答。':
+     '音频没有完整播放，听力未测。可重试、跳过或独立阅读。'
     if(probe){session.get().probe=ok;session.save()}
-    else session.update(q.id,{status:ok?'open':'unmeasured',heard:before.heard+Number(Boolean(ok)),selected:null,choice:null})
-    render(keep?(ok?(probe?'[data-assess-start]':'[data-assess-choice]'):(probe?'[data-assess-probe]':'[data-assess-play]')):null)
+    const focus=probe?(ok?'[data-assess-start]':'[data-assess-probe]'):
+     r?.heard?(r.selected===null?'[data-assess-choice]':'[data-assess-commit]'):'[data-assess-play]'
+    render(keep?focus:null)
    },{maxPlaybackMs:39000,clipSeconds:[0.25,35]})
   }
   function activate(event){
