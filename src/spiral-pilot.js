@@ -306,13 +306,13 @@
    title:'舌尖收尾：门',word:'문',meaning:'门',add:'',
    goal:'认识第一个收音（格底辅音 ㄴ），听辨有无收音，独立拼出「문」（门）。',
    coreSteps:[
-    {word:'문',title:'格底多出一个字母：收音',body:'以前每格只有 2 个字母，现在给「무」最底下加上 ㄴ，就成了「문」（门）。底下的辅音叫“收音”。',gloss:'门'},
-    {word:'안',title:'收音 ㄴ 怎么收住？',body:'念完元音后，舌尖轻轻抵住上牙龈，让鼻音收住再停。对比听「무 / 문」和「아 / 안」。',gloss:'里面'}
+    {word:'문',title:'格底多出一个字母：收音',body:'先写上面 ㅁ、下面 ㅜ，组成「무」。现在把 ㄴ 放到整格最底下，成了「문」（门）。字母多了一个，还是同一个格子、同一拍；格底用来收住声音的辅音叫“收音”。',gloss:'门'},
+    {word:'안',title:'收音 ㄴ 怎么收住？',body:'元音念完，把舌尖轻轻贴到上门牙后方，让鼻音收住再停。点下面两组对比：前一格在元音停下，后一格多了舌尖收尾。这里的 안 是方位词，意思是“里面”。',gloss:'里面',contrastPairs:[['무','没有收音'],['문','舌尖收尾'],['아','没有收音'],['안','舌尖收尾']]}
    ],
    layers:{
     deepDive:[{title:'收音写在什么位置？',body:'不管上面是左右结构（안）还是上下结构（문），收音永远稳稳托在整格最下方，绝不另起新格。'}],
     traps:[{id:'s13-split',title:'不要把收音拆成第二格',body:'「문」是一拍三字母（ㅁ + ㅜ + ㄴ），不要写成两格。',counterExample:'무느（错）→ 문（对）'}],
-    reference:[{kind:'faq',title:'收音 ㄴ 末尾要补元音吗？',body:'不要！舌尖抵住上牙龈收住鼻音就结束，不要顺嘴滑出“呢”。'}],
+    reference:[{kind:'faq',title:'收音 ㄴ 末尾要补元音吗？',body:'不用。舌尖贴住上门牙后方，鼻音一结束就停，不要为了放开舌尖又发一个元音。说完后再放松就好。'}],
     jaNote:'类似日语拨音「ん」在齿龈前的收尾感，但位置更稳定在舌尖。'
    },
    vocabNew:[
@@ -320,8 +320,8 @@
     {word:'안',meaning:'里面',role:'receptive'}
    ],
    exercises:[
-    {id:'s13-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문',meaning:'门',audioSource:'tts',prompt:'盲听分辨：这个音节末尾有没有舌尖收音？',options:[{label:'무',why:'무 没有收音，以元音结尾。'},{label:'문',why:'문 末尾有舌尖鼻音收尾 ㄴ。'}],correctIndex:1,trapId:'s13-split'},
-    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只占一格。先看开头和元音下方是不是还空着，那里要写收音。','开头先闭唇。收尾时嘴唇分开，舌尖贴住上牙龈，别再添一个元音。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
+    {id:'s13-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문',meaning:'门',audioSource:'tts',prompt:'先完整听一格，再选你听到的写法。',options:[{label:'무',why:'무 没有收音，以元音结尾。'},{label:'문',why:'문 末尾有舌尖鼻音收尾 ㄴ。'}],correctIndex:1,trapId:'s13-split'},
+    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只占一格。先输入开头和元音，再点收音；底下多写一个字母，不另起一格。','开头先闭唇。收尾时嘴唇分开，舌尖贴住上牙龈，别再添一个元音。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
     {id:'s13-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着房间的门，只说“门”这个词。',cue:'听示范，留意最后舌尖停在哪里。',modelText:'문',meaning:'门'}
    ]
   },
@@ -330,21 +330,21 @@
    title:'闭唇收尾：心意与身体',word:'마음',meaning:'心意',add:'',
    goal:'学会闭唇收音 ㅁ，区分 ㄴ 与 ㅁ 收尾，独立拼出「마음」（心意）和「몸」（身体）。',
    coreSteps:[
-    {word:'마음',title:'念完把嘴唇合上：心意',body:'「마음」意思是“心意”。第二格底下的 ㅁ 也是收音：念完 ㅡ 立刻把双唇轻轻合上，让鼻音收住。',gloss:'心意'},
-    {word:'몸',title:'对比听：문 vs 몸',body:'「몸」意思是“身体”，开头和收尾都是闭唇 ㅁ。对比「문」（舌尖收）与「몸」（闭唇收）。',gloss:'身体'}
+    {word:'마음',title:'念完把嘴唇合上：心意',body:'「마음」是“心意”。先念 마；第二格上面像熟悉的 으，底下再添 ㅁ。念完第二格的元音，把双唇轻轻合上，让声音从鼻子出来，发完就停。',gloss:'心意'},
+    {word:'몸',title:'对比听：문 vs 몸',body:'「몸」是“身体”。上面的 모 加一个底部 ㅁ，还是一拍。交替听下面两格：모 到元音就停，몸 的末尾要轻轻合唇，再把鼻音停住。',gloss:'身体',contrastPairs:[['모','到元音就停'],['몸','轻轻合唇收音']]}
    ],
    layers:{
-    deepDive:[{title:'为什么中文母语者容易混 ㄴ 和 ㅁ 收音？',body:'普通话只有前鼻音 -n 和后鼻音 -ng，没有闭唇鼻音 -m。发韩语 ㅁ 收音时，养成“念完立刻闭紧双唇”的肌肉动作即可彻底分清。'}],
+    deepDive:[{title:'为什么中文母语者容易混 ㄴ 和 ㅁ 收音？',body:'普通话的常见韵尾没有末尾闭唇的 -m。试读上一课的 문 和本课的 몸，只比较最后一步：读“门”时末尾用舌尖贴住，读“身体”时末尾用双唇轻轻合拢，不用抿紧。'}],
     traps:[{id:'s14-m',title:'闭唇收尾写 ㅁ，不写 ㄴ',body:'念完嘴唇合拢的是 ㅁ（마음 / 몸），舌尖顶牙龈的是 ㄴ（문 / 안）。',counterExample:'마은（错）→ 마음（对）'}],
     reference:[{kind:'faq',title:'마음 为什么听起来像两拍？',body:'마 一拍、음 一拍，合起来就是两拍；不要把 ㅁ 单独拉成第三拍。'}],
-    jaNote:'粤语/闽南语中的 -m 韵尾（如“心”）与韩语 ㅁ 收音完全同源！'
+    jaNote:'不要仅按日语「ん」的字形去猜。读本课 몸 的最后，要让双唇轻轻合拢。'
    },
    vocabNew:[
     {word:'마음',meaning:'心意',role:'productive'},
     {word:'몸',meaning:'身体',role:'productive'}
    ],
    exercises:[
-    {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-demo',prompt:'先听音频，听清是舌尖收尾还是闭唇收尾，再选中文意思。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
+    {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-demo',prompt:'听完再选词义；需要时可以重听，不抢答。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
     {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“心意”。',answer:'마음',hints:['两格，只有后一格带收音。读完第二格要把嘴唇轻轻合上。','第一格开头和第二格最底下用同一个方框。第二格的元音是一道平横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
     {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格。读之前和读完时都要闭唇，开头和收音写同一个字母。','两个方框之间是元音。想想“黄瓜”第一格的那一根短竖朝哪边。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
    ]
@@ -352,17 +352,17 @@
   {
    code:'S15',unit:3,stage:0,lessonId:'s15-coda-ng-l',edition:1,
    title:'舌后鼻音与边音收尾：水与大麦',word:'물',meaning:'水',add:'ㄹ',
-   goal:'分清格底 ㅇ（ng）与开头 ㅇ（静音），掌握 ㄹ 在词中与格底的读法，拼出「물」（水）与「응」（嗯）。',
+   goal:'分清格底和开头的 ㅇ，比较 ㄹ 在“水”和“大麦”里的动作。先认出「응」（熟人的“嗯”），再独立拼出「물」（水）。',
    coreSteps:[
-    {word:'응',title:'两个圆圈分工不同',body:'「응」（嗯，熟人间答应）上下各有一个 ㅇ：顶上的 ㅇ 不发音，底下的 ㅇ 发舌后鼻音 ng！',gloss:'嗯（熟人间）'},
-    {word:'물',title:'舌尖贴牙龈的 ㄹ：水',body:'「물」意思是“水”。格底 ㄹ 发声时舌尖轻贴上牙龈，让气从舌头两侧流过，不要卷舌成儿化音。',gloss:'水'},
-    {word:'보리',title:'元音间的 ㄹ：大麦',body:'「보리」（大麦）里 ㄹ 站在开头夹在两个元音中间，舌尖快速轻弹一下上牙龈即可。',gloss:'大麦'}
+    {word:'응',title:'两个圆圈分工不同',body:'「응」是熟人间应一声“嗯”。先听 으，开头的 ㅇ 只占位置。加了格底的圆圈，念完元音让舌头后部往上抬、声音从鼻子出来再停；舌尖不用去碰牙龈。',gloss:'嗯（熟人间）',contrastPairs:[['으','没有收音'],['응','舌头后部收住鼻音']]},
+    {word:'물',title:'舌尖贴牙龈的 ㄹ：水',body:'「물」是“水”。写法先拼上面的 무，再把 ㄹ 放在整格最底下。收尾时舌尖轻贴上门牙后方，让气从两边过去；舌尖不往后卷，不另加一拍。',gloss:'水'},
+    {word:'보리',title:'元音间的 ㄹ：大麦',body:'「보리」是“大麦”。看第二格：开头的 ㄹ 夹在前后两个元音之间，舌尖只轻碰一下就离开。再听 물，舌尖是在末尾贴住才停。',gloss:'大麦',contrastPairs:[['보리','第二格起音轻碰'],['물','整格末尾贴住']]}
    ],
    layers:{
-    deepDive:[{title:'一个 ㄹ 为什么有两种手感？',body:'站在音节开头（如 보리 的 리）舌尖轻弹一下；落在格底收尾（如 물）舌尖贴住上牙龈不动，类似轻柔的 l。'}],
-    traps:[{id:'s15-rl',title:'格底 ㄹ 绝不要读成中文儿化音“er”',body:'发 물 时舌尖贴住上牙龈即可，不要把舌尖向后卷起。',counterExample:'把 물 写成 무（漏收音，错）'}],
+    deepDive:[{title:'一个 ㄹ 为什么有两种手感？',body:'只比较这里的两个词：보리 的第二格开头位于两个元音之间，常轻弹；물 单独读时，ㄹ 在整词最后，舌尖贴住。遇到其它字连在一起怎么读，后面再学。'}],
+    traps:[{id:'s15-rl',title:'格底 ㄹ 不卷舌',body:'发 물 时舌尖贴住上牙龈即可，不要把舌尖向后卷起。',counterExample:'把 물 写成 무（漏收音，错）'}],
     reference:[{kind:'faq',title:'怎么知道 ㄹ 要贴住还是轻轻弹一下？',body:'先看它在格子里的位置。单独读 물（水），ㄹ 在格底，舌尖贴住上牙龈。再读 보리（大麦），第二格 리 的 ㄹ 夹在两个元音之间，舌尖轻碰一下就离开。'}],
-    jaNote:'元音间的 ㄹ 接近日语「ら行」，格底 ㄹ 则类似英语 dark/clear l 的收尾。'
+    jaNote:'보리 第二格的起音有点像日语「ら行」轻碰一下的感觉；물 的末尾要把舌尖轻轻贴住才停，不能照搬前一种动作。'
    },
    vocabNew:[
     {word:'물',meaning:'水',role:'productive'},
@@ -370,7 +370,7 @@
     {word:'보리',meaning:'大麦',role:'receptive'}
    ],
    exercises:[
-    {id:'s15-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'응',meaning:'嗯',audioSource:'tts',prompt:'盲听分辨：末尾有没有舌后鼻音收尾？',options:[{label:'으',why:'으 没有收音。'},{label:'응',why:'응 底部圆圈发舌后鼻音 ng。'}],correctIndex:1},
+    {id:'s15-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'응',meaning:'嗯',audioSource:'tts',prompt:'听完整格，再选你听到的写法。',options:[{label:'으',why:'으 没有收音。'},{label:'응',why:'응 底部圆圈发舌后鼻音 ng。'}],correctIndex:1},
     {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['想想“门”怎么写。“水”和它的开头、元音一样，只换底下的收音。','收尾时舌尖轻贴上牙龈，气从舌头两边走。选折了几次的那个字母。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
     {id:'s15-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说“水”，再说“大麦”。',cue:'示范只读“水”。比较这个词收尾时的舌尖动作和“大麦”两拍间的轻碰。',modelText:'물',meaning:'水'}
    ]
@@ -380,13 +380,13 @@
    title:'礼貌答应与说“不”：是的 / 不是',word:'네',meaning:'是的（礼貌）',add:'ㅔㅖ',
    goal:'认识 ㅔ 与 ㅖ，分清熟人「응」与礼貌「네 / 예 / 아니요」，完成第四单元流利度快听。',
    coreSteps:[
-    {word:'네',title:'日常礼貌答应：네 / 예',body:'对老师、店员或陌生人答应“是的”，不能说 응，要用「네」或「예」（两者都礼貌，네 更柔和常用）。',gloss:'是的（礼貌）'},
-    {word:'예',title:'带滑音的 ㅖ：예',body:'ㅔ 是 ㅓ + ㅣ 组成的单元音；多加一笔短横变成 ㅖ，加上 ㅇ 就是礼貌应答「예」。',gloss:'是的（偏正式）'},
+    {word:'네',title:'日常礼貌答应：네 / 예',body:'老师点到你，或店员问你是否听清，可以礼貌应一声「네」或「예」；熟人间才常说「응」。네 左边是 ㄴ，右边是 ㅔ：读 ㅔ 时舌面靠前，嘴唇不拢圆，一次把声音念完。',gloss:'是的（礼貌）'},
+    {word:'예',title:'带滑音的 ㅖ：예',body:'写法上，ㅔ 左边像 ㅓ，右边是一竖；左边多添一笔短横，成了 ㅖ。不要把 ㅔ 拆成两个音。读「예」时，用不发音的 ㅇ 占位，从像 ㅣ 的舌位快速滑向 ㅔ，两段动作合成一拍。点两格听听。',gloss:'是的（也较正式）',contrastPairs:[['에','一拍，不滑'],['예','一拍，开头短滑']]},
     {word:'아니요',title:'礼貌说“不”：아니요',body:'礼貌回答“不是/不用”说「아니요」，三格都是熟字母。注意末尾写 요，不写 유。',gloss:'不 / 不是（礼貌）'}
    ],
    layers:{
-    deepDive:[{title:'네 为什么听着有时像 [데]？',body:'韩国人在句首快速发 ㄴ 时鼻音偏弱，有时听起来略像轻柔的 d，属于自然语音现象，书写永远是 네。'}],
-    traps:[{id:'s16-reg',title:'绝对不要对老师或长辈回「응」',body:'응 是半语答应；对长辈、老师、店员一律用 네 或 예，说“不是”用 아니요。'}],
+    deepDive:[{title:'네 为什么听着有时像 [데]？',body:'有人在话语一开头，说 네 时能听见的鼻音较弱，可能让你听错。本课先按 ㄴ 的动作学：舌尖在上门牙后方起音，不凭这点听感另换字母。'}],
+    traps:[{id:'s16-reg',title:'初见或不熟悉时，优先用礼貌应答',body:'응 是随意应答。课堂点名、刚见面的店员问话，这里练 네 或 예；明确说“不”时可礼貌说 아니요。不是每次听到 네 都表示赞成，也可能只是表示听到了。'}],
     reference:[{kind:'faq',title:'아니요 和 아니에요 是一回事吗？',body:'아니요 是单独回应“不/不是”（相当于 No）；아니에요 是句尾“不是某某”（S20 会清晰对比）。'}],
     jaNote:'네/예 类似日语「はい」，응 类似「うん」。'
    },
@@ -398,8 +398,8 @@
    exercises:[
     {id:'s16-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'老师点名问你到了没有，下面哪种回应最得体？',options:[{label:'응',why:'응 只能对亲近好友或晚辈用，对老师不礼貌。'},{label:'네（或 예）',why:'正确！对老师应使用礼貌应答 네 或 예。'}],correctIndex:1,trapId:'s16-reg'},
     {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['这是对别人问题的单独回答，不用补上东西的名字。三格都没有收音。','中间一格用舌尖起音。末格看长横上的两根短竖，别把它们写到下面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
-    {id:'s16-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-demo',prompt:'第四单元熟词快听：听清收音后立刻选出中文意思。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
-    {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'老师点到了你的名字。用这课学的日常礼貌说法应一声“是”。',cue:'更正式的答法也可以，示范用日常的那一种。',modelText:'네',meaning:'是的（礼貌）'}
+    {id:'s16-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-demo',prompt:'第四单元当堂复听：听完选词义。可以重播，不计时。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
+    {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'老师点到了你的名字。用这课学的日常礼貌说法应一声“是”。',cue:'两种礼貌说法都可以。先应一声，再用按钮听日常常用的一种。',checklist:['我先自己应了一声，再开示范。','我对老师用的是礼貌应答。','整格只说一拍；我没有把字形分成两拍。'],modelText:'네',meaning:'是的（礼貌）'}
    ]
   },
 

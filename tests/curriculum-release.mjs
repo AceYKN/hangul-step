@@ -20,6 +20,26 @@ assert.doesNotMatch(JSON.stringify(live),/accepted|production|revisit|repairVari
 // The browser contract checks binding and playback, but can opt out in a
 // pre-release tree. A production packet must carry both independent pairs.
 const stage1=JSON.parse(site.packets['stage-1.json']).lessons
+
+// Both #194 items need the audio: no time/place/action can be recovered by
+// voting across text choices. Correct positions remain stable for replay.
+const phone=stage1.find(l=>l.lessonNo===194).audioPractice
+assert.equal(phone.evidence,false)
+assert.deepEqual(phone.items.map(x=>[x.id,x.correctIndex]),[['phone-1',0],['phone-2',2]])
+for(const item of phone.items){
+ const choices=item.choices.map(x=>x.label.split('／'))
+ assert.equal(choices.length,4)
+ assert(choices.every(c=>c.length===3))
+ for(let k=0;k<3;k++){
+  const seen=new Map()
+  for(const c of choices)seen.set(c[k],(seen.get(c[k])||0)+1)
+  assert.deepEqual([...seen.values()].sort(),[2,2],item.id+' shortcut in component '+k)
+ }
+ for(const [j,choice] of choices.entries()){
+  if(j===item.correctIndex)continue
+  assert.equal(choice.filter((label,k)=>label!==choices[item.correctIndex][k]).length,2)
+ }
+}
 assert.deepEqual(stage1.filter(l=>l.longListeningPractice).map(l=>l.lessonNo),[201,203],
  'both long listening pairs must ship, only in lessons 201 and 203')
 // Snapshot the three approved assessment banks from 31c4afc. A pair of
