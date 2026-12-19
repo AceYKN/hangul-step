@@ -147,6 +147,37 @@ exposedS17.layers.reference[0].body='用 나무 来试试看。'
 assert.throws(()=>assertS17BeforeTransfer(exposedS17),/must not model/u)
 assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
 
+// S18–S20: sound/spelling and question intent remain different; do not
+// claim that remembering a familiar clip during today's lesson is spaced.
+{
+ const [s18,s19,s20]=SPIRAL_LESSONS.slice(17,20)
+ assert.deepEqual(s18.coreSteps[0].contrastPairs.map(([word])=>word),['문','문이에요.'])
+ assert.match(s18.coreSteps[0].body,/发音时.*下一格.*书写时.*下方/u)
+ assert.match(s18.coreSteps[1].body,/下面的 ㅗ 和右边的 ㅏ.*一拍/u)
+ assert.match(s18.coreSteps[2].body,/前一格.*不像刚才的 ㄴ/u)
+ assert.doesNotMatch(JSON.stringify(s18.layers),/表意兼表音/u)
+ assert.match(s19.goal,/用本课音频练习分清/u)
+ assert.match(s19.coreSteps[0].body,/空一格.*下面是 ㅜ、右边是 ㅓ/u)
+ assert.match(s19.layers.reference[0].body,/也可以在口语用/u)
+ assert.doesNotMatch(JSON.stringify(s19.layers),/一定|几乎都|句尾都是/u)
+ assert.doesNotMatch(JSON.stringify([s20.coreSteps,s20.layers]),/아니에요|你已经能听懂/u)
+ const s20Audio=s20.exercises.find(e=>e.id==='s20-fl1')
+ assert.equal(s20Audio.tier,'recall')
+ assert.equal(s20Audio.prompt,'先听完整句，再选出它的意思。')
+ assert.match(s20.layers.reference[0].body,/课内听辨不计时.*不代表隔天也能认出来/u)
+ const noFutureOrAnswer=(lesson,id,pattern)=>{
+  const {exercises,...body}=lesson
+  const i=exercises.findIndex(e=>e.id===id)
+  assert(i>=0)
+  assert.doesNotMatch(JSON.stringify([body,exercises.slice(0,i)]),pattern,'no future form or protected transfer answer before attempting it')
+ }
+ noFutureOrAnswer(s18,'s18-t1',/물이에요/u)
+ noFutureOrAnswer(s20,'s20-t1',/아니에요|아니요,? ?문이에요/u)
+ const s20Seed=structuredClone(s20)
+ s20Seed.layers.reference[0].body='문을 보면 아니요, 문이에요. 해요.'
+ assert.throws(()=>noFutureOrAnswer(s20Seed,'s20-t1',/아니에요|아니요,? ?문이에요/u),/before attempting it/u)
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
