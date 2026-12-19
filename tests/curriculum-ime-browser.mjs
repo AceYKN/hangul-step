@@ -71,6 +71,12 @@ try{
    assert.equal(await card.locator(ok?'.good':'.bad').count(),1,'input '+i+' '+text)
    assert.equal(await el('input',i).isDisabled(),ok)
   }
+  await field.fill('가나.')
+  await submit.focus()
+  await page.keyboard.press('Enter')
+  const feedback=page.getByRole('group',{name:'再核对一下',exact:true})
+  assert.equal(await feedback.evaluate(el=>document.activeElement===el),true)
+  assert.match(await feedback.innerText(),/你写了/u)
   for(const invalid of ['가나.','가  나.','가 나?','가 나','가 나. '])await attempt(0,invalid,false)
   assert.equal(await el('hint').count(),1)
   await attempt(0,'나 가.'.normalize('NFD'),true)

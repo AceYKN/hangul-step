@@ -1223,7 +1223,7 @@
      st.independent=false
      draw()
     })
-    guard(check,()=>{
+    guard(check,event=>{
      if(st.done)return
      st.value=inp.value
      const raw=st.value.normalize('NFC')
@@ -1236,10 +1236,15 @@
      }
      const key=composeKey(raw,ex)
      const matched=accepted.some(a=>composeKey(a,ex)===key)
+     const resultId='cur-compose-result-'+ei
+     const result=(ok,title,body)=>'<div class="'+(ok?'good':'bad')+'" id="'+resultId+
+      '" role="group" aria-labelledby="'+resultId+'-title" aria-describedby="'+resultId+'-note" tabindex="-1">'+
+      '<strong id="'+resultId+'-title">'+title+'</strong><p id="'+resultId+'-note">'+body+'</p></div>'
      logAnswer(ex,st,matched)
      if(matched){
       st.done=true
-      st.feedbackHtml=`<div class="good"><strong>拼写正确！</strong><p>参考写法：${markKo(ex.modelAnswer||accepted[0])}${ex.explanation?'<br>'+markKo(ex.explanation):''}</p></div>`
+      st.feedbackHtml=result(true,'拼写正确！','参考写法：'+markKo(ex.modelAnswer||accepted[0])+
+       (ex.explanation?'<br>'+markKo(ex.explanation):''))
       checkAllDone()
      }else{
       st.missed=true
@@ -1248,10 +1253,13 @@
       const loose={checkSpacing:false,checkPunctuation:false}
       const layoutOnly=accepted.some(a=>composeKey(a,loose)===composeKey(raw,loose))
       const reason=layoutOnly?'先数词块之间的空格，再核对题目要求的标点位置。':ex.missCue??'先检查名词后面的助词，再检查句尾和收音。'
-      st.feedbackHtml=`<div class="bad"><strong>再核对一下</strong><p>你写了「${esc(raw)}」。${esc(reason)}</p></div>`
+      st.feedbackHtml=result(false,'再核对一下','你写了「'+esc(raw)+'」。'+esc(reason))
      }
      draw()
      if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)
+     // The original button is gone. From inline feedback, Tab reaches the
+     // existing recap (if any) without sending keyboard users to the header.
+     if(event?.detail===0)main.querySelector('#'+resultId)?.focus()
     })
    })
 

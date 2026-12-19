@@ -343,8 +343,9 @@
        <p class="prose">${mark(st.body)}</p>
        ${contrastHtml}
        ${pos===0?'<p class="tip">本课目标　'+mark(lesson.goal)+'</p>':''}
-       ${drawers}
-       <p style="margin-top:12px">${button('spiral-ja',japanese?'收起日韩对照':'展开日韩对照','text')}</p>
+       <div data-spiral-core-drawers>${drawers}</div>
+       <p style="margin-top:12px">${button('spiral-ja','日韩对照','text','aria-pressed="'+japanese+'"')}
+        <small data-spiral-ja-state aria-hidden="true">（${japanese?'已开启':'已关闭'}）</small></p>
       </div>
      </article>
      ${pos===lesson.coreSteps.length-1?lessonSlot(lesson.code,'review'):''}
@@ -357,10 +358,21 @@
     const nextBtn=$('#sp-next')
     if(nextBtn)nextBtn.onclick=event=>{pos++;renderStep(fromKeyboard(event))}
     const jaBtn=main.querySelector('[data-act="spiral-ja"]')
-    if(jaBtn)jaBtn.onclick=()=>{
-     japanese=!japanese
-     try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
-     renderStep()
+    if(jaBtn){
+     guardRepeat(jaBtn)
+     jaBtn.onclick=()=>{
+      japanese=!japanese
+      try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}
+      // Change only the optional drawers; leave the native toggle and its
+      // keyboard focus in place, with one stable accessible name and state.
+      stopSound()
+      jaBtn.setAttribute('aria-pressed',String(japanese))
+      main.querySelector('[data-spiral-ja-state]').textContent=japanese?'（已开启）':'（已关闭）'
+      const drawerHost=main.querySelector('[data-spiral-core-drawers]')
+      const opened=new Set([...drawerHost.querySelectorAll('details[open][data-layer]')].map(d=>d.dataset.layer))
+      drawerHost.innerHTML=HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese})
+      drawerHost.querySelectorAll('details[data-layer]').forEach(d=>{d.open=opened.has(d.dataset.layer)})
+     }
     }
     return
    }

@@ -32,7 +32,7 @@ function bindIme(field,status){
    button.addEventListener('keydown',e=>{
      if(e.key==='Enter'||e.key===' ')startedDuringComposition=composing||e.isComposing||e.keyCode===229
    })
-   button.addEventListener('click',()=>{
+   button.addEventListener('click',event=>{
      if(!field.isConnected||!button.isConnected)return
      const block=composing||startedDuringComposition
      startedDuringComposition=false
@@ -40,7 +40,7 @@ function bindIme(field,status){
        status.textContent='刚才还在拼字，这次没执行。确认文字后请再点一次。若一直卡住，可刷新清空本题输入后重试。'
        return
      }
-     action()
+     action(event)
    })
  }
  return {guard,check:(button,accept)=>guard(button,()=>{
