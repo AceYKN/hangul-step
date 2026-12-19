@@ -409,20 +409,20 @@
   {
    code:'S17',unit:4,stage:0,lessonId:'s17-copula-open',edition:1,
    title:'说出“是牛奶”：无收音判断句',word:'우유예요.',meaning:'是牛奶。',add:'',
-   goal:'掌握无收音名词后紧贴「예요」，能独立迁移造出新的判断句！',
+   goal:'能看出名称末格有没有收音，把学过的无收音名称接成礼貌的‘是……’。',
    coreSteps:[
-    {word:'우유예요.',title:'名词紧贴 예요：是……',body:'想说“是牛奶”，只要把名词「우유」和句尾「예요」紧贴在一起，写成「우유예요.」。',gloss:'是牛奶。'},
-    {word:'우유예요.',title:'什么时候选 예요？',body:'只看名词最后一格有没有收音：유 底部光溜溜的没有收音，所以接两格的「예요」。',gloss:'无收音 + 예요'}
+    {word:'우유예요.',title:'先听名称，再听完整回答',body:'点下面两个播放键，先听「우유」是“牛奶”，再听「우유예요.」是“是牛奶”。问你这是什么时，可以给出后面那句完整的礼貌回答。名字和 예요 紧贴写，不留空格。',gloss:'是牛奶。',contrastPairs:[['우유','牛奶 · 只报名称'],['우유예요.','是牛奶 · 完整回答']]},
+    {word:'우유예요.',title:'别把元音的短画当收音',body:'只看名称的最后一格「유」。它由开头 ㅇ 和元音 ㅠ 组成，ㅠ 的两条短画也属于元音，下面没有另一个辅音。这才叫无收音。这类名称本课练紧贴两格的 예요；第一格写元音 ㅖ，不写 ㅔ。',gloss:'无收音的名称，紧贴 예요'}
    ],
    layers:{
-    deepDive:[{title:'为什么名词和 예요 之间不空格？',body:'예요 是附着在名词上的判断词尾（源自 이다），韩文正字法规定必须紧贴名词书写，不留空格。'}],
-    traps:[{id:'s17-space',title:'不要空格，也不要把 예요 写成 에요',body:'无收音名词后必须是带滑音的 예요（우유예요.），且与名词紧贴。',counterExample:'우유 예요.（多空格，错）→ 우유예요.（对）'}],
-    reference:[{kind:'faq',title:'有收音的名词后面也接 예요 吗？',body:'不是！有收音的名词要接三格的 이에요，下一课 S18 立刻揭晓。'}],
-    jaNote:'功能对应日语「〜です」，但韩语根据前词有无收音分化为 예요 / 이에요 两形。'
+    deepDive:[{title:'为什么名词和 예요 之间不空格？',body:'可以把 예요 看成贴在名称后面、把它变成判断句的一部分，意思是“是……”。它不是单独说的“是”；写的时候前后贴在一起。'}],
+    traps:[{id:'s17-space',title:'不要空格，也不要把 예요 写成 에요',body:'练本课这个常用的礼貌形式时，先写完整的名称，再紧贴 예요。예 里有元音 ㅖ；别把它换成 에 里的 ㅔ，也别再加空格。',counterExample:'우유 예요.（多空格，错）→ 우유예요.（对）'}],
+    reference:[{kind:'faq',title:'有收音的名词后面也接 예요 吗？',body:'先别套这一步。看到元音后又多了一个收音，就走下一课 S18 的写法。这里先练没有收音的名称。'}],
+    jaNote:'功能近似日语「〜です」。韩语需先看名称最后一格是否还有收音；这里只练无收音的例子。'
    },
    vocabNew:[],
    exercises:[
-    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'有人问这是什么。请写出完整的礼貌回答：“是牛奶。”',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['先回想“牛奶”的两个字，想一想第二格底下有没有收音。','末格没有收音，选两格的“是”。名词和句尾紧贴，不要加空格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'有人问这是什么。请写出完整的礼貌回答：“是牛奶。”',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['先写熟词“牛奶”的两格。看第二格：标出元音后，它下方有没有另一个辅音？','回看第 2 步确认无收音，再把这一课学的两个句尾字格紧贴在名称后面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
     {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”。',answer:'나무예요',orthography:'나무예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'有人指着杯子问里面是什么。礼貌地回答“是牛奶”。',cue:'说成完整的一句，别只说饮品的名字。',modelText:'우유예요.',meaning:'是牛奶。'}

@@ -126,6 +126,27 @@ for(const l of [s05Audit,s06Audit,s07Audit,s08Audit]){
  assert.match(l.exercises.find(e=>e.kind==='speak_selfcheck').checklist.join(' '),/示范/u)
 }
 
+// S17 compares a label with its actual response, then teaches beginners
+// to distinguish a bottom vowel stroke from a separate coda letter.
+const s17=SPIRAL_LESSONS[16]
+assert.equal(s17.code,'S17')
+assert.deepEqual(s17.coreSteps[0].contrastPairs.map(([word])=>word),['우유','우유예요.'])
+assert.match(s17.coreSteps[1].body,/ㅠ.*短画.*属于元音.*另一个辅音/u)
+assert.match(s17.coreSteps[1].body,/ㅖ.*不写 ㅔ/u)
+const assertS17BeforeTransfer=lesson=>{
+ const {exercises,...body}=lesson
+ const i=exercises.findIndex(e=>e.id==='s17-t1')
+ assert(i>=0)
+ const before=[body,exercises.slice(0,i)]
+ assert.doesNotMatch(JSON.stringify(before),/나무|이에요/u,
+  'S17 must not model the transfer base or the following lesson form')
+}
+assertS17BeforeTransfer(s17)
+const exposedS17=structuredClone(s17)
+exposedS17.layers.reference[0].body='用 나무 来试试看。'
+assert.throws(()=>assertS17BeforeTransfer(exposedS17),/must not model/u)
+assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)

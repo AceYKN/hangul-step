@@ -161,6 +161,19 @@ function schedules(l,{R,project,make}){
  const result=P.submit(correction.state,test.token,{day:begin,zone,input:L.repairVariants[0].accepted[0]})
  assert.equal(result.transfer,l.lessonNo<=197,'only genuine clinic condition/context repair earns writing transfer')
 }
+function noScaffoldedClinicRepair(l){
+ const repair=l.repairVariants.filter(v=>v.use==='same-target-repair')
+ if(l.lessonNo>197)return
+ assert.equal(repair.length,2)
+ const forbid={
+  195:/[가-힣]|活动处|宾格|＋/u,
+  196:/[가-힣]|时点单位|时间助词|活动处|＋/u,
+  // Restrict required output (short negative, full location) without supplying
+  // the Korean particle, negator, or exact ordered sentence skeleton.
+  197:/[가-힣]|完整活动处助词|宾格|＋/u
+ }[l.lessonNo]
+ for(const item of repair)assert.doesNotMatch(item.prompt,forbid,'clinic repair prompt must not supply the grammatical route')
+}
 function content(stage){
  const unit=stage.filter(l=>l.lessonNo>=195&&l.lessonNo<=200)
  assert.deepEqual(unit.map(l=>l.lessonNo),[195,196,197,198,199,200],'U1.14 is a full contiguous unit')
@@ -176,6 +189,7 @@ function content(stage){
    else if(v.firstRequired)assert([...l.checks,...writers(l)].some(t=>t.id===v.firstRequired),'old productive word has a concrete task')
   }
   targetPlan(l)
+  noScaffoldedClinicRepair(l)
  }
  sidecars(unit)
  return unit
@@ -192,6 +206,9 @@ export function testUnitFourteenMutations(stage){
   change(copy.find(l=>l.lessonNo===no))
   assert.throws(()=>content(copy),reason,'reject U1.14 negative fixture '+no)
  }
+ rejects(195,l=>l.repairVariants[0].prompt+='家活动处＋只、电影宾格。',/must not supply the grammatical route/)
+ rejects(196,l=>l.repairVariants[0].prompt+='具体时刻后加时间助词。',/must not supply the grammatical route/)
+ rejects(197,l=>l.repairVariants[0].prompt+='这里用 여기 和 에서。',/must not supply the grammatical route/)
  rejects(195,l=>l.repairVariants[0].accepted=['도서관에서 집까지 택시로 가요.'],/activity location/)
  rejects(196,l=>l.revisit[0].targetId='time-calendar-month-six',/same precise target/)
  rejects(196,l=>l.audioPractice.evidence=true,/not be human listening/)
