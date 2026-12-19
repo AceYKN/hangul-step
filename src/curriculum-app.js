@@ -1075,7 +1075,12 @@
    }
   }
 
-  function draw(){
+  const optionalDrawer=layer=>main.querySelector('.cur-classroom > .layer-stack > details[data-layer="'+layer+'"]')
+  const visualRange=()=>{
+   const viewport=root.visualViewport,top=viewport?.offsetTop??0
+   return [top,top+(viewport?.height??root.innerHeight)]
+  }
+  function draw(openOptional=[]){
    const doneEx=exState.filter(s=>s.done).length
    const persisted=storageSnapshot.has(store)
    const review=store.srs[String(no)]
@@ -1152,6 +1157,13 @@
     </div>`}
    </section>`,false)
 
+   // Restore only the optional drawers opened by the learner in this
+   // classroom. Other routes and fresh lesson renders use the defaults.
+   for(const layer of openOptional){
+    const drawer=optionalDrawer(layer)
+    if(drawer)drawer.open=true
+   }
+
    if(mountRoute)mountRoute(main.querySelector('[data-cur-route]'))
    if(mountNotices)mountNotices(main.querySelector('[data-cur-notices]'))
    if(mountDialogues)mountDialogues(main.querySelector('[data-cur-dialogues]'))
@@ -1183,6 +1195,14 @@
      const [ei,oi]=btn.dataset.curChoice.split(':').map(Number)
      const ex=exercises[ei],st=exState[ei]
      if(st.done)return
+     const openOptional=[2,4].filter(layer=>optionalDrawer(layer)?.open)
+     const touch=event.isTrusted&&event.detail>0&&(event.pointerType==='touch'||
+      (!event.pointerType&&event.sourceCapabilities?.firesTouchEvents===true))
+     let touchTop=null
+     if(openOptional.length&&touch&&oi!==ex.correctIndex){
+      const rect=btn.getBoundingClientRect(),[top,bottom]=visualRange()
+      if(rect.top>=top&&rect.bottom<=bottom+1)touchTop=rect.top-top
+     }
      const opt=ex.options[oi]
      st.backStep=opt.backStep
      logAnswer(ex,st,oi===ex.correctIndex)
@@ -1196,8 +1216,18 @@
       activeTrapId=ex.trapId||activeTrapId
       st.feedbackHtml=`<div class="bad"><strong>先别急，再看一眼：</strong><p>${markKo(opt.why||'这个选项有细微陷阱，参考上方避雷抽屉再选一次！')}</p></div>`
      }
-     draw()
+     draw(openOptional)
      if(!st.done&&ex.trapId&&root.HangulV2UI)root.HangulV2UI.revealTrapDrawer(main,ex.trapId)
+     const retrySelector='[data-cur-choice="'+ei+':'+oi+'"]'
+     // The required trap expands above the choices. Keep a touched retry
+     // in view if displaced, without moving focus or changing browser zoom.
+     if(touchTop!==null&&active()){
+      const retry=main.querySelector(retrySelector)
+      if(retry){
+       const rect=retry.getBoundingClientRect(),[top,bottom]=visualRange()
+       if(rect.top<top||rect.bottom>bottom+1)root.scrollBy(0,rect.top-top-touchTop)
+      }
+     }
      // Keyboard activation replaces the focused node on redraw. Keep a
      // retry in place; after success, Tab should continue to the next task.
      if(event.detail===0){
@@ -1207,7 +1237,7 @@
        feedback.tabIndex=-1
        feedback.focus()
       }else{
-       const retry=card.querySelector('[data-cur-choice="'+ei+':'+oi+'"]')
+       const retry=card.querySelector(retrySelector)
        feedback.id='cur-diagnosis-'+ei
        retry.setAttribute('aria-describedby',feedback.id)
        retry.focus()

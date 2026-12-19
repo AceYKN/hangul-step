@@ -9,9 +9,9 @@
    "last": 206,
    "count": 90,
    "units": 15,
-   "url": "./stages/stage-1.json?v=33adcb12ddcad1b4",
-   "sha": "33adcb12ddcad1b40ed8b709219879367f2ed5cea1bf490488ed745935269811",
-   "bytes": 1504159
+   "url": "./stages/stage-1.json?v=a5f26b38f4c534ee",
+   "sha": "a5f26b38f4c534ee4359d55a9ddb5b37cb6670e6a71dd23a820c782baa2c9e39",
+   "bytes": 1502983
   }
  ],
  "index": [
@@ -166,7 +166,7 @@
    "unit": "u1-04",
    "kind": "core",
    "title": "四个必背主格缩约：제가 / 내가 / 네가 / 누가",
-   "pattern": "저/나/平语“你”/누구 贴主格助词 가 时的强制变形，以及 네가 口语读 [니가] 的真相"
+   "pattern": "学习 제가 / 내가 / 네가 的主格形式，以及 누구가 的常见缩形与口语音。"
   },
   {
    "no": 134,
@@ -175,7 +175,7 @@
    "unit": "u1-04",
    "kind": "core",
    "title": "은/는 vs 이/가 四大核心判别法",
-   "pattern": "问句焦点、新旧信息、客观现象 vs 对比、固定搭配四维判别矩阵，彻底破除助词焦虑"
+   "pattern": "从问答目标、已知话题、中性报道与对比、谓语搭配四个线索选助词"
   },
   {
    "no": 135,
