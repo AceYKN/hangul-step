@@ -5798,15 +5798,15 @@ function question(i,q){
    title:'摩擦与塞擦声母：帽子、裤子、雨伞',word:'모자',meaning:'帽子',add:'ㅈㅅ',
    goal:'分清先挡再擦的 ㅈ 与直接擦气的 ㅅ，听辨并拼出「모자」「바지」「우산」。',
    coreSteps:[
-    {word:'모자',title:'先挡再擦的 ㅈ：帽子与裤子',body:'「모자」是“帽子”，「바지」是“裤子”。ㅈ 先用舌面前部轻轻挡住气流再放开擦出。',gloss:'帽子'},
-    {word:'우산',title:'直接留缝擦气的 ㅅ：雨伞',body:'「우산」是“雨伞”。ㅅ 像人字形，不用先挡气，直接留一条窄缝让气轻轻擦过去。',gloss:'雨伞'},
-    {word:'사',title:'对比听：자 vs 사、지 vs 시',body:'点下方按钮对比：ㅈ 起音略稳实，ㅅ 一开始就是柔和擦气；遇到 ㅣ 时 ㅅ 听起来更轻软（시）。',gloss:'声母对比',contrastPairs:[['자','先挡再擦 · ㅈ'],['사','直接擦气 · ㅅ'],['지','ㅈ + ㅣ'],['시','ㅅ + ㅣ']]}
+    {word:'모자',title:'先挡再擦的 ㅈ：帽子与裤子',body:'「모자」是“帽子”，「바지」是“裤子”。听第二格：舌头前部先挡住气流，再稍放开，让气从变窄的缝里擦过去；有先挡、再擦两个动作。',gloss:'帽子'},
+    {word:'우산',title:'直接留缝擦气的 ㅅ：雨伞',body:'「우산」是“雨伞”。第二格开头写 ㅅ。舌头和上方留一点缝，从一开始就让气擦过去；不要先把气堵住再放开。',gloss:'雨伞'},
+    {word:'사',title:'对比听：자 vs 사、지 vs 시',body:'先听同用 ㅏ 的两格，找一下起头有没有短暂停住；再换同用 ㅣ 的两格，检查这一点有没有变。元音换了，声母字形并不会跟着换。',gloss:'声母对比',contrastPairs:[['자','先挡再擦 · ㅈ'],['사','直接擦气 · ㅅ'],['지','ㅈ + ㅣ'],['시','ㅅ + ㅣ']]}
    ],
    layers:{
-    deepDive:[{title:'为什么 시 听起来像汉语“西”？',body:'ㅅ 后面紧接高前元音 ㅣ 时，舌面自然抬高靠前，听起来就像柔和的 x/sh，但拼写依然是 ㅅ + ㅣ。'}],
-    traps:[{id:'s21-js',title:'别把 ㅈ 和 ㅅ 混淆',body:'ㅈ 顶上有一横（先挡住再擦），ㅅ 没有顶横（直接擦气）。',counterExample:'모사（错）→ 모자（对）'}],
-    reference:[{kind:'faq',title:'바지 里 ㅈ 听着像轻浊音正常吗？',body:'完全正常！松音 ㅈ 夹在元音之间自然柔和化。'}],
-    jaNote:'ㅅ 接 ㅣ 近似日语「し」，接其他元音近似「さ行」。'
+    deepDive:[{title:'为什么换成 ㅣ 时擦气声会变？',body:'读 ㅣ 时舌面本来就会向上抬。发 시 时，舌头在起音阶段已开始准备这个位置，因此擦气声和 사 不全一样。依旧写 ㅅ 加 ㅣ，不另换一个声母。'}],
+    traps:[{id:'s21-js',title:'别把 ㅈ 和 ㅅ 混淆',body:'辨字时看顶部：ㅈ 有一横、ㅅ 没有。横画只帮你记住哪个字母，发音仍按先挡再擦／直接擦气来区分。',counterExample:'要写帽子：모사（错）→ 모자（对）'}],
+    reference:[{kind:'faq',title:'바지 里 ㅈ 听着像轻浊音正常吗？',body:'可能会听到声带也在振动。词中两个元音夹着 ㅈ、词首单独发 ㅈ，听感可以不同，拼写仍然一样。'}],
+    jaNote:'日语读者可留意「し」也有舌面抬高的感觉；这里只比较动作，不用日语音节替代韩语发音。'
    },
    vocabNew:[
     {word:'모자',meaning:'帽子',role:'productive'},
@@ -5814,7 +5814,7 @@ function question(i,q){
     {word:'우산',meaning:'雨伞',role:'productive'}
    ],
    exercises:[
-    {id:'s21-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'사',meaning:'音节 sa',audioSource:'tts',prompt:'盲听分辨：刚才听到的是直接擦气的 ㅅ 还是先挡再擦的 ㅈ？',options:[{label:'자',why:'자 有先挡气再擦出的动作。'},{label:'사',why:'正确！사 直接留缝擦气。'}],correctIndex:1,trapId:'s21-js'},
+    {id:'s21-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'사',meaning:'音节 sa',audioSource:'tts',prompt:'听完这一格，再选你听到的写法。',options:[{label:'자',why:'자 有先挡气再擦出的动作。'},{label:'사',why:'正确！사 直接留缝擦气。'}],correctIndex:1,trapId:'s21-js'},
     {id:'s21-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「모자」，按两格跟拼一遍“帽子”。',answer:'모자',modelWord:'모자',padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
     {id:'s21-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“雨伞”。',answer:'우산',hints:['第一格和“牛奶”的第一格相同，第二格才有收音。','第二格开头让气从窄缝擦过，找像人字的字母；收尾时舌尖轻抵上牙龈。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s21-js'},
     {id:'s21-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说出“帽子”和“雨伞”，再想象同学指着雨伞问你是什么。',cue:'用“是雨伞”回应。示范只读“雨伞”这个词。',modelText:'우산',meaning:'雨伞'}
@@ -5825,15 +5825,15 @@ function question(i,q){
    title:'送气 ㅊ 与喉音 ㅎ：茶、大麦茶、红茶',word:'차',meaning:'茶',add:'ㅊㅎ',
    goal:'认识明显送气的 ㅊ 与喉部轻呼的 ㅎ，听辨对比并拼出「차」「홍차」。',
    coreSteps:[
-    {word:'차',title:'ㅈ 上加一笔强送气：ㅊ（茶）',body:'「차」意思是“茶”（也是“车”）。ㅊ 就是 ㅈ 顶上多加一笔，放开时明显吹出一口气。',gloss:'茶'},
-    {word:'홍차',title:'圆顶戴帽的喉音 ㅎ：红茶',body:'「홍차」是“红茶”，「보리차」是“大麦茶”。ㅎ 从喉部轻轻呼气（像英文 h），底下带鼻音 ㅇ 收尾读 홍。',gloss:'红茶'},
-    {word:'차',title:'对比听：자 vs 차、오 vs 호',body:'点下方逐个听：感受 ㅈ（轻）与 ㅊ（明显送气），以及无声 ㅇ 与呼气 ㅎ 的差别。',gloss:'送气对比',contrastPairs:[['자','松音 · ㅈ'],['차','送气 · ㅊ'],['오','无声起 · ㅇ'],['호','喉部呼气 · ㅎ']]}
+    {word:'차',title:'ㅈ 上加一笔强送气：ㅊ（茶）',body:'在饮品情境里，「차」是‘茶’。顶部多一画，区分 ㅊ 和 ㅈ。嘴里的动作也要比较：先挡一下，放开时试着带出较明显的气，再接元音。',gloss:'茶'},
+    {word:'홍차',title:'圆顶戴帽的喉音 ㅎ：红茶',body:'「홍차」是‘红茶’，「보리차」是‘大麦茶’。分开读 홍：ㅎ 是上方的喉部呼气，ㅗ 是元音，底部另有一个 ㅇ，用鼻音收尾。ㅎ 的圆圈不是收音。',gloss:'红茶'},
+    {word:'차',title:'对比听：자 vs 차、오 vs 호',body:'先对照 자 与 차，听放开的一刻，再听后面元音的音高。再对照 오 与 호，听开始有没有呼气。每次只比较同一组。',gloss:'送气对比',contrastPairs:[['자','松音 · ㅈ'],['차','送气 · ㅊ'],['오','无声起 · ㅇ'],['호','喉部呼气 · ㅎ']]}
    ],
    layers:{
-    deepDive:[{title:'怎么检验 ㅊ 送气够不够？',body:'把手掌放到嘴前 5 厘米处，发 차 时手心能明显感觉到一股热风；发 자 时气流非常轻。'}],
-    traps:[{id:'s22-ch',title:'不要把 ㅊ 漏掉顶部短笔写成 ㅈ',body:'茶是强送气的 차，不是 자。',counterExample:'홍자（错）→ 홍차（对）'}],
-    reference:[{kind:'faq',title:'ㅎ 在词中间为什么听着很轻？',body:'韩语 ㅎ 夹在两个元音之间时常会大幅弱化甚至听不见，属于自然语流现象。'}],
-    jaNote:'ㅎ 接近日语「は行」呼气感。'
+    deepDive:[{title:'怎么检验 ㅊ 送气够不够？',body:'把手掌放在嘴前，慢慢练同样带 ㅏ 的这两格。用气流帮助练习，不把手感当成答题标准；说话人不同，气流和音高的表现也会不同。'}],
+    traps:[{id:'s22-ch',title:'不要把 ㅊ 漏掉顶部短笔写成 ㅈ',body:'茶是强送气的 차，不是 자。',counterExample:'要写红茶：홍자（错）→ 홍차（对）'}],
+    reference:[{kind:'faq',title:'ㅎ 在词中间为什么听着很轻？',body:'有的说话人把词中的 ㅎ 读得较轻。先学本课这两个开头的对照，不用这一点去猜所有位置的 ㅎ。'}],
+    jaNote:'日语读者可由「は」体会呼气，但韩语按本站的对照音练，不用日语代读。'
    },
    vocabNew:[
     {word:'차',meaning:'茶',role:'productive'},
@@ -5841,32 +5841,32 @@ function question(i,q){
     {word:'보리차',meaning:'大麦茶',role:'receptive'}
    ],
    exercises:[
-    {id:'s22-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'차',meaning:'茶',audioSource:'tts',prompt:'盲听辨音：有没有明显吹出一口气？选出听到的音节。',options:[{label:'자',why:'자 是不送气的松音。'},{label:'차',why:'正确！차 明显送气。'}],correctIndex:1,trapId:'s22-ch'},
-    {id:'s22-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“红茶”。',answer:'홍차',hints:['先写表示“红”的一格，再写“茶”。前一格带收音，后一格不带。','开头从喉部轻呼气，底下用鼻音圆圈收住。第二格开头送气，要比 ㅈ 多一笔。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s22-ch'},
+    {id:'s22-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'차',meaning:'茶',audioSource:'tts',prompt:'听完整个音节，再选你听到的写法。',options:[{label:'자',why:'자 写 ㅈ；和顶上加一笔的 ㅊ 不同，本题可回听两者的起音。'},{label:'차',why:'正确！示范里的 차 用 ㅊ 起头。回到对照卡自由重听，不用单凭气流强弱来背答案。'}],correctIndex:1,trapId:'s22-ch'},
+    {id:'s22-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“红茶”。',answer:'홍차',hints:['先写表示“红”的一格，再写“茶”。前一格带收音，后一格不带。','第一格开头从喉部呼气，最后用底下的圆圈收住鼻音。第二格开头练送气，字形比 ㅈ 多一笔。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s22-ch'},
     {id:'s22-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'菜单上有茶和红茶。说出“红茶”这个词。',cue:'再听示范，留意开头的呼气和后一拍的送气。',modelText:'홍차',meaning:'红茶'}
    ]
   },
   {
    code:'S23',unit:5,stage:0,lessonId:'s23-self-intro-name',edition:1,
    title:'开口自我介绍：저는 ~이에요/예요',word:'저는 미나예요.',meaning:'我是美娜。',add:'',
-   goal:'用谦称「저는」搭配判断句尾，听懂并说出、写出自己的韩语姓名自我介绍！',
+   goal:'用谦称「저는」搭配判断句尾，听完能认出对方报的练习名，也能用站内给的名字写一句自我介绍。',
    coreSteps:[
-    {word:'저는 미나예요.',title:'礼貌介绍自己：저는 + 名字',body:'初次见面介绍自己，把熟人的 나 换成谦称「저」（我），贴上话题标记「는」变成「저는」。「저는 미나예요.」就是“我是美娜。”',gloss:'我是美娜。'},
+    {word:'저는 미나예요.',title:'礼貌介绍自己：저는 + 名字',body:'第一次见面，先学把自己说得礼貌一点：저 是‘我’，는 紧贴在它后面，表示‘接下来介绍的是我’。空一格写名字；名字末格 나 没有收音，所以紧贴 예요。',gloss:'我是美娜。'},
     {word:'저는 왕민이에요.',title:'名字有收音时换 이에요',body:'如果名字最后一格有收音（如 왕민 的 민 有收音 ㄴ），句尾就用「이에요」：「저는 왕민이에요.」。',gloss:'我是王敏。'},
-    {word:'저는 학생이에요.',title:'同样能介绍身份',body:'把名字换成身份词「학생」（学生），就是「저는 학생이에요.」（我是学生）。',gloss:'我是学生。'}
+    {word:'저는 학생이에요.',title:'同样能介绍身份',body:'也可以先报身份。把 학생 当一个完整声音单元听，意思是‘学生’；这两格有现在还不要求自己拆写的字母。本课只认出这份身份，不考拼写。',gloss:'我是学生。'}
    ],
    layers:{
-    deepDive:[{title:'为什么 저 后面要加 는？',body:'는 是话题标记，意思是“至于我嘛……”。自我介绍时先亮出“저는”，后面再报名字或身份，是韩语最自然的起手式。'}],
-    traps:[{id:'s23-jeo',title:'初次见面别用 나는，要用 저는',body:'나 只对好友/晚辈用；礼貌介绍自己一律说「저는」，且看名字末格有无收音选 예요/이에요。',counterExample:'저는 왕민예요.（错）→ 저는 왕민이에요.（对）'}],
-    reference:[{kind:'faq',title:'怎么把自己的中文名字变成韩语？',body:'后续第 1 级第 121 课会专门讲中韩姓名音译与称呼礼仪；现在先用虚构名字 미나 / 왕민 练熟句型！'}],
-    jaNote:'「저는 〜이에요/예요」结构完全对应日语「私は〜です」。'
+    deepDive:[{title:'为什么 저 后面要加 는？',body:'는 是话题标记，意思是“至于我嘛……”。自我介绍时先亮出“저는”，后面再报名字或身份，是本课用来练自我介绍的一种礼貌说法；自然对话里也可能省略已知的‘我’。'}],
+    traps:[{id:'s23-jeo',title:'本课从初次见面的礼貌说法练起',body:'按本课这套开头，先写 저는，和后面的名字空一格。名字与句尾紧贴，先看末格有没有收音再选形式；不要只把两课的字框当成一个固定句子。',counterExample:'저는 왕민예요.（错）→ 저는 왕민이에요.（对）'}],
+    reference:[{kind:'faq',title:'怎么把自己的中文名字变成韩语？',body:'第 121 课会讲初见怎样称呼别人，这不等于自动翻译姓名。当前先用页面给出的虚构姓名练开头和句尾；你的名字没有确定写法时不需要临时猜。'}],
+    jaNote:'「저는 〜이에요/예요」功能近似日语「私は〜です」。'
    },
    vocabNew:[
     {word:'저는',meaning:'我（谦称话题）',role:'productive'},
     {word:'학생',meaning:'学生',role:'receptive'}
    ],
    exercises:[
-    {id:'s23-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 미나예요.',meaning:'我是美娜。',audioSource:'tts',prompt:'先听对方自我介绍，选出正确的信息。',options:[{label:'她叫美娜',why:'正确！저는 미나예요. 是“我是美娜”。'},{label:'他叫王敏',why:'王敏是 저는 왕민이에요.。'},{label:'他在道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
+    {id:'s23-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 미나예요.',meaning:'我是美娜。',audioSource:'tts',prompt:'先听对方自我介绍，选出正确的信息。',options:[{label:'自我介绍的人叫美娜',why:'正确！저는 미나예요. 是“我是美娜”。'},{label:'自我介绍的人叫王敏',why:'王敏是 저는 왕민이에요.。'},{label:'说话人在道谢',why:'道谢是 감사합니다.。'}],correctIndex:0},
     {id:'s23-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“我是美娜”。',answer:'저는미나예요',orthography:'저는 미나예요.',audioWord:'저는 미나예요.',hints:['初次见面先用谦称“我”，再把话题标记贴在后面。名字另起一个词。','名字的最后一格是 나，底下没有收音。想想介绍牛奶时用的两格句尾。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
     // Transfer: unexposed name '유나' (uses familiar letters only, never shown in lesson!)
     {id:'s23-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：假设你的名字是「유나」，写出“我是 유나”。',answer:'저는유나예요',orthography:'저는 유나예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ',trapId:'s23-jeo'},
@@ -5876,21 +5876,21 @@ function question(i,q){
   {
    code:'S24',unit:5,stage:0,lessonId:'s24-self-intro-scene',edition:1,chunkOnly:true,
    title:'初次见面完整交流：很高兴认识你',word:'만나서 반갑습니다.',meaning:'很高兴认识你。',add:'',
-   goal:'听懂并开口说「만나서 반갑습니다.」，串联问候 + 自我介绍完成第六单元流利度演练！',
+   goal:'听懂并开口说「만나서 반갑습니다.」，跟着已有示范串起问候、报姓名和这句礼貌回应；本课不考拆写新的句子。',
    coreSteps:[
-    {word:'만나서 반갑습니다.',title:'自我介绍后的黄金收尾',body:'报完名字后，韩国人几乎都会微笑补上一句「만나서 반갑습니다.」（见到您很高兴）。本课先整块听懂跟说，暂不考默写！',gloss:'很高兴认识你。'},
-    {word:'안녕하세요.',title:'三句串起完整初次见面',body:'把 S11 和 S23 串起来就是一段真实韩国初次见面：안녕하세요. → 저는 미나예요. → 만나서 반갑습니다.',gloss:'三步自我介绍流'}
+    {word:'만나서 반갑습니다.',title:'初次见面可以用这一句收尾',body:'初次见面时，报完名字可以说「만나서 반갑습니다.」，意思是‘见到您很高兴’。先听整句，照整体节奏说，不要求按字拆出写法。',gloss:'很高兴认识你。'},
+    {word:'안녕하세요.',title:'三句串起完整初次见面',body:'把第 11、23 课练过的两句和今天的整句排在一起。按顺序听，问候之后可以停一下，报名字之后再停一下，照自己的速度说。',gloss:'三步自我介绍',contrastPairs:[['안녕하세요.','先打招呼'],['저는 미나예요.','再报名字'],['만나서 반갑습니다.','说认识你很高兴']]}
    ],
    layers:{
-    deepDive:[{title:'为什么 반갑습니다 听着像 [반갑씀니다]？',body:'因为 ㅂ 遇 ㅅ 紧音化、ㅂ 遇 ㄴ 鼻音化。单元 S08（S31）学完三大实用音变你就会一眼看穿它！'}],
-    traps:[{id:'s24-scene',title:'别只背单句，把三句连成一口气',body:'打招呼 → 报姓名 → 很高兴认识你，三步连贯说出最显自然大方。'}],
-    reference:[{kind:'faq',title:'日常对同龄新同学也能说 반갑습니다 吗？',body:'完全可以！也可以说更柔和的 반가워요（1 级学 ㅂ 不规则时会详解）。'}],
+    deepDive:[{title:'为什么 반갑습니다 听着像 [반갑씀니다]？',body:'整句听起来和逐字念不一样；[반갑씀니다] 只记录说出来的声音，没有改写原句。今天先按示范听说。收音怎样带动后面的变化，之后会单独拆讲。'}],
+    traps:[{id:'s24-scene',title:'抓住顺序，不要为了连贯而抢着说',body:'先让对方知道你在打招呼，再报姓名，最后礼貌收尾。一句说完自然停顿，也可以留给对方回应的空隙。'}],
+    reference:[{kind:'faq',title:'日常对同龄新同学也能说 반갑습니다 吗？',body:'可以。这句话比较有礼貌，在第一次见面的场景用得上。还有别的礼貌说法，这里只学本课能够整句模仿的版本。'}],
     jaNote:'相当于日语初次见面的「はじめまして、どうぞよろしくお願いします」。'
    },
    vocabNew:[{word:'만나서 반갑습니다.',meaning:'很高兴认识你。',role:'productive'}],
    exercises:[
     {id:'s24-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'만나서 반갑습니다.',meaning:'很高兴认识你。',audioSource:'tts',prompt:'先听音频，判断说话人正在表达什么意思。',options:[{label:'很高兴认识你',why:'正确！만나서 반갑습니다. 是初次见面客套语。'},{label:'对不起',why:'对不起是 죄송합니다.。'},{label:'我是学生',why:'我是学生是 저는 학생이에요.。'}],correctIndex:0},
-    {id:'s24-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 학생이에요.',meaning:'我是学生。',audioSource:'tts',prompt:'第六单元流利度快听：立刻抓取对方透露的身份信息。',options:[{label:'对方是学生',why:'正确！저는 학생이에요. = 我是学生。'},{label:'对方在问这是什么',why:'问名称是 이거 뭐예요?。'},{label:'对方在买红茶',why:'红茶是 홍차。'}],correctIndex:0},
+    {id:'s24-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'저는 학생이에요.',meaning:'我是学生。',audioSource:'tts',prompt:'先听完整句，再选出对方给出的信息。',options:[{label:'对方是学生',why:'正确！저는 학생이에요. = 我是学生。'},{label:'对方在问这是什么',why:'问名称是 이거 뭐예요?。'},{label:'对方在买红茶',why:'红茶是 홍차。'}],correctIndex:0},
     {id:'s24-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'遇见新同学，先打招呼，再报名字，最后说“很高兴认识你”。',cue:'听示范时只核对最后一句。',modelText:'만나서 반갑습니다.',meaning:'很高兴认识你。'}
    ]
   },

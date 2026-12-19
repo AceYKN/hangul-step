@@ -178,6 +178,33 @@ assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
  assert.throws(()=>noFutureOrAnswer(s20Seed,'s20-t1',/아니에요|아니요,? ?문이에요/u),/before attempting it/u)
 }
 
+// S21–S24: compare actual sounds without substituting another language;
+// identity listening must not require knowing an unscored spelling or gender.
+{
+ const [a,b,c,d]=SPIRAL_LESSONS.slice(20,24)
+ assert.deepEqual(a.coreSteps[2].contrastPairs.map(pair=>pair[0]),['자','사','지','시'])
+ assert.doesNotMatch(JSON.stringify(a.layers),/像汉语|x\/sh/u)
+ assert.match(b.coreSteps[1].body,/ㅎ 的圆圈不是收音/u)
+ assert.match(b.coreSteps[2].body,/再听后面元音的音高/u)
+ assert.doesNotMatch(JSON.stringify(b.layers),/像英文|不送气|非常轻/u)
+ assert.match(c.coreSteps[2].body,/只认出这份身份，不考拼写/u)
+ assert(!c.exercises.find(e=>e.id==='s23-l1').options.some(o=>/[她他]叫/u.test(o.label)))
+ assert.match(c.layers.reference[0].body,/这不等于自动翻译姓名/u)
+ assert.deepEqual(d.coreSteps[1].contrastPairs.map(pair=>pair[0]),['안녕하세요.','저는 미나예요.','만나서 반갑습니다.'])
+ assert.doesNotMatch(JSON.stringify([d.coreSteps,d.layers]),/几乎都会|반가워요|一口气说完/u)
+ const item=d.exercises.find(e=>e.id==='s24-fl1')
+ assert.equal(item.tier,'recall')
+ assert.doesNotMatch(item.prompt,/立刻|隔天|第六单元/u,'reuse the neutral prompt on the due-review route')
+ const clearBeforeTransfer=lesson=>{
+  const {exercises,...body}=lesson
+  assert.doesNotMatch(JSON.stringify([body,exercises.slice(0,exercises.findIndex(e=>e.id==='s23-t1'))]),/유나/u)
+ }
+ clearBeforeTransfer(c)
+ const seeded=structuredClone(c)
+ seeded.layers.reference[0].body='示范另外一个姓名 유나。'
+ assert.throws(()=>clearBeforeTransfer(seeded),{code:'ERR_ASSERTION'})
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
