@@ -91,6 +91,41 @@ for(const [lesson,id,source] of [[intro1,'s01-l1','licensed-demo'],[intro2,'s02-
  assert.equal(introTask(lesson,id).audioSource,source,id)
 }
 
+// Solving the first transfer requires applying the taught rule to a new base.
+// A pre-answer FAQ used to walk through the exact base 누 without printing
+// the result 느, which the full-answer substring guard cannot catch.
+const [s05Audit,s06Audit,s07Audit,s08Audit]=SPIRAL_LESSONS.slice(4,8)
+const s06Transfer=s06Audit.exercises.find(x=>x.id==='s06-t1')
+const assertNoSourceWalkthrough=lesson=>{
+ const {exercises,...body}=lesson
+ const before=exercises.slice(0,exercises.findIndex(e=>e.id==='s06-t1'))
+ assert.doesNotMatch(JSON.stringify([body,before]),/누/u,'s06-t1 source was already walked through')
+}
+assertNoSourceWalkthrough(s06Audit)
+const leakS06=structuredClone(s06Audit)
+leakS06.layers.reference[0].body='把「누」下半格的短竖遮住。'
+assert.throws(()=>assertNoSourceWalkthrough(leakS06),/source was already walked through/u)
+assert.match(s06Transfer.prompt,/누.*ㅡ/u)
+assert.equal(s06Transfer.allowHintBeforeFirst,false)
+// Chinese body text teaches the cue rather than requiring Latin letters, and
+// option meanings in today's lesson don't supply a delayed retrieval claim.
+assert.match(s05Audit.coreSteps[2].body,/整个字母.*右边.*朝左.*短横/u)
+assert.match(s07Audit.coreSteps[1].body,/舌面前部.*滑到.*一拍/u)
+assert.match(s08Audit.coreSteps[1].body,/오 和 요.*ㅗ.*요 和 유.*ㅗ 和 ㅜ/u)
+assert.match(s08Audit.layers.reference[0].body,/不是所有日常句都用它/u)
+assert.doesNotMatch(s08Audit.layers.reference[0].body,/几乎每句/u)
+for(const e of s08Audit.exercises.filter(e=>e.strand==='fluency')){
+ assert.equal(e.tier,'recall',e.id+' must not call today\'s work delayed')
+ assert.match(e.prompt,/不计时/u)
+}
+for(const l of [s05Audit,s06Audit,s07Audit,s08Audit]){
+ const listen=l.exercises.find(e=>e.kind==='listen_pick_form')
+ assert.equal(listen.audioSource,'tts',listen.id)
+ assert.equal(listen.audioGate,true,listen.id)
+ assert.doesNotMatch(listen.prompt,/[가-힣ㄱ-ㅣ]/u,listen.id+' has visible Korean answer path')
+ assert.match(l.exercises.find(e=>e.kind==='speak_selfcheck').checklist.join(' '),/示范/u)
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)

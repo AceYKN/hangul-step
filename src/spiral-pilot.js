@@ -115,7 +115,7 @@
    coreSteps:[
     {word:'어머니',title:'先听三拍词“母亲”',body:'「어머니」意思是“母亲”，一共三拍。前两格都带新元音 ㅓ，第三格是熟字母 ㄴ + ㅣ。',gloss:'母亲'},
     {word:'어',title:'短横朝左、嘴唇放松的 ㅓ',body:'把 ㅏ 的短横翻到竖线左边就是 ㅓ。依次听 아、어、오。读 아 时自然张口；读 어 时试着把舌面后部略抬起，嘴唇仍不拢圆；换到 오 时再拢圆嘴唇。',gloss:'音节 eo',contrastPairs:[['아','张大嘴 · 朝右'],['어','嘴放松 · 朝左'],['오','嘴拢圆 · 朝上']]},
-    {word:'머',title:'把 ㅓ 接到熟字母 ㅁ 后',body:'双唇起音 ㅁ 加上短横朝左的 ㅓ，就成了第二格「머」。元音 ㅓ 永远站在开头字母右边。',gloss:'第 2 格 meo'},
+    {word:'머',title:'把 ㅓ 接到熟字母 ㅁ 后',body:'先合唇读 ㅁ，再接 ㅓ，拼成第二格「머」。ㅓ 整个字母放在开头字母的右边；朝左的只是它自己的短横。',gloss:'第 2 格 meo'},
     {word:'어머니',title:'三格连读一遍',body:'把三格逐拍听顺：어 · 머 · 니。记住前两格元音都是朝左的 ㅓ，最后一格是熟格 니。',gloss:'어 + 머 + 니',contrastPairs:[['어','第 1 格'],['머','第 2 格'],['니','第 3 格']]}
    ],
    layers:{
@@ -127,9 +127,9 @@
    vocabNew:[{word:'어머니',meaning:'母亲',role:'productive'}],
    exercises:[
     {id:'s05-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「어머니」，按格跟拼一遍“母亲”。',answer:'어머니',modelWord:'어머니',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ'},
-    {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是放松的 ㅓ、张嘴的 ㅏ 还是拢圆的 ㅗ？',options:[{label:'아',why:'아 开口更大，短横朝右。'},{label:'어',why:'正确！어 嘴唇放松不拢圆，短横朝左。'},{label:'오',why:'오 双唇明显拢圆，短竖朝上。'}],correctIndex:1,trapId:'s05-eo'},
-    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音按三格独立拼出“母亲”。',answer:'어머니',hints:['一共三格。前两格嘴唇放松，元音相同，最后一格嘴角向两边展开。','第一格以元音开头；第二格先闭唇，用方框起音。最后一格的开头和熟人间说的“我”相同。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'},
-    {id:'s05-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'翻到一张家庭合照，指着妈妈说出课里学的“母亲”。',cue:'听示范时留意前两拍嘴唇有没有拢圆。',modelText:'어머니',meaning:'母亲'}
+    {id:'s05-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'어',meaning:'音节 eo',audioSource:'tts',prompt:'先听一格，播完再选。比较嘴唇是否拢圆、嘴张得有多大。',options:[{label:'아',why:'你选的这一格张口更大。回看 S05 第 2 步，再听两个不拢圆的音，只比较舌面的位置和开口。'},{label:'어',why:'听到的一格不拢圆；比起自然张口的 아，舌面后部稍抬高。短横朝左，整个元音仍放右边。'},{label:'오',why:'你选的这一格要拢圆双唇。回看 S05 第 2 步，先松开嘴唇，再轮流听两格。'}],correctIndex:1,trapId:'s05-eo'},
+    {id:'s05-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“母亲”拼三格韩文。可以先回想拼法，再点“听一遍”核对声音。',answer:'어머니',hints:['一共三格。前两格嘴唇放松，元音相同，最后一格嘴角向两边展开。','第一格以元音开头；第二格先闭唇，用方框起音。最后一格的开头和熟人间说的“我”相同。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜ',trapId:'s05-eo'},
+    {id:'s05-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'翻到一张家庭合照，指着妈妈说出课里学的“母亲”。',cue:'听示范时留意前两拍嘴唇有没有拢圆。',modelText:'어머니',meaning:'母亲',checklist:['我先自己说，再听示范。','我说了三拍，没有把前两拍合并。','前两拍双唇不拢圆，最后一拍抬高舌面前部。']}
    ]
   },
   {
@@ -144,15 +144,15 @@
    layers:{
     deepDive:[{title:'为什么单独用一课练 ㅡ？',body:'读 우 和 으 时舌面都抬得较高。先对镜检查：从 우 换到 으，嘴唇有没有从圆形放松？再闭眼听两个示范，听完各跟读一次，不拿拼音替代。'}],
     traps:[{id:'s06-eu',title:'读 으 时别把嘴唇收圆',body:'如果听起来像 우，先把拢圆的嘴唇松开；若像 어，试着把舌面后部抬高些，再对照示范。不用咬紧牙齿或使劲咧嘴。',counterExample:'把 으 听写成 우（错）'}],
-    reference:[{kind:'faq',title:'为什么只换「누」里的一个字母？',body:'看上半格的 ㄴ，舌尖起音不变。用手遮住下半格的短竖，只剩一条横线。对比两次写法，再比较发音时嘴唇还拢不拢圆。'}],
+    reference:[{kind:'faq',title:'为什么从 우 换到 으 时，上面不变？',body:'这两格都直接从元音读起，所以开头仍是占位圆圈。把下方 ㅜ 换成 ㅡ，变的是圆唇与否，不是开头。对照第 2 步再听一次。'}],
     jaNote:'日语「う」单独读时嘴唇也可能向前。韩语 으 与 우 是两个要分辨的音，前者不拢圆，后者拢圆，别用同一个假名替代。'
    },
    vocabNew:[],
    exercises:[
     {id:'s06-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「으」，跟拼一次展唇横线音。',answer:'으',modelWord:'으',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ'},
-    {id:'s06-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'으',meaning:'练习音 eu',audioSource:'tts',prompt:'盲听辨音：嘴唇是拢圆的还是展平的？选出听到的那一格。',options:[{label:'우',why:'우 双唇明显拢圆。'},{label:'으',why:'正确！으 嘴唇展平不拢圆。'}],correctIndex:1,trapId:'s06-eu'},
+    {id:'s06-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'으',meaning:'练习音 eu',audioSource:'tts',prompt:'只听这一格，播完再选。回想拢圆双唇和不拢圆时，两个音各是什么样。',options:[{label:'우',why:'你选的这一格要拢圆双唇。回看 S06 第 2 步，保持舌面后部较高，只对比嘴唇。'},{label:'으',why:'听到的是不拢圆的一格。嘴唇放松，不必用力往两边拉。'}],correctIndex:1,trapId:'s06-eu'},
     {id:'s06-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'单步替换：把「누」下面的元音换成「ㅡ」，开头 ㄴ 不变，拼出新音节。',answer:'느',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡ',trapId:'s06-eu'},
-    {id:'s06-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先发学过的圆唇音 우，再放松嘴唇，发出这课学的横线音。',cue:'示范只读第二个音。对照时留意嘴唇是否还向前凸。',modelText:'으',meaning:'展唇横线音'}
+    {id:'s06-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先发学过的圆唇音 우，再放松嘴唇，发出这课学的横线音。',cue:'示范只读第二个音。对照时留意双唇是否还拢圆。',modelText:'으',meaning:'展唇横线音',checklist:['我先试了两个音，再听第二个音的示范。','第一个音双唇拢圆，第二个音双唇放松。','换成第二个音时舌面后部仍较高。']}
    ]
   },
   {
@@ -161,47 +161,47 @@
    goal:'数一数 ㅜ 和 ㅠ 横线下的短竖，听出 우 和 유 的不同，再看图拼出「우유」（牛奶）。',
    coreSteps:[
     {word:'우유',title:'先听“牛奶”',body:'「우유」意思是“牛奶”，两格都很轻快。第一格是熟格 우，第二格在 ㅜ 上多添了一根短竖。',gloss:'牛奶'},
-    {word:'유',title:'多一根短竖，声音怎么变？',body:'对比听：우 直接读 u。读 유 时，嘴角先像读 i 那样展开，再迅速拢圆滑到 u。这一下很快的过渡叫 y 滑音。两者都只读一拍。',gloss:'音节 yu',contrastPairs:[['우','1 根朝下 · u'],['유','2 根朝下 · yu']]},
+    {word:'유',title:'多一根短竖，声音怎么变？',body:'우 直接拢圆嘴唇起音。读 유 时，舌面前部略抬，像正要读 ㅣ；不停下来念完 ㅣ，立即滑到拢圆的 ㅜ。这一下过渡叫滑音。两格都只读一拍。',gloss:'音节 yu',contrastPairs:[['우','1 根朝下 · u'],['유','2 根朝下 · yu']]},
     {word:'우유',title:'两格节奏一起听',body:'只数横线下的短竖，不数整个字的笔画。第一格 우 的 ㅜ 有一根短竖，第二格 유 的 ㅠ 有两根。把两格连起来读。',gloss:'우 + 유',contrastPairs:[['우','第 1 格 · 一根短竖'],['유','第 2 格 · 两根短竖']]}
    ],
    layers:{
-    deepDive:[{title:'滑音是怎么连起来的？',body:'嘴型先轻轻经过 i，再迅速滑向 u，连成完整的一拍 유，不要拆成两拍念。'}],
+    deepDive:[{title:'滑音是怎么连起来的？',body:'起点像刚要读 ㅣ，舌面马上移到 ㅜ 的位置，同时唇形拢圆。把整格放进同一拍，不要先念完整的 이、再念完整的 우。'}],
     traps:[{id:'s07-yu',title:'数清第二格有两根短竖',body:'牛奶第一格 1 根短竖（우），第二格 2 根短竖（유）。',counterExample:'우우（错）→ 우유（对）'}],
     reference:[{kind:'faq',title:'多一根短竖，为什么不多读一拍？',body:'多出来的短竖改变了嘴形的起点，不是另写一格。试着拍两下手：第一下说 우，第二下说 유。'}],
     jaNote:'近似日语「ゆ」，但收尾双唇更圆。'
    },
    vocabNew:[{word:'우유',meaning:'牛奶',role:'productive'}],
    exercises:[
-    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'유',meaning:'音节 yu',audioSource:'tts',prompt:'听这一拍：是直接读 u，还是很快地从 i 滑到 u？选出对应的一格。',options:[{label:'우',why:'우 里的 ㅜ 只有一根朝下的短竖，没有 y 滑音。'},{label:'유',why:'正确！유 是两根短竖朝下的 ㅠ，带 y 滑音。'}],correctIndex:1,trapId:'s07-yu'},
+    {id:'s07-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'유',meaning:'音节 yu',audioSource:'tts',prompt:'先听一格，再选。注意是直接起音，还是开头有一小段滑动。',options:[{label:'우',why:'你选的是直接起音的一格。回看 S07 第 2 步，交替听两格，只比较拢圆前的起头。'},{label:'유',why:'你听到了开头的短滑音。这仍只是一拍；下面的 ㅠ 有两根朝下的短竖。'}],correctIndex:1,trapId:'s07-yu'},
     {id:'s07-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「우유」，按两格跟拼一遍“牛奶”。',answer:'우유',modelWord:'우유',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ'},
-    {id:'s07-r1',scenes:['milk'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“牛奶”，给牛奶盒贴上标签。',answer:'우유',hints:['两格开头都用圆圈占位，元音放在下面。','只数横线下的短竖：第一格一根，第二格两根。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'},
+    {id:'s07-r1',scenes:['milk'],tier:'recall',strand:'language_focused',kind:'spell',prompt:'给牛奶盒拼一张两格的韩文标签。想核对声音，可以先点“听一遍”。',answer:'우유',hints:['两格开头都用圆圈占位，元音放在下面。','只数横线下的短竖：第一格一根，第二格两根。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠ',trapId:'s07-yu'},
     {id:'s07-l2',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'听词选义：刚才听到的词对应哪一项？',options:[{label:'牛奶',why:'正确！우유 就是牛奶。'},{label:'黄瓜',why:'오이 才是黄瓜。'},{label:'母亲',why:'어머니 才是母亲。'}],correctIndex:0},
-    {id:'s07-sp1',scenes:['milk'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'早餐桌上有一杯牛奶。只说杯子里这种饮品的名字。',cue:'听示范，比较第一拍和第二拍的起头。',modelText:'우유',meaning:'牛奶'}
+    {id:'s07-sp1',scenes:['milk'],tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'早餐桌上有一杯牛奶。只说杯子里这种饮品的名字。',cue:'听示范，比较第一拍和第二拍的起头。',modelText:'우유',meaning:'牛奶',checklist:['我先自己说，再听示范。','第一拍直接起音，第二拍带短滑音。','整词只说两拍，没有把滑音多读一拍。']}
    ]
   },
   {
    code:'S08',unit:1,stage:0,lessonId:'s08-glide-yo',edition:1,
    title:'向上滑音与单元流利度：悠悠球',word:'요요',meaning:'悠悠球',add:'ㅛ',
-   goal:'对比 ㅗ / ㅛ / ㅠ，跟拼并独立回忆「요요」（悠悠球），完成第二单元多词流利度快听。',
+   goal:'听出三格的起头与尾音差别，跟拼后再回想「요요」（悠悠球），用学过的词练听辨。',
    coreSteps:[
-    {word:'요요',title:'两拍一样的“悠悠球”',body:'「요요」意思是“悠悠球”。在 ㅗ 上多加一根朝上的短竖就是 ㅛ，带 y 滑音读作 yo。',gloss:'悠悠球'},
-    {word:'요',title:'逐个对比：오 vs 요 vs 유',body:'点下方按钮连听三音：오 1 根朝上，요 2 根朝上，유 2 根朝下。数清方向和笔数就不会混。',gloss:'滑音对比',contrastPairs:[['오','1 根朝上 · o'],['요','2 根朝上 · yo'],['유','2 根朝下 · yu']]},
-    {word:'요요',title:'两拍连读记词形',body:'悠悠球两格完全相同：요 · 요。等会儿先看着跟拼一遍，再遮住文字独立拼出它。',gloss:'요 + 요'}
+    {word:'요요',title:'两拍一样的“悠悠球”',body:'「요요」意思是“悠悠球”。单格的 ㅛ 从 ㅗ 多加一根朝上的短竖，写在圆圈下面。像上一课的 유 一样有短滑音，但这次滑到 ㅗ，不是 ㅜ。',gloss:'悠悠球'},
+    {word:'요',title:'逐个对比：오、요、유',body:'先听 오 和 요：末尾都是 ㅗ，只有后者从像要读 ㅣ 的位置滑过来。再听 요 和 유：开头都滑一下，但末尾分别是 ㅗ 和 ㅜ。练拼写时再看短竖有几根、朝哪边。',gloss:'滑音对比',contrastPairs:[['오','1 根朝上 · o'],['요','2 根朝上 · yo'],['유','2 根朝下 · yu']]},
+    {word:'요요',title:'两拍连读记词形',body:'悠悠球两格完全相同：요 · 요。等会儿先跟着示范拼，再用不显示示范答案的那一题自己回想。',gloss:'요 + 요'}
    ],
    layers:{
     deepDive:[{title:'为什么这一课直接拼真实词「요요」？',body:'学会新字母后先独立回忆刚学过的真实熟词，比强行拼无意义组合更能帮你记住词形和词义。'}],
     traps:[{id:'s08-yo',title:'不要把 ㅛ 和 ㅠ 方向写反',body:'ㅛ 两根短竖向上（yo），ㅠ 两根短竖向下（yu）。',counterExample:'把悠悠球写成 유유（错）→ 요요（对）'}],
-    reference:[{kind:'faq',title:'以后还会经常看到 요 吗？',body:'会！韩语最常用的礼貌句尾 -요 就是它，几乎每句日常对话结尾都会出现。'}],
+    reference:[{kind:'faq',title:'以后还会经常看到 요 吗？',body:'会，韩语有一套常见的日常礼貌说法，许多这类句子末尾能看到 요，但不是所有日常句都用它，也不能给任意词硬加一个 요。这课只认这格和它的读音。'}],
     jaNote:'近似日语「よ」，保持圆唇即可。'
    },
    vocabNew:[{word:'요요',meaning:'悠悠球',role:'productive'}],
    exercises:[
-    {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'盲听三选一：刚才听到的是 ㅛ（朝上两笔）、ㅠ（朝下两笔）还是 ㅗ？',options:[{label:'오',why:'오 只有 1 根朝上短竖，不带 y 滑音。'},{label:'요',why:'正确！요 两根短竖朝上，带 y 滑音。'},{label:'유',why:'유 两根短竖朝下。'}],correctIndex:1,trapId:'s08-yo'},
+    {id:'s08-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'요',meaning:'音节 yo',audioSource:'tts',prompt:'先听一格，播完再选。先听开头有没有滑动，再听滑到哪个末尾。',options:[{label:'오',why:'你选的这一格直接起音。回看 S08 第 2 步，听同为 ㅗ 结尾的两格，比较前面有没有短滑音。'},{label:'요',why:'听到了短滑音，末尾是 ㅗ。拼写时两根短竖都朝上。'},{label:'유',why:'这个选项开头也滑一下，但末尾是 ㅜ。回看 S08 第 2 步，只比两个滑音末尾，别只看有没有滑音。'}],correctIndex:1,trapId:'s08-yo'},
     {id:'s08-g1',tier:'guided',strand:'language_focused',kind:'spell',prompt:'看着示范「요요」，先跟拼一遍“悠悠球”。',answer:'요요',modelWord:'요요',padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ'},
-    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'遮住文字，听音独立给“悠悠球”贴上韩文标签。',answer:'요요',hints:['两格完全相同，元音都在圆圈下面。','别和“牛奶”的第二格混了。这里的两根短竖从长横往上伸，不是往下。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
-    {id:'s08-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-demo',prompt:'第二单元熟词快听（1/2）：听完立刻选出词义。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
-    {id:'s08-fl2',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'第二单元熟词快听（2/2）：听完立刻选出词义。',options:[{label:'黄瓜',why:'오이 是黄瓜。'},{label:'牛奶',why:'正确！우유 是牛奶。'},{label:'树',why:'나무 是树。'}],correctIndex:1},
-    {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你手里拿着一个悠悠球。用韩语说出它的名字。',cue:'两拍相同，每一拍都要把嘴唇拢圆。',modelText:'요요',meaning:'悠悠球'}
+    {id:'s08-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给“悠悠球”拼一张两格的韩文标签。可以先回想，再点“听一遍”核对声音。',answer:'요요',hints:['两格完全相同，元音都在圆圈下面。','别和“牛奶”的第二格混了。这里的两根短竖从长横往上伸，不是往下。'],padLetters:'ㅇㄴㅁㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s08-yo'},
+    {id:'s08-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'어머니',meaning:'母亲',audioSource:'licensed-demo',prompt:'第二单元熟词听辨（1/2）：先听清，再选词义；不计时。',options:[{label:'母亲',why:'正确！어머니 是母亲。'},{label:'牛奶',why:'우유 是牛奶。'},{label:'悠悠球',why:'요요 是悠悠球。'}],correctIndex:0},
+    {id:'s08-fl2',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'우유',meaning:'牛奶',audioSource:'tts',prompt:'第二单元熟词听辨（2/2）：先听清，再选词义；不计时。',options:[{label:'黄瓜',why:'오이 是黄瓜。'},{label:'牛奶',why:'正确！우유 是牛奶。'},{label:'树',why:'나무 是树。'}],correctIndex:1},
+    {id:'s08-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你手里拿着一个悠悠球。用韩语说出它的名字。',cue:'两拍相同，每一拍末尾才拢圆。',modelText:'요요',meaning:'悠悠球',checklist:['我先说，再听示范。','我说了两拍，两拍开头都带短滑音。','每拍都滑到 ㅗ，不在前面的滑动另分一拍。']}
    ]
   },
 
@@ -211,20 +211,20 @@
   {
    code:'S09',unit:2,stage:0,lessonId:'s09-onset-g',edition:1,
    title:'舌后起音：肉',word:'고기',meaning:'肉',add:'ㄱ',
-   goal:'学会松音辅音 ㄱ，听辨词首与词中微差，并拼出「고기」（肉）。',
+   goal:'学会舌根起音的 ㄱ，听它在整词开头与中间的差别，并拼出「고기」（肉）。',
    coreSteps:[
-    {word:'고기',title:'听一听“肉”',body:'「고기」意思是“肉”，两格都用同一个新辅音 ㄱ 开头。ㄱ 像舌根抬起挡住气流的拐角。',gloss:'肉'},
-    {word:'고',title:'听听词首与词中的小变化',body:'第一格 ㄱ 在词首，听起来清爽略轻；第二格夹在元音中间，听起来柔和圆润。但写下来都是同一个 ㄱ！',gloss:'音节 go'}
+    {word:'고기',title:'听一听“肉”',body:'「고기」是“肉”。先听整词。读两格的开头时，让舌头靠后的部分抬向上腭后部，短暂挡住气，再放开接元音。这就是 ㄱ 的动作。',gloss:'肉'},
+    {word:'고',title:'比较三个开头，再拼“肉”',body:'先点下面三格：下面都是 ㅗ，只听开头哪里不同。再回上一步听整词：第二格的开头可能听起来更有声，但仍写 ㄱ。第一格上 ㄱ 下 ㅗ；第二格左 ㄱ 右 ㅣ。',gloss:'起音练习，不用背词义',contrastPairs:[['고','舌头后部挡气后放开'],['노','舌尖贴上方，先从鼻子出声'],['모','双唇合上，先从鼻子出声']]}
    ],
    layers:{
-    deepDive:[{title:'为什么同一个 ㄱ 两格听着不太一样？',body:'韩语松音（ㄱ/ㄷ/ㅂ/ㅈ）在词首不浊化、略带微弱气流；夹在元音中间时自动变柔和（浊化）。这是自然规律，书写始终不变。'}],
+    deepDive:[{title:'为什么同一个 ㄱ 两格听着不太一样？',body:'在这个词里，第二个 ㄱ 夹在两个元音之间，常伴随声带振动，叫做浊化。只听整词里的差别就好；单点一个音节是在听它单独发出的声音。'}],
     traps:[{id:'s09-g',title:'别把 ㄱ 的拐角方向画反',body:'ㄱ 先横后竖向下折，开口朝左下；ㄴ 先竖后横向右折，开口朝右上。',counterExample:'노니（错）→ 고기（对）'}],
-    reference:[{kind:'faq',title:'고기 听起来像 k 还是 g？',body:'词首偏清音（不重送气），词中偏浊音 g。不要死套英文 k/g 字母，直接听原音模仿最准。'}],
-    jaNote:'词中接近日语「ぎ」，词首接近不送气的「か行」。'
+    reference:[{kind:'faq',title:'고기 听起来像 k 还是 g？',body:'这不是在两种字母里选一个。“肉”的两格都写 ㄱ。先模仿整词，别照搬英文拼法。'}],
+    jaNote:'可留意日语清浊的听感差别，但 고기 两格写相同的 ㄱ，不等于日语的两套写法。'
    },
    vocabNew:[{word:'고기',meaning:'肉',role:'productive'}],
    exercises:[
-    {id:'s09-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'고',meaning:'音节 go',audioSource:'tts',prompt:'盲听辨音：选出舌根起音的那一格。',options:[{label:'고',why:'고 是舌根起音 ㄱ。'},{label:'노',why:'노 是舌尖鼻音 ㄴ。'},{label:'모',why:'모 是双唇鼻音 ㅁ。'}],correctIndex:0,trapId:'s09-g'},
+    {id:'s09-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'고',meaning:'起音练习',audioSource:'tts',prompt:'只听这一格，再选你听到的写法。',options:[{label:'고',why:'고 是舌根起音 ㄱ。'},{label:'노',why:'노 是舌尖鼻音 ㄴ。'},{label:'모',why:'모 是双唇鼻音 ㅁ。'}],correctIndex:0,trapId:'s09-g'},
     {id:'s09-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'给盘子里的“肉”写上韩文标签。',answer:'고기',hints:['两格的开头写同一个字母，别因为听起来有点不同而换字。','找舌根挡住气流的那个拐角。第一格元音放下方，第二格用右侧一条竖线。'],padLetters:'ㅇㄴㅁㄱㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s09-g'},
     {id:'s09-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着盘子里的肉，说出“肉”这个词。',cue:'听示范时注意两拍之间怎样连起来。',modelText:'고기',meaning:'肉'}
    ]
@@ -232,13 +232,13 @@
   {
    code:'S10',unit:2,stage:0,lessonId:'s10-onset-bd',edition:1,
    title:'双唇与舌尖爆破：香蕉与皮鞋',word:'바나나',meaning:'香蕉',add:'ㅂㄷ',
-   goal:'学会松音 ㅂ 与 ㄷ，听音分辨「바나나」（香蕉）与「구두」（皮鞋）并独立拼写。',
+   goal:'学会用双唇起音的 ㅂ 和用舌尖起音的 ㄷ，听音分辨「바나나」（香蕉）与「구두」（皮鞋）并独立拼写。',
    coreSteps:[
-    {word:'바나나',title:'双唇轻爆的 ㅂ：香蕉',body:'「바나나」就是“香蕉”。开头 ㅂ 像装了水的半满杯子，双唇轻轻合拢再放开（不哼鼻音）。',gloss:'香蕉'},
-    {word:'구두',title:'舌尖挡气的 ㄷ：皮鞋',body:'「구두」意思是“皮鞋”。第二格 ㄷ 像在 ㄴ 顶上加了盖子，舌尖挡住气流再放开。',gloss:'皮鞋'}
+    {word:'바나나',title:'双唇轻爆的 ㅂ：香蕉',body:'「바나나」是“香蕉”。开头 ㅂ：先合上双唇，短暂挡住气，再放开接 ㅏ。不先用鼻子哼，和 ㅁ 不一样。三格的右边都是 ㅏ：左边依次写 ㅂ、ㄴ、ㄴ。',gloss:'香蕉'},
+    {word:'구두',title:'舌尖挡气的 ㄷ：皮鞋',body:'「구두」是“皮鞋”。先听整词。第二格用舌尖抵住上门牙后方的牙龈，挡一下气再放开，不先哼鼻音；开头写 ㄷ。两格的 ㅜ 都放下边，上边先写 ㄱ、再写 ㄷ。',gloss:'皮鞋'}
    ],
    layers:{
-    deepDive:[{title:'ㅂ vs ㅁ、ㄷ vs ㄴ 一眼分清',body:'ㅁ、ㄴ 是鼻音，发声时鼻子微震；ㅂ、ㄷ 是清脆的口部爆破，气流从嘴里放出来，不走鼻腔。'}],
+    deepDive:[{title:'ㅂ vs ㅁ、ㄷ vs ㄴ 一眼分清',body:'试着用双唇来做一对动作：读 ㅁ 时，双唇合着就能哼出声音；读 ㅂ 时，双唇先挡住气，到放开接元音时再出声。用舌尖试 ㄴ 和 ㄷ 也是一样的对比。'}],
     traps:[{id:'s10-bd',title:'别把 ㅂ 和 ㅁ、ㄷ 和 ㄴ 混写',body:'香蕉开头是爆破 ㅂ（不是鼻音 ㅁ）；皮鞋第二格是爆破 ㄷ（不是鼻音 ㄴ）。',counterExample:'마나나（错）→ 바나나（对）'}],
     reference:[{kind:'faq',title:'구두 第一格是 ㄱ 还是 ㄷ？',body:'第一格是舌根 ㄱ + ㅜ（구），第二格是舌尖 ㄷ + ㅜ（두）。'}],
     jaNote:'ㅂ、ㄷ 同样在词中自然柔和化，不必刻意用力。'
@@ -258,19 +258,19 @@
    title:'开口第一句问候：你好',word:'안녕하세요.',meaning:'你好',add:'',
    goal:'先听懂、会开口说最常用的韩语问候「안녕하세요.」，暂不考未学字母拼写！',
    coreSteps:[
-    {word:'안녕하세요.',title:'见面先说一句“你好”',body:'不必等到学完所有字母才开口！「안녕하세요.」是韩国日常最通用的礼貌问候，早晨、下午、晚上见人都能用。',gloss:'你好'},
-    {word:'안녕하세요.',title:'跟着五拍节奏念自然',body:'先听 3 遍，跟着五拍轻轻读：an-nyeong-ha-se-yo，尾音自然微微上扬或平稳收住即可。',gloss:'你好（礼貌通用）'}
+    {word:'안녕하세요.',title:'见面先说一句“你好”',body:'不必等到学完所有字母才开口！「안녕하세요.」是日常见面时的礼貌问候，早晨、下午、晚上都常用。先听意思、练开口，不用认识这五格的每个字母。',gloss:'你好'},
+    {word:'안녕하세요.',title:'跟着五拍节奏念自然',body:'先听一遍整句，再点慢速示范。跟着字面数五拍：안 · 녕 · 하 · 세 · 요。数拍只是为了知道哪里没跟上；第二遍把五拍连成一句，别每拍都停顿。',gloss:'你好（礼貌通用）'}
    ],
    layers:{
     deepDive:[{title:'为什么现在先整块学，以后再拆？',body:'这句话原意是“您安宁吗？”，里面包含还未学到的 ㅎ、ㅅ、收音与敬语词尾。先会听会说，第 1 级（第 130 课）再完整拆解结构。'}],
-    traps:[{id:'s11-tone',title:'对陌生人和长辈一定要说完整五拍',body:'只说前两拍“안녕”是半语，只能对亲近好友或小孩用；在商店、课堂、初次见面都用「안녕하세요.」。'}],
-    reference:[{kind:'faq',title:'进商店、见老师、打招呼都用这一句吗？',body:'是的！无论早中晚，见人第一句说「안녕하세요.」永远安全得体。'}],
-    jaNote:'不像日语分早上/白天/晚上三句，韩语一句「안녕하세요.」全天候通用。'
+    traps:[{id:'s11-tone',title:'对陌生人和长辈一定要说完整五拍',body:'「안녕」是随意的简短招呼，也可用于熟人之间的告别。刚见老师、店员或不熟悉的人，先用完整的礼貌说法，暂不用记另一套词尾。'}],
+    reference:[{kind:'faq',title:'进商店、见老师、打招呼都用这一句吗？',body:'日常见老师、初见同学、进店见店员都常用。接电话的第一声和离开时的告别不是这节课要练的场景。'}],
+    jaNote:'日语日常有不同的晨间、白天、夜间问候；韩语这句用于不同时段的日常见面。'
    },
    vocabNew:[{word:'안녕하세요.',meaning:'你好',role:'productive'}],
    exercises:[
-    {id:'s11-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'先听音频，判断对方现在在表达什么意思。',options:[{label:'礼貌打招呼（你好）',why:'안녕하세요. 是最常用的礼貌问候。'},{label:'说“这是牛奶”',why:'우유 才是牛奶。'},{label:'说“这是香蕉”',why:'바나나 才是香蕉。'}],correctIndex:0},
-    {id:'s11-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你刚走进面包店，和第一次见面的店员打声招呼。',cue:'用学过的礼貌问候，不必报名字。',modelText:'안녕하세요.',meaning:'你好'}
+    {id:'s11-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'안녕하세요.',meaning:'你好',audioSource:'tts',prompt:'先听音频，判断对方现在在表达什么意思。',options:[{label:'礼貌打招呼（你好）',why:'안녕하세요. 是最常用的礼貌问候。'},{label:'报出物品名“牛奶”',why:'우유 才是牛奶。'},{label:'报出物品名“香蕉”',why:'바나나 才是香蕉。'}],correctIndex:0},
+    {id:'s11-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'你刚走进面包店，和第一次见面的店员打声招呼。',cue:'用学过的礼貌问候，不必报名字。',checklist:['我先自己说，再听示范。','我把整句连起来了，没有只说最前两拍。','我听了示范，能找到一处要再练的地方。'],modelText:'안녕하세요.',meaning:'你好'}
    ]
   },
   {
@@ -278,13 +278,13 @@
    title:'说“谢谢”与“抱歉”及流利度串演',word:'감사합니다.',meaning:'谢谢',add:'',
    goal:'听辨并开口回应「감사합니다.」（谢谢）与「죄송합니다.」（抱歉），完成第三单元听说流利度串演。',
    coreSteps:[
-    {word:'감사합니다.',title:'礼貌道谢：谢谢',body:'接过店员递来的东西或得到帮助时说「감사합니다.」。注意听最后两拍：虽然写 ㅂ+ㄴ，实际自然连读成 [함니다]。',gloss:'谢谢'},
-    {word:'죄송합니다.',title:'礼貌致歉：对不起',body:'不小心碰到别人或想客气打扰时说「죄송합니다.」。和道谢一样，先抓开头一拍：감사（谢）vs 죄송（歉）。',gloss:'对不起 / 抱歉'}
+    {word:'감사합니다.',title:'礼貌道谢：谢谢',body:'接过店员递来的东西，说「감사합니다.」。先跟整句，再听最后两拍。它们和下一步的道歉句听起来一样，所以别只靠句尾猜意思。',gloss:'谢谢'},
+    {word:'죄송합니다.',title:'礼貌致歉：对不起',body:'不小心碰到别人，可以说「죄송합니다.」。把开头两拍和道谢对照着听：죄송 是道歉的线索，감사 是道谢的线索。这一课只听和说，不要求默写。',gloss:'对不起 / 抱歉'}
    ],
    layers:{
-    deepDive:[{title:'为什么 합니다 听起来像 [함니다]？',body:'这是韩语高频的鼻音化现象（ㅂ 遇 ㄴ 读成 ㅁ）。现在先跟着耳朵念顺，单元 S08（S31）和第 127 课会彻底讲透原理！'}],
-    traps:[{id:'s12-mix',title:'用开头第一拍秒分三句高频寒暄',body:'안…（你好）、감…（谢谢）、죄…（抱歉）。先听准首拍就不会慌。'}],
-    reference:[{kind:'faq',title:'고마워요 和 감사합니다 有区别吗？',body:'两者都表感谢，감사합니다 更正式万能，对陌生人、店员、长辈、职场都绝不失礼。'}],
+    deepDive:[{title:'为什么 합니다 听起来像 [함니다]？',body:'先听句尾。写出来时，前一格底部的 ㅂ 碰到后一格开头的 ㄴ；读出来，嘴唇仍合上，但声音从鼻子出来，成了 [함니다]。整体还是原来的写法。单元 S08 的 S31 会展开这个规则。'}],
+    traps:[{id:'s12-mix',title:'三句容易混时，先听开头',body:'只比较本单元的三句时，可先听开头，分出问候、道谢、道歉。尤其是后两句，共有同一个句尾。'}],
+    reference:[{kind:'faq',title:'还没学到句尾的字，怎样跟读？',body:'先用慢速听一遍整句，再用正常速度跟着说。暂不凭字去推读音，不选写法，也不用记句尾语法。'}],
     jaNote:'功能相当于日语「ありがとうございます」与「すみません／申し訳ありません」。'
    },
    vocabNew:[
@@ -293,8 +293,8 @@
    ],
    exercises:[
     {id:'s12-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'죄송합니다.',meaning:'对不起',audioSource:'tts',prompt:'先听音频，判断这句话该用在哪个场景。',options:[{label:'进店打招呼（你好）',why:'打招呼是 안녕하세요.。'},{label:'接过物品道谢（谢谢）',why:'道谢是 감사합니다.。'},{label:'不小心撞到人道歉（抱歉）',why:'正确！죄송합니다. 是礼貌道歉。'}],correctIndex:2,trapId:'s12-mix'},
-    {id:'s12-fl1',tier:'spaced',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'감사합니다.',meaning:'谢谢',audioSource:'tts',prompt:'第三单元快速听辨：听到声音后立刻选出对应意图。',options:[{label:'你好',why:'你好是 안녕하세요.。'},{label:'谢谢',why:'正确！감사합니다. 是谢谢。'},{label:'抱歉',why:'抱歉是 죄송합니다.。'}],correctIndex:1},
-    {id:'s12-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'演一遍：进店问好，接过面包道谢，不小心碰掉东西再道歉。',cue:'示范只读中间的道谢句，先把三句都说完。',modelText:'감사합니다.',meaning:'谢谢'}
+    {id:'s12-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'감사합니다.',meaning:'谢谢',audioSource:'tts',prompt:'当堂再听一题：听完选出对应意图。不计时，可以重听。',options:[{label:'你好',why:'你好是 안녕하세요.。'},{label:'谢谢',why:'正确！감사합니다. 是谢谢。'},{label:'抱歉',why:'抱歉是 죄송합니다.。'}],correctIndex:1},
+    {id:'s12-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'演一遍：进店问好，接过面包道谢，不小心碰掉东西再道歉。',cue:'先按三个场景各说一句。这里的示范按钮只核对中间的道谢；忘了问候回看 S11，忘了致歉回到本课第二步。',checklist:['我先自己说完三个场景，再听示范。','我能把接过东西时的道谢和碰到人时的道歉分开。','我用示范核对中间一句，把没说顺的那一句再练一遍。'],modelText:'감사합니다.',meaning:'谢谢'}
    ]
   },
 
