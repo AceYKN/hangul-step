@@ -43,10 +43,10 @@ function bindIme(field,status){
      action(event)
    })
  }
- return {guard,check:(button,accept)=>guard(button,()=>{
+ return {guard,check:(button,accept)=>guard(button,event=>{
    const {text,note}=imeText(field.value)
    if(note){status.textContent=note;return}
-   accept(text)
+   accept(text,event)
  })}
 }
 

@@ -912,10 +912,18 @@
 
   // A separate screen: no lesson cards, examples, model or other prompts
   // before an attempt. The route is never authority to issue a task.
-  function runScheduled(request){
-   const frame=html=>display('<section class="narrow cur-classroom cur-scheduled">'+
-    '<div class="line"><a href="#curriculum" class="text">← 复习列表</a><a class="text" href="#lesson/'+no+'">返回第 '+no+' 课</a></div>'+
-    html+'</section>',false)
+  function runScheduled(request,keyboardEntry=false){
+   const frame=(html,focusHeading=false)=>{
+    display('<section class="narrow cur-classroom cur-scheduled">'+
+     '<div class="line"><a href="#curriculum" class="text">← 复习列表</a><a class="text" href="#lesson/'+no+'">返回第 '+no+' 课</a></div>'+
+     html+'</section>',false)
+    // Keep keyboard continuation in this view; ordinary route loads and
+    // pointer actions still use their existing focus behavior.
+    if(focusHeading){
+     const h=main.querySelector('.cur-scheduled h1')
+     if(h){h.tabIndex=-1;h.focus()}
+    }
+   }
    const stop=reason=>frame('<h1>暂时不能继续</h1><p class="bad" role="alert">'+reason+'</p>')
    const stale=()=>stop('记录或日期已变，本次操作没有保存。请返回列表重新打开。')
    if(!practice||!archive()||!storageSnapshot.has(store))return stop('没有可用的复习记录，请先回课堂练习。')
@@ -940,10 +948,10 @@
     '<p data-review-status role="status"></p><div data-review-hint>'+
     ((aided||correcting)&&hint?'<p class="tip">'+markKo(hint)+'</p>':'')+'</div>'
    frame('<h1>第 '+no+' 课 · '+labels[q.mode]+'</h1><article class="card pad cur-ex-card" data-review-id="'+q.taskId+'">'+
-    '<h3>'+markKo(ex.prompt)+'</h3>'+body+'<div data-review-response role="status"></div></article>')
+    '<h3>'+markKo(ex.prompt)+'</h3>'+body+'<div data-review-response role="status"></div></article>',keyboardEntry)
    const response=main.querySelector('[data-review-response]')
    let token=q.token
-   function answer(input){
+   function answer(input,event){
     if(!active()||!response.isConnected)return
     let result
     try{
@@ -972,14 +980,15 @@
     const explain=choice?ex.options[input].why:ex.explanation
     const more=next.tickets.length?'<button class="primary" data-review-next>继续下一题</button>':''
     frame('<h1>'+label+'</h1><article class="card pad"><p>'+markKo(explain)+'</p><p>下次复习：'+esc(nextDue)+'</p>'+
-     more+(next.tickets.length?'':practiceLinks())+'</article>')
+     more+(next.tickets.length?'':practiceLinks())+'</article>',event?.detail===0)
     const button=main.querySelector('[data-review-next]')
-    if(button)button.onclick=()=>{
-     if(location.hash==='#lesson/'+no+'/review')runScheduled('review')
+    if(button)button.onclick=event=>{
+     if(!active()||!button.isConnected)return
+     if(location.hash==='#lesson/'+no+'/review')runScheduled('review',event.detail===0)
      else location.hash='lesson/'+no+'/review'
     }
    }
-   if(choice)main.querySelectorAll('[data-review-choice]').forEach(b=>{b.onclick=()=>answer(Number(b.dataset.reviewChoice))})
+   if(choice)main.querySelectorAll('[data-review-choice]').forEach(b=>{b.onclick=event=>answer(Number(b.dataset.reviewChoice),event)})
    else{
     const field=main.querySelector('#cur-review-answer')
     const ime=bindIme(field,main.querySelector('[data-review-status]'))
