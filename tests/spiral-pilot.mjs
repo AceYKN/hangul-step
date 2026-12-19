@@ -291,6 +291,26 @@ assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
  assert.doesNotMatch(JSON.stringify([a,b,c,d,e,f,g,h]),/全韩国商店通用|3 分钟就能认全|一耳朵听清|真实语音.*立刻/u)
 }
 
+// S45–S48: device-specific input and honest results for already-heard clips.
+{
+ const [a,b,c,d]=movements(['S45','S46','S47','S48'])
+ assert.match(a.coreSteps[0].body,/键位.*Shift（上档键）.*手机/u)
+ assert.match(a.coreSteps[2].body,/Shift.*R.*松开 Shift.*L/u)
+ assert.match(b.coreSteps[1].body,/韩文字.*不是价签.*半角句号/u)
+ assert.match(b.layers.traps[0].body,/单独的 ㄴ.*A、N、S、D、L 重新打/u)
+ assert.match(d.layers.deepDive[0].body,/熟题做对.*不当成第一次听陌生材料/u)
+ assert.match(c.coreSteps[1].body,/菜单的标价按杯.*单价还是合计/u)
+ assert.match(d.coreSteps[0].body,/待补听辨.*不等于陌生材料的独立听说/u)
+ for(const [l,id,source] of [[c,'s47-l1','s38-l1'],[d,'s48-fl1','s43-l1']]){
+  const item=l.exercises.find(e=>e.id===id)
+  const demonstrated=SPIRAL_LESSONS.flatMap(l=>l.exercises).find(e=>e.id===source)
+  assert.equal(item.audioText,demonstrated.audioText)
+  assert.equal(item.tier,'recall')
+  assert.equal(item.audioSource,'tts')
+  assert.ok(item.audioGate)
+ }
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)

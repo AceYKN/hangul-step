@@ -459,7 +459,14 @@
       choices.setAttribute('role','group')
       choices.setAttribute('aria-label','听辨选项')
      }
-     if(!retry)$('#sp-prev').onclick=event=>{left=true;pos--;renderStep(fromKeyboard(event))}
+     if(!retry)$('#sp-prev').onclick=event=>{
+      const unfinished=!review&&!skipped&&gate.getSnapshot().busy
+      left=true
+      // An unfinished in-lesson play is unmeasured, even when this Back
+      // action detaches its callback before the audio can report failure.
+      if(unfinished)logRetrieval({skill:'listen',correct:false,invalidReason:'playback_incomplete',audioSource:ex.audioSource,rates})
+      pos--;renderStep(fromKeyboard(event))
+     }
      if(skip){
       const skipBtn=$('#sp-skip-listen')
       guardRepeat(skipBtn)
