@@ -19,9 +19,9 @@
 | [`spec/foundation-plan.md`](spec/foundation-plan.md) | 螺旋式入门前 20 课样稿、12 项核心交际任务、改题范例与零基础试教验证办法 | 入门样板与试教 | 重构前 20 课的质量基准 |
 | [`spec/retrieval.md`](spec/retrieval.md) | 柔性间隔复习（1/3/7 → 30/60 天）、单错不归零、题池耗尽兜底与跨端迁移测试例 | 全阶段复习引擎 | 升级 `src/engine.js` 的行为合同 |
 | [`spec/00-phonology-orthography.md`](spec/00-phonology-orthography.md) | **螺旋入门主线（S01–S48，12 单元）** + **按需语音/正字专题库（R01–R18，承接 v1 复杂音变）** | 48 主线课 + 18 专题 | 够用语音 + 尽早开口交际 |
-| [`spec/01-topik1-level1.md`](spec/01-topik1-level1.md) | 阶段 1 · TOPIK I · 1 级（词典形、语体、助词/数词/时间深化、4 类不规则与生活场景） | 117–206 课（90 课 / 16 单元） | 1 级逐课大纲与验收 |
-| [`spec/02-topik1-level2.md`](spec/02-topik1-level2.md) | 阶段 2 · TOPIK I · 2 级（全 7 大不规则、冠形词形、连句辨析、就医改约与 TOPIK I） | 207–302 课（96 课 / 16 单元） | 2 级逐课大纲与 TOPIK I 规格 |
-| [`spec/03-topik2-level3.md`](spec/03-topik2-level3.md) | 阶段 3 · TOPIK II · 3 级（书面 `한다체`、全引用与缩略、被动/使动、回想与 51/52 写作） | 303–402 课（100 课 / 16 单元） | 3 级逐课大纲（消除初升中断层） |
+| [`spec/01-topik1-level1.md`](spec/01-topik1-level1.md) | 阶段 1 · TOPIK I · 1 级（词典形、语体、助词/数词/时间深化、4 类不规则与生活场景） | 117–206 课（90 课 / 15 单元） | 1 级逐课大纲与验收 |
+| [`spec/02-topik1-level2.md`](spec/02-topik1-level2.md) | 阶段 2 · TOPIK I · 2 级（全 7 大不规则、冠形词形、连句辨析、就医改约与 TOPIK I） | 207–302 课（96 课 / 15 单元） | 2 级逐课大纲与 TOPIK I 规格 |
+| [`spec/03-topik2-level3.md`](spec/03-topik2-level3.md) | 阶段 3 · TOPIK II · 3 级（书面 `한다체`、全引用与缩略、被动/使动、回想与 51/52 写作） | 303–402 课（100 课 / 15 单元） | 3 级逐课大纲（消除初升中断层） |
 | [`spec/04-topik2-level4.md`](spec/04-topik2-level4.md) | 阶段 4 · TOPIK II · 4 级（社会新闻、职场沟通、篇章衔接、惯用语与 53 图表写作全流程） | 403–498 课（96 课 / 16 单元） | 4 级逐课大纲与 53 题全攻略 |
 | [`spec/05-topik2-level5.md`](spec/05-topik2-level5.md) | 阶段 5 · TOPIK II · 5 级（高阶书面/修辞语法群、学术搭配、讲座社论与 54 论述文精通） | 499–590 课（92 课 / 15 单元） | 5 级逐课大纲与 54 题精讲 |
 | [`spec/06-topik2-level6.md`](spec/06-topik2-level6.md) | 阶段 6 · TOPIK II · 6 级（文学/法律/政策精读、隐含立场、跨场合语域与 PBT/iBT/口语模拟） | 591–666 课（76 课 / 13 单元） | 6 级逐课大纲与双轨整卷规格 |

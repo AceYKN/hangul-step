@@ -73,11 +73,13 @@ if(actual){
 const base='http://127.0.0.1:9411/hangul-step/'
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
 const history='hangul-step.curriculum.v1',draftKey='hangul-step.capstone-writing.v1'
-const seed=JSON.stringify({version:1,completed:{},srs:{194:{dueDate:'2027-02-02'}},speakLogs:{},writingDrafts:{old:'보존'}})
+const seedHistory=completed=>JSON.stringify({version:1,completed,srs:{194:{dueDate:'2027-02-02'}},speakLogs:{},writingDrafts:{old:'보존'}})
 const older=JSON.stringify({v:1,first:'저는 기존 초고를 보관해요.',second:'기존 수정본입니다.',locked:true,seen:true,editing:true,check:{}})
 const errors=[],unexpected=[]
 try{
  for(const width of [320,390,1280]){
+  const completed=Boolean(actual&&width!==390)
+  const seed=seedHistory(completed?{206:true}:{})
   const context=await browser.newContext({viewport:{width,height:820}})
   const page=await context.newPage();page.setDefaultTimeout(6500)
   page.on('pageerror',e=>errors.push(e.message))
@@ -102,6 +104,16 @@ try{
   const trial=page.locator('[data-cur-readiness]'),r=trial.locator('[data-readiness-track="read"]'),
    a=trial.locator('[data-readiness-track="listen"]'),w=trial.locator('[data-readiness-track="write"]')
   await trial.waitFor()
+  if(actual){
+   const pageHeader=page.locator('.cur-classroom > .eyebrow')
+   const localCard=page.locator('.cur-classroom .cur-complete')
+   assert.equal(await localCard.count(),completed?1:0)
+   if(completed){
+    assert.match(await pageHeader.innerText(),/✓ 当堂练习已完成/)
+    assert.match(await localCard.innerText(),/只记录当堂练习[\s\S]*正式听力仍未测[\s\S]*不代表阶段结业[\s\S]*不解锁第 207 课/)
+    assert.equal(await localCard.locator('a[href="#lesson/207"]').count(),0)
+   }
+  }
   assert.equal(await trial.evaluate(node=>node.scrollWidth>node.clientWidth+2),false)
   assert.match(await a.innerText(),/听力未测/)
   assert.equal(await a.getByRole('button').count(),0)

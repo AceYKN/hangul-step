@@ -1087,6 +1087,7 @@
    const prevNo=manifestCache?.index.some(m=>m.no===no-1)?no-1:null
    const drawersHtml=root.HangulV2UI?root.HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese:typeof japanese==='undefined'?true:japanese,openTrapId:activeTrapId}):''
    const nextMeta=nextNo?stageForLesson(nextNo):null
+   const capsPracticeOnly=no===206&&lesson.lessonId==='stage1-capstone'&&Boolean(lesson.readinessTrial)
 
    display(`<section class="narrow cur-classroom">
     <div class="line">
@@ -1094,7 +1095,7 @@
      <small>单元 ${esc(lesson.unit)}${unitInfo?' · '+esc(unitInfo.title):''}</small>
      <small>第 ${no} / 666 课</small>
     </div>
-    <p class="eyebrow">${esc(meta.badge)} · ${esc(KIND_LABELS[lesson.kind]||'核心课程')}${savedDone?' · ✓ 已完成':''}</p>
+    <p class="eyebrow">${esc(meta.badge)} · ${esc(KIND_LABELS[lesson.kind]||'核心课程')}${savedDone?(capsPracticeOnly?' · ✓ 当堂练习已完成':' · ✓ 已完成'):''}</p>
     <h1>${esc(lesson.title)}</h1>
     ${persisted?'':'<p class="bad" role="alert">本机存档不可写或已在其他页面发生变化。原存档未覆盖，本次练习仅在当前页面有效。</p>'}
     ${review?.retrieval?.clockWarning?'<p class="tip">当前日期早于已有练习日期，请核对设备时钟。</p>':''}
@@ -1139,6 +1140,7 @@
     ${justFinished||savedDone?`<article class="card pad cur-complete">
      <h3>第 ${no} 课练习已完成</h3>
      <p class="prose">${reviewMessage}</p>
+     ${capsPracticeOnly?'<p class="prose">此处只记录当堂练习。阅读和写作另作试练，正式听力仍未测；不代表阶段结业，也不解锁第 207 课。</p>':''}
      ${practiceLinks()}
      <div class="line actions">
       ${prevNo?`<a class="back" href="#lesson/${prevNo}">← 上一课（第 ${prevNo} 课）</a>`:'<a class="back" href="#spiral">← 螺旋入门</a>'}
