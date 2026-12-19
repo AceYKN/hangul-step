@@ -18,7 +18,8 @@ const FIXED_READINGS = new Map([
   ['옆', '[엽]'],
   ['밖', '[박]'],
   ['탁자', '[탁짜]'],
-  ['일하다', '[이라다]'],
+  // NIKL KRDict 57309 and Online 가나다 308803: retain ㅎ in the standard form.
+  ['일하다', '[일ː하다]'],
   ['기숙사', '[기숙싸]'],
   ['산책하다', '[산채카다]'],
   ['앉다', '[안따]'],
@@ -56,7 +57,14 @@ export function checkUnitFive(lessons) {
 
   const [l137, l138, l139, l140, l141, l142] = lessons
 
-  // L137: static existence & destination 에 (never 을/를 or 다니요)
+  const writtenPronunciation = l138.checks.find(c => c.id === 'c2')
+  assert.equal(writtenPronunciation.skill, 'read', 'L138 c2 is written pronunciation recognition')
+  assert.equal(writtenPronunciation.audio, null, 'L138 c2 must not imply audio evidence')
+  assert.match(writtenPronunciation.prompt, /文字注音.*\[은행 여페 이써요\].*不是听力题/u)
+  assert(l139.steps.some(s => s.body.includes('[일ː해요]')) &&
+    !l139.steps.some(s => s.body.includes('[이래요]')), 'L139: teach standard 일해요 with retained ㅎ')
+
+  // L137: static existence & destination 에 in these prescribed forms; not a universal ban on 을/를
   assert(l137.steps.some(s => s.display === '집에 있어요.') && l137.steps.some(s => s.display === '회사에 다녀요.'), 'L137: core 에 demos')
   for (const t of allTasks(l137)) {
     for (const ans of t.accepted) {
