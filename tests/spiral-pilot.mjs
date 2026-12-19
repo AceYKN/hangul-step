@@ -226,6 +226,47 @@ assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
  assert.equal(item.audioText,d.coreSteps[1].word)
 }
 
+// S29–S32: sound vs spelling and known examples vs timed/independent evidence.
+{
+ const [a,b,c,d]=movements(['S29','S30','S31','S32'])
+ assert.match(a.coreSteps[1].body,/停时.*ㅅ.*ㅌ.*\[ㄷ\]/u)
+ assert.match(a.coreSteps[2].body,/七种.*下一格/u)
+ assert.match(b.coreSteps[1].body,/밭을.*\[바치\].*腭化/u)
+ assert.match(b.layers.deepDive[0].body,/黏着成分.*不把这条用到所有相邻/u)
+ assert.match(c.coreSteps[0].body,/后格原写 ㅂ.*\[ㅃ\].*不把 ㅃ 写进去/u)
+ assert.match(c.coreSteps[1].body,/前一格的收尾/u)
+ assert.match(c.coreSteps[2].body,/标准读音是 \[감사함니다\]/u)
+ assert.match(d.coreSteps[1].body,/穿（鞋）.*\[신꼬\].*名词.*\[신고\]/u)
+ for(const id of ['s32-fl1','s32-fl2']){
+  const item=d.exercises.find(e=>e.id===id)
+  assert.equal(item.tier,'recall')
+  assert.doesNotMatch(item.prompt,/立刻|流利度/u)
+ }
+ assert.doesNotMatch(JSON.stringify([a,b,c,d]),/全韩国人都读|你已经掌握|自动读紧|原封不动滑到/u)
+}
+
+// S33–S36: one coherent order, standard sound variants, and no false transfer.
+{
+ const [a,b,c,d]=movements(['S33','S34','S35','S36'])
+ const t=a.exercises.find(e=>e.id==='s33-t1')
+ assert.equal(t.tier,'recall','the exact answer is in the legacy course and guide')
+ assert.ok(readFileSync('src/course.js','utf8').includes(t.orthography))
+ assert.ok(readFileSync('src/guide.js','utf8').includes(t.orthography))
+ assert.match(a.coreSteps[0].body,/空一格写 주세요/u)
+ assert.match(a.layers.traps[0].counterExample,/물이에요.*说明.*물 주세요.*请求/u)
+ assert.match(b.coreSteps[0].body,/홍차.*没.*收音/u)
+ assert.match(c.layers.deepDive[0].body,/\[ㅂ\].*\[ㅃ\].*都符合标准/u)
+ assert.doesNotMatch(c.layers.deepDive[0].body,/自动紧音化/u)
+ assert.match(d.coreSteps[0].body,/아이스 커피 주세요.*녹차예요.*第②步原样/u)
+ assert.doesNotMatch(d.coreSteps[0].body,/녹차 주세요/u)
+ assert.ok(d.exercises.filter(e=>e.audioGate).every(e=>e.tier==='recall'&&!/立刻|流利度/.test(e.prompt)))
+ const repair=d.exercises.find(e=>e.id==='s36-sp1')
+ assert.equal(repair.tier,'guided')
+ assert.match(repair.prompt,/绿茶.*不是.*原样点一次冰咖啡.*道谢/u)
+ assert.equal(repair.modelText,d.coreSteps[0].word)
+ assert.match(repair.cue,/只读点单句/u)
+}
+
 // 4. Pedagogical regression checks: S11/S12/S24 chunkOnly; no 요유 or 뫙
 for(const id of ['s11-greet-annyeong','s12-greet-thanks','s24-self-intro-scene']){
  const l=SPIRAL_LESSONS.find(x=>x.lessonId===id)
