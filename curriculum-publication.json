@@ -11,13 +11,13 @@
   },
   "stage0": {
     "active": {
-      "stage-0a": "abded9e10cc4b199ffed4c6628fb2704f22951ff4af9a7fb65ef37e3cb9b10db",
+      "stage-0a": "e135ec4ee8643c181cb6e85009cdd37fdc0d74220114704568339e1b52680413",
       "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
     },
     "companion": {
-      "role": "prepared",
+      "role": "previous",
       "pins": {
-        "stage-0a": "e135ec4ee8643c181cb6e85009cdd37fdc0d74220114704568339e1b52680413",
+        "stage-0a": "abded9e10cc4b199ffed4c6628fb2704f22951ff4af9a7fb65ef37e3cb9b10db",
         "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
       }
     }
