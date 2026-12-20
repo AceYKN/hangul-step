@@ -1007,7 +1007,10 @@
 
   function renderExerciseCard(ex,idx){
    const st=exState[idx]
-   const badge=root.HangulV2UI?root.HangulV2UI.renderScaffoldBadge(ex.tier||'recall'):''
+   const classroomRecall=ex.kind==='compose'&&ex.presentationTier==='recall'
+   const badge=classroomRecall
+    ?'<div class="scaffold-head" data-tier="recall"><span class="chip tier-recall">Tier 2 · 当堂句式回忆</span><small>用本课学过的句式写一遍，不算新情境迁移。</small></div>'
+    :root.HangulV2UI?root.HangulV2UI.renderScaffoldBadge(ex.tier||'recall'):''
    let body=''
 
    if(ex.kind==='choice'){
@@ -1015,12 +1018,14 @@
    }else if(ex.kind==='compose'){
     const canHint=((ex.tier!=='transfer'&&ex.allowHintBeforeFirst!==false)||st.missed)&&Array.isArray(ex.hints)&&st.hintsUsed<ex.hints.length&&!st.done
     const shownHints=Array.isArray(ex.hints)?ex.hints.slice(0,st.hintsUsed):[]
+    const beforeFirst=st.missed||st.done?'':classroomRecall?'先自己试写一次；答错后可以看提示。'
+     :ex.tier==='transfer'?'迁移题首次作答前不提供提示，先独立试写一次。':''
     body=`<div class="cur-compose">
      <label for="cur-answer-${idx}">用韩语作答（练习 ${idx+1}）</label>
      <small id="cur-rules-${idx}">${composeNote(ex)}</small>
      <input type="text" lang="ko" class="cur-input" id="cur-answer-${idx}" aria-describedby="cur-rules-${idx} cur-ime-${idx}" autocapitalize="none" autocorrect="off" data-cur-input="${idx}" value="${esc(st.value)}" placeholder="请用韩语键盘输入答案…" autocomplete="off" spellcheck="false"${st.done?' disabled':''}>
      <div class="line">
-      ${canHint?`<button type="button" class="text" data-cur-hint="${idx}">看一条提示（${st.hintsUsed}/${ex.hints.length}）</button>`:'<small>'+(ex.tier==='transfer'&&!st.missed&&!st.done?'迁移题首次作答前不提供提示，先独立试写一次。':'')+'</small>'}
+      ${canHint?`<button type="button" class="text" data-cur-hint="${idx}">看一条提示（${st.hintsUsed}/${ex.hints.length}）</button>`:'<small>'+beforeFirst+'</small>'}
       <button type="button" class="primary" data-cur-submit="${idx}"${st.done?' disabled':''}>检查答案</button>
      </div>
      <div id="cur-ime-${idx}" data-cur-ime="${idx}" role="status" aria-atomic="true"></div>

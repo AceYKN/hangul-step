@@ -298,6 +298,9 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
    backStep:p.backStep,format:p.format,rubric:p.rubric,acceptableNotes:p.acceptableNotes,
    ...composeMissCue(p),checkSpacing:true,checkPunctuation:true,trapId:trapFor(p)})
   exercises.push(compose(l.production,'transfer'))
+  // An explicitly authored classroom recall changes the card copy only.
+  // Keep the original tier used by hint gating and the evidence engine.
+  if(l.production.tier==='recall')exercises.at(-1).presentationTier='recall'
   // Scene labels and ledger links are metadata, not additional hints.
   const p1=target(l.production)
   const scene=t=>{
