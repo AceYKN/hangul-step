@@ -437,7 +437,7 @@
    title:'数杯数与个数：固有词与量词缩形',word:'한 잔',meaning:'一杯',add:'',
    goal:'从一杯和两杯学会点多份：先选量词，再换成量词前的数词形式；点单时按“东西＋数量＋请求”说。',
    coreSteps:[
-    {word:'한 잔',title:'数杯子、数个数用固有词：한 잔 / 두 잔',body:'问要几杯，用 잔（杯）；问普通东西有几个，可以用 개（个）。只数“一、二”时说 하나、둘；放到这两个量词前，换成 한、두，再留空格。先读 한 잔（一杯）和 두 잔（两杯），再看 한 개、두 개。',gloss:'一杯'},
+    {word:'한 잔',title:'数杯子、数个数用固有词：한 잔 / 두 잔',body:'韩语有两套常用的数法。这里先学用在少量物品上的一套，叫固有词数词。数杯用 잔（杯）；数一般东西的个数可以用 개（个），这两个词都叫量词。单说“一、二”是 하나、둘；在这两个量词前改用 한、두。数词和量词之间留空，例如 한 잔（一杯）。',gloss:'一杯'},
     {word:'두 잔',title:'点单语序：名词 + 数词 ␣ 量词',body:'先说要什么（커피），再说几杯（두 잔），最后加 S33 的请求 주세요。这一句是「커피 두 잔 주세요.」。数三或四时，在本课的量词前把 셋（3）换成 세、넷（4）换成 네，先看 세 개、네 개。',gloss:'两杯',contrastPairs:[['한 잔','一杯'],['두 잔','两杯'],['한 개','一个'],['두 개','两个']]}
    ],
    layers:{
@@ -458,15 +458,15 @@
     {id:'s37-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“一杯”。',answer:'한잔',orthography:'한 잔',audioWord:'한 잔',hints:['点饮料，先说数量，再用数杯子的量词。','单说“一”是 하나。放在量词前要缩成一格，下面收 ㄴ。量词另写一格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
     // This guided-number stem and the Stage 1 examples rule out cross-route unseen transfer.
     {id:'s37-t1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'换一个数量：只写“三杯”。先用量词前的数字形式，再写“杯”。',answer:'세잔',orthography:'세 잔',allowHintBeforeFirst:false,hints:['这不是单独报数字，是在给杯子计数。想想“三”放到量词前时用哪种形式。','像本课写过的“一杯”一样，先用韩文写数词，再写数杯子的量词，中间留一格。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s37-order'},
-    {id:'s37-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'向店员点两杯咖啡，用一句话说清饮品和数量。',cue:'示范只读“两杯”。注意数字放在量词前怎么变。',modelText:'두 잔',meaning:'两杯'}
+    {id:'s37-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'向店员点两杯咖啡，用一句话说清饮品和数量。',cue:'先尝试说整句。示范只读“两杯”，用来核对杯数。忘了饮品放哪边，可以回看第 2 步的整句。',modelText:'두 잔',meaning:'两杯'}
    ]
   },
   {
    code:'S38',unit:9,stage:0,lessonId:'s38-sino-prices',edition:1,
    title:'看懂韩元标价牌：汉字词数词与千/万',word:'사천 원',meaning:'四千韩元',add:'',
-   goal:'认识汉字词数词 1–10 概览并熟练运用「이 / 삼 / 사 / 오 + 천 원」听懂常见整千韩元标价。',
+   goal:'练用 이、삼、사、오 和 천 원 报两千到五千韩元，认出常见整千价签。其余汉字词数词有站内速查，不是本课必答。',
    coreSteps:[
-    {word:'사천 원',title:'不是几杯，而是几韩元',body:'上课用 한、두 数杯。现在看右边的 원，意思是韩元，说明这个数字是钱，不是杯数。先认报价格要用的 이（2）、삼（3）、사（4）、오（5），跟按钮听韩语读法，不靠中文读音猜。',gloss:'四千韩元'},
+    {word:'사천 원',title:'不是几杯，而是几韩元',body:'上一课用 한、두 数杯。这次看到末尾的 원（韩元），就知道在报价格。报价格要用另一套，叫汉字词数词：이（2）、삼（3）、사（4）、오（5）。上面的按钮播放“四千韩元”，下一步再把四个价格并排听。不要按中文发音猜。',gloss:'四千韩元'},
     {word:'삼천 원',title:'听懂常见咖啡馆整千标价',body:'천 是千，把数字放在 천 前面连写，再空一格写货币单位 원。比如 삼 和 천 连成 삼천，再写 원，就是 3,000 韩元。换成 사 或 오，就得到 4,000 或 5,000 韩元。만 是万，这一课只先认它。',gloss:'三千韩元',contrastPairs:[['이천 원','2,000 韩元'],['삼천 원','3,000 韩元'],['사천 원','4,000 韩元'],['오천 원','5,000 韩元']]}
    ],
    layers:{
@@ -483,7 +483,7 @@
     {word:'만 원',meaning:'一万韩元',role:'receptive'}
    ],
    exercises:[
-    {id:'s38-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'盲听收银台报价：听完选出正确价签。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사(四) + 천(千) + 원。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1,trapId:'s38-sys'},
+    {id:'s38-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'사천 원',meaning:'四千韩元',audioSource:'tts',prompt:'听一条刚练过的整千报价，再选对应价签。用示范音回想熟词，不是陌生报价测试。',options:[{label:'3,000 韩元',why:'3,000 是 삼천 원。'},{label:'4,000 韩元',why:'正确！사(四) + 천(千) + 원。'},{label:'5,000 韩元',why:'5,000 是 오천 원。'}],correctIndex:1,trapId:'s38-sys'},
     {id:'s38-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“三千韩元”。',answer:'삼천원',orthography:'삼천 원',audioWord:'삼천 원',hints:['报价格用汉字词数数，别把点三杯时的“三”搬来。','把“三”和“千”连写，表示韩元的单位另写。“三”读完要闭唇，下面收 ㅁ。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ',trapId:'s38-sys'},
     {id:'s38-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看价签「4,000원」，用韩语报出完整价格。',cue:'数字和货币单位一起说。',modelText:'사천 원',meaning:'四千韩元'}
    ]
@@ -494,17 +494,17 @@
    goal:'会用 이거 얼마예요? 问眼前这件商品的价格；听数字时先分清是件数、杯数还是钱。',
    coreSteps:[
     {word:'이거 얼마예요?',title:'问价怎么说：这个＋多少钱？',body:'先指眼前这件东西，说 이거（这个）。얼마 是“多少”，放在价钱场景就是“多少钱”；最后一格 마 底下没有收音，接上 S23 学过的 예요。两部分中间留空，所以写作 이거 얼마예요?',gloss:'这个多少钱？'},
-    {word:'얼마예요?',title:'先听单位：在问几个，还是问钱？',body:'数杯或数件，留意 잔（杯）、개（个），例如 한 잔、두 개。听到 원 是韩元，例如 삼천 원、사천 원。同一句里也可能分别有数量和价格，先把两个单位分开找。',gloss:'多少钱？'}
+    {word:'얼마예요?',title:'先听单位：在问几个，还是问钱？',body:'上面的按钮读的是“多少钱？”，没有报价格。要分清数量和钱，先认数字后面的单位：잔 是杯、개 是个、원 是韩元。比如 한 잔 是一杯，삼천 원 是三千韩元。若一次听到两个单位，先对齐各自的数字，再判断哪些是数量、哪些是钱。',gloss:'多少钱？'}
    ],
    layers:{
     deepDive:[{title:'买好几样想问总价怎么说？',body:'已经挑好几样，想问这些加起来的价格，可以说「다 얼마예요?」。这里 다 是“一起算上、全部”；这句先整体认，不要求主动写。'}],
-    traps:[{id:'s39-unit',title:'先看量词再选数词，绝不混搭',body:'例如两杯咖啡收 4,000 韩元。“两杯”是 두 잔，不说成金额的数字；“4,000 韩元”是 사천 원，不把表示几杯的 네 放进价钱里。'}],
+    traps:[{id:'s39-unit',title:'先看量词再选数词，绝不混搭',body:'例如一杯咖啡收 3,000 韩元。“一杯”里的 한 是数东西时用的形式；“3,000 韩元”用汉字词数词。两边即使都在说数字，也要先辨认各自的单位。'}],
     reference:[{kind:'faq',title:'얼마 里的 ㄹ 怎么读？',body:'第一格 얼 底下的 ㄹ 用舌尖接触上牙后方收住。第二格 마 用双唇合拢起音。先把两格念清，再连起来，不添其他元音。'}],
     jaNote:'对应日语「これはいくらですか？」。'
    },
    vocabNew:[{word:'얼마예요?',meaning:'多少钱？',role:'productive'}],
    exercises:[
-    {id:'s39-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'要表达“买两杯、一共四千韩元”，下面哪一组数词搭配完全正确？',options:[{label:'두 잔 / 사천 원',why:'正确！杯数用固有词 두，钱数用汉字词 사천。'},{label:'이 잔 / 네천 원',why:'两套数词正好用反啦！'}],correctIndex:0,trapId:'s39-unit'},
+    {id:'s39-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'要表达“买两杯、一共四千韩元”，下面哪一组数词搭配完全正确？',options:[{label:'두 잔 / 사천 원',why:'正确！杯数用固有词 두，钱数用汉字词 사천。'},{label:'이 잔 / 네천 원',why:'数杯不按报价格的读法，报钱也不按量词前的读法。回想 S37 怎样数杯，S38 怎样把数字与“千韩元”接起来。'}],correctIndex:0,trapId:'s39-unit'},
     {id:'s39-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'听音独立拼出“多少钱”。',answer:'얼마예요',orthography:'얼마예요?',audioWord:'얼마예요?',hints:['单独问价，不加“这个”。先回想表示“多少”的两个字。','第一格收 ㄹ，第二格没有收音。后面紧贴两格礼貌句尾，整句是在提问。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s39-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'面包旁边没有价签。指着面包，礼貌地问“这个多少钱？”',cue:'示范保留了“这个”。听听句尾的语调。',modelText:'이거 얼마예요?',meaning:'这个多少钱？'}
    ]
@@ -512,21 +512,21 @@
   {
    code:'S40',unit:9,stage:0,lessonId:'s40-counter-fluency',edition:1,isFluencyOnly:true,
    title:'用熟句点单和问价',word:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。',add:'',
-   goal:'用熟句练两件事：听清点了什么、几杯，分清问价和问名称；随后练自己点单、问价、道谢。',
+   goal:'听两条熟句，分别判断每句在说什么。再按场景练自己点单、问价、道谢。',
    coreSteps:[
-    {word:'커피 두 잔 주세요.',title:'先报饮品和杯数，再问价',body:'对着柜台说「커피 두 잔 주세요.」。如果没看到价格，再问「얼마예요?」。假如店员报价 사천 원，就和“4,000 韩元”对上；听力题只练点单与问价，不要把它当成听懂新账单。',gloss:'请给我两杯咖啡。'}
+    {word:'커피 두 잔 주세요.',title:'先报饮品和杯数，再问价',body:'对着柜台说「커피 두 잔 주세요.」。如果没看到价格，再问「얼마예요?」。假如店员报价 사천 원，就和“4,000 韩元”对上。接下来分别听两条练过的话，每条听完再答；不另播新报价。',gloss:'请给我两杯咖啡。'}
    ],
    layers:{
     deepDive:[{title:'数量和价钱同时出现，怎么对？',body:'先把数量和钱分两栏想：左边记“几杯”，右边记“几韩元”。不确定时先听两者的单位，再去找各自的数字；听到 두 不代表钱数也要用同一个数字说法。'}],
-    traps:[{id:'s40-mix',title:'听见 천 원 就切汉字词，听见 잔/개 就切固有词',body:'听漏数字，可以重播，别仅凭单位就猜是几。做对熟句只说明记得例子。'}],
+    traps:[{id:'s40-mix',title:'在这几笔小额订单里，先分清钱和件数',body:'本组用固有词数少量的杯数、件数，用汉字词报金额。以后还会遇到更大的数量和别的量词，别把这一组的搭配套到所有场合。听漏数字可以重播；单位能说明在数什么，不能告诉你有几个。'}],
     reference:[{kind:'faq',title:'零散金额和电话号码在哪学？',body:'第 1 级单元 1.7：第 148 课练电话号码，第 149 课练 4,500 韩元这类价格。电话号码逐位读，价格按数值读。'}],
     jaNote:'同理，先抓量词再反应数字。'
    },
    vocabNew:[],
    exercises:[
     {id:'s40-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。',audioSource:'tts',prompt:'听一个练过的点单句，选出饮品和数量。',options:[{label:'一杯咖啡',why:'一杯是 한 잔。'},{label:'两杯咖啡',why:'这句先报咖啡，再报两杯，最后是请求。'},{label:'两杯红茶',why:'红茶是 홍차。'}],correctIndex:1},
-    {id:'s40-fl2',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'이거 얼마예요?',meaning:'这个多少钱？',audioSource:'tts',prompt:'听一个练过的问句，判断顾客在问什么。',options:[{label:'这是什么',why:'如果是在问名称，表示“什么”的词会是 뭐。'},{label:'这个多少钱',why:'这里用的是 얼마，在问价钱。'},{label:'在哪里',why:'哪里是 어디。'}],correctIndex:1},
-    {id:'s40-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'向店员点两杯咖啡，问多少钱，最后道谢。',cue:'示范只读点单句，留意饮品、杯数和请求的先后顺序。',modelText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。'}
+    {id:'s40-fl2',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'이거 얼마예요?',meaning:'这个多少钱？',audioSource:'tts',prompt:'先听一条练过的话，再选它的意思。可以重播，不计速度。',options:[{label:'这是什么',why:'如果是在问名称，表示“什么”的词会是 뭐。'},{label:'这个多少钱',why:'这里用的是 얼마，在问价钱。'},{label:'在哪里',why:'哪里是 어디。'}],correctIndex:1},
+    {id:'s40-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'向店员点两杯咖啡，问多少钱，最后道谢。',cue:'先试说完三句，再听示范核对第一句。示范只读点单句；问价忘了回看 S39 第 2 步，道谢忘了回看 S12 第 1 步。这里自己核对，不给口语打分。',modelText:'커피 두 잔 주세요.',meaning:'请给我两杯咖啡。'}
    ]
   },
 
@@ -566,20 +566,20 @@
    title:'今天、明天与看懂营业时间牌',word:'오늘',meaning:'今天',add:'',
    goal:'掌握高频时间词「오늘 / 내일 / 오전 / 오후」，并能看懂店铺「부터 ~ 까지」营业时间牌。',
    coreSteps:[
-    {word:'오늘',title:'今天与明天：오늘 / 내일',body:'先选哪天：오늘 是今天，내일 是明天。再选一天里的时段：오전 表示中午以前，오후 表示中午以后。两点常说“下午两点”，八点则说“晚上八点”。最后加 S41 的钟点。比如 내일 오후 두 시，从左到右就是“明天＋下午＋两点”。',gloss:'今天'},
-    {word:'오후 두 시',title:'看懂营业牌：부터（从）~ 까지（到）',body:'先读写成数字的牌子「오전 9시 ~ 오후 8시」：上午九点开始，晚上八点结束。波浪线两侧是开始和结束。写成词时，부터（从）贴在开始时间后，까지（到）贴在结束时间后。九和八的韩语读法不在本课考。',gloss:'下午两点',contrastPairs:[['오늘','今天'],['내일','明天'],['오전','上午'],['오후','下午']]}
+    {word:'오늘',title:'今天与明天：오늘 / 내일',body:'先选哪天：오늘 是今天，내일 是明天。再选一天里的时段：在营业时间牌上，오전 表示中午之前（AM）；오후 从中午开始（PM），也可以是晚上。比如标着 오후 时，2 点是下午两点，8 点是晚上八点。最后加 S41 的钟点。比如 내일 오후 두 시，从左到右就是“明天＋下午＋两点”。',gloss:'今天'},
+    {word:'오후 두 시',title:'看懂营业牌：부터（从）~ 까지（到）',body:'先读写成数字的牌子「오전 9시 ~ 오후 8시」：上午九点开始，晚上八点结束。波浪线两侧是开始和结束。同一块牌也可以写成「오전 9시부터 오후 8시까지」。부터（从）紧贴开始的 9시，까지（到）紧贴结束的 8시；两个时间段之间留一格。这里看懂牌子即可，不必念出九和八的韩语。',gloss:'下午两点',contrastPairs:[['오늘','今天'],['내일','明天'],['오전','中午之前（AM）'],['오후','中午以后，也可到晚上（PM）']]}
    ],
    layers:{
     deepDive:[{title:'为什么今天不要求背完周一到周日？',body:'先学这四个时间词，够看懂本课的牌子和明天几点。星期与日期留到第 153 课；如果真实牌子另写了只在哪些天营业，还要确认日期。'}],
     traps:[{id:'s42-day',title:'今天、明天先直接说，不加钟点标记',body:'本课只是读日期和时段，不必加小词。下一课说“在两点”时，标记会贴到具体的钟点上；今天、明天照原样说，不把钟点标记紧跟在它们后面。'}],
-    reference:[{kind:'faq',title:'오전 和 오후 怎么记？',body:'前后两个词的开头都是 오。后面是 전 就想午前（上午），是 후 就想午后（下午）；把整词认成一个时间段。'}],
+    reference:[{kind:'faq',title:'오전 和 오후 怎么记？',body:'前后两个词的开头都是 오。전 是“前”，오전 是中午之前；후 是“后”，오후 是中午以后。营业牌上的 오후 包括晚上，先看这个时段词，再看牌上的具体钟点。'}],
     jaNote:'「오전 / 오후」与日语「午前 / 午後」同源同义。'
    },
    vocabNew:[
     {word:'오늘',meaning:'今天',role:'productive'},
     {word:'내일',meaning:'明天',role:'productive'},
     {word:'오전',meaning:'上午',role:'productive'},
-    {word:'오후',meaning:'下午',role:'productive'}
+    {word:'오후',meaning:'中午以后，报钟点时也包括晚上',role:'productive'}
    ],
    exercises:[
     {id:'s42-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'내일',meaning:'明天',audioSource:'tts',prompt:'先听时间词，选出对应意思。',options:[{label:'今天',why:'今天是 오늘。'},{label:'明天',why:'正确！내일 是明天。'},{label:'上午',why:'上午是 오전。'}],correctIndex:1},
@@ -615,21 +615,21 @@
   },
   {
    code:'S44',unit:10,stage:0,lessonId:'s44-routine-fluency',edition:1,isFluencyOnly:true,
-   title:'用熟词听时间和去向',word:'오늘 오후 한 시',meaning:'今天下午一点',add:'',
-   goal:'分两条短音频练：一条找哪天、时段和钟点；另一条辨认准备去哪。最后只按日程卡说时间。',
+   title:'两条熟句听辨与日程报时',word:'오늘 오후 한 시',meaning:'今天下午一点',add:'',
+   goal:'听两条已练过的短音，分别选出听到的意思。最后按日程卡报时。这是熟句练习，不算第一次听懂陌生人。',
    coreSteps:[
-    {word:'오늘 오후 한 시',title:'先把时间按三部分听',body:'这次是熟句合成音，可以多听。第一条从“今天下午一点”找三部分，第二条另听“去咖啡店”。不用往第一条里猜一个没有说出的地点或动作。',gloss:'今天下午一点'}
+    {word:'오늘 오후 한 시',title:'先把时间按三部分听',body:'先把上面的时间示范拆成哪天、时段和钟点。练习的第一条与第二条各自播放；听完再选实际听到的意思，不用凭上一条猜下一条。两条都是以前练过的合成音。',gloss:'今天下午一点'}
    ],
    layers:{
     deepDive:[{title:'抓语音细节的小窍门',body:'先抓最前面是 오늘（今天）还是 내일（明天），再抓 오전/오후，最后抓钟点 한 시 / 두 시。'}],
-    traps:[{id:'s44-time',title:'听清 오전（上午）与 오후（下午）只差末格',body:'前格都是 오，重点盯住第二格 전（前）还是 후（后）！'}],
+    traps:[{id:'s44-time',title:'听清 오전（上午）与 오후（中午起，也包括晚上）',body:'前格都是 오，重点盯住第二格 전（前）还是 후（后）！'}],
     reference:[{kind:'faq',title:'快完成阶段 0 啦！最后单元 S12 学什么？',body:'最后四课先练键盘输入，再分别检查这阶段已学的阅读、听辨、写法和口语自查；自查不等于真人口试。'}],
     jaNote:'这几个示例都用“哪天＋上午/下午＋钟点”；和日语或中文对照时，仍按听见的具体时间判断。'
    },
    vocabNew:[],
    exercises:[
     {id:'s44-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'오늘 오후 한 시',meaning:'今天下午一点',audioSource:'tts',prompt:'第一条：听完熟悉的时间短语，再选准确时间。',options:[{label:'今天下午一点',why:'正确！오늘 오후 한 시。'},{label:'明天下午一点',why:'明天是 내일。'},{label:'今天上午一点',why:'上午是 오전。'}],correctIndex:0,trapId:'s44-time'},
-    {id:'s44-fl2',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'카페에 가요.',meaning:'去咖啡店。',audioSource:'tts',prompt:'第二条：另听一个练过的动作，选出说话人要做的事。',options:[{label:'去咖啡店',why:'听到的是去咖啡店，不是已经在柜台点单。'},{label:'点两杯咖啡',why:'这条说的是去哪里；点单才会加上请求 주세요。'},{label:'自我介绍',why:'这条只说去哪里，没有报名字或身份。'}],correctIndex:0},
+    {id:'s44-fl2',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'카페에 가요.',meaning:'去咖啡店。',audioSource:'tts',prompt:'第二条：听完再选这段话的意思。',options:[{label:'去咖啡店',why:'听到的是去咖啡店，不是已经在柜台点单。'},{label:'点两杯咖啡',why:'这条说的是去哪里；点单才会加上请求 주세요。'},{label:'自我介绍',why:'这条只说去哪里，没有报名字或身份。'}],correctIndex:0},
     {id:'s44-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'看日程卡「今天 13:00」，用“今天下午……”报出时间。',cue:'13:00 是下午一点。只报哪天、上午或下午、几点，不另外补地点。',modelText:'오늘 오후 한 시',meaning:'今天下午一点'}
    ]
   },
