@@ -66,6 +66,10 @@
 | s46-t2 | 물을 주세요. | ko / F1 | [ko/e/e0f0a019.mp3](ko/e/e0f0a019.mp3) |
 
 
+### 第 167 课 · 更正分写后的合成示范
+
+第 1 步的「지난 주말에 시장에 갔어요.」用 [Supertonic 2 固定版](https://huggingface.co/Supertone/supertonic-2/tree/75e6727618a02f323c720cba9478152d4bc16ca4) ko / F1、10 步、速度 1.0 本地生成。文件为 [2a3d9d6a.mp3](ko/2/2a3d9d6a.mp3)，SHA-256 `da04e5c91123e49a70e65eacaab2a0cb5f899e851a9706c6c90ab1a849fbc033`。仅供跟读，属机器生成，不是授权真人录音或听力评估，不分发模型或声线包。模型许可参见 [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-2/blob/75e6727618a02f323c720cba9478152d4bc16ca4/LICENSE)。
+
 ### 第 174–187 课：预制合成练习音
 
 这两单元使用固定版本的 Supertonic 2 在本地生成整句：韩语 F1、1.0 倍、10 步，输出为 24 kHz 单声道、80 kbps MP3，整段目标响度 −19 LUFS。页面以源码中的标准拼写定位文件，慢放复用同一文件。新增课内示范与第 184 课的三段指路素材都不是人声；指路选练不记录独立听力成绩，音频未正常播完不开放选择。逐句母语听审见[待复核清单](../docs/review-queue.md)。
