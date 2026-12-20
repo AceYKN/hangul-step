@@ -9,9 +9,9 @@
    "last": 206,
    "count": 90,
    "units": 15,
-   "url": "./stages/stage-1.json?v=e553ca42881a3d8a",
-   "sha": "e553ca42881a3d8ae7030824fd1e7cbcff3937a60f1246a30616bfa442c1f7a2",
-   "bytes": 1492695
+   "url": "./stages/stage-1.json?v=48bbd5e976ca742d",
+   "sha": "48bbd5e976ca742d95cad7003a916388594e42075fcda82f63da6eff32f11add",
+   "bytes": 1492016
   }
  ],
  "index": [
@@ -526,7 +526,7 @@
    "unit": "u1-10",
    "kind": "core",
    "title": "诊所：愿望 vs 计划 vs 能力 vs 移动目的四连辨",
-   "pattern": "用同一个 ㄹ 收音动词 만들다 串起四种句型一次看穿接续规律，彻底清扫 거에요 / 할수 / 三称 싶어요 / 놀으러 四大雷区"
+   "pattern": "用同一个 ㄹ 收音动词 만들다 比较四种表达，按场景选句型，再核对接法和空格。"
   },
   {
    "no": 174,
