@@ -1,10 +1,10 @@
 {
   "version": 2,
   "mode": "content-addressed",
-  "active": "e58355d064f5a2c85de90296526d90c44f8f767c5bfc6b46466ed5de17ff6f85",
+  "active": "f575108b8dff36b8e11891ef602b92d10421b41d37507788bb5902bb7b686b34",
   "companion": {
-    "role": "prepared",
-    "sha": "f575108b8dff36b8e11891ef602b92d10421b41d37507788bb5902bb7b686b34"
+    "sha": "e58355d064f5a2c85de90296526d90c44f8f767c5bfc6b46466ed5de17ff6f85",
+    "role": "previous"
   },
   "frozenAliases": {
     "curriculum/manifest.json": "3772cb3cc42803397c1993c2e3c3916543070311dec57eb53de504af319c54cb",

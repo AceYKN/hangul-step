@@ -38,7 +38,7 @@ node tests/stage-validate.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-在浏览器打开 <http://127.0.0.1:8000/>。Windows 最后一条命令也可用 `py -3 -m http.server 8000 --bind 127.0.0.1`。不再支持双击 index.html 载入课文。旧进度保存在原来的浏览器和网址下；若以前用 localhost，请继续用 <http://localhost:8000/>。发布时一并提交生成的 `index.html` 和 `stages/stage-0a.json`、`stages/stage-0b.json`，GitHub Pages 使用 main 分支根目录。不要手改生成文件。见[分卷、进度与测试](docs/stage-loading.md)。
+在浏览器打开 <http://127.0.0.1:8000/>。Windows 最后一条命令也可用 `py -3 -m http.server 8000 --bind 127.0.0.1`。不再支持双击 index.html 载入课文。旧进度保存在原来的浏览器和网址下；若以前用 localhost，请继续用 <http://localhost:8000/>。GitHub Pages 使用 main 分支根目录。发布时先按[课程包发布流程](docs/curriculum-asset-rollout.md)预部署并核对版本化课程包，再切换配置与生成的 `index.html`；保留旧入口使用的冻结目录和分卷。不要手改生成文件。见[分卷、进度与测试](docs/stage-loading.md)。
 
 自动检查覆盖全部现代韩文预组音节的拆拼往返、各课字母前置、题目与选项结构、逐课推进、错题及复习时间。发音、例句自然度与读者体验仍需人工复核。欢迎在 Issues 里注明具体课号、遇到的困难和设备。
 

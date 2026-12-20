@@ -66,6 +66,35 @@
   })
  }
 
+ // The picture repeats the Chinese scene already in #117 p1. It adds no
+ // spelling/role-order hint, lookup action, or independently graded step.
+ function reverseScene117(lesson,ex){
+  if(lesson.no!==117||lesson.lessonId!=='l1-sov-word-order'||lesson.edition!==1||
+     ex.kind!=='compose'||ex.id!=='p1')return ''
+  return `<svg class="cur-prompt-scene" width="270" height="112" viewBox="0 0 270 112" role="img" aria-label="左边是狮子，右边的鸭子正朝左看着狮子。">
+  <rect width="270" height="112" rx="14" fill="#f3f6ef"/>
+  <path d="M23 96h69m84 0h67" stroke="#6f827b" stroke-width="1.4" stroke-linecap="round"/>
+  <g fill="#e9b56b" stroke="#473415" stroke-width="2.1" stroke-linejoin="round">
+   <path d="M43 85c5-13 27-13 33 0l6 11H36Z"/>
+   <path d="M59 23c8-3 13 1 16 5 7-1 12 4 12 11 5 4 6 10 2 16 4 6 3 12-3 16-1 7-7 10-14 9-5 5-10 5-15 2-6 4-13 3-17-3-7 0-12-5-12-11-6-5-6-12-2-17-3-6-1-13 5-16 0-6 6-10 12-9 5-5 10-6 16-3Z" fill="#a86131"/>
+   <circle cx="43" cy="40" r="7"/><circle cx="71" cy="40" r="7"/>
+   <ellipse cx="57" cy="58" rx="20" ry="19"/>
+   <ellipse cx="57" cy="66" rx="12" ry="8" fill="#fff4dd" stroke="none"/>
+   <path d="m53 62 4 3 4-3Z" fill="#473415"/><path d="M57 65v2m0 0q-4 5-8 1m8-1q4 5 8 1" fill="none"/>
+   <circle cx="49" cy="55" r="1.1" fill="#473415"/><circle cx="65" cy="55" r="1.1" fill="#473415"/>
+  </g>
+  <g stroke="#473415" stroke-width="2.1" stroke-linejoin="round">
+   <path d="M199 82v11m18-11v11m-18 0h-9m27 0h-9" fill="none" stroke-linecap="round"/>
+   <path d="M192 65c-9-2-15-12-15-21 0-10 7-17 17-17s17 8 17 17c0 11-1 18 9 21 10 3 18-1 22-6-1 16-12 25-30 25-15 0-24-6-20-19Z" fill="#ffe79d"/>
+   <path d="M179 45c-6 1-12 3-13 7 4 5 13 4 18 1" fill="#ea9c49"/>
+   <path d="M207 70q9 10 22 1" fill="none" stroke-linecap="round"/>
+   <circle cx="188" cy="42" r="1.4" fill="#473415"/>
+  </g>
+  <path d="M162 45Q134 38 101 48" fill="none" stroke="#295c50" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <path d="m109 40-9 8 11 2" fill="none" stroke="#295c50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`
+ }
+
  function composeNote(ex){
   const space=ex.checkSpacing===false?'空格不计':'空格也检查'
   const punct=ex.checkPunctuation===false?'标点不计':'标点按题意书写'
@@ -299,9 +328,9 @@
     }catch{} // Unverified or incompatible archived rows do not make a live tile.
     continue
    }
-   const due=no===173&&rec?.retrieval
-    ? earliestCurriculumDue(no,rec.retrieval)
-    : rec
+   const due=no===117
+    ? earliestCurriculumDue(no,rec?.retrieval)
+    : no===173&&rec?.retrieval?earliestCurriculumDue(no,rec.retrieval):rec
    if(due?.dueDate&&due.dueDate<=today){
     out.push({no,dueDate:due.dueDate,round:due.round||0,title:rec.title||('第 '+noStr+' 课')})
    }
@@ -319,6 +348,12 @@
  }
 
  function recordExercise(store,lesson,ex,st,correct){
+  if(isWorkedRecognition117(lesson,ex)){
+   // Let the learner try the example, without appending a score or changing
+   // the dates/exposure of an edition-1 c3 target already stored locally.
+   st.independent=false
+   return
+  }
   const skill=writtenSkill(ex)
   if(!skill)return
   const R=root.HangulRetrieval
@@ -371,7 +406,9 @@
  }
 
  function saveRetrieval(store,lesson,retrieval){
-  const due=isNegationHoldRange(lesson.no)
+  // Advanced backups verify this historical summary against every stored
+  // row. A held #117 row stays there; live dates are computed separately.
+  const due=lesson.no===117||isNegationHoldRange(lesson.no)
    ?Object.values(retrieval.targets).filter(t=>t?.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
    :earliestCurriculumDue(lesson.no,retrieval)
   store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
@@ -874,7 +911,7 @@
    done:false,
    missed:false,
    hintsUsed:0,
-   independent:Boolean(writtenSkill(ex)),
+   independent:Boolean(writtenSkill(ex))&&!isWorkedRecognition117(lesson,ex),
    feedbackHtml:'',
    value:ex.kind==='writing_workshop'?(store.writingDrafts[lesson.lessonId]||''):'',
    speakCtrl:ex.kind==='speak_selfcheck'&&root.HangulV2UI?root.HangulV2UI.createSpeakSelfCheck({
@@ -1065,8 +1102,11 @@
   function renderExerciseCard(ex,idx){
    if(isNegationHeldPlaceholder(lesson,ex.id))return '<article class="card pad cur-ex-card" data-ex-idx="'+idx+'" data-cur-held="'+ex.id+'"><h3>这道旧题暂停计分</h3><p class="tip">原练习记录保留，修订项暂未验证。</p></article>'
    const st=exState[idx]
+   const scene=reverseScene117(lesson,ex)
    const classroomRecall=ex.kind==='compose'&&ex.presentationTier==='recall'
-   const badge=classroomRecall
+   const badge=isWorkedRecognition117(lesson,ex)
+    ?'<div class="scaffold-head" data-cur-worked-recognition="c3"><span class="chip">跟着示范辨认</span><small>可以对照第 4 步；本题只练习，不计独立成绩，也不新增复习安排。</small></div>'
+    :classroomRecall
     ?'<div class="scaffold-head" data-tier="recall"><span class="chip tier-recall">Tier 2 · 当堂句式回忆</span><small>用本课学过的句式写一遍，不算新情境迁移。</small></div>'
     :root.HangulV2UI?root.HangulV2UI.renderScaffoldBadge(ex.tier||'recall'):''
    let body=''
@@ -1081,7 +1121,7 @@
     body=`<div class="cur-compose">
      <label for="cur-answer-${idx}">用韩语作答（练习 ${idx+1}）</label>
      <small id="cur-rules-${idx}">${composeNote(ex)}</small>
-     <input type="text" lang="ko" class="cur-input" id="cur-answer-${idx}" aria-describedby="cur-rules-${idx} cur-ime-${idx}" autocapitalize="none" autocorrect="off" data-cur-input="${idx}" value="${esc(st.value)}" placeholder="请用韩语键盘输入答案…" autocomplete="off" spellcheck="false"${st.done?' disabled':''}>
+     <input type="text" lang="ko" class="cur-input" id="cur-answer-${idx}" aria-describedby="${scene?'cur-prompt-'+idx+' ':''}cur-rules-${idx} cur-ime-${idx}" autocapitalize="none" autocorrect="off" data-cur-input="${idx}" value="${esc(st.value)}" placeholder="请用韩语键盘输入答案…" autocomplete="off" spellcheck="false"${st.done?' disabled':''}>
      <div class="line">
       ${canHint?`<button type="button" class="text" data-cur-hint="${idx}">看一条提示（${st.hintsUsed}/${ex.hints.length}）</button>`:'<small>'+beforeFirst+'</small>'}
       <button type="button" class="primary" data-cur-submit="${idx}"${st.done?' disabled':''}>检查答案</button>
@@ -1113,7 +1153,8 @@
    return `<article class="card pad cur-ex-card ${st.done?'cur-ex-passed':''}" data-ex-idx="${idx}">
     <div class="line"><small>练习 ${idx+1} / ${exercises.length}</small>${st.done?'<span class="chip cur-done">已完成</span>':''}</div>
     ${badge}
-    <h3>${markKo(ex.prompt)}</h3>
+    <h3${scene?' id="cur-prompt-'+idx+'"':''}>${markKo(ex.prompt)}</h3>
+    ${scene}
     ${body}
     ${st.feedbackHtml}
     ${st.archivePractice?'<p class="tip">本次只练习，未写入旧题复习成绩。</p>':''}
@@ -1152,7 +1193,9 @@
    let nextDue
    if(isNegationHoldRange(no)){
     try{nextDue=review?.retrieval?practice.nextEligibleDate(review.retrieval,today()):null}catch{}
-   }else nextDue=no===173&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
+   }else nextDue=no===117
+    ?earliestCurriculumDue(no,review?.retrieval)?.dueDate
+    :no===173&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
    const reviewMessage=!persisted?'本页练习没有保存，重新打开后不会保留本次进度。'
     :nextDue?'下次复习：'+esc(nextDue)+'。各项分开安排，订正不会覆盖首次结果。'
     :isNegationHoldRange(no)&&review?.retrieval?'旧练习与所存复习日期已保留。目前没有可继续评分的到期练习。'

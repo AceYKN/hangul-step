@@ -60,6 +60,21 @@ export function checkUnitTwo(lessons, prior) {
 
   // L123: -어요 non-ㅏ/ㅗ harmony, contraction & 되다 -> 돼요 (never 되요)
   assert(l123.steps.some(s => s.display === '돼요.') && l123.steps.some(s => s.display === '쉬어요.'), 'L123: 돼요 & 쉬어요 boundary demos')
+  // Learners must encounter the D4 noun before being asked to write the sentence.
+  assert.equal(l123.vocabNew.find(v=>v.ko==='주스')?.role,'productive','L123: the D4 noun is productive')
+  assert.match(l123.steps[3].body,/果汁写 주스：주 用 ㅈ 和 ㅜ，스 用 ㅅ 和 ㅡ，两格都没有收音/,'L123: teach the D4 noun in layer 1')
+  assert.equal(l123.steps[3].audio.text,'쉬어요.','L123: no fabricated recording for the spelling card')
+  assert.match(l123.steps[3].body,/示范音只读“休息”这句/,'L123: explicitly separate demonstrated audio and the new word card')
+  assert.deepEqual(l123.steps[3].diagram.slice(2).map(row=>row[1]),['주','스'],'L123: separate visually identified spelling card')
+  assert.match(l123.steps[1].body,/都可用全形/,'L123: explain optional contraction in layer 1')
+  assert.match(l123.steps[1].diagram[4][0],/보내다/,'L123: narrow ㅐ reduction example to this verb')
+  for (const q of allTasks(l123)) {
+    assert.match(q.prompt,/句末加半角句号/,'L123 '+q.id+': explain the required punctuation before grading')
+  }
+  for (const q of [l123.checks[1],l123.checks[2],l123.production,...l123.revisit.slice(0,2)]) {
+    assert.match(q.prompt,/短形/,'L123 '+q.id+': explicitly ask for the targeted variant')
+  }
+  assert.match(l123.checks[1].choices[2].why,/보내어요 是规范全形/,'L123: distinguish task format from a spelling error')
   for (const t of allTasks(l123)) {
     for (const ans of t.accepted) {
       assert(!/(?:되요|쉬요|배와요|먹아요)/.test(ans), 'L123 forbidden form: ' + ans)
@@ -94,6 +109,18 @@ export function checkUnitTwo(lessons, prior) {
       assert(!/(?:언제에|어떠케|어떡해 가요|누구가)/.test(ans), 'L126 forbidden interrogative form: ' + ans)
       assert(/(?:누구|무엇|뭐|어디|언제|왜|어떻게)/.test(ans), 'L126 must contain core interrogative: ' + ans)
     }
+  }
+
+  // L124: requirements must be taught in the main screen, not inferred
+  // from a recognition-only label or an answer counted as the sole spelling.
+  assert.equal(l124.vocabNew.find(v=>v.ko==='교실')?.role,'productive','L124: the D11 noun is productive')
+  assert.match(l124.steps[2].body,/教室写 교실：교 用 ㄱ 和 ㅛ，실 用 ㅅ 和 ㅣ，底下有 ㄹ/,'L124: teach the D11 noun in layer 1')
+  assert.match(l124.steps[1].body,/音乐写 음악/,'L124: teach the p1 noun in layer 1')
+  assert.match(l124.faq[0].a,/사과는 좋아요.*省略宾语助词/,'L124: distinguish topic and zero particles from this exercise')
+  assert.match(l124.checks[1].prompt,/本题要写出苹果作宾语时的格助词/,'L124: restrict c2 case marking claim to the exercise')
+  assert.match(l124.steps[0].body,/全形 공부하여요/,'L124: teach the full form before targeting the short form')
+  for(const q of [l124.checks[0],...allTasks(l124)]){
+    assert.match(q.prompt,/短形/,'L124 '+q.id+': explicitly require the targeted short form')
   }
 }
 

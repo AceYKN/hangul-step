@@ -9,8 +9,14 @@ const {html,manifest,packet:body,entry:stage,publication}=publishedCurriculumFil
 const {lessons}=JSON.parse(body)
 assert.equal(lessons.length,stage.count)
 assert(lessons.length)
-// Only these two recognition items are paused in the published edition.
-// Do not derive the expected hold list from the runtime we are testing.
+// Two exact recognition items are paused, and one exact worked example
+// stays interactive without grading. Never derive these from the runtime.
+const worked={no:117,lessonId:'l1-sov-word-order',edition:1,id:'c3'}
+const workedLesson=lessons.find(l=>l.lessonNo===worked.no)
+assert.equal(workedLesson?.lessonId,worked.lessonId)
+assert.equal(workedLesson?.edition,worked.edition)
+const workedCheck=workedLesson.checks.find(c=>c.id===worked.id)
+assert.equal(workedCheck?.choices.length,3)
 const heldId='l1-neg-mot'
 const heldChecks=['c1','c3']
 const heldLesson=lessons.find(l=>l.lessonNo===145)
@@ -32,11 +38,11 @@ try{
  await page.addInitScript(()=>localStorage.setItem('hangul-step.ja','off'))
  await page.goto(base+'#lesson/'+lessons[0].lessonNo)
  await page.locator('[data-ex-idx="0"]').waitFor()
- const observed=await page.evaluate(async ({lessons,heldId,heldChecks})=>{
+ const observed=await page.evaluate(async ({lessons,heldId,heldChecks,worked})=>{
   const key='hangul-step.curriculum.v1'
   const rng=Math.random
   let count=0
-  const held=[]
+  const held=[],workedAttempts=[]
   try{
    for(const rotate of [true,false])for(const l of lessons){
     localStorage.removeItem(key)
@@ -58,17 +64,29 @@ try{
       continue
      }
      check(!card()?.hasAttribute('data-cur-held'),'unapproved recognition item held')
+     const practiceOnly=l.lessonNo===worked.no&&l.lessonId===worked.lessonId&&l.edition===worked.edition&&c.id===worked.id
+     const badge=()=>card().querySelector('[data-cur-worked-recognition]')
+     check(practiceOnly?
+      badge()?.dataset.curWorkedRecognition===c.id&&badge().textContent.includes('本题只练习，不计独立成绩，也不新增复习安排')
+      :!badge(),'only the scoped worked example may be ungraded')
      const order=()=>check(JSON.stringify(buttons().map(b=>b.textContent))===JSON.stringify(expected.map(v=>v.text)),'choice order changed or not shuffled')
      order()
      for(const v of [...expected.filter(x=>!x.correct),expected.find(x=>x.correct)]){
       const index=expected.indexOf(v)
       const button=buttons()[index]
       check(!button.disabled,'premature lock')
+      const before=practiceOnly?localStorage.getItem(key):undefined
       button.click()
       order()
       check(card().querySelector(v.correct?'.good p':'.bad p')?.textContent===v.why,'feedback mismatch: '+v.text)
       check(buttons().every(b=>b.disabled===v.correct),'grading mismatch')
       if(!v.correct)check(card().querySelector('.cur-backstep summary')?.textContent.startsWith('回看第 '+v.backStep+' 步'),'wrong review anchor')
+      if(practiceOnly){
+       check(badge()?.dataset.curWorkedRecognition===c.id,'worked badge lost on redraw')
+       check(localStorage.getItem(key)===before,'worked attempt changed exact archive bytes')
+       workedAttempts.push([l.lessonNo+'/'+c.id,v.correct])
+       continue
+      }
       const saved=JSON.parse(localStorage.getItem(key))
       const histories=Object.values(saved.srs[l.lessonNo].retrieval.targets).flatMap(t=>t.history).filter(h=>h.taskId===c.id)
       const last=histories.at(-1)
@@ -84,11 +102,15 @@ try{
     }
    }
   }finally{Math.random=rng;localStorage.removeItem(key)}
-  return {attempts:count,held}
- },{lessons,heldId,heldChecks})
+  return {attempts:count,held,workedAttempts}
+ },{lessons,heldId,heldChecks,worked})
  assert.deepEqual(observed.held,['145/c1','145/c3','145/c1','145/c3'])
+ assert.deepEqual(observed.workedAttempts,[
+  ['117/c3',false],['117/c3',false],['117/c3',true],
+  ['117/c3',false],['117/c3',false],['117/c3',true]
+ ])
  const optionCount=lessons.reduce((n,l)=>n+l.checks.reduce((m,c)=>m+c.choices.length,0),0)
- assert.equal(observed.attempts,2*(optionCount-6))
+ assert.equal(observed.attempts,2*(optionCount-6-workedCheck.choices.length))
  const lesson=lessons[0]
  await page.evaluate(async n=>{Math.random=()=>0;await HangulCurriculumApp.lessonPage(n)},lesson.lessonNo)
  const buttons=page.locator('[data-ex-idx="0"] [data-cur-choice]')
@@ -117,5 +139,5 @@ try{
  assert.equal(archive.completed[lesson.lessonNo].independent,false)
  assert(!JSON.stringify(archive).includes(lesson.production.accepted[0]))
  assert.deepEqual(errors,[])
- console.log('OK · '+observed.attempts+' graded choices across '+lessons.length+' lessons, two exact held placeholders × two orders with no evidence, stable order, retry focus, keyboard and corrected-work evidence.')
+ console.log('OK · '+observed.attempts+' graded choices across '+lessons.length+' lessons, two exact held placeholders × two orders, six worked-example attempts with byte-identical storage, stable order, retry focus, keyboard and corrected-work evidence.')
 }finally{await browser.close()}

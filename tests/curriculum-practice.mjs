@@ -320,6 +320,51 @@ console.log('private practice: digest-verified synthetic packet / D1-D4-D11 / 30
   }
   console.log('PASS · #'+no+' v1/v2 recall, legacy flags preserved on read and backup, pending transfer independent of D1')
  }
+ // Real #117 fixture: the D0 example is no longer a scheduled read target.
+ const worked117=curriculum.lessons.find(l=>l.no===117)
+ if(worked117?.lessonId==='l1-sov-word-order'){
+  const p=create(worked117),c3=worked117.exercises.find(x=>x.id==='c3')
+  assert.equal(c3.targetId,'c3')
+  assert.equal(c3.kind,'choice')
+  const key=R.targetKey(desc(worked117,'c3','read'))
+  assert.equal(key,'l1-sov-word-order:c3:read:1')
+  let old=R.recordAttempt(R.createRetrievalState(),{...desc(worked117,'c3','read'),
+   taskId:c3.id,day:day(0),zone,correct:true,submissionId:'old-c3'}).state
+  Object.assign(old.targets[key].history.at(-1),{mode:'recognition',category:'recognition'})
+  // A legacy engine would still issue a review for this record. A neighboring
+  // projection intentionally keeps its ordinary choice behavior.
+  const unheld=create({...worked117,no:118})
+  const stale=ticket(unheld,old,1,'c3')
+  const summary=JSON.stringify(old),savedRow=JSON.stringify(old.targets[key])
+  assert.equal(actionable(117,old).length,0)
+  assert.equal(actionable(118,old).length,1)
+  assert.equal(p.plan(old,day(1)).tickets.length,0)
+  assert.equal(p.plan(old,day(1)).blocked.length,0)
+  assert.equal(p.submit(old,stale.token,{day:day(1),zone,input:c3.correctIndex}).status,'stale')
+  assert.equal(JSON.stringify(old),summary)
+
+  let mix=old
+  for(const id of ['c1','c2','p1']){
+   const ex=worked117.exercises.find(x=>x.id===id)
+   mix=R.recordAttempt(mix,{...desc(worked117,ex.targetId,ex.skill),
+    taskId:ex.id,day:day(0),zone,correct:true,submissionId:'new-'+id}).state
+  }
+  assert.deepEqual(Array.from(p.plan(mix,day(1)).tickets,x=>x.taskId).sort(),['c1','c2','d1'])
+  const review=submit(p,mix,1,'d1',correctOf(worked117,'d1')).state
+  assert.equal(JSON.stringify(review.targets[key]),savedRow)
+  assert.deepEqual(Array.from(review.seenSubmissions.slice(0,old.seenSubmissions.length)),Array.from(old.seenSubmissions))
+
+  // No scored c3 record required to unlock an otherwise eligible extra.
+  // Synthetic added choice is only a scheduler test, not a new public task.
+  const extra={...worked117.repairVariants[0],targetId:'worked117-extra-test',use:'independent-challenge'}
+  const l={...worked117,repairVariants:[extra,...worked117.repairVariants.slice(1)]}
+  const fresh=Object.create(null)
+  Object.assign(fresh,mix.targets)
+  delete fresh[key]
+  const withoutC3={...mix,targets:fresh}
+  assert(create(l).plan(withoutC3,day(0)).extras.some(x=>x.taskId==='v1'&&x.separate))
+  console.log('OK · #117 c3 plan held without rewriting old recognition, stale ticket or unrelated schedules')
+ }
  const clinic=curriculum.lessons.find(l=>l.no===173)
  if(clinic){
   const practice=create(clinic)

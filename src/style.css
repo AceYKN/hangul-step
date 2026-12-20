@@ -315,6 +315,7 @@ button.playing{box-shadow:0 0 0 3px #4e9f7d;background:#e4f3e8}
 .cur-dialogues .choice,.cur-dialogues [data-dialogue-script]{overflow-wrap:anywhere}
 .cur-practice{margin-top:20px;display:flex;flex-direction:column;gap:14px}
 .cur-ex-card{display:flex;flex-direction:column;gap:10px}
+.cur-prompt-scene{display:block;max-width:100%;height:auto;flex:none}
 .cur-ex-passed{border-color:#9dd0b6;background:#fbfefc}
 .cur-workbook h3{margin-top:1.2em}
 .cur-workbook-criteria{min-width:0;margin:12px 0;border:1px solid #c5d6cf;border-radius:12px;padding:10px 14px}

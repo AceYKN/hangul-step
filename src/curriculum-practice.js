@@ -1,8 +1,16 @@
 // #173 originally saved four different writing goals under p1:write:1.
 // Keep those records intact for audit/backup, but never schedule or credit them.
 const CLINIC_MIXED_WRITE_KEY='l1-future-wish-clinic:p1:write:1'
+// #117 c3 repeats the fully visible step-4 example. Keep edition-1 records
+// as historical data, but never treat a new selection as independent.
+const WORKED_READ_117_KEY='l1-sov-word-order:c3:read:1'
+function isWorkedRecognition117(lesson,ex){
+ return lesson.no===117&&lesson.lessonId==='l1-sov-word-order'&&lesson.edition===1&&ex.id==='c3'
+}
 function curriculumActionableTargets(no,state){
- return Object.entries(state?.targets??{}).filter(([key])=>Number(no)!==173||key!==CLINIC_MIXED_WRITE_KEY)
+ const n=Number(no)
+ return Object.entries(state?.targets??{}).filter(([key])=>
+  (n!==173||key!==CLINIC_MIXED_WRITE_KEY)&&(n!==117||key!==WORKED_READ_117_KEY))
 }
 
 // Practice intents for a single, already verified lesson. Pass a classroom projection from createCurriculumPackets,
@@ -136,7 +144,8 @@ function createCurriculumPractice(R,lesson,normalizeIme){
   }
   // Extra goals remain optional even after a perfect D0. Reserve unused
   // same-target items unless a productive word has no other writing task.
-  const done=[...tasks.values()].filter(q=>q.role==='choice'||q.role==='base').every(q=>
+  const done=[...tasks.values()].filter(q=>q.role==='base'||
+  (q.role==='choice'&&!isWorkedRecognition117(lesson,q.ex))).every(q=>
    state.targets[q.key]?.history.some(h=>h.taskId===q.id&&['correct','practice_ok','assisted_ok'].includes(h.result)))
   if(done)for(const {id,key,role,ex} of tasks.values()){
    if(role!=='variant'||(ex.use!=='independent-challenge'&&!ex.needsExposure))continue
