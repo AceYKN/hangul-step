@@ -93,9 +93,9 @@ snapshot set. Retained identical packet addresses are deduplicated.
 
 Prepare and fully test new lesson bytes off the production tree. In a later
 rollover, deploy the active and explicitly prepared snapshots first, with
-the original active source and pointer still serving. Under a two-snapshot
-ceiling this can retire the older inactive generation; do not claim that
-arbitrarily old tabs still work. After checking exact same-site availability,
+the original active source and pointer still serving. If an older inactive
+generation already exists, retain it using the temporary three-generation
+procedure below. After checking exact same-site availability,
 switch the one canonical pointer and change the other retained snapshot's
 role to `previous`. Keep the original legacy aliases unchanged. On a failed
 switch, restore the last verified authoring sources, canonical HTML and matching
@@ -110,6 +110,58 @@ against the deployed subpath before retiring any compatibility resource.
 Do not warm an archive for a content revision that has already been
 superseded. Both stages of deployment are
 separate from the private preparation commands above.
+
+
+## Continuing rotations with an existing previous generation
+
+When both an active Stage 1 generation A and a previous generation B are
+already served, **do not replace B to prepare C**. Version 3 is a temporary
+publication state only: it adds `transition: {role, sha}` to the version 2
+schema. In this state the normal companion must be `previous` and all three
+manifest SHA-256 pins must be distinct. Keep the Stage 0 policy and its
+retained files unchanged throughout the Stage 1 rotation.
+
+| Step | Active | Previous | Transition | Changes to archive files |
+| --- | --- | --- | --- | --- |
+| Existing version 2 | A | B | — | None |
+| Warm version 3 | A | B | C, `prepared` | Add C's verified pair only |
+| Promote version 3 | C | A | B, `holdover` | None |
+| Explicitly settle version 2 | C | A | — | Only B-exclusive files |
+
+Check the exact current canonical HTML, all four frozen legacy aliases, and
+every retained archive at its plain same-origin HTTPS URL with redirects
+rejected. Before warming, get the new lessons independently reviewed; an
+unselected file staged in the Pages deployment is already public. Never warm
+a packet with unapproved courses or one whose review has not finished.
+
+After warming and before promoting, verify all three available pairs and the
+still-active A HTML on the actual site. Advance C source and HTML together,
+then check the switched HTML and C's exact files while confirming older cold
+A and B tabs can still load their own packets. Never treat a successful build
+or one CDN probe as proof that every reader has the latest HTML.
+
+If promotion is bad, restore A's source, HTML and policy, with B previous and
+C prepared again **without removing any archive**. The rollback verifier can
+operate when the network still returns exact A HTML or C is unavailable,
+provided both A and B archives and the unchanged foundation and aliases
+are verified. A C tab which already obtained the new HTML still has its
+own full-addressed pair once served. A rollback is not permission to delete C.
+
+Do not run another rotation until the existing one is separately settled.
+Retirement must identify the exact pin, be independently reviewed after live
+observation, and remove only files unreferenced by the remaining snapshots.
+If it is not yet safe, keep all three generations. Genuinely expired cold
+tabs must fail closed and offer the canonical refresh; neither that failure nor
+the refresh should rewrite the learner's saved data.
+
+`node tests/stage1-rotation-contract.mjs` exercises the directed edges and
+negative cases without changing or publishing any course. For a real release,
+call `verifyStage1Rotation` with both independently built snapshots and exact
+predecessor response bytes captured through the approved same-site HTTP
+checks. The ordinary build validates only one snapshot. The deployer still
+must bind the push to that expected predecessor commit and verify the
+actual served candidate before moving to the next step. Local test fixture
+bytes do not count as deployment evidence.
 
 
 ## Stage 0 · full-digest foundation archives

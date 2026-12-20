@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "mode": "content-addressed",
   "active": "f575108b8dff36b8e11891ef602b92d10421b41d37507788bb5902bb7b686b34",
   "companion": {
@@ -24,5 +24,9 @@
         "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
       }
     }
+  },
+  "transition": {
+    "role": "prepared",
+    "sha": "e4367af850d8cc8eee038ff634e6552af1bd4f6aff619d545887d85c2db2497b"
   }
 }
