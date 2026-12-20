@@ -104,6 +104,18 @@ async function play(source,modern,repair){
   assert.equal(await stable.locator('.scaffold-head').getAttribute('data-tier'),'transfer')
   assert.match(await stable.innerText(),/迁移题首次作答前不提供提示/u)
   const controlMarkup=await stable.innerHTML()
+  const farewells=source.data.lessons.find(l=>l.lessonNo===130)
+  await p.goto(base+'#lesson/130')
+  await holder.getByRole('heading',{name:farewells.title,exact:true,level:1}).waitFor()
+  const farewellCard=holder.locator('[data-ex-idx="'+farewells.checks.length+'"]')
+  const farewellBadge=farewellCard.locator('.scaffold-head')
+  assert.equal(await farewellBadge.getAttribute('data-tier'),modern?'recall':'transfer','#130 classroom badge')
+  assert.match(await farewellBadge.innerText(),modern?/当堂句式回忆.*不算新情境迁移/su:/全新情境或未见组合/u)
+  const farewellBefore=(await holder.textContent()).normalize('NFC').replace(/\s+/gu,' ')
+  for(const t of [farewells.production,...farewells.revisit,...farewells.repairVariants]){
+   if(modern)assert(t.accepted.every(a=>!farewellBefore.includes(a)),t.id+' leaked in #130')
+  }
+  assert.equal(await raw(),seed,'viewing #130 cannot migrate progress')
   const clockLesson=source.data.lessons.find(l=>l.lessonNo===152)
   await p.goto(base+'#lesson/152')
   await holder.getByRole('heading',{name:clockLesson.title,exact:true,level:1}).waitFor()
@@ -142,7 +154,7 @@ async function play(source,modern,repair){
    })
    assert.deepEqual(projected,source.data.lessons.map(l=>[l.lessonNo,'transfer',false,l.production.tier==='recall'?[['p1','recall']]:[]]),
     'only an exact authored p1 recall gains the display flag; base and scheduled engine stay unchanged')
-   assert.deepEqual(source.data.lessons.filter(l=>l.production.tier==='recall').map(l=>l.lessonNo),modern?[150,152]:[])
+   assert.deepEqual(source.data.lessons.filter(l=>l.production.tier==='recall').map(l=>l.lessonNo),modern?[130,150,152]:[])
    assert(!source.data.lessons.find(l=>l.lessonNo===151).production.tier)
    assert(source.data.lessons.some(l=>l.production.tier==='transfer'),'explicit transfer is also a negative control')
   }
