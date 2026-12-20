@@ -152,11 +152,14 @@ canonical HTML; missing, incorrect or expired packets do not retry a legacy
 path or clear progress. “重试当前版本” re-requests the same pin;
 “刷新到新版教材” reloads the canonical entry.
 
-The initial Stage 0 authoring review profile permits only step headings
-and step prose to differ between retained generations. It protects old
-answer strings, question/variant order, metadata, formats, illustrations
-and audio selectors. This is a conservative first policy, not a permanent
-URL/reader limitation. Future feedback, prompt or hint corrections need an
-explicitly reviewed wider profile and before/after evidence that every
-saved key and actual grading contract is unchanged. No recording or
-learner acceptance is implied by this asset transition.
+In general Stage 0 permits only step headings and step prose to differ
+between retained generations. For the reviewed #49–52 correction, the
+compatibility check also accepts one exact five-text delta against the
+original frozen 0A packet: a wrong-choice explanation each in #49 and
+#52, and the caption and two leading labels of the #52 step 3 diagram.
+These exact old/new text digests must match together. All prompt and
+answer strings, choices and positions, scoring, question/variant order,
+metadata, diagrams' structure, illustrations and audio selectors stay
+locked. Other feedback, prompt or hint changes still require an explicit
+reviewed profile and before/after grading evidence. This is not a
+browser constraint or a learner/audio acceptance claim.

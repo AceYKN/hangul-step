@@ -1,5 +1,6 @@
 import './library.mjs'
 import './curriculum-publication.mjs'
+import './stage0-reviewed-copy.mjs'
 import './teaching-spec.mjs'
 import './retrieval.mjs'
 import './curriculum-practice.mjs'
