@@ -313,7 +313,7 @@ function showLearningBackup(root,track,alive,urls){
    if(!alive())return
    const {completed,attempts,due}=view.before
    if(!advanced)get('[data-completed]').textContent='入门主线：已完成 '+completed+' / '+lessons.length+' 课，进度保存在当前浏览器。'
-   get('[data-stat]').textContent=(advanced?'完成 '+completed+' / '+lessons.length+' 课 · ':'')+'练习记录 '+attempts+' 条 · 已排复习 '+due+' 项'
+   get('[data-stat]').textContent=(advanced?'完成 '+completed+' / '+lessons.length+' 课 · ':'')+'练习记录 '+attempts+' 条 · '+(advanced?'已存复习日期（含暂停题）':'已排复习')+' '+due+' 项'
    const files=await view.backupParts()
    if(!alive())return
    const links=get('[data-download]'),now=Date.now()
@@ -338,7 +338,7 @@ function showLearningBackup(root,track,alive,urls){
   get('h3').textContent=undo?'撤销上次替换？':'恢复'+label+'进度？'
   const table=get('tbody')
   table.replaceChildren()
-  for(const [title,k]of [['完成课数','completed'],['练习记录','attempts'],['复习目标','targets'],['已排复习','due']]){
+  for(const [title,k]of [['完成课数','completed'],['练习记录','attempts'],[advanced?'已存复习目标':'复习目标','targets'],[advanced?'已存复习日期（含暂停题）':'已排复习','due']]){
    const row=table.insertRow()
    for(const value of [title,next.before[k],next.after[k]])row.insertCell().textContent=value
   }

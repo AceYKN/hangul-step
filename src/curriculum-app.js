@@ -282,17 +282,28 @@
   return HangulRefClinics.REF_CLINICS.findIndex(c=>c.code===code)
  }
 
- function dueLessons(store){
+ function dueLessons(store,negationStage){
   const R=root.HangulRetrieval
   if(!R)return []
   const today=R.localDayFromNow(Date.now())
   const out=[]
   for(const [noStr,rec] of Object.entries(store.srs||{})){
-   const due=Number(noStr)===173&&rec?.retrieval
-    ? earliestCurriculumDue(noStr,rec.retrieval)
+   const no=Number(noStr)
+   if(isNegationHoldRange(no)){
+    try{
+     const lesson=negationStage?.lessons.find(l=>l.no===no)
+     if(!lesson||!rec?.retrieval)continue
+     const practice=scopedNegationReview(R,lesson,createCurriculumPractice(R,lesson,imeText))
+     const due=practice.displayDue(rec.retrieval,today)
+     if(due)out.push({no,dueDate:due.date,title:lesson.title})
+    }catch{} // Unverified or incompatible archived rows do not make a live tile.
+    continue
+   }
+   const due=no===173&&rec?.retrieval
+    ? earliestCurriculumDue(no,rec.retrieval)
     : rec
    if(due?.dueDate&&due.dueDate<=today){
-    out.push({no:Number(noStr),dueDate:due.dueDate,round:due.round||0,title:rec.title||('第 '+noStr+' 课')})
+    out.push({no,dueDate:due.dueDate,round:due.round||0,title:rec.title||('第 '+noStr+' 课')})
    }
   }
   return out.sort((a,b)=>a.no-b.no)
@@ -316,6 +327,14 @@
   const state=old?.retrieval??R.createRetrievalState()
   const desc={lessonId:lesson.lessonId,pointId:ex.targetId||ex.id,skill,edition:ex.edition??lesson.edition??1}
   if(!state||state.schema!==R.RETRIEVAL_SCHEMA||!state.targets||Array.isArray(state.targets)||!Array.isArray(state.seenSubmissions))throw Error('无法读取复习记录')
+  if(isNegationHoldRange(lesson.no)){
+   const permitted=createFiveRowHold({lesson,R,practice:null}).classroom(state,{...ex,skill})
+   if(permitted.mode!=='existing-score'){
+    st.independent=false
+    st.archivePractice=true
+    return
+   }
+  }
   const key=R.targetKey(desc)
   const day=R.localDayFromNow(Date.now())
   const target=state.targets[key]
@@ -352,7 +371,9 @@
  }
 
  function saveRetrieval(store,lesson,retrieval){
-  const due=earliestCurriculumDue(lesson.no,retrieval)
+  const due=isNegationHoldRange(lesson.no)
+   ?Object.values(retrieval.targets).filter(t=>t?.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
+   :earliestCurriculumDue(lesson.no,retrieval)
   store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
   saveStore(store)
   return storageSnapshot.has(store)
@@ -384,7 +405,8 @@
   const openIndex=index.filter(item=>publishedSet.has(item.stage))
   const openNos=new Set(openIndex.map(item=>item.no))
   const totalDone=[...openNos].filter(no=>store.completed[String(no)]).length
-  const dueList=dueLessons(store).filter(d=>openNos.has(d.no))
+  const hasNegationArchive=[145,146].some(no=>openNos.has(no)&&store.srs[no]?.retrieval)
+  const dueList=dueLessons(store,null).filter(d=>openNos.has(d.no))
 
   const cardsHtml=STAGE_META.map(m=>{
    const avail=openIndex.some(item=>item.stage===m.stage)
@@ -404,9 +426,9 @@
    </article>`
   }).join('')
 
-  const dueHtml=dueList.length?`<article class="card pad cur-due">
-   <div class="line"><h3>今日到期柔性复习（${dueList.length} 课）</h3><small>1/3/7 → 30/60 天保持</small></div>
-   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" href="#lesson/${d.no}${openIndex.some(l=>l.no===d.no&&l.kind==='core')?'/review':''}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
+  const dueHtml=(dueList.length||hasNegationArchive)?`<article class="card pad cur-due" data-cur-due-shell${dueList.length?'':' hidden'}>
+   <div class="line"><h3 data-cur-due-title>今日到期柔性复习（${dueList.length} 课）</h3><small>1/3/7 → 30/60 天保持</small></div>
+   <div class="cur-due-list">${dueList.slice(0,8).map(d=>`<a class="chip" data-cur-due-no="${d.no}" href="#lesson/${d.no}${openIndex.some(l=>l.no===d.no&&l.kind==='core')?'/review':''}">第 ${d.no} 课 · ${esc(d.title)}</a>`).join('')}</div>
   </article>`:''
 
   display(`<section class="narrow cur-hub">
@@ -424,6 +446,30 @@
    <div class="cur-grid">${cardsHtml}</div>
   </section>`,false)
 
+  // The rest of the hub is already mounted and usable. Only keyed scoped
+  // rows wait for a verified classroom, and existing focus nodes stay in place.
+  if(hasNegationArchive){
+   const box=main.querySelector('[data-cur-due-shell]')
+   const links=box?.querySelector('.cur-due-list')
+   const title=box?.querySelector('[data-cur-due-title]')
+   if(links&&title)fetchStage(1,active).then(verified=>{
+    if(!active()||!links.isConnected||!title.isConnected||!verified)return
+    const extra=dueLessons(loadStore(),verified).filter(d=>isNegationHoldRange(d.no)&&openNos.has(d.no))
+    if(!extra.length)return
+    for(const d of extra){
+     if(links.querySelector('[data-cur-due-no="'+d.no+'"]'))continue
+     const anchor=document.createElement('a')
+     anchor.className='chip'
+     anchor.dataset.curDueNo=String(d.no)
+     anchor.href='#lesson/'+d.no+'/review'
+     anchor.textContent='第 '+d.no+' 课 · '+d.title
+     const after=[...links.children].find(x=>Number(x.dataset.curDueNo)>d.no)
+     links.insertBefore(anchor,after||null)
+    }
+    title.textContent='今日到期柔性复习（'+(dueList.length+extra.length)+' 课）'
+    box.hidden=false
+   }).catch(()=>{})
+  }
   const input=document.getElementById('cur-q')
   const resBox=document.getElementById('cur-results')
   if(input&&resBox&&manifest&&Array.isArray(manifest.index)){
@@ -773,7 +819,8 @@
   const today=()=>R.localDayFromNow(Date.now())
   const archive=()=>store.srs[no]?.retrieval
   const complete=()=>store.completed[no]?.lessonId===lesson.lessonId
-  const practice=lesson.revisit?createCurriculumPractice(R,lesson,imeText):null
+  const mechanics=lesson.revisit?createCurriculumPractice(R,lesson,imeText):null
+  const practice=mechanics?scopedNegationReview(R,lesson,mechanics):null
   const plan=()=>practice.plan(archive(),today())
   if(mode==='review'||/^v[1-9][0-9]*$/.test(mode))return runScheduled(mode)
   const mountMorphology=lesson.morphologyPractice?createMorphologyWorkbook(lesson,active,{esc,markKo,goBackStep:n=>{
@@ -931,7 +978,11 @@
    try{schedule=plan()}catch{return stop('复习记录不完整，原记录未更改。')}
    if(schedule.clockWarning)return stop('当前日期早于已有记录。请核对设备日期。')
    const q=request==='review'?schedule.tickets[0]:complete()&&schedule.extras.find(e=>e.taskId===request)
-   if(!q)return frame('<h1>这项练习暂时不需要重做</h1>'+practiceLinks())
+   if(!q){
+    const held=(schedule.held||[]).filter(r=>isNegationHeldPlaceholder(lesson,r.taskId)&&(request==='review'||request===r.taskId))
+    if(held.length)return frame('<h1>这项旧复习暂停计分</h1>'+held.map(r=>'<p class="tip" data-review-held="'+r.taskId+'">原练习记录保留，修订项未测。</p>').join('')+practiceLinks())
+    return frame('<h1>这项练习暂时不需要重做</h1>'+practiceLinks())
+   }
    const ex=[...lesson.exercises,...lesson.revisit,...lesson.repairVariants].find(t=>t.id===q.taskId)
    const labels={correction:'当场订正',review:'到期复习',repair:'换个情境再试',extra:q.separate?'独立挑战':'换词试写'}
    const choice=ex.kind==='choice',hint=composeHints(ex)[0]
@@ -957,7 +1008,7 @@
     try{
      result=practice.submit(archive(),token,{day:today(),zone:Intl.DateTimeFormat().resolvedOptions().timeZone,input})
     }catch{return stale()}
-    if(result.status==='stale')return stale()
+    if(result.status==='stale'||result.status==='not-actionable')return stale()
     if(result.status==='clock')return stop('请核对设备日期。')
     if(result.status==='incomplete')return
     if(!saveRetrieval(store,lesson,result.state))return stale()
@@ -976,10 +1027,15 @@
     }
     const label=result.category==='correction'?'已订正，保留首次结果':result.category==='guided'?'跟练完成，明天再独立试一次':
      choice?'辨认正确':result.transfer?'首次独立完成新情境':'独立写对了'
-    const nextDue=result.state.targets[q.key].dueDate
+    const nextDue=isNegationHoldRange(no)
+     ?practice.nextEligibleDate(result.state,today(),q.key)
+     :result.state.targets[q.key].dueDate
+    const nextDueText=isNegationHoldRange(no)&&!nextDue
+     ?'<p data-review-next-held>历史复习日期保留；这个目标目前没有可继续评分的下一题。</p>'
+     :'<p>下次复习：'+esc(nextDue)+'</p>'
     const explain=choice?ex.options[input].why:ex.explanation
     const more=next.tickets.length?'<button class="primary" data-review-next>继续下一题</button>':''
-    frame('<h1>'+label+'</h1><article class="card pad"><p>'+markKo(explain)+'</p><p>下次复习：'+esc(nextDue)+'</p>'+
+    frame('<h1>'+label+'</h1><article class="card pad"><p>'+markKo(explain)+'</p>'+nextDueText+
      more+(next.tickets.length?'':practiceLinks())+'</article>',event?.detail===0)
     const button=main.querySelector('[data-review-next]')
     if(button)button.onclick=event=>{
@@ -1006,6 +1062,7 @@
   }
 
   function renderExerciseCard(ex,idx){
+   if(isNegationHeldPlaceholder(lesson,ex.id))return '<article class="card pad cur-ex-card" data-ex-idx="'+idx+'" data-cur-held="'+ex.id+'"><h3>这道旧题暂停计分</h3><p class="tip">原练习记录保留，修订项暂未验证。</p></article>'
    const st=exState[idx]
    const classroomRecall=ex.kind==='compose'&&ex.presentationTier==='recall'
    const badge=classroomRecall
@@ -1058,6 +1115,7 @@
     <h3>${markKo(ex.prompt)}</h3>
     ${body}
     ${st.feedbackHtml}
+    ${st.archivePractice?'<p class="tip">本次只练习，未写入旧题复习成绩。</p>':''}
     ${st.missed&&!st.done?revisitStep(st.backStep||ex.backStep):''}
     ${st.done&&ex.acceptableNotes?'<p>'+markKo(ex.acceptableNotes)+'</p>':''}
     ${st.done&&ex.rubric?.length?'<ul>'+ex.rubric.map(text=>'<li>'+markKo(text)+'</li>').join('')+'</ul>':''}
@@ -1087,11 +1145,16 @@
   }
   function draw(openOptional=[]){
    const doneEx=exState.filter(s=>s.done).length
+   const heldCount=exercises.filter(ex=>isNegationHeldPlaceholder(lesson,ex.id)).length
    const persisted=storageSnapshot.has(store)
    const review=store.srs[String(no)]
-   const nextDue=no===173&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
+   let nextDue
+   if(isNegationHoldRange(no)){
+    try{nextDue=review?.retrieval?practice.nextEligibleDate(review.retrieval,today()):null}catch{}
+   }else nextDue=no===173&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
    const reviewMessage=!persisted?'本页练习没有保存，重新打开后不会保留本次进度。'
     :nextDue?'下次复习：'+esc(nextDue)+'。各项分开安排，订正不会覆盖首次结果。'
+    :isNegationHoldRange(no)&&review?.retrieval?'旧练习与所存复习日期已保留。目前没有可继续评分的到期练习。'
     :'自查只记录练过，不计独立成绩，也不另排复习。'
    const nextNo=manifestCache?.index.some(m=>m.no===no+1)?no+1:null
    const prevNo=manifestCache?.index.some(m=>m.no===no-1)?no-1:null
@@ -1135,8 +1198,10 @@
     ${mountRepair?'<article class="card pad cur-repair" data-cur-repair></article>':''}
     ${mountAssessment?'<article class="card pad cur-assessment" data-cur-assessment></article>':''}
     <section class="cur-practice">
-     <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
+     <div class="line"><h2>当堂练习（${doneEx} / ${exercises.length-heldCount}）</h2><small>答错自动展开避雷抽屉 · 柔性间隔复习</small></div>
      ${exercises.map(renderExerciseCard).join('')}
+     ${heldCount?'<p class="tip">旧题正在修订，本课暂不记录新的完成状态；以前的完成和练习记录保留。你可以继续学下一课。</p>':''}
+     ${heldCount&&nextNo?'<a class="text" href="#lesson/'+nextNo+'">继续下一课（第 '+nextNo+' 课）</a>':''}
     </section>
 
     ${followup?'<article class="card pad" data-cur-long-listening'+(no===203?' hidden':'')+'></article>':''}
@@ -1199,7 +1264,7 @@
     btn.onclick=event=>{
      const [ei,oi]=btn.dataset.curChoice.split(':').map(Number)
      const ex=exercises[ei],st=exState[ei]
-     if(st.done)return
+     if(st.done||isNegationHeldPlaceholder(lesson,ex.id))return
      const openOptional=[2,4].filter(layer=>optionalDrawer(layer)?.open)
      const touch=event.isTrusted&&event.detail>0&&(event.pointerType==='touch'||
       (!event.pointerType&&event.sourceCapabilities?.firesTouchEvents===true))
@@ -1256,6 +1321,7 @@
     const ei=Number(inp.dataset.curInput)
     const ex=exercises[ei],st=exState[ei]
     const status=main.querySelector('[data-cur-ime="'+ei+'"]')
+    if(isNegationHeldPlaceholder(lesson,ex.id))return
     const check=main.querySelector('[data-cur-submit="'+ei+'"]')
     const hint=main.querySelector('[data-cur-hint="'+ei+'"]')
     const {guard}=bindIme(inp,status)

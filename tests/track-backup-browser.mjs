@@ -81,8 +81,9 @@ try{
   assert(catalog.index.length>=57)
   const advancedRaw=await download('curriculum')
   assert(!advancedRaw.includes('private'))
+  assert.equal(JSON.stringify(JSON.parse(advancedRaw).data),'{"completed":{},"srs":{}}')
   assert.equal(await panel('curriculum').locator('[data-stat]').innerText(),
-   '完成 0 / '+catalog.index.length+' 课 · 练习记录 0 条 · 已排复习 0 项')
+   '完成 0 / '+catalog.index.length+' 课 · 练习记录 0 条 · 已存复习日期（含暂停题） 0 项')
   const beforeEmpty=await get(c)
   await page.goto(base+'?unpublished#backup')
   await page.locator('.backup summary').click()

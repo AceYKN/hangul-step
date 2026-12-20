@@ -66,6 +66,16 @@
 | s46-t2 | 물을 주세요. | ko / F1 | [ko/e/e0f0a019.mp3](ko/e/e0f0a019.mp3) |
 
 
+### 第 145–146 课 · 修订后的合成示范
+
+下列三句使用 [Supertonic 2 固定版](https://huggingface.co/Supertone/supertonic-2/tree/75e6727618a02f323c720cba9478152d4bc16ca4) ko / F1、10 步、速度 1.0 本地生成整句，编码为 24 kHz 单声道 80 kbps MP3，目标响度 −19 LUFS。仅供跟读，属于机器生成，不是授权真人录音或听力评估。本仓库不分发模型或声线包；模型许可见 [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-2/blob/75e6727618a02f323c720cba9478152d4bc16ca4/LICENSE)。
+
+| 位置 | 示范原文 | 音频 | SHA-256 |
+| --- | --- | --- | --- |
+| 第 145 课第 2 步 | 요리를 못해요. | [dc772e48.mp3](ko/d/dc772e48.mp3) | `f2977f3f703b22178377c5ad409b495928cfe0b337063c7fd28b2b80cefc239f` |
+| 第 145 课第 4 步 | 노래를 잘 못해요. | [a1fd23e8.mp3](ko/a/a1fd23e8.mp3) | `44272ed81aebaa8d8722b6a550173b2c3fffd26721ce94f3c3d7024316a4dd41` |
+| 第 146 课第 3 步 | 고마워요. 오늘은 좀 어려워요. | [84f3ffab.mp3](ko/8/84f3ffab.mp3) | `bf224c9d0fc2e916ed1cf5085c22dc0fe5fa51ca091dc0d10346342c68165904` |
+
 ### 第 167 课 · 更正分写后的合成示范
 
 第 1 步的「지난 주말에 시장에 갔어요.」用 [Supertonic 2 固定版](https://huggingface.co/Supertone/supertonic-2/tree/75e6727618a02f323c720cba9478152d4bc16ca4) ko / F1、10 步、速度 1.0 本地生成。文件为 [2a3d9d6a.mp3](ko/2/2a3d9d6a.mp3)，SHA-256 `da04e5c91123e49a70e65eacaab2a0cb5f899e851a9706c6c90ab1a849fbc033`。仅供跟读，属机器生成，不是授权真人录音或听力评估，不分发模型或声线包。模型许可参见 [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-2/blob/75e6727618a02f323c720cba9478152d4bc16ca4/LICENSE)。
