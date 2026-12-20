@@ -115,18 +115,19 @@ separate from the private preparation commands above.
 ## Continuing rotations with an existing previous generation
 
 When both an active Stage 1 generation A and a previous generation B are
-already served, **do not replace B to prepare C**. Version 3 is a temporary
-publication state only: it adds `transition: {role, sha}` to the version 2
-schema. In this state the normal companion must be `previous` and all three
-manifest SHA-256 pins must be distinct. Keep the Stage 0 policy and its
-retained files unchanged throughout the Stage 1 rotation.
+already served, **do not replace B to prepare C**. For Stage 1, the temporary
+version 3 transition is the top-level `transition: {role, sha}`. In this
+Stage 1 transition the normal companion must be `previous` and all three
+manifest SHA-256 pins must be distinct. Keep the Stage 0 policy (including any
+independent nested transition) and all of its retained files unchanged
+throughout the Stage 1 rotation.
 
 | Step | Active | Previous | Transition | Changes to archive files |
 | --- | --- | --- | --- | --- |
-| Existing version 2 | A | B | — | None |
+| Existing steady stage | A | B | — | None |
 | Warm version 3 | A | B | C, `prepared` | Add C's verified pair only |
 | Promote version 3 | C | A | B, `holdover` | None |
-| Explicitly settle version 2 | C | A | — | Only B-exclusive files |
+| Explicitly settle this stage | C | A | — | Only B-exclusive files |
 
 Check the exact current canonical HTML, all four frozen legacy aliases, and
 every retained archive at its plain same-origin HTTPS URL with redirects
@@ -147,7 +148,8 @@ provided both A and B archives and the unchanged foundation and aliases
 are verified. A C tab which already obtained the new HTML still has its
 own full-addressed pair once served. A rollback is not permission to delete C.
 
-Do not run another rotation until the existing one is separately settled.
+Do not advance this stage to a fourth generation until its existing rotation
+is separately settled.
 Retirement must identify the exact pin, be independently reviewed after live
 observation, and remove only files unreferenced by the remaining snapshots.
 If it is not yet safe, keep all three generations. Genuinely expired cold
@@ -215,3 +217,41 @@ metadata, diagrams' structure, illustrations and audio selectors stay
 locked. Other feedback, prompt or hint changes still require an explicit
 reviewed profile and before/after grading evidence. This is not a
 browser constraint or a learner/audio acceptance claim.
+
+
+### Repeated Stage 0 rotations retain both earlier foundation pairs
+
+Use the same warm, promote, and explicitly settle sequence for Stage 0, with
+a nested `stage0.transition: {role, pins}`. In this state the current and
+previous foundations must be selected, and the third pair must be distinct
+from both. A pair always contains the full `stage-0a` and `stage-0b` pins.
+For example, a new 0A can reuse exactly the same 0B address in all three
+generations; stage only the missing validated file, and never remove the
+shared file when retiring a generation.
+
+Keep every Stage 1 selector, companion and transition byte unchanged during
+a Stage 0 operation. This includes a Stage 1 holdover that is still needed by
+older Foundation tabs. Likewise a Stage 1 operation may not change any
+Foundation state. Version 3 is used while **either or both** stages have an
+explicit transition. In version 3, a top-level `transition` belongs only to
+Stage 1; the nested one belongs only to Stage 0. When neither remains, use
+version 2. Do not switch both layers in one commit, and confirm the actual
+result of one before changing the other.
+
+With A current and B previous, warming C publishes A/B/C with the same
+canonical A HTML. After all paths and that HTML match verified plain same-site
+HTTP responses, promote C with A previous and B holdover. The only allowed
+canonical HTML change in this Foundation edge is the selected Foundation
+catalogue; unrelated UI changes need separate validation. If rollback is
+needed, restore exact A course sources and B previous, keep C prepared,
+and recompile using the *current unchanged* Stage 1 state. Shared 0B,
+old aliases and all Stage 1 pins must still serve. C-only missing bytes
+do not prevent safe rollback. Retire only after separate review identifying
+the exact pin pair, not on a timer; leave active and previous unchanged.
+
+Use `node tests/stage0-rotation-contract.mjs` for the local edge tests; on a
+real release, `verifyStage0Rotation` additionally requires exact independent
+builds of both states and the observed predecessor HTTP responses. Use the
+expected published commit when making a normal update and independently
+verify the serving result before moving to the next step. Neither this test
+nor the verifier fetches, publishes, or retires anything by itself.

@@ -1,6 +1,7 @@
 import './library.mjs'
 import './curriculum-publication.mjs'
 import './stage1-rotation-contract.mjs'
+import './stage0-rotation-contract.mjs'
 import './early-stage1-recognition.mjs'
 import './stage0-reviewed-copy.mjs'
 import './teaching-spec.mjs'

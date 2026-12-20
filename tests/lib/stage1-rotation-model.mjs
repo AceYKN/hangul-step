@@ -29,7 +29,7 @@ function synthetic(title){
 }
 const {site:older,pin:B}=synthetic(marker+'旧')
 const {site:fixture,pin:C}=synthetic(marker+'新')
-const live={version:2,mode:current.mode,active:A,companion:{role:'previous',sha:B},
+const live={version:current.stage0.transition?3:2,mode:current.mode,active:A,companion:{role:'previous',sha:B},
  frozenAliases:current.frozenAliases,stage0:current.stage0}
 const bytesOf=archive=>Object.entries(archive).map(([path,bytes])=>[archiveDirectory+'/'+path,Buffer.from(bytes)])
 const site=source

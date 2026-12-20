@@ -39,8 +39,9 @@ const changedThird=new Map(warming.files)
 changedThird.set(c[1],Buffer.from('different served file'))
 assert.throws(()=>run(warming,observing,{observedBefore:changedThird}),/deployed predecessor verification/)
 assert.throws(()=>verifyStage1Rotation(steady,warming),/exact HTTP predecessor evidence/)
-const ignoredStage0={...warming.policy,stage0:{...warming.policy.stage0,companion:null}}
-const retiredStage0Names=Object.entries(warming.policy.stage0.companion?.pins??{})
+const ignoredStage0={...warming.policy,stage0:{active:warming.policy.stage0.active,companion:null}}
+const retiredStage0Names=[warming.policy.stage0.companion,warming.policy.stage0.transition]
+ .flatMap(s=>Object.entries(s?.pins??{}))
  .filter(([code,pin])=>warming.policy.stage0.active?.[code]!==pin)
  .map(([code,pin])=>'curriculum-assets/'+code+'.'+pin+'.json')
 if(retiredStage0Names.length){
