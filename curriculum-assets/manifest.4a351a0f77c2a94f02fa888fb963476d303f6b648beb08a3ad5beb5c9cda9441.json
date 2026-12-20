@@ -1,0 +1,829 @@
+{
+ "schema": 1,
+ "stages": [
+  {
+   "stage": 1,
+   "code": "stage-1",
+   "title": "阶段 1 · 基础生活交际",
+   "first": 117,
+   "last": 206,
+   "count": 90,
+   "units": 15,
+   "url": "./curriculum-assets/stage-1.33c93cdd0e40580e9f0faed37222ac3e803ac14b3bfdddf9835faa0dcfdbb481.json",
+   "sha": "33c93cdd0e40580e9f0faed37222ac3e803ac14b3bfdddf9835faa0dcfdbb481",
+   "bytes": 1495518
+  }
+ ],
+ "index": [
+  {
+   "no": 117,
+   "lessonId": "l1-sov-word-order",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "谁在看谁",
+   "pattern": "主语（이/가）+ 宾语（을/를）+ 句末谓词的韩语语序"
+  },
+  {
+   "no": 118,
+   "lessonId": "l1-dict-form-pos",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "从会说的词找到词典形",
+   "pattern": "词典形（词干 + 다）与动词（동사）/ 形容词（형용사）区分"
+  },
+  {
+   "no": 119,
+   "lessonId": "l1-ida-anida",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "纠正别人的猜测",
+   "pattern": "名词否定判断句「N이/가 아니에요.」与肯定「N이에요/예요.」"
+  },
+  {
+   "no": 120,
+   "lessonId": "l1-itta-eopta-exist",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "架子上有什么",
+   "pattern": "存在与拥有「N이/가 있어요. / 없어요.」"
+  },
+  {
+   "no": 121,
+   "lessonId": "l1-pronouns-names",
+   "stage": 1,
+   "unit": "u1-01",
+   "kind": "core",
+   "title": "初次见面怎样称呼",
+   "pattern": "谦称「저」与平称「나」、姓名 +「씨」/ 头衔称呼与「우리 집」"
+  },
+  {
+   "no": 122,
+   "lessonId": "l1-haeyo-ayo",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "阳性元音配 -아요",
+   "pattern": "本组规则词干末格元音为 ㅏ/ㅗ 时接 -아요，并练无收音时的短形"
+  },
+  {
+   "no": 123,
+   "lessonId": "l1-haeyo-eoyo",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "其他元音配 -어요",
+   "pattern": "词干末格非 ㅏ/ㅗ 时接 -어요、常用缩约及 되다 → 돼요 正字"
+  },
+  {
+   "no": 124,
+   "lessonId": "l1-haeyo-haeyo",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "超级大户 -하다 → -해요",
+   "pattern": "하다 类词的日常短形 해요，并区分 좋아하다（动词）与 좋다（形容词）"
+  },
+  {
+   "no": 125,
+   "lessonId": "l1-haeyo-eu-drop",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "词干以 ㅡ 结尾怎么办？",
+   "pattern": "本课的无收音 ㅡ 词干怎样接 -아요/어요；与有收音的词对比"
+  },
+  {
+   "no": 126,
+   "lessonId": "l1-haeyo-question-meaning",
+   "stage": 1,
+   "unit": "u1-02",
+   "kind": "core",
+   "title": "해요체 的四种用法与疑问词",
+   "pattern": "同一礼貌句尾的陈述/疑问/共动/请求功能，以及原位放置的基础疑问词"
+  },
+  {
+   "no": 127,
+   "lessonId": "l1-formal-statement",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "正式体陈述句 -(스)ㅂ니다",
+   "pattern": "无收音接 -ㅂ니다、有收音接 -습니다、名词统一接 입니다 及鼻音化 [ㅁ니다]"
+  },
+  {
+   "no": 128,
+   "lessonId": "l1-formal-question-l-drop",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "正式体疑问句 -(스)ㅂ니까? 与 ㄹ 脱落",
+   "pattern": "正式陈述句的收尾怎样改成正式疑问句；词干末格是单收音 ㄹ 时怎样接这两种词尾"
+  },
+  {
+   "no": 129,
+   "lessonId": "l1-formal-vs-polite",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "하십시오체 vs 해요체：什么场合用哪一种？",
+   "pattern": "同一句内容怎样换正式体或日常礼貌体"
+  },
+  {
+   "no": 130,
+   "lessonId": "l1-greetings-chunks",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "问好后的告别与完整寒暄升级",
+   "pattern": "先判断告别时对方走还是留，再写得体的称呼与寒暄"
+  },
+  {
+   "no": 131,
+   "lessonId": "l1-scene-intro",
+   "stage": 1,
+   "unit": "u1-03",
+   "kind": "core",
+   "title": "场景 1：多轮自我介绍与关系切换",
+   "pattern": "整合姓名、国籍、职业、专业、爱好与礼貌追问，在同学闲聊与面试正式场合间自由切换"
+  },
+  {
+   "no": 132,
+   "lessonId": "l1-topic-eun-neun",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "话题标签 은/는：定出“接下来要谈谁”",
+   "pattern": "有收音接 은、无收音接 는，掌握话题引出、承接已知信息与对比两样事物三大功能"
+  },
+  {
+   "no": 133,
+   "lessonId": "l1-pronoun-ga-contraction",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "四个必背主格缩约：제가 / 내가 / 네가 / 누가",
+   "pattern": "学习 제가 / 내가 / 네가 的主格形式，以及 누구가 的常见缩形与口语音。"
+  },
+  {
+   "no": 134,
+   "lessonId": "l1-topic-vs-subject-core",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "은/는 vs 이/가 四大核心判别法",
+   "pattern": "从问答目标、已知话题、中性报道与对比、谓语搭配四个线索选助词"
+  },
+  {
+   "no": 135,
+   "lessonId": "l1-double-subject",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "“至于 A，它的 B 怎么样”：大话题 + 小主语",
+   "pattern": "韩语标志性双主语结构「N1은/는 + N2이/가 + 形容词/있다·없다」，告别满屏中式“的（의）”"
+  },
+  {
+   "no": 136,
+   "lessonId": "l1-topic-contrast-object",
+   "stage": 1,
+   "unit": "u1-04",
+   "kind": "core",
+   "title": "은/는 盖掉宾语与叠在 에/에서 后",
+   "pattern": "首次分清格助词 vs 补助词：은/는 替换 이/가/을/를，但叠加在 에/에서 后面（에는 / 에서는）"
+  },
+  {
+   "no": 137,
+   "lessonId": "l1-loc-e-static",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "静态存在与移动终点 에",
+   "pattern": "空间助词 에 的两大空间义（在某处存在 + 往某处移动），不分收音一律紧贴地点名词"
+  },
+  {
+   "no": 138,
+   "lessonId": "l1-position-nouns",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "方位名词与组合定位",
+   "pattern": "八大核心方位名词（위/아래·밑/앞/뒤/옆/안/밖）与「N ␣ 方位词에」空格结构"
+  },
+  {
+   "no": 139,
+   "lessonId": "l1-loc-eseo-action",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "动作发生地与出发点 에서",
+   "pattern": "场所助词 에서 的两大核心义（在某处做动作 + 从某处出发），清晰划开 에 vs 에서 主阵地"
+  },
+  {
+   "no": 140,
+   "lessonId": "l1-e-vs-eseo-faq",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "诊所：서울에 살아요 vs 서울에서 살아요 谁对？",
+   "pattern": "终结全网高频争议：살다 两者皆通、앉다/서다 落脚点用 에、만나다/공부하다/보다 必须用 에서"
+  },
+  {
+   "no": 141,
+   "lessonId": "l1-demonstratives-triad",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "指示体系 이 / 그 / 저 全家桶",
+   "pattern": "韩语严格三分距离（이 近我 / 그 近你或上文已提 / 저 离双方都远），覆盖物、地、人与修饰名词"
+  },
+  {
+   "no": 142,
+   "lessonId": "l1-scene-campus-office",
+   "stage": 1,
+   "unit": "u1-05",
+   "kind": "core",
+   "title": "场景 2：校园办公定位与“用韩语问韩语”",
+   "pattern": "整合校园/办公高频词与方位定位，并掌握自学者最强元交际句「이거 한국어로 뭐예요?」"
+  },
+  {
+   "no": 143,
+   "lessonId": "l1-neg-an-short",
+   "stage": 1,
+   "unit": "u1-06",
+   "kind": "core",
+   "title": "主观否定 안 与 N하다 分裂铁律",
+   "pattern": "练普通词前的 안，以及先说一件事再接 안 해요 的结构"
+  },
+  {
+   "no": 144,
+   "lessonId": "l1-neg-ji-anta",
+   "stage": 1,
+   "unit": "u1-06",
+   "kind": "core",
+   "title": "通用长否定 -지 않다",
+   "pattern": "动词、形容词用 -지 않다 表达否定；对照 아니다、없다、모르다 的常用场合"
+  },
+  {
+   "no": 145,
+   "lessonId": "l1-neg-mot",
+   "stage": 1,
+   "unit": "u1-06",
+   "kind": "core",
+   "title": "不会，还是这次做不了？못 与 -지 못하다",
+   "pattern": "按原因区分词汇动词 못하다 与副词 못 + 하다；用 -지 못하다 写长形否定"
+  },
+  {
+   "no": 146,
+   "lessonId": "l1-neg-an-vs-mot",
+   "stage": 1,
+   "unit": "u1-06",
+   "kind": "core",
+   "title": "안 和 못：说明自己的选择或处境",
+   "pattern": "区分习惯、选择和确实做不到；拒绝时考虑对方和语气，不虚构理由"
+  },
+  {
+   "no": 147,
+   "lessonId": "l1-neg-frequency",
+   "stage": 1,
+   "unit": "u1-06",
+   "kind": "core",
+   "title": "否定常客：별로 / 전혀 / 하나도 / 아직",
+   "pattern": "学四个常在否定句中遇到的表达；也区分仍然持续或完全不同的情形"
+  },
+  {
+   "no": 148,
+   "lessonId": "l1-sino-numbers",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "汉字词数词深化：百千位、楼层门牌与电话号码",
+   "pattern": "十、百、千前常省 일；区分整数字与逐位读法，认读 십육 [심뉵]"
+  },
+  {
+   "no": 149,
+   "lessonId": "l1-sino-large-money",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "万与韩元实战：만 / 원 / 모두 얼마예요?",
+   "pattern": "用 만 和 억 组织大数；区分数字分段与货币单位的空格"
+  },
+  {
+   "no": 150,
+   "lessonId": "l1-native-numbers",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "固有词数词深化：11–99 与口语切回汉字词的现实边界",
+   "pattern": "固有整十 스물(20)/서른(30)/마흔(40)/쉰(50) 与 11–99 拼接、스물→스무 缩约、여덟[여덜] 复盘，以及大数切回汉字词的真实习惯"
+  },
+  {
+   "no": 151,
+   "lessonId": "l1-counters-contraction",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "完整量词表与两套量词分工",
+   "pattern": "高频固有量词（개/명/분/마리/병/권/장/잔）vs 汉字词量词（원/층/호/인분）、语序「名词 + 数词 ␣ 量词」与助词挂载位置"
+  },
+  {
+   "no": 152,
+   "lessonId": "l1-telling-time",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "任意几点几分深化与 시 vs 시간",
+   "pattern": "1–12 点（固有词 + 시）配 1–59 分（汉字词 + 분）、时刻点助词 에，以及死锁 한 시（点钟）vs 한 시간（小时）"
+  },
+  {
+   "no": 153,
+   "lessonId": "l1-dates-days",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "年月日、星期与两个特殊月份（유월 / 시월）",
+   "pattern": "年/月/日汉字数词、六月 유월 与十月 시월 强制去收音、永远写 며칠（不写 몇 일）、星期一至日及 오늘/내일 不接 에 边界"
+  },
+  {
+   "no": 154,
+   "lessonId": "l1-duration-from-to",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "起止与时长：부터~까지 vs 에서~까지",
+   "pattern": "时间起止 부터~까지、空间起止 에서~까지、持续期间 동안 与耗时动词 걸리다（30 분 걸려요）"
+  },
+  {
+   "no": 155,
+   "lessonId": "l1-numbers-clinic",
+   "stage": 1,
+   "unit": "u1-07",
+   "kind": "core",
+   "title": "场景 3：听不清怎么办？+ 便利店与售票窗实战",
+   "pattern": "先掌三大听不清救命句（다시 한 번 말씀해 주세요 / 천천히 말해 주세요 / 잘 못 들었어요），再实战便利店购物与售票窗核对数量、总价、小票"
+  },
+  {
+   "no": 156,
+   "lessonId": "l1-conj-wa-hago-rang",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "连接两个名词：책과 / 사과와 vs 하고 vs (이)랑",
+   "pattern": "三套不同语域的“和/与”（书面闭音节 책과 / 开音节 와、通用口语 하고、亲切口语 이랑/랑），以及“一起” 같이[가치] 与 함께"
+  },
+  {
+   "no": 157,
+   "lessonId": "l1-particle-do-man",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "补助词 도（也）与 만（只）的替换与叠加",
+   "pattern": "本课先练不另写主格 이/가 或宾格 을/를 的 도/만 形式，遇空间助词 에/에서 叠在后面（집에도 / 학교에서만），以及语义焦点贴位"
+  },
+  {
+   "no": 158,
+   "lessonId": "l1-particle-ege-hante",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "给谁与从谁那儿：에게 / 한테 / 께 与来源",
+   "pattern": "有生命对象（人/动物）用 에게(通用)/한테(口语)/께(敬语配 드리다)，来源可明示为 에게서 或 한테서；받다 等动词也能使未加 서 的说法表示来源，本课给机构打电话练 에"
+  },
+  {
+   "no": 159,
+   "lessonId": "l1-particle-euro",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "方向、工具、交通与点餐选择：(으)로",
+   "pattern": "形态铁律（无收音与 ㄹ 收音直接接 로！其他收音接 으로）与四大核心用法：交通/工具/语言、方向、材料、点餐选择"
+  },
+  {
+   "no": 160,
+   "lessonId": "l1-particle-boda",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "比较助词 보다 与更/最（더 / 제일 / 가장）",
+   "pattern": "보다 紧贴比较基准（A보다 B가 더 ~）、比较句的两种语序，以及常见最高级副词 제일 和 가장"
+  },
+  {
+   "no": 161,
+   "lessonId": "l1-scene-transport",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "场景 4：地铁、公交与出租车出行实战",
+   "pattern": "上车 을/를 타다 vs 下车 에서 내리다 vs 换乘 (으)로 갈아타다，地铁线路 호선、出口 출구、交通卡充值与 1 级前半程助词总复盘"
+  },
+  {
+   "no": 162,
+   "lessonId": "l1-midstage-fluency-bridge",
+   "stage": 1,
+   "unit": "u1-08",
+   "kind": "core",
+   "title": "中程意群复习与朗读",
+   "pattern": "以已学词语和助词为主。把第 117–161 课学过的助词、否定、数词、时间与出行表达真正练顺练快，衔接「听读小馆」实景泛读"
+  },
+  {
+   "no": 163,
+   "lessonId": "l1-past-verb-adj",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "过去时全推导：-았어요 / -었어요 / -했어요",
+   "pattern": "从词干构成过去式 -았/었-，再接礼貌句尾；对比 갔다[갇따] 与 갔어요[가써요]"
+  },
+  {
+   "no": 164,
+   "lessonId": "l1-past-ida-anida",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "名词过去时：이었어요 / 였어요 与 아니었어요",
+   "pattern": "有收音名词 이었어요（이었습니다）、无收音名词 였어요（였습니다）与否定过去 이/가 아니었어요，根治 예었어요/이였어요 错拼"
+  },
+  {
+   "no": 165,
+   "lessonId": "l1-progressive-go-itta",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "正在进行 -고 있다 与“正穿着/戴着”状态",
+   "pattern": "动词词干 + -고 있어요（过去进行 -고 있었어요）、禁用于形容词，以及全网高频穿戴动词（입다/신다/쓰다）状态陷阱"
+  },
+  {
+   "no": 166,
+   "lessonId": "l1-scene-daily-routine",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "场景 5：日常作息、频率副词与工作日/周末对比",
+   "pattern": "高频作息动词（일어나다/세수하다/점심/자다）与五大频率副词梯度（항상/보통/자주/가끔/거의 안），结合时刻谈一天安排"
+  },
+  {
+   "no": 167,
+   "lessonId": "l1-diary-past-practice",
+   "stage": 1,
+   "unit": "u1-09",
+   "kind": "core",
+   "title": "写一篇自己的周末日记：句间连接与过去时串联",
+   "pattern": "用句首连接副词 그리고（然后/而且）、그래서（所以）、하지만/그런데（但是/不过）把单句过去时串成连贯日记段落"
+  },
+  {
+   "no": 168,
+   "lessonId": "l1-future-eul-geoyeyo",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "将来计划与推测：-(으)ㄹ 거예요",
+   "pattern": "无收音与 ㄹ 收音直接接 -ㄹ 거예요（만들 거예요 绝不加 을！）、其他收音接 -을 거예요；거예요 正字铁律（禁 거에요/꺼예요）与计划 vs 推测"
+  },
+  {
+   "no": 169,
+   "lessonId": "l1-abil-eul-su-itta",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "客观可能与能力：-(으)ㄹ 수 있다 / 없다",
+   "pattern": "100% 复用第 168 课 -(으)ㄹ 变形 + 依存名词 수 前后必空格（할 ␣ 수 ␣ 있어요），解锁“可以刷卡吗 / 会说一点韩语”刚需表达"
+  },
+  {
+   "no": 170,
+   "lessonId": "l1-want-go-sipta",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "表达愿望：-고 싶다 与描述别人表露的愿望 -고 싶어 하다",
+   "pattern": "动词词干 + -고 싶어요（我陈述 / 问你）、否定 -고 싶지 않아요，以及全网最经典失分点：第三人称必须换动词 -고 싶어 해요！"
+  },
+  {
+   "no": 171,
+   "lessonId": "l1-purpose-euro-gada",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "移动目的：-(으)러 가다 / 오다",
+   "pattern": "无收音与 ㄹ 收音直接接 -러（보러 / 놀러）、其他收音接 -으러（먹으러 / 읽으러）；后句严格限定为移动动词（가다/오다/다니다）"
+  },
+  {
+   "no": 172,
+   "lessonId": "l1-scene-weekend-hobby",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "场景 6：周末计划、兴趣爱好与礼貌邀约婉拒",
+   "pattern": "综合实战 -(으)ㄹ 거예요 / -(으)ㄹ 수 있어요? / -고 싶다 / -(으)러 가다，学会用“那天有日程”礼貌婉拒并改期"
+  },
+  {
+   "no": 173,
+   "lessonId": "l1-future-wish-clinic",
+   "stage": 1,
+   "unit": "u1-10",
+   "kind": "core",
+   "title": "诊所：愿望 vs 计划 vs 能力 vs 移动目的四连辨",
+   "pattern": "用同一个 ㄹ 收音动词 만들다 比较四种表达，按场景选句型，再核对接法和空格。"
+  },
+  {
+   "no": 174,
+   "lessonId": "l1-conn-go",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "并列与一般先后：连接词尾 -고",
+   "pattern": "并列两种特点、按顺序说两件事，用 -고。并列身份时用 -(이)고。"
+  },
+  {
+   "no": 175,
+   "lessonId": "l1-conn-jiman",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "明确转折：连接词尾 -지만",
+   "pattern": "用 -지만 说出和预期不同的另一面。分两句说时，可以在后一句开头用 하지만。"
+  },
+  {
+   "no": 176,
+   "lessonId": "l1-conn-aseo-cause",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "解释原因与表达歉意：因果 -아/어서",
+   "pattern": "用 -아/어서 把原因放在结果、道歉或感谢之前；说“因为是……”用 -(이)라서。"
+  },
+  {
+   "no": 177,
+   "lessonId": "l1-conn-aseo-seq",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "说清先做什么、再做什么：动作先后与方式 -아/어서",
+   "pattern": "前一个动作给后一个动作提供地点、同伴或姿势时，用 -아/어서 把它们连起来。"
+  },
+  {
+   "no": 178,
+   "lessonId": "l1-cond-eumyeon",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "条件与假设 -(으)면：如果……就……",
+   "pattern": "规则词干有一般收音接 -으면，无收音或收音是 ㄹ 接 -면；名词判断用 -(이)면。"
+  },
+  {
+   "no": 179,
+   "lessonId": "l1-conn-geona-clinic",
+   "stage": 1,
+   "unit": "u1-11",
+   "kind": "core",
+   "title": "说“或者”：-거나 与 (이)나，兼复习本单元",
+   "pattern": "选动作或性质用 -거나；在两个名词中挑选用 (이)나。再比较并列、顺序、转折、原因与条件。"
+  },
+  {
+   "no": 180,
+   "lessonId": "l1-imperative-euseyo",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "门口迎客：请进，请坐",
+   "pattern": "用 -(으)세요 请人做事，按动词词干的末音选接法"
+  },
+  {
+   "no": 181,
+   "lessonId": "l1-prohibit-ji-maseyo",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "看到相机上的斜线，请别拍照",
+   "pattern": "-지 마세요 劝人不要做；안 加动作说的是做不做"
+  },
+  {
+   "no": 182,
+   "lessonId": "l1-suggest-eulkkayo",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "一起去好吗？把决定留给对方",
+   "pattern": "-(으)ㄹ까요? 征求意见；认读号召大家行动的 -(으)ㅂ시다"
+  },
+  {
+   "no": 183,
+   "lessonId": "l1-scene-restaurant",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "场景 7：两个人，怎么点才够吃又不超支？",
+   "pattern": "看菜单和忌口，用 인분 点菜，再提出少辣要求、确认刷卡并结账"
+  },
+  {
+   "no": 184,
+   "lessonId": "l1-scene-directions",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "换个方向走回车站",
+   "pattern": "问路、看地标、把图上的方向换成行人的左右"
+  },
+  {
+   "no": 185,
+   "lessonId": "l1-honorific-si",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "妈妈要来，还是请妈妈来？",
+   "pattern": "做事的是谁，对谁说话：主语敬语和听者礼貌分开判断"
+  },
+  {
+   "no": 186,
+   "lessonId": "l1-honorific-vocab",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "爷爷在家，也有时间",
+   "pattern": "人在哪里和人有什么；长辈常用的专门敬语"
+  },
+  {
+   "no": 187,
+   "lessonId": "l1-scene-family-home",
+   "stage": 1,
+   "unit": "u1-12",
+   "kind": "core",
+   "title": "谁在客厅，谁在桌旁？",
+   "pattern": "从说话人选亲属称谓，再把人和家具放到图里"
+  },
+  {
+   "no": 188,
+   "lessonId": "l1-irreg-b-basics",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "天气与感受：ㅂ 不规则",
+   "pattern": "已知目标词遇元音词尾变 우；-아/어 的两例变 와；辅音词尾前保留 ㅂ"
+  },
+  {
+   "no": 189,
+   "lessonId": "l1-irreg-b-counter",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "同是 ㅂ：有的词不变",
+   "pattern": "按词条比较规则与不规则 ㅂ，练穿、抓、窄、嚼、抽、折；不靠词性猜"
+  },
+  {
+   "no": 190,
+   "lessonId": "l1-scene-shopping",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "在服装店：问尺码、试穿，再问价",
+   "pattern": "服装颜色和尺码、万位韩元、试穿整块、条件换码与场合适切的议价"
+  },
+  {
+   "no": 191,
+   "lessonId": "l1-irreg-d-basics",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "听、走、问：什么时候换掉 ㄷ",
+   "pattern": "按意思认词；元音开头时部分 ㄷ 词干换 ㄹ，辅音前保留。区分同形的 묻다。"
+  },
+  {
+   "no": 192,
+   "lessonId": "l1-irreg-review-stage1",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "词尾先行：活用四步复查",
+   "pattern": "现、过、条件、预测四栏逐项判断；先定词尾首音，再按词干与词义分流。"
+  },
+  {
+   "no": 193,
+   "lessonId": "l1-weather-food-describe",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "用韩语写喜欢的季节和食物",
+   "pattern": "分开写天气、本人衣着和一道食物的口味；把句子组织成能读懂的一段。"
+  },
+  {
+   "no": 194,
+   "lessonId": "l1-scene-phone-msg",
+   "stage": 1,
+   "unit": "u1-13",
+   "kind": "core",
+   "title": "接电话、读通知：只抓下一步",
+   "pattern": "区分电话开场、确认找谁、听不清求助、号码拨错；提取通知的人、时间、地点和动作。"
+  },
+  {
+   "no": 195,
+   "lessonId": "l1-clinic-particles",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "同一个“在、和、只”，助词的工作不同",
+   "pattern": "话题与焦点；所在／动作／出发；名词并列；附加／限定；工具／比较"
+  },
+  {
+   "no": 196,
+   "lessonId": "l1-clinic-numbers-time",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "先认单位，再选数字读法",
+   "pattern": "两套数词、五缩形、日期正字、今日时间边界、时刻与时长"
+  },
+  {
+   "no": 197,
+   "lessonId": "l1-clinic-negation-hon",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "不做、做不了、该尊敬谁",
+   "pattern": "否定与分写、所在与拥有、试探提议与直接召集"
+  },
+  {
+   "no": 198,
+   "lessonId": "l1-clinic-connectors-irreg",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "连句诊所：先分关系，再改词干",
+   "pattern": "区分原因、紧接的动作、叙列和条件；再核 ㅡ、原生 ㄹ、ㅂ、ㄷ。"
+  },
+  {
+   "no": 199,
+   "lessonId": "l1-fluency-extensive-reading",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "读完能讲：把一段话缩成三句",
+   "pattern": "先听两则合成音故事，再读文字核对。另做文字题和指定句式书写。只用已学的词。"
+  },
+  {
+   "no": 200,
+   "lessonId": "l1-reading-listening-bridge",
+   "stage": 1,
+   "unit": "u1-14",
+   "kind": "core",
+   "title": "速读与常速聆听，分别查漏",
+   "pattern": "分开做书面阅读、指定句式书写和合成音练习，分别核对时间、地点、人物、原因和行动。"
+  },
+  {
+   "no": 201,
+   "lessonId": "l1-topik-listen-intro",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "听力初探：先知道要听哪一类线索",
+   "pattern": "听对话选合适下句、场所、中心内容、图画。先预测需听的线索，听完后再选。"
+  },
+  {
+   "no": 202,
+   "lessonId": "l1-topik-read-intro",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "阅读初探：主题、空格、告示与事实",
+   "pattern": "由多句共同指向找主题；在空格两侧找制约；读告示日期、费用和地点；逐条核细节。"
+  },
+  {
+   "no": 203,
+   "lessonId": "l1-topik-mini-mock",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "原创诊断小测：发现听读各自卡点",
+   "pattern": "韩文题面的原创半量诊断：可定时或无时限的 15 听＋20 读；做完才分轨核对薄弱项和回看课号。"
+  },
+  {
+   "no": 204,
+   "lessonId": "l1-write-capstone",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "写一段能让新同伴读懂的自我介绍",
+   "pattern": "写出 80–120 个韩文字块；安排人物与日常，分开过去和将来，再自查改稿"
+  },
+  {
+   "no": 205,
+   "lessonId": "l1-speak-capstone",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "三次开口：点单、问路、自我介绍",
+   "pattern": "先说再听、三类新情境、四项口语自查、完全可不录音"
+  },
+  {
+   "no": 206,
+   "lessonId": "stage1-capstone",
+   "stage": 1,
+   "unit": "u1-15",
+   "kind": "core",
+   "title": "把读、听、写分开自查",
+   "pattern": "全阶段结业设计：陌生阅读、遮字听辨、独立书写，分别给证据和补救"
+  }
+ ]
+}

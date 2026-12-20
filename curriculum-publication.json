@@ -39,7 +39,10 @@
     }
   },
   "transition": {
-    "role": "holdover",
+    "role": "prepared",
+    "sha": "4a351a0f77c2a94f02fa888fb963476d303f6b648beb08a3ad5beb5c9cda9441"
+  },
+  "grace": {
     "sha": "e58355d064f5a2c85de90296526d90c44f8f767c5bfc6b46466ed5de17ff6f85"
   }
 }
