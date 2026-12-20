@@ -23,7 +23,7 @@ function noCopy(t){
 const focused=spells.filter(t=>t.tier==='recall')
 assert(focused.length>=45)
 assert.deepEqual(Array.from(focused.filter(q=>q.allowHintBeforeFirst===false),q=>q.id).sort(),
- ['s28-t1','s33-t1','s37-t1','s41-t1'],'the four published closed written recalls')
+ ['s28-t1','s33-t1','s37-t1','s41-t1','s48-r1'],'the five published closed written recalls')
 for(const n of [16,17,23,31,33,37,38,39,41,43]){
  assert(focused.some(q=>q.id==='s'+n+'-r1'))
 }

@@ -765,7 +765,7 @@
      {label:'아이스 커피 두 잔 주세요. / 사천 원',why:'두 잔 是两杯，总价是 2,000 + 2,000 = 4,000 韩元。报金额用汉字词数词：사 是四，천 是千，合起来就是 사천 원。'},
      {label:'아이스 커피 한 잔 주세요. / 사천 원',why:'钱数算对了，点单却少了一杯。한 잔 是一杯，数两杯时 둘 在 잔 前要变成 두。回看 S37 第 2 步。'}
     ],correctIndex:1},
-    {id:'s48-r1',checkSpacing:true,checkPunctuation:true,tier:'recall',strand:'language_focused',kind:'spell',prompt:'写熟词：用韩文写出“汤汁”。只写两格，中间不空，不加标点。可点「听一遍」。',answer:'국물',hints:['想想这个词里，前一格指“汤”，后一格指“水”。','后一格开头的 ㅁ 会让前一格的收音读成鼻音。写的时候用“汤”原来的收音。回看 S31 第 2 步。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
+    {id:'s48-r1',allowHintBeforeFirst:false,checkSpacing:true,checkPunctuation:true,tier:'recall',strand:'language_focused',kind:'spell',prompt:'写熟词：不看范例，用韩文写出“汤汁”。只写两格，中间不空，不加标点。',answer:'국물',hints:['想想这个词里，前一格指“汤”，后一格指“水”。','后一格开头的 ㅁ 会让前一格的收音读成鼻音。写的时候用“汤”原来的收音。回看 S31 第 2 步。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅈㅅㅊㅎㅋㅍㅌㄲㄸㅃㅆㅉㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕㅐㅟㅞㅚㅒㅙㅢ'},
     {id:'s48-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'开口自查：同学帮你指了路。只说一句礼貌的“谢谢”。',cue:'先不看字，自己说。听示范时留意闭唇的地方；不确定时回看 S31 第 3 步。',modelText:'감사합니다.',meaning:'谢谢。'}
    ]
   }

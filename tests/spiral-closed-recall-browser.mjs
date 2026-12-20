@@ -1,4 +1,4 @@
-// Real-browser regression for the four written semantic-recall tasks.
+// Real-browser regression for the five written semantic-recall tasks.
 // Fixtures mount only the selected real task; learner UI, input, audio and
 // retrieval writes are not stubbed. No claim of learner or native audio QA.
 import assert from 'node:assert/strict'
@@ -12,7 +12,8 @@ const tasks=Object.entries({
  's28-t1':'모자를 봐요.',
  's33-t1':'빵 주세요.',
  's37-t1':'세 잔',
- 's41-t1':'한 시 반'
+ 's41-t1':'한 시 반',
+ 's48-r1':'국물'
 })
 const server=createServer((req,res)=>{
  if(serveStage(req,res))return
@@ -64,7 +65,8 @@ try{
    const before=audioRequests.length
    let {keys,path}=await openItem(id)
    await noEarlyAid(word)
-   await type(keys);await press(page.locator('#sp-check'))
+   const enter=()=>id==='s48-r1'?page.locator('#ime-field').fill(word):type(keys)
+   await enter();await press(page.locator('#sp-check'))
    assert.equal(audioRequests.length,before,'a written submission never plays the model automatically')
    assert.match(await page.locator('.good').innerText(),/独立拼写正确/)
    assert.equal(await page.locator('.good [data-word]').getAttribute('data-word'),word)
@@ -76,9 +78,13 @@ try{
    await page.evaluate(()=>localStorage.clear())
    ;({keys,path}=await openItem(id))
    await noEarlyAid(word)
-   const wrong=(await enabledRow().evaluateAll((els,k)=>els.find(b=>b.dataset.spKey!==k)?.dataset.spKey,keys[0]))
-   assert(wrong&&wrong!==keys[0])
-   await type(wrong+keys.slice(1));await press(page.locator('#sp-check'))
+   if(id==='s48-r1')await page.locator('#ime-field').fill('국불')
+   else{
+    const wrong=(await enabledRow().evaluateAll((els,k)=>els.find(b=>b.dataset.spKey!==k)?.dataset.spKey,keys[0]))
+    assert(wrong&&wrong!==keys[0])
+    await type(wrong+keys.slice(1))
+   }
+   await press(page.locator('#sp-check'))
    assert.equal(await page.locator('[data-sp-listen]').count(),2)
    assert(await page.locator('#sp-hint').isVisible())
    assert.match(await page.locator('.bad').innerText(),/再试一次/)
@@ -95,7 +101,7 @@ try{
 
    await page.reload()
    await openItem(id);await noEarlyAid(word)
-   await type(keys);await press(page.locator('#sp-check'))
+   await enter();await press(page.locator('#sp-check'))
    assert.match(await page.locator('.good').innerText(),/已订正/)
    record=await readTarget(id)
    assert.deepEqual(record.history.slice(0,-1),missed.history,'the original independent miss is untouched')
@@ -118,6 +124,6 @@ try{
   assert.deepEqual((await readTarget('s29-r1')).history.map(h=>[h.taskId,h.result,h.assisted]),[['s29-r1','correct',false]])
   assert.deepEqual(errors,[])
   await page.close()
-  console.log('OK · '+width+'px, four cold written recalls, real audio-assisted correction across reload, ordinary listening cue preserved')
+  console.log('OK · '+width+'px, five cold written recalls, real audio-assisted correction across reload, ordinary listening cue preserved')
  }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}

@@ -255,6 +255,13 @@ assert.ok(field.steps[4][2].includes('挡住就停'))
 assert.ok(field.steps[5][2].includes('[받]'))
 assert.ok(field.steps[6][2].includes('整个词不同音'))
 assert.ok(field.steps[7][2].includes('不往后接句尾'))
+// The last worked step teaches one sign, not the exact two-label route
+// that the learner will independently reconstruct in the writing task.
+assert.match(field.steps[7][2],/光看上半格，还不能确定.*开头和元音都一样/)
+assert.match(field.steps[7][2],/吐司开头的 ㅌ，还是跟米饭左边一样的 ㅂ/)
+assert.match(field.steps[7][2],/跟读这张菜地牌.*用舌尖抵住上牙龈/)
+assert.doesNotMatch(field.steps[7][2],/先走到菜地|倒过来走|按发现顺序/)
+assert.equal(question(59,2).answer,'밥, 밭')
 for(let q=2;q<8;q++){
  const {prompt,answer}=question(59,q)
  assert.ok(!/[가-힣]/.test(prompt)&&!answer.includes('받'))

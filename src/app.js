@@ -865,13 +865,18 @@ document.addEventListener('keydown',e=>{
 })
 // v2.1 Early Audio-Gated Listening (available from Lesson 2+) & Speak Self-Check (Lesson 1+)
 function gatePractice(){
- const pool=course.slice(0,known()).filter(l=>l.word&&l.meaning&&l.word.length<=8)
- if(pool.length<2)return display(review())
- const picks=[],used=new Set()
- while(picks.length<Math.min(3,pool.length)){
-  const candidate=pool[Math.floor(Math.random()*pool.length)]
-  if(!used.has(candidate.word)){used.add(candidate.word);picks.push(candidate)}
+ // These standalone clips cannot establish a unique Chinese meaning for
+ // this exercise. #57–59 share the same standard coda sound; #64 is a drill.
+ // The two milk utterances differ by intonation, not a unique lexical cue.
+ const contextRequired=new Set(['빗','빚','빛','빘','우유예요','우유예요?'])
+ const pool=[],words=new Set(),labels=new Set()
+ for(const l of course.slice(0,known())){
+  if(!l.word||!l.meaning||l.word.length>8||l.meaning.startsWith('练习音')||contextRequired.has(l.word)||words.has(l.word)||labels.has(l.meaning))continue
+  words.add(l.word);labels.add(l.meaning);pool.push(l)
  }
+ if(pool.length<2)return display(review())
+ const picks=[]
+ while(picks.length<3&&pool.length)picks.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
  const correctIndex=Math.floor(Math.random()*picks.length)
  const target=picks[correctIndex]
  const audioSource=practiceAudioSource(target.word)
