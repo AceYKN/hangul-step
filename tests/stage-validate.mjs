@@ -16,8 +16,8 @@ const plain=value=>JSON.parse(JSON.stringify(value))
 const args=process.argv.slice(2)
 assert(args.length===0||(args.length===1&&args[0]==='--contract-only'),'unknown validator flag')
 
-function checkPacket(stage,first,last){
- const packet=JSON.parse(read('stages/'+stage+'.json'))
+function checkPacket(stage,first,last,file='stages/'+stage+'.json'){
+ const packet=JSON.parse(read(file))
  const {lessons,...metadata}=packet
  assert.deepEqual(metadata,{schema:2,stage,first,last},stage+' header')
  assert(Array.isArray(lessons)&&lessons.length===last-first+1,stage+' count')
@@ -28,7 +28,11 @@ const legacy=plain(runInNewContext(
 ))
 assert.equal(legacy.course.length,116,'finish stage 0 before validating stage 1')
 assert.equal(legacy.guides.length,116)
-const packets=[...checkPacket('stage-0a',1,76),...checkPacket('stage-0b',77,116)]
+const publication=exists('curriculum-publication.json')?(await import('../lib/curriculum-publication.mjs')).compilePublishedSite().publication:null
+const packets=[
+ ...checkPacket('stage-0a',1,76,publication?.stage0?.['stage-0a']),
+ ...checkPacket('stage-0b',77,116,publication?.stage0?.['stage-0b'])
+]
 for(const [i,entry]of packets.entries()){
  const guide=legacy.guides[i],id=guide.id
  const {requires}=guide
@@ -71,9 +75,10 @@ if(args.includes('--contract-only')||(!exists(src)&&!exists(file))){
  console.log('v2 contract only: stage 0 sources = both static packets (116); synthetic positive/negative checks passed; zero Stage 1 lessons evaluated.')
 }else{
  assert(exists(src)&&exists(file),'expected both approved stage 1 source and package')
+ assert(publication,'published Stage 1 needs a tracked publication policy')
  const {lessons}=await import(at(src).href)
  assert(Array.isArray(lessons)&&lessons.length>=5,'partial first unit')
- const released=checkPacket('stage-1',117,116+lessons.length)
+ const released=checkPacket('stage-1',117,116+lessons.length,publication.stage1)
  assert.deepEqual(lessons,released,'compiled stage 1 must match the entire authoring source')
  checkStageOneDependencies(released,plan)
  const stats=validateStage1(released,prior)

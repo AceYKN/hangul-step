@@ -1,6 +1,6 @@
 // In-memory interface examples only. No public route or real lesson data.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createHash,webcrypto} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import {validExample} from './fixtures/stage-v2-sample.mjs'

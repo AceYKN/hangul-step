@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
-const lessons=JSON.parse(readFileSync('stages/stage-1.json')).lessons
+const release=publishedCurriculumFiles()
+const lessons=JSON.parse(release.packet).lessons
 const base='http://127.0.0.1:7422/hangul-step/'
 const key='hangul-step.curriculum.v1'
 const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
@@ -22,7 +23,7 @@ try{
  await p.route('**/*',r=>{
   const url=r.request().url().split('?')[0]
   const file=url.slice(base.length)||'index.html'
-  if(url.startsWith(base)&&['index.html','stages/stage-1.json','curriculum/manifest.json'].includes(file))return r.fulfill({body:readFileSync(file),contentType:file.endsWith('.json')?'application/json':'text/html; charset=utf-8'})
+  if(url.startsWith(base)&&Object.hasOwn(release.files,file))return r.fulfill({body:release.files[file],contentType:file.endsWith('.json')?'application/json':'text/html; charset=utf-8'})
   return r.fulfill({status:404})
  })
  const date=day=>p.clock.setFixedTime(new Date(Date.parse('2026-12-27T23:58:00+08:00')+day*86400000))

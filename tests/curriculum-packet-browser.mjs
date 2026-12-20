@@ -2,7 +2,7 @@
 // no static course created. Only the page's expected catalog digest is repinned.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createServer} from 'node:http'
 import {createRequire} from 'node:module'
 import {projectCurriculum} from '../lib/curriculum-release.mjs'

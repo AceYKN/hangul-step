@@ -8,7 +8,9 @@ const rows = file => read(file).split(/\r?\n/)
   .filter(line => /^\| \d+ \|/.test(line))
   .map(line => line.split('|').slice(1, -1).map(cell => cell.trim()))
 const seq = (start, end) => Array.from({length:end-start+1}, (_,i) => i+start)
-const course = ['0a','0b'].flatMap(id => JSON.parse(read('stages/stage-'+id+'.json')).lessons)
+const stage0 = existsSync('curriculum-publication.json')?
+  (await import('../lib/curriculum-publication.mjs')).compilePublishedSite().publication.stage0:null
+const course = ['stage-0a','stage-0b'].flatMap(id=>JSON.parse(read(stage0?.[id]??'stages/'+id+'.json')).lessons)
 const plan = rows('spec/legacy-index.md')
 const index = plan.filter(row=>row[1].startsWith('`'))
 assert.deepEqual(index.map(([n,id]) => [+n,id.replaceAll('`','')]),

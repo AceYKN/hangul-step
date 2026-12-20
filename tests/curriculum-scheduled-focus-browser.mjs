@@ -2,16 +2,15 @@
 // clock and local archive are disposable; this is not a real learner result.
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
 const base='https://hangul-scheduled-focus.invalid/hangul-step/'
-const html=readFileSync('index.html'),catalog=readFileSync('curriculum/manifest.json'),packet=readFileSync('stages/stage-1.json')
-const meta=JSON.parse(catalog).stages.find(r=>r.stage===1)
+const {html,manifest:catalog,packet,entry:meta,publication}=publishedCurriculumFiles()
 const lesson=JSON.parse(packet).lessons.find(l=>l.lessonNo===121)
 const route='#lesson/'+lesson.lessonNo,[v1,v2]=lesson.repairVariants,[d1]=lesson.revisit
 const key='hangul-step.curriculum.v1',wrong='틀려요.'
-const built=new Map([[base,[html,'text/html; charset=utf-8']],[base+'curriculum/manifest.json',[catalog,'application/json']],
+const built=new Map([[base,[html,'text/html; charset=utf-8']],[base+publication.manifest,[catalog,'application/json']],
  [new URL(meta.url,base).href,[packet,'application/json']]])
 const now=Date.parse('2026-12-20T16:00:00+08:00')
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})

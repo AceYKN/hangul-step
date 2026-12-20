@@ -22,6 +22,19 @@ function noCopy(t){
 }
 const focused=spells.filter(t=>t.tier==='recall')
 assert(focused.length>=45)
+// Explicit cue design only: neither display labels nor Chinese prompt wording
+// should turn a dictation cue into answer assistance.
+const meaningModelIds=["s13-r1","s14-r1","s14-r2","s15-r1","s16-r1","s17-r1","s18-r1","s19-r1","s19-r2","s29-r2","s30-r1","s31-r1","s33-r1","s35-r1","s35-r2","s37-r1","s41-r1","s42-r1"]
+const dictationIds=["s21-r1","s22-r1","s23-r1","s25-r1","s25-r2","s26-r1","s26-r2","s27-r1","s27-r2","s29-r1","s38-r1","s39-r1","s43-r1"]
+assert.deepEqual(Array.from(spells.filter(q=>q.spellingCue!==undefined),q=>q.id).sort(),meaningModelIds)
+for(const id of meaningModelIds){
+ const q=focused.find(t=>t.id===id)
+ assert(q&&q.spellingCue==='meaning'&&q.allowHintBeforeFirst!==false,id+': optional meaning model')
+}
+for(const id of dictationIds){
+ const q=focused.find(t=>t.id===id)
+ assert(q&&q.spellingCue===undefined&&q.allowHintBeforeFirst!==false,id+': dictation input, not meaning model')
+}
 assert.deepEqual(Array.from(focused.filter(q=>q.allowHintBeforeFirst===false),q=>q.id).sort(),
  ['s28-t1','s33-t1','s37-t1','s41-t1','s48-r1'],'the five published closed written recalls')
 for(const n of [16,17,23,31,33,37,38,39,41,43]){

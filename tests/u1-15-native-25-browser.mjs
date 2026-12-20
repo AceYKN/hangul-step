@@ -4,15 +4,16 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
 import {readFileSync as read} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import path from 'node:path'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const sha=s=>createHash('sha256').update(s).digest('hex')
-const stageBytes=read('stages/stage-1.json'),menu=read('curriculum/manifest.json'),html=read('index.html')
+const {packet:stageBytes,manifest:menu,html,publication,loaderPin}=publishedCurriculumFiles()
 const built=JSON.parse(stageBytes), manifest=JSON.parse(menu)
 assert.equal(built.last,206)
 const stage=manifest.stages.find(s=>s.stage===1)
 assert.equal(stage.sha,sha(stageBytes))
-assert(html.toString().includes('createCurriculumPackets("'+sha(menu)+'")'))
+assert(html.includes(loaderPin))
 assert.equal(manifest.index.some(v=>v.no>=207),false)
 const get=n=>built.lessons.find(l=>l.lessonNo===n)
 const joined=q=>q.audio.script.map(turn=>turn.text).join(' ')
@@ -28,7 +29,7 @@ const audioDir=process.env.HANGUL_U115_MEDIA_ROOT??process.cwd()
 const root='https://u115-native-audio.invalid/hangul-step/'
 const known=new Map([
  [root,{body:html,contentType:'text/html; charset=utf-8'}],
- [root+'curriculum/manifest.json',{body:menu,contentType:'application/json'}],
+ [root+publication.manifest,{body:menu,contentType:'application/json'}],
  [new URL(stage.url,root).href,{body:stageBytes,contentType:'application/json'}]
 ])
 const assets=new Map()

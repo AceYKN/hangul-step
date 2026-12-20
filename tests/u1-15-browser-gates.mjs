@@ -5,15 +5,15 @@
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
-import {readFileSync as read} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const sha=s=>createHash('sha256').update(s).digest('hex')
-const bundle=read('stages/stage-1.json'),menu=read('curriculum/manifest.json'),html=read('index.html')
+const {packet:bundle,manifest:menu,html,publication,loaderPin}=publishedCurriculumFiles()
 const packet=JSON.parse(bundle),manifest=JSON.parse(menu)
 const published=manifest.stages.find(x=>x.stage===1),root='https://u115-assessment.invalid/hangul-step/'
 assert.equal(packet.last,206,'requires a full built candidate, not a skipped test')
 assert.equal(published.sha,sha(bundle))
-assert(html.toString().includes('createCurriculumPackets("'+sha(menu)+'")'))
+assert(html.includes(loaderPin))
 assert(!manifest.index.some(r=>r.no>=207))
 assert(!manifest.stages.some(r=>r.stage===2))
 const b=packet.lessons.find(l=>l.lessonNo===203).assessmentPractice
@@ -45,7 +45,7 @@ try{
   await p.route('**/*',route=>{
    const u=route.request().url()
    if(u===root)return route.fulfill({body:html,contentType:'text/html; charset=utf-8'})
-   if(u===root+'curriculum/manifest.json')return route.fulfill({body:menu,contentType:'application/json'})
+   if(u===root+publication.manifest)return route.fulfill({body:menu,contentType:'application/json'})
    if(u===new URL(published.url,root).href)return route.fulfill({body:bundle,contentType:'application/json'})
    return route.fulfill({status:404})
   })

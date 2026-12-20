@@ -1,7 +1,7 @@
 // No production files are changed. A synthetic packet is pinned to a
 // temporary in-memory catalogue and served on loopback for browser tests.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createHash} from 'node:crypto'
 import {createServer} from 'node:http'
 import {createRequire} from 'node:module'

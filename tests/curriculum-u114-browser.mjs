@@ -3,10 +3,11 @@
 // separate curriculum-audio-practice-browser covers real packaged MP3 decode.
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
-const pack=JSON.parse(readFileSync('stages/stage-1.json'))
+const release=publishedCurriculumFiles()
+const pack=JSON.parse(release.packet)
 assert(pack.last>=200,'build the complete #195–200 candidate before the U1.14 release test')
 const get=n=>pack.lessons.find(l=>l.lessonNo===n)
 const clinic=get(196),editing=get(197),stories=get(199),bridge=get(200)
@@ -31,8 +32,8 @@ try{
    const url=r.request().url()
    if(!url.startsWith(base))return r.abort()
    const name=url.slice(base.length).split('?')[0]||'index.html'
-   if(!['index.html','stages/stage-1.json','curriculum/manifest.json'].includes(name))return r.fulfill({status:404})
-   return r.fulfill({body:readFileSync(name),contentType:name.endsWith('.json')?'application/json':'text/html; charset=utf-8'})
+   if(!Object.hasOwn(release.files,name))return r.fulfill({status:404})
+   return r.fulfill({body:release.files[name],contentType:name.endsWith('.json')?'application/json':'text/html; charset=utf-8'})
   })
   await p.addInitScript(()=>{
    localStorage.setItem('hangul-step.ja','off')

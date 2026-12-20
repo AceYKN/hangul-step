@@ -1,7 +1,7 @@
 // Re-pin an in-memory fixture when the live packet has no scene dialogues.
 // With published scenes, also verify every real MP3's decoded duration.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles,readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {runInNewContext} from 'node:vm'
@@ -37,6 +37,13 @@ function repin(packet){
 }
 const {body,index,shell}=repin(stage)
 if(live.length){assert.equal(shell,html);assert.equal(index,catalogText)}
+// The mutated-packet checks retain the explicit legacy fixture above.
+// With an approved lesson present, the positive browser path instead uses
+// the one built index and the exact resources selected by its policy.
+const released=live.length?publishedCurriculumFiles():null
+const browserFiles=released?.files??{'index.html':shell,'curriculum/manifest.json':index,'stages/stage-1.json':body}
+if(released)assert.equal(released.packet.toString('utf8'),body)
+
 const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-long-listen','curriculum-capstone','curriculum-readiness','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
  const packet=structuredClone(stage),row=packet.lessons.find(l=>l.lessonNo===lesson.lessonNo)
@@ -83,10 +90,9 @@ try{
   await page.route('**/*',route=>{
    const url=route.request().url()
    if(!url.startsWith(base))return route.abort()
-   const path=url.slice(base.length).split('?')[0]
-   if(!path)return route.fulfill({body:shell,contentType:'text/html; charset=utf-8'})
-   if(path==='curriculum/manifest.json')return route.fulfill({body:index,contentType:'application/json'})
-   if(path==='stages/stage-1.json')return route.fulfill({body,contentType:'application/json'})
+   const path=url.slice(base.length).split('?')[0]||'index.html'
+   if(Object.hasOwn(browserFiles,path))return route.fulfill({body:browserFiles[path],contentType:
+    path==='index.html'?'text/html; charset=utf-8':'application/json'})
    if(/^audio\/ko\/[a-f\d]\/[a-f\d]{8}\.mp3$/.test(path)){
     nativeRequests.push(path)
     if(live.length&&j===2){

@@ -3,10 +3,11 @@
 // in this test are mocked; packaged native playback is a separate gate.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
-const files=Object.fromEntries(['index.html','curriculum/manifest.json','stages/stage-1.json'].map(f=>[f,readFileSync(f)]))
-const live=JSON.parse(files['stages/stage-1.json']).lessons.filter(l=>l.assessmentPractice)
+const {files,packet}=publishedCurriculumFiles()
+const live=JSON.parse(packet).lessons.filter(l=>l.assessmentPractice)
 const draft=process.env.HANGUL_ASSESS_BANK
 if(!live.length&&!draft){console.log('SKIP: no built assessment bank or explicit private source');process.exit(0)}
 const banks=live.length?live.map(x=>x.assessmentPractice):JSON.parse(readFileSync(draft)).lessons

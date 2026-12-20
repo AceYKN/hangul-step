@@ -3,10 +3,12 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 import {serveStage} from './lib/serve-stage.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
-const html=readFileSync('index.html'),old=process.env.LEGACY_INDEX&&readFileSync(process.env.LEGACY_INDEX)
+const {html,manifest:catalog,publication,v1Manifest}=publishedCurriculumFiles()
+const old=process.env.LEGACY_INDEX&&readFileSync(process.env.LEGACY_INDEX)
 const server=createServer((req,res)=>{
  if(serveStage(req,res))return
  const bytes=req.url==='/hangul-step/'?html:req.url==='/old/'?old:null
@@ -27,7 +29,8 @@ try{
   page.on('pageerror',error=>errors.push(error.message))
   page.on('request',r=>{
    const url=new URL(r.url())
-   if(url.pathname.includes('/stages/'))paths.push(url.pathname+'?'+url.searchParams.get('v'))
+   if(url.pathname.includes('/stages/')||/\/curriculum-assets\/stage-[a-z0-9]+\./.test(url.pathname))
+    paths.push(url.pathname+url.search)
   })
   page.setDefaultTimeout(15000)
   if(seed)await page.addInitScript(raw=>{
@@ -50,8 +53,7 @@ try{
   console.log('Chromium navigation body before split: '+old.length+' bytes')
   await page.close()
  }
- const a=/^\/hangul-step\/stages\/stage-0a\.json\?[0-9a-f]{16}$/
- const b=/^\/hangul-step\/stages\/stage-0b\.json\?[0-9a-f]{16}$/
+ const [a,b]=v1Manifest.published.map(p=>new URL(p.url,base).pathname+new URL(p.url,base).search)
  for(const width of [320,390,1280]){
   const {page,paths,go,on,stored,fit}=await open(width)
   await page.goto(base)
@@ -73,7 +75,7 @@ try{
   await on(0)
   assert(await fit())
   assert.equal(paths.length,1)
-  assert.match(paths[0],a)
+  assert.equal(paths[0],a)
   await page.locator('[data-act="next"]').click()
   const active=await stored()
   assert.equal(JSON.parse(active).step,1)
@@ -96,10 +98,10 @@ try{
   await on(76,'due')
   assert.equal(await page.evaluate(()=>current.q),4)
   assert.equal(paths.length,1)
-  assert.match(paths[0],b)
+  assert.equal(paths[0],b)
   await go('mistake/0/2')
   await on(0,'mistake')
-  assert.match(paths[1],a)
+  assert.equal(paths[1],a)
   await go('mistake/76/2')
   await on(76,'mistake')
   await go('due/0')
@@ -117,7 +119,6 @@ try{
  // Stages 1–6 must obey the same navigation contract as the v1 loader.
  // Stage and lesson routes first request the pinned, currently empty
  // catalog. A late verified result must not revive an abandoned route.
- const catalog=readFileSync('curriculum/manifest.json')
  for(const [path,destination,focus] of [
   ['curriculum','backup','#backup-downloads a'],
   ['stage/1','learn/0','[data-act="next"]'],
@@ -126,7 +127,7 @@ try{
   const {page,go,stored}=await open(390,progress(77))
   let take
   const requested=new Promise(resolve=>{take=resolve})
-  await page.route('**/curriculum/*.json',r=>{take(r)})
+  await page.route(base+publication.manifest,r=>{take(r)})
   await page.goto(base+'#home')
   const before=await stored()
   // Keep the actual route promise to await its completion without a sleep.
@@ -154,7 +155,7 @@ try{
   let take
   const first=new Promise(resolve=>{take=resolve})
   let calls=0
-  await page.route('**/curriculum/manifest.json',r=>{
+  await page.route(base+publication.manifest,r=>{
    if(++calls===1){take(r);return}
    return r.fulfill({body:catalog,contentType:'application/json'})
   })
@@ -185,7 +186,7 @@ try{
   let release,started
   const barrier=new Promise(resolve=>{release=resolve})
   const called=new Promise(resolve=>{started=resolve})
-  await page.route('**/stage-0a.json*',async r=>{
+  await page.route(url=>url.pathname+url.search===a,async r=>{
    started()
    await barrier
    if(staleFailure)await r.fulfill({status:503,body:'retry later'})
@@ -214,7 +215,7 @@ try{
   if(recovering)seed.records[76]={round:0,due:0,repair:null,attempted:[]}
   const {page,paths,stored}=await open(320,seed)
   let failed=false
-  await page.route('**/stage-0b.json*',r=>{
+  await page.route(url=>url.pathname+url.search===b,r=>{
    if(failed)return r.continue()
    failed=true
    return recovering?r.fulfill({status:200,body:'<html>not a packet</html>'}):r.fulfill({status:404,body:''})
@@ -231,7 +232,7 @@ try{
   }else await page.locator('.board').waitFor()
   assert.equal(await stored(),JSON.stringify(seed))
   assert.equal(paths.length,2)
-  assert(paths.every(p=>b.test(p)))
+  assert(paths.every(p=>p===b))
   console.log('OK · '+(recovering?'bad packet on repair restore':'HTTP 404 on deep link')+' retried; v1 intact')
   await page.close()
  }
@@ -239,7 +240,7 @@ try{
   const seed=progress(76)
   seed.records[0]={round:0,due:Date.UTC(2026,11,14,14)}
   const {page,stored,paths}=await open(390,seed)
-  await page.route('**/stage-0b.json*',r=>r.abort(),{times:1})
+  await page.route(url=>url.pathname+url.search===b,r=>r.abort(),{times:1})
   await page.goto(base+'#learn/76')
   await page.locator('main [role="alert"]').waitFor()
   assert.equal(await stored(),JSON.stringify(seed))
@@ -248,7 +249,7 @@ try{
   const migrated=JSON.parse(await stored())
   assert.equal(migrated.records[0].dueDate,await page.evaluate(()=>localDay(Date.UTC(2026,11,14,14))))
   assert.equal(migrated.step,1)
-  assert(paths.every(p=>b.test(p)))
+  assert(paths.every(p=>p===b))
   await page.reload()
   await page.locator('.board').waitFor()
   assert.equal(await stored(),JSON.stringify(migrated))

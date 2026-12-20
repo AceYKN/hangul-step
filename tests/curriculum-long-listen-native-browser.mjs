@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
-import {readFileSync as read,statSync,createReadStream} from 'node:fs'
+import {statSync,createReadStream} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
-const loaded=JSON.parse(read('stages/stage-1.json')).lessons
+const release=publishedCurriculumFiles()
+const loaded=JSON.parse(release.packet).lessons
 const pos=loaded.filter(l=>l.longListeningPractice).flatMap(l=>l.longListeningPractice.items.map((q,i)=>({n:l.lessonNo,q,i})))
 assert.equal(pos.length,4)
 const id=text=>{let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(16).padStart(8,'0')}
-const files=new Set(['index.html','curriculum/manifest.json','stages/stage-1.json',...pos.map(p=>{
+const files=new Set([...Object.keys(release.files),...pos.map(p=>{
  const k=id(p.q.audio.script.map(v=>v.text).join(' '))
  p.path='audio/ko/'+k[0]+'/'+k+'.mp3';return p.path
 })])

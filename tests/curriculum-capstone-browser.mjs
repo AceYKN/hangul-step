@@ -3,12 +3,14 @@
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {join} from 'node:path'
 import {runInNewContext} from 'node:vm'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const read=f=>readFileSync(f,'utf8')
 const code=read('src/curriculum-capstone.js')
-const stage=JSON.parse(read('stages/stage-1.json'))
+const release=publishedCurriculumFiles()
+const stage=JSON.parse(release.packet)
 const liveW=stage.lessons.find(x=>x.lessonNo===204)?.capstoneWriting
 const liveS=stage.lessons.find(x=>x.lessonNo===205)?.capstoneSpeaking
 assert.equal(Boolean(liveW),Boolean(liveS),'both sidecars must be present in the integrated candidate')
@@ -51,7 +53,7 @@ for(const [source,action,method,no] of [
  const x=structuredClone(source);action(x);assert.throws(()=>cap[method](x,{lessonNo:no},need),/invalid capstone payload/)
 }
 const mode=liveW?'integrated #204/#205':'standalone workspace with isolated '+(author?'frozen author':'synthetic')+' inputs'
-const html=liveW?read('index.html'):('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
+const html=liveW?release.html.toString('utf8'):('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
  read('src/style.css')+'</style><main></main><script>'+code+'\n'+
  'const ws='+JSON.stringify(w)+',ss='+JSON.stringify(s)+';\n'+
  'const need=ok=>{if(!ok)throw Error("bad fixture")};const main=document.querySelector("main");function route(){const h=location.hash;'+
@@ -78,7 +80,8 @@ try{
    if(req.method()!=='GET'||!url.startsWith(base)){badRequests.push(req.method()+' '+url);return route.abort()}
    const path=url.slice(base.length).split('?')[0]
    if(!path)return route.fulfill({body:html,contentType:'text/html; charset=utf-8'})
-   if(['curriculum/manifest.json','stages/stage-1.json'].includes(path))return route.fulfill({path,contentType:'application/json'})
+   if([release.publication.manifest,release.publication.stage1].includes(path))
+    return route.fulfill({body:release.files[path],contentType:'application/json'})
    return route.fulfill({status:404})
   })
   await context.addInitScript(({history,saved})=>{

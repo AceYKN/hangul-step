@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {createHash} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 
 const {chromium}=createRequire(import.meta.url)('playwright')

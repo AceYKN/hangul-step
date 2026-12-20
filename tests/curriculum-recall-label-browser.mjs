@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 import {join} from 'node:path'
 
@@ -15,14 +16,16 @@ const old=JSON.stringify({records:Array.from({length:116},()=>({round:3,due:0}))
 const day=n=>new Date('2026-12-'+n+'T16:00:00+08:00')
 const sha=v=>createHash('sha256').update(v).digest('hex')
 function build(dir){
+ const live=dir==='.'?publishedCurriculumFiles():null
  const read=file=>readFileSync(join(dir,file))
- const html=read('index.html'),manifest=read('curriculum/manifest.json'),packet=read('stages/stage-1.json')
+ const html=live?.html??read('index.html'),manifest=live?.manifest??read('curriculum/manifest.json'),
+  packet=live?.packet??read('stages/stage-1.json')
  const catalog=JSON.parse(manifest),entry=catalog.stages.find(s=>s.stage===1)
- assert(html.includes('createCurriculumPackets("'+sha(manifest)+'")'))
+ assert(html.includes(live?.loaderPin??'createCurriculumPackets("'+sha(manifest)+'")'))
  assert.equal(entry.sha,sha(packet));assert.equal(entry.bytes,packet.length)
  const data=JSON.parse(packet),lesson=data.lessons.find(l=>l.lessonNo===150)
  return {data,lesson,assets:new Map([[base,[html,'text/html; charset=utf-8']],
-  [base+'curriculum/manifest.json',[manifest,'application/json']],
+  [base+(live?.publication.manifest??'curriculum/manifest.json'),[manifest,'application/json']],
   [new URL(entry.url,base).href,[packet,'application/json']]])}
 }
 const current=build('.'),prior=process.argv[2]?build(process.argv[2]):null

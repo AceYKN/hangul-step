@@ -394,11 +394,20 @@
  // ---------------------------------------------------------------------------
  // Focus the persistent <main> once, before waiting. Replacing its children
  // after a packet loads must not steal focus from the header or a retry.
+ function showResourceError(active){
+  if(!active())return
+  display(`<section class="narrow card pad cur-resource-error">
+   <p class="eyebrow">课程资源</p><h1>课程暂时打不开</h1>
+   <p class="bad" role="alert">未能载入本页对应的课程文件。请检查网络，然后刷新当前页面。已保存的进度不会因此被清除。</p>
+   <div class="line actions"><button type="button" class="primary" id="cur-reload">刷新当前页面</button><a class="text" href="#home">返回首页</a></div>
+  </section>`,false)
+  document.getElementById('cur-reload').onclick=()=>{if(active())root.location.reload()}
+ }
  async function curriculumHome(active=()=>true){
   const store=loadStore()
   display(`<section class="narrow"><p class="eyebrow">加载中…</p><h1>正在打开阶段 1–6 全程课程总览</h1></section>`,true)
-  let manifest=null
-  try{manifest=await fetchManifest(active)}catch{}
+  let manifest
+  try{manifest=await fetchManifest(active)}catch{return showResourceError(active)}
   if(!active())return
   const publishedSet=new Set((manifest&&manifest.stages||[]).map(s=>s.stage))
   const index=Array.isArray(manifest?.index)?manifest.index:[]
@@ -509,11 +518,7 @@
   if(!meta)return curriculumHome(active)
   display(`<section class="narrow"><p class="eyebrow">${esc(meta.badge)}</p><h1>正在加载阶段 ${n} 课程…</h1></section>`,true)
   let data
-  try{data=await fetchStage(n,active)}catch(err){
-   if(!active())return
-   display(`<section class="narrow"><p class="eyebrow">阶段 ${n}</p><h1>暂未加载成功</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
-   return
-  }
+  try{data=await fetchStage(n,active)}catch{return showResourceError(active)}
   if(!active())return
   if(!data)return showPlan(meta)
   const store=loadStore()
@@ -804,11 +809,7 @@
   if(!meta)return curriculumHome(active)
   display(`<section class="narrow"><p class="eyebrow">第 ${no} 课</p><h1>正在打开课堂…</h1></section>`,true)
   let stageData
-  try{stageData=await fetchStage(meta.stage,active,no)}catch(err){
-   if(!active())return
-   display(`<section class="narrow"><h1>加载失败</h1><p class="bad">${esc(err.message)}</p><a class="primary" href="#curriculum">返回课程总览</a></section>`,false)
-   return
-  }
+  try{stageData=await fetchStage(meta.stage,active,no)}catch{return showResourceError(active)}
   if(!active())return
   if(!stageData)return showPlan(meta,no)
   const lesson=stageData.lessons.find(l=>l.no===no)

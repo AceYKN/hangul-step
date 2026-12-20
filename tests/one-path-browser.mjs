@@ -3,16 +3,16 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {createRequire} from 'node:module'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {serveStage} from './lib/serve-stage.mjs'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
-const html=readFileSync('index.html'),catalog=readFileSync('curriculum/manifest.json')
+const {html,manifest:catalog,publication}=publishedCurriculumFiles()
 const server=createServer((req,res)=>{
  if(serveStage(req,res))return
  const url=req.url.split('?')[0]
  if(url==='/hangul-step/')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
- if(url==='/hangul-step/curriculum/manifest.json')return res.writeHead(200,{'Content-Type':'application/json'}).end(catalog)
+ if(url==='/hangul-step/'+publication.manifest)return res.writeHead(200,{'Content-Type':'application/json'}).end(catalog)
  res.writeHead(404).end()
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
@@ -25,7 +25,7 @@ try{
   const errors=[],requests=[]
   page.setDefaultTimeout(6500)
   page.on('pageerror',e=>errors.push(e.message))
-  page.on('request',r=>{if(/\/(stages|curriculum)\//.test(r.url()))requests.push(new URL(r.url()).pathname)})
+  page.on('request',r=>{if(/\/(stages|curriculum|curriculum-assets)\//.test(r.url()))requests.push(new URL(r.url()).pathname)})
   const checkPublic=async()=>{
    const key=new URL(page.url()).hash
    if(key!=='#backup')assert.doesNotMatch(await page.locator('body').innerText(),/原版|旧版|新版|两条入门|换一种学法|116\s*课|\/\s*116\b/,key)
@@ -56,7 +56,7 @@ try{
    if(hash==='backup')await page.locator('a[href="#spiral"]').waitFor()
    await checkPublic()
   }
-  assert(!requests.some(p=>p.includes('/stages/')),'fresh main path fetched archived courses')
+  assert(!requests.some(p=>/(?:\/stages\/|\/curriculum-assets\/stage-0[ab]\.)/.test(p)),'fresh main path fetched archived courses')
 
   // A real v1 cursor crosses both legacy packets. It is neither discarded
   // nor translated to 76 completed activities on the new path.
@@ -115,11 +115,11 @@ try{
   await (await next('#curriculum','main .actions')).click()
   await page.locator('.cur-hub').waitFor()
   await checkPublic()
-  assert(requests.includes('/hangul-step/curriculum/manifest.json'))
+  assert(requests.includes('/hangul-step/'+publication.manifest))
   if(!JSON.parse(catalog).index.length){
    assert.match(await page.locator('.cur-hub').innerText(),/未开放/)
    assert.equal(await page.locator('main a[href^="#lesson/"],main a[href^="#stage/"],#cur-q').count(),0)
-   assert(!requests.some(p=>p.endsWith('stage-1.json')))
+   assert(!requests.includes('/hangul-step/'+publication.stage1))
   }
   for(const [hash,selector]of [['home','.hero'],['spiral','.spiral-banner']]){
    await page.goto(url+'#'+hash)

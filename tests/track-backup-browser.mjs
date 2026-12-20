@@ -3,23 +3,25 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 import {serveStage} from './lib/serve-stage.mjs'
 import {classroomFixture} from './lib/classroom-view-fixture.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const unpublished=classroomFixture({lessons:[]},{schema:1,stages:[],index:[]})
-const catalog=JSON.parse(readFileSync('curriculum/manifest.json','utf8'))
+const {html,manifest,packet,publication}=publishedCurriculumFiles()
+const catalog=JSON.parse(manifest)
 const course=classroomFixture({lessons:[{no:117,stage:1,edition:1,lessonId:'test',title:'测试',exercises:[
  {id:'p1',targetId:'word',kind:'compose',skill:'write'}]}]})
 const server=createServer((req,res)=>{
  res.setHeader("Content-Type","text/html; charset=utf-8")
  if(serveStage(req,res))return
- if(req.url==='/hangul-step/')return res.end(readFileSync('index.html'))
+ if(req.url==='/hangul-step/')return res.end(html)
  if(req.url==='/hangul-step/?unpublished')return res.end(unpublished)
  const stage=catalog.stages.find(({url})=>req.url==='/hangul-step/'+url.slice(2))
- if(stage)return res.writeHead(200,{'Content-Type':'application/json'}).end(readFileSync('stages/stage-'+stage.stage+'.json'))
+ if(stage)return res.writeHead(200,{'Content-Type':'application/json'}).end(packet)
  if(req.url==='/hangul-step/?fixture')return res.end(course)
- if(req.url==='/hangul-step/curriculum/manifest.json')return res.end(readFileSync('curriculum/manifest.json'))
+ if(req.url==='/hangul-step/'+publication.manifest)return res.writeHead(200,{'Content-Type':'application/json'}).end(manifest)
  res.writeHead(404).end()
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
-import {readFileSync} from 'node:fs'
+import {readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const r=f=>readFileSync(f,'utf8')
 const sha=s=>createHash('sha256').update(s).digest('hex')

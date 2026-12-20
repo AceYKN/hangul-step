@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "mode": "content-addressed",
+  "active": "e58355d064f5a2c85de90296526d90c44f8f767c5bfc6b46466ed5de17ff6f85",
+  "companion": null,
+  "frozenAliases": {
+    "curriculum/manifest.json": "3772cb3cc42803397c1993c2e3c3916543070311dec57eb53de504af319c54cb",
+    "stages/stage-0a.json": "abded9e10cc4b199ffed4c6628fb2704f22951ff4af9a7fb65ef37e3cb9b10db",
+    "stages/stage-0b.json": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9",
+    "stages/stage-1.json": "13f245c60b7a9bd4164110bb2db75353994c22c3df322737451ba7240bbe2d13"
+  },
+  "stage0": {
+    "active": {
+      "stage-0a": "abded9e10cc4b199ffed4c6628fb2704f22951ff4af9a7fb65ef37e3cb9b10db",
+      "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
+    },
+    "companion": null
+  }
+}

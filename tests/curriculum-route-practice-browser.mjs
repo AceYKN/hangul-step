@@ -1,7 +1,7 @@
 // Browser exercise for an optional crossroad. On older releases, attach a
 // synthetic fixture in memory only. Once a route is shipped test it in place.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles,readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {createServer} from 'node:http'
@@ -34,6 +34,13 @@ function seal(){
 }
 const {body,catalog,shell}=seal()
 if(live){assert.equal(shell,html);assert.equal(catalog,index)}
+// The mutated-packet checks retain the explicit legacy fixture above.
+// With an approved lesson present, the positive browser path instead uses
+// the one built index and the exact resources selected by its policy.
+const released=live?publishedCurriculumFiles():null
+const browserFiles=released?.files??{'index.html':shell,'curriculum/manifest.json':catalog,'stages/stage-1.json':body}
+if(released)assert.equal(released.packet.toString('utf8'),body)
+
 assert(!catalog.includes('routePractice'))
 for(const p of route.prompts){
  assert(!catalog.includes(p.script)&&!shell.includes(p.script))
@@ -62,9 +69,9 @@ const projected=await project(r=>{r.html='spoiler';r.prompts[0].url='https://inv
 assert.deepEqual(JSON.parse(JSON.stringify(projected)),route)
 const server=createServer((req,res)=>{
  const path=req.url.split('?')[0].replace(/^\/hangul-step\//,'')
- if(path==='')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(shell)
- if(path==='curriculum/manifest.json')return res.end(catalog)
- if(path==='stages/stage-1.json')return res.end(body)
+ const key=path||'index.html'
+ if(Object.hasOwn(browserFiles,key))return res.writeHead(200,{'Content-Type':
+  key==='index.html'?'text/html; charset=utf-8':'application/json'}).end(browserFiles[key])
  if(live&&/^audio\/ko\/[0-9a-f]\/[0-9a-f]{8}\.mp3$/.test(path)){
   try{
    const bytes=readFileSync(path)
@@ -188,7 +195,7 @@ try{
  }
  assert.equal(new Set(dom).size,1,'the map, choices and metadata must not reveal which sound played')
  assert.deepEqual(errors,[])
- console.log('OK · map listening: three exits, hidden markup, rates, skip, mute/failure, keyboard, navigation, zero storage. '+(live?'Bundled route playback checked.':'Synthetic fixture, no audio claims.'))
+ console.log('OK · map listening: three exits, hidden markup, rates, skip, mute/failure, keyboard, navigation, zero storage. '+(released?'Bundled route playback checked ('+released.publication.mode+').':'Synthetic fixture, no audio claims.'))
 }finally{
  await browser?.close()
  server.close()

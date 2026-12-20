@@ -2,11 +2,14 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {compileSite} from '../lib/site-build.mjs'
-import {projectCurriculum,curriculumPath,curriculumText} from '../lib/curriculum-release.mjs'
+import {compilePublishedSite} from '../lib/curriculum-publication.mjs'
+import {projectCurriculum,curriculumText} from '../lib/curriculum-release.mjs'
 
-const site=compileSite()
-assert.equal(readFileSync(curriculumPath,'utf8'),curriculumText(site),'Rebuild '+curriculumPath)
+const site=compilePublishedSite()
+const manifestPath=site.publication.manifest
+const expected=site.publication.mode==='legacy'?curriculumText(site):
+ site.curriculumArchive[manifestPath.slice(manifestPath.lastIndexOf('/')+1)]
+assert.equal(readFileSync(manifestPath,'utf8'),expected,'Rebuild or stage exact bytes for '+manifestPath)
 const live=projectCurriculum(site)
 assert.equal(live.stages.length,1,'Stage 1 Units 1.1-1.15 in the build; Stage 2 still closed')
 assert.deepEqual([live.stages[0].code,live.stages[0].first,live.stages[0].last,live.stages[0].count,live.stages[0].units],['stage-1',117,206,90,15])

@@ -9,7 +9,7 @@ async function fetchStage(path){
   return await response.arrayBuffer()
  }finally{clearTimeout(timeout)}
 }
-function createStageStore(manifest,request=fetchStage){
+function createStageStore(manifest,request=fetchStage,addressMode='legacy'){
  function requireShape(ok){
   if(!ok)throw Error('课程包与本页版本不符')
  }
@@ -20,15 +20,20 @@ function createStageStore(manifest,request=fetchStage){
   }
   return value
  }
+ const immutable=addressMode==='content-addressed'
+ requireShape(addressMode==='legacy'||immutable)
  const {lessons,published}=freeze(manifest)
  requireShape(manifest.schema===2&&published.length===2)
  const course=lessons.slice(),guides=[],studyMaps={},wrongStepByChoice={},writingFormats={}
  const packets=[],loaded=new Set(),pending=new Map()
  for(const [index,packet] of published.entries()){
   const {stage,first,last,sha,url,bytes}=packet
-  requireShape(stage===(index===0?'stage-0a':'stage-0b')&&Number.isSafeInteger(last)&&
+  const approvedStage=index===0?'stage-0a':'stage-0b'
+  const approvedPath=immutable?'./curriculum-assets/'+approvedStage+'.'+sha+'.json'
+   :'./stages/'+approvedStage+'.json?v='+String(sha).slice(0,16)
+  requireShape(stage===approvedStage&&Number.isSafeInteger(last)&&
    first===packets.length+1&&last>=first&&last<117&&(!index?last===76:last===lessons.length)&&
-   /^[0-9a-f]{64}$/.test(sha)&&Number.isSafeInteger(bytes)&&bytes>0&&url==='./stages/'+stage+'.json?v='+sha.slice(0,16))
+   typeof sha==='string'&&sha.length===64&&/^[0-9a-f]{64}$/.test(sha)&&Number.isSafeInteger(bytes)&&bytes>0&&url===approvedPath)
   for(let i=first;i<=last;i++)packets.push(packet)
  }
  function matches(entry,expected){
@@ -85,5 +90,5 @@ function createStageStore(manifest,request=fetchStage){
   return [...needed]
  }
  return Object.freeze({course,guides,studyMaps,wrongStepByChoice,writingFormats,
-  manifest,load,restoreNeeds,ready:i=>loaded.has(packets[i])})
+  manifest,addressMode,load,restoreNeeds,ready:i=>loaded.has(packets[i])})
 }

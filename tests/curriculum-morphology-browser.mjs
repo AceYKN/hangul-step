@@ -1,7 +1,7 @@
 // Exercises the real #192 panel when present. Before integration, tests an
 // in-memory classroom without publishing or altering any lesson source.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles,readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {runInNewContext} from 'node:vm'
@@ -37,6 +37,13 @@ function seal(packet){
 }
 const {catalog,shell,body}=seal(stage)
 if(live){assert.equal(catalog,indexText);assert.equal(shell,html)}
+// The mutated-packet checks retain the explicit legacy fixture above.
+// With an approved lesson present, the positive browser path instead uses
+// the one built index and the exact resources selected by its policy.
+const released=live?publishedCurriculumFiles():null
+const browserFiles=released?.files??{'index.html':shell,'curriculum/manifest.json':catalog,'stages/stage-1.json':body}
+if(released)assert.equal(released.packet.toString('utf8'),body)
+
 assert(!catalog.includes('morphologyPractice'))
 const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-long-listen','curriculum-capstone','curriculum-readiness','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
@@ -67,10 +74,9 @@ try{
   await page.route('**/*',r=>{
    const url=r.request().url()
    if(!url.startsWith(base))return r.abort()
-   const f=url.slice(base.length).split('?')[0]
-   if(!f)return r.fulfill({body:shell,contentType:'text/html; charset=utf-8'})
-   if(f==='curriculum/manifest.json')return r.fulfill({body:catalog,contentType:'application/json'})
-   if(f==='stages/stage-1.json')return r.fulfill({body,contentType:'application/json'})
+   const f=url.slice(base.length).split('?')[0]||'index.html'
+   if(Object.hasOwn(browserFiles,f))return r.fulfill({body:browserFiles[f],contentType:
+    f==='index.html'?'text/html; charset=utf-8':'application/json'})
    return r.fulfill({status:404})
   })
   await page.goto(base+'#lesson/'+lesson.lessonNo)
@@ -136,7 +142,7 @@ try{
   assert.match(await count.innerText(),/40 \/ 40/)
   assert.equal(await state(),before)
   await page.close()
-  console.log('OK',width,'#'+lesson.lessonNo,(live?'live package':memory?'authored preview':'synthetic fixture'),'· 40 cells · IME, copy isolation, local resume, zero curriculum evidence')
+  console.log('OK',width,'#'+lesson.lessonNo,(released?'live package ('+released.publication.mode+')':memory?'authored preview':'synthetic fixture'),'· 40 cells · IME, copy isolation, local resume, zero curriculum evidence')
  }
 }finally{await browser.close()}
 assert.deepEqual(errors,[])

@@ -1,15 +1,15 @@
 // Real published Stage 1 recognition and native optional disclosures.
 // Local storage and pinch zoom are isolated browser fixtures.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
 const root='https://hangul-drawer-retention.invalid/hangul-step/'
-const html=readFileSync('index.html'),index=readFileSync('curriculum/manifest.json'),packet=readFileSync('stages/stage-1.json')
-const stage=JSON.parse(index).stages.find(m=>m.stage===1),lessons=JSON.parse(packet).lessons
+const {html,manifest:index,packet,entry:stage,publication}=publishedCurriculumFiles()
+const lessons=JSON.parse(packet).lessons
 const assets=new Map([[root,[html,'text/html; charset=utf-8']],
- [root+'curriculum/manifest.json',[index,'application/json']],
+ [root+publication.manifest,[index,'application/json']],
  [new URL(stage.url,root).href,[packet,'application/json']]])
 const store='hangul-step.curriculum.v1',legacy='hangul-step.v1'
 const saved='{"version":1,"completed":{},"srs":{"194":{"title":"prior work","round":1,"dueDate":"2027-02-01"}},"speakLogs":{},"writingDrafts":{}}'

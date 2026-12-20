@@ -1,6 +1,7 @@
 // Runtime unit tests don't invent or substitute student-facing course material.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {runInNewContext} from 'node:vm'
 const module=readFileSync('src/curriculum-assessment.js','utf8')
 const {projectAssessmentPractice:project,createAssessmentSession:session}=runInNewContext(
@@ -68,7 +69,7 @@ assert.equal(replay.recordAudio('second',false),null,'playback cap still enforce
 
 // On the exact compiled release, exercise the positive bank and reject
 // well-formed mutations rather than simulating content or weakening checks.
-const rows=JSON.parse(readFileSync('stages/stage-1.json')).lessons.filter(l=>l.assessmentPractice)
+const rows=JSON.parse(publishedCurriculumFiles().packet).lessons.filter(l=>l.assessmentPractice)
 if(!rows.length&&process.env.HANGUL_ASSESS_BANK){
  const w=JSON.parse(readFileSync(process.env.HANGUL_ASSESS_BANK)).lessons
  const ids=['l1-topik-listen-intro','l1-topik-read-intro','l1-topik-mini-mock']

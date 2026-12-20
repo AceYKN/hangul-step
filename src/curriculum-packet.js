@@ -1,8 +1,24 @@
 // The build pins the exact search projection. Only a matching schema-2
-// packet can supply a classroom. Never fetch packets inferred from a hash.
-function createCurriculumPackets(manifestSha,request=fetchStage){
+// packet can supply a classroom. A packet URL must come from a verified catalogue.
+function createCurriculumPackets(manifestSha,request=fetchStage,mode='legacy'){
  function requirePacket(ok){
   if(!ok)throw Error('课程包与本页版本不符，请刷新后重试。')
+ }
+ const digest=s=>typeof s==='string'&&s.length===64&&/^[a-f0-9]{64}$/.test(s)
+ const archived=mode==='content-addressed'
+ requirePacket(archived||mode==='legacy')
+ const archivePath=(name,sha)=>'./curriculum-assets/'+name+'.'+sha+'.json'
+ const packetPath=(code,sha)=>archived?archivePath(code,sha):'./stages/'+code+'.json?v='+sha.slice(0,16)
+ function archiveUrl(name,sha){
+  requirePacket(digest(sha)&&(name==='manifest'||name==='stage-1'))
+  const page=globalThis.location
+  requirePacket(page&&(page.protocol==='https:'||page.protocol==='http:'))
+  const base=new URL('./',page.href)
+  const path=archivePath(name,sha)
+  const asset=new URL(path,base)
+  requirePacket(asset.origin===page.origin&&!asset.username&&!asset.password&&
+   !asset.search&&!asset.hash&&asset.href===base.href+path.slice(2))
+  return asset.href
  }
  const text=s=>typeof s==='string'&&s.trim().length>0
  const ko=s=>text(s)&&/^[가-힣0-9]+(?:[.?,]? [가-힣0-9]+)*[.?]?$/u.test(s)&&/[가-힣]/u.test(s)
@@ -40,7 +56,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   {code:'u1-15',title:'TOPIK I · 1 级题型与结业试练',first:201,last:206}
  ]
  async function catalog(){
-  const data=await receive('./curriculum/manifest.json',manifestSha)
+  const url=archived?archiveUrl('manifest',manifestSha):'./curriculum/manifest.json'
+  const data=await receive(url,manifestSha)
   requirePacket(data.schema===1&&Array.isArray(data.stages)&&Array.isArray(data.index))
   if(!data.stages.length){
    requirePacket(!data.index.length)
@@ -52,8 +69,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   requirePacket(data.stages.length===1&&entry.stage===1&&entry.code==='stage-1'&&
    entry.first===117&&activeUnits.length>0&&entry.count===entry.last-entry.first+1&&
    entry.units===activeUnits.length&&text(entry.title))
-  requirePacket(/^[a-f0-9]{64}$/.test(entry.sha)&&Number.isSafeInteger(entry.bytes)&&entry.bytes>0&&
-   entry.url==='./stages/'+entry.code+'.json?v='+entry.sha.slice(0,16))
+  requirePacket(digest(entry.sha)&&Number.isSafeInteger(entry.bytes)&&entry.bytes>0&&
+   entry.url===packetPath(entry.code,entry.sha))
   const ids=new Set()
   requirePacket(data.index.length===entry.count)
   for(const [i,row]of data.index.entries()){
@@ -364,7 +381,8 @@ function createCurriculumPackets(manifestSha,request=fetchStage){
   requirePacket(verified.has(manifest))
   const meta=manifest.stages.find(m=>m.stage===n)
   if(!meta)throw Error('这一阶段尚未开放。')
-  const p=await receive(meta.url,meta.sha,meta.bytes)
+  const url=archived?archiveUrl(meta.code,meta.sha):meta.url
+  const p=await receive(url,meta.sha,meta.bytes)
   requirePacket(p.schema===2&&p.stage===meta.code&&p.first===meta.first&&p.last===meta.last&&
    Array.isArray(p.lessons)&&p.lessons.length===meta.count)
   const seen=new Set()

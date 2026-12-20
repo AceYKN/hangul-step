@@ -2,7 +2,7 @@
 // author input injected into byte-pinned TEST responses. Playback events in
 // this test are mocks; physical audio duration and decode are separate gates.
 import assert from 'node:assert/strict'
-import {readFileSync as read} from 'node:fs'
+import {publishedCurriculumFiles,readLegacyCurriculumFixture as read} from './lib/curriculum-files.mjs'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {runInNewContext} from 'node:vm'
@@ -61,9 +61,11 @@ for(const l of rows){
  assert.throws(()=>project(t,{...l,lessonNo:206},guard),/packet denied/u)
 }
 const root='https://long-listen-practice.invalid/hangul-step/'
-const files=new Map([[root,{body:html,contentType:'text/html; charset=utf-8'}],
- [root+'curriculum/manifest.json',{body:menu,contentType:'application/json'}],
- [new URL(manifest.stages.find(x=>x.stage===1).url,root).href,{body:raw,contentType:'application/json'}]])
+const released=standalone?null:publishedCurriculumFiles()
+if(released)assert.equal(released.packet.toString('utf8'),raw)
+const files=new Map([[root,{body:released?.html??html,contentType:'text/html; charset=utf-8'}],
+ [root+(released?.publication.manifest??'curriculum/manifest.json'),{body:released?.manifest??menu,contentType:'application/json'}],
+ [new URL((released?.entry??manifest.stages.find(x=>x.stage===1)).url,root).href,{body:released?.packet??raw,contentType:'application/json'}]])
 const {chromium}=createRequire(import.meta.url)('playwright')
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
 try{

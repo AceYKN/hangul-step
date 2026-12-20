@@ -3,15 +3,15 @@
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
-import {readFileSync as read} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const hash=s=>createHash('sha256').update(s).digest('hex')
-const packetBytes=read('stages/stage-1.json'), menu=read('curriculum/manifest.json'), html=read('index.html')
+const {packet:packetBytes,manifest:menu,html,publication,loaderPin}=publishedCurriculumFiles()
 const packet=JSON.parse(packetBytes), manifest=JSON.parse(menu), lesson=packet.lessons.find(v=>v.lessonNo===206)
 assert.equal(packet.last,206)
 const stage=manifest.stages.find(v=>v.stage===1)
 assert.equal(stage.sha,hash(packetBytes))
-assert(html.toString().includes('createCurriculumPackets("'+hash(menu)+'")'))
+assert(html.includes(loaderPin))
 const source=lesson.readinessTrial
 assert(source,'strict gate requires the candidate with #206 readiness projected')
 assert.deepEqual(source.listening,{status:'unmeasured',plannedItems:5})
@@ -23,7 +23,7 @@ assert.equal(manifest.stages.some(v=>v.stage===2),false)
 assert.equal(manifest.index.some(v=>v.no>=207),false)
 const root='https://u115-trial-independent.invalid/hangul-step/'
 const bytes=new Map([[root,{body:html,contentType:'text/html; charset=utf-8'}],
- [root+'curriculum/manifest.json',{body:menu,contentType:'application/json'}],
+ [root+publication.manifest,{body:menu,contentType:'application/json'}],
  [new URL(stage.url,root).href,{body:packetBytes,contentType:'application/json'}]])
 const v1=JSON.stringify({records:Array.from({length:116},()=>({round:3,due:0})),mistakes:['0:2','76:2'],step:3})
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})

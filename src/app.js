@@ -706,9 +706,12 @@ function route(){
  const hash=location.hash,turn=++navigation
  current=null
  const active=()=>turn===navigation&&location.hash===hash
+ const immutableBook=book?.addressMode==='content-addressed'
+ const reloadBook=immutableBook?button('reload-stage','刷新到新版教材','text'):''
  if(book&&location.protocol==='file:'){
+  const files=immutableBook?'index.html、stages 和 curriculum-assets':'index.html 和 stages'
   display('<section class="narrow card pad"><h1>请用本地服务器打开</h1>'+
-   '<p>双击网页无法载入分卷的课文。请在有 index.html 和 stages 的文件夹打开终端。装好 Python 3 后，复制下面一行并按回车：</p>'+
+   '<p>双击网页无法载入分卷的课文。请在有 '+files+' 的文件夹打开终端。装好 Python 3 后，复制下面一行并按回车：</p>'+
    '<p><code>python3 -m http.server 8000 --bind 127.0.0.1</code></p>'+
    '<p>Windows 也可以用：</p><p><code>py -3 -m http.server 8000 --bind 127.0.0.1</code></p>'+
    '<p>保持终端打开，访问 <a class="text" href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>。不同网址的本地记录彼此独立，原记录没有改动。</p></section>')
@@ -725,7 +728,7 @@ function route(){
    if(!active())return
    display('<section class="narrow card pad"><h1>暂时打不开课文</h1>'+
     '<p role="alert">请检查网络后重试。若站点刚刚更新，请刷新页面。本次未改动学习进度。</p>'+
-    '<div class="line actions">'+button('retry-stage','重新加载','primary')+
+    '<div class="line actions">'+button('retry-stage',immutableBook?'重试当前版本':'重新加载','primary')+reloadBook+
     (restored?link('home','返回课表','text'):'')+'</div></section>')
   })
   return true
@@ -743,7 +746,7 @@ function route(){
   },()=>{
    if(active())display('<section class="narrow card pad"><h1>暂时打不开本机记录</h1>'+
     '<p role="alert">请检查网络或刷新到新版教材。没有覆盖当前存档，也没有改用旧进度。</p>'+
-    button('retry-stage','重新读取','primary')+'</section>')
+    button('retry-stage','重新读取','primary')+reloadBook+'</section>')
   })
   return
  }
@@ -820,6 +823,7 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled)return
  const {act,word,slot,key:k}=b.dataset
  if(act==='retry-stage')return route()
+ if(act==='reload-stage')return location.reload()
  if(act==='ja'){
    japanese=!japanese
    try{localStorage.setItem('hangul-step.ja',japanese?'on':'off')}catch{}

@@ -4,13 +4,15 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {runInNewContext} from 'node:vm'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const read=f=>readFileSync(f,'utf8')
 const sha=s=>createHash('sha256').update(s).digest('hex')
 const runtime=read('src/curriculum-readiness.js')
 const core=read('src/curriculum-capstone.js')+'\n'+read('src/curriculum-assessment.js')+'\n'+runtime
-const stageText=read('stages/stage-1.json')
+const release=publishedCurriculumFiles()
+const stageText=release.packet.toString('utf8')
 const stage=JSON.parse(stageText),actual=stage.lessons.find(x=>x.lessonNo===206)?.readinessTrial
 const frozen=process.env.HANGUL_206_FROZEN
 const mock=()=>{
@@ -53,7 +55,7 @@ for(const mutate of [
 ]){const a=structuredClone(d);mutate(a);assert.throws(()=>project(a,l,need))}
 assert.throws(()=>project(b,l,need))
 const rawListen=b.lanes.listening.items.flatMap(q=>[q.script,...(q.afterAnswer?.transcript??[]).map(o=>o.text)]).filter(Boolean)
-const body=actual?read('index.html'):(
+const body=actual?release.html.toString('utf8'):(
  '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
  '<style>'+read('src/style.css')+'</style><main></main><script>'+core+'\n'+
  'const candidate='+JSON.stringify(d)+';const main=document.querySelector("main");const only=x=>{if(!x)throw Error("bad trial")};'+
@@ -66,7 +68,7 @@ const body=actual?read('index.html'):(
  'addEventListener("hashchange",route);route();</script></html>')
 for(const x of rawListen)assert(!body.includes(x)&&!JSON.stringify(d).includes(x)&&!stageText.includes(x),'unlicensed listening script leaked')
 if(actual){
- const manifest=JSON.parse(read('curriculum/manifest.json'))
+ const manifest=JSON.parse(release.manifest)
  assert.equal(manifest.stages.at(-1).last,206)
  assert(!manifest.index.some(r=>r.no>=207),'a trial must not open the next stage')
 }
@@ -87,7 +89,8 @@ try{
    const q=route.request(),u=q.url(),path=u.slice(base.length).split('?')[0]
    if(q.method()!=='GET'||!u.startsWith(base)||path.startsWith('audio/')){unexpected.push(q.method()+' '+u);return route.abort()}
    if(!path)return route.fulfill({body,contentType:'text/html; charset=utf-8'})
-   if(['curriculum/manifest.json','stages/stage-1.json'].includes(path))return route.fulfill({path,contentType:'application/json'})
+   if([release.publication.manifest,release.publication.stage1].includes(path))
+    return route.fulfill({body:release.files[path],contentType:'application/json'})
    return route.fulfill({status:404})
   })
   await page.addInitScript(({history,seed,draftKey,older})=>{

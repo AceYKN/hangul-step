@@ -2,7 +2,7 @@
 // packet when available, or attach a synthetic workbook to a test-only lesson.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles,readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 import {runInNewContext} from 'node:vm'
 
@@ -39,6 +39,13 @@ function repin(packet){
 }
 const {body,index,shell}=repin(stage)
 if(real){assert.equal(shell,html);assert.equal(index,catalogText)}
+// The mutated-packet checks retain the explicit legacy fixture above.
+// With an approved lesson present, the positive browser path instead uses
+// the one built index and the exact resources selected by its policy.
+const released=real?publishedCurriculumFiles():null
+const browserFiles=released?.files??{'index.html':shell,'curriculum/manifest.json':index,'stages/stage-1.json':body}
+if(released)assert.equal(released.packet.toString('utf8'),body)
+
 assert(!index.includes(practice.example.text)&&!shell.includes(practice.example.text))
 const load=runInNewContext(['curriculum-morphology','curriculum-notices','curriculum-repair','curriculum-assessment','curriculum-long-listen','curriculum-capstone','curriculum-readiness','curriculum-packet'].map(n=>read('src/'+n+'.js')).join('\n;')+'\ncreateCurriculumPackets',{crypto,TextDecoder})
 async function project(change){
@@ -81,10 +88,9 @@ try{
     unexpected.push(route.request().method()+' '+url)
     return route.abort()
    }
-   const path=url.slice(base.length).split('?')[0]
-   if(!path)return route.fulfill({body:shell,contentType:'text/html; charset=utf-8'})
-   if(path==='curriculum/manifest.json')return route.fulfill({body:index,contentType:'application/json'})
-   if(path==='stages/stage-1.json')return route.fulfill({body,contentType:'application/json'})
+   const path=url.slice(base.length).split('?')[0]||'index.html'
+   if(Object.hasOwn(browserFiles,path))return route.fulfill({body:browserFiles[path],contentType:
+    path==='index.html'?'text/html; charset=utf-8':'application/json'})
    return route.fulfill({status:404})
   })
   await page.addInitScript(({historyKey,seed})=>{
@@ -175,5 +181,5 @@ try{
  }
  assert.deepEqual(errors,[])
  assert.deepEqual(unexpected,[])
- console.log('writing workspace: '+(real?'real #193':'hash-pinned fixture')+' / 320,390,1280 / IME / keyboard / explicit local save, reveal and delete / unchanged 48 old drafts / '+malformed.length+' bad packets rejected')
+ console.log('writing workspace: '+(released?'real #193 ('+released.publication.mode+')':'hash-pinned fixture')+' / 320,390,1280 / IME / keyboard / explicit local save, reveal and delete / unchanged 48 old drafts / '+malformed.length+' bad packets rejected')
 }finally{await browser.close()}

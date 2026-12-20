@@ -641,6 +641,8 @@
    // Ordinary recall may use audio as its cue. A closed written recall uses
    // a meaning cue; playing the full answer would change the task to dictation.
    const closedRecall=ex.tier==='recall'&&ex.allowHintBeforeFirst===false
+   // A word or sentence supplied by choice is a model, not the quiz input.
+   const modelRecall=ex.tier==='recall'&&ex.spellingCue==='meaning'
    const padChars=[...(ex.padLetters||'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ')]
    const units=writingUnits(written)
    const blocks=units.map(ch=>{
@@ -795,7 +797,7 @@
      ?'<div class="board"><div class="big">'+ko(ex.modelWord)+'</div><div class="listen">'+audio(ex.modelWord)+audio(ex.modelWord,true)+'</div></div>'
      :''
     const recallAudio=ex.tier==='recall'&&!solvedEx&&(!closedRecall||scaf.firstAttempted)
-     ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+(closedRecall?' 听答案（跟练）':' 听一遍')+'</button><button type="button" class="slow" data-sp-listen="slow">慢速</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
+     ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+(closedRecall?' 听答案（跟练）':modelRecall?' 听示范（跟练）':' 听一遍')+'</button><button type="button" class="slow" data-sp-listen="slow">'+(modelRecall?'慢速示范（跟练）':'慢速')+'</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
      :''
     const switchBtn=nativeFirst&&!solvedEx?'<button type="button" class="text" id="sp-swap">'+(usingIme?'没装韩语输入法？用屏幕键盘':'切回韩语输入法')+'</button>':''
     const checks=[ex.checkSpacing!==false?'空格':'',ex.checkPunctuation!==false?'半角标点':''].filter(Boolean)
@@ -840,8 +842,8 @@
     }
     main.querySelectorAll('[data-sp-listen]').forEach(b=>{
      b.onclick=()=>{
-      if(closedRecall){
-       if(!scaf.firstAttempted||solvedEx||!b.isConnected)return
+      if(closedRecall||modelRecall){
+       if((closedRecall&&!scaf.firstAttempted)||solvedEx||!b.isConnected)return
        rememberAid()
       }
       speak(ex.audioWord||written,b.dataset.spListen==='slow',b)

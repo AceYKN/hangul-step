@@ -321,7 +321,7 @@
    ],
    exercises:[
     {id:'s13-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문',meaning:'门',audioSource:'tts',prompt:'先完整听一格，再选你听到的写法。',options:[{label:'무',why:'무 没有收音，以元音结尾。'},{label:'문',why:'문 末尾有舌尖鼻音收尾 ㄴ。'}],correctIndex:1,trapId:'s13-split'},
-    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只占一格。先输入开头和元音，再点收音；底下多写一个字母，不另起一格。','开头先闭唇。收尾时嘴唇分开，舌尖贴住上牙龈，别再添一个元音。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
+    {id:'s13-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'看词义，独立拼出“门”。',answer:'문',hints:['只占一格。先输入开头和元音，再点收音；底下多写一个字母，不另起一格。','开头先闭唇。收尾时嘴唇分开，舌尖贴住上牙龈，别再添一个元音。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s13-split'},
     {id:'s13-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'指着房间的门，只说“门”这个词。',cue:'听示范，留意最后舌尖停在哪里。',modelText:'문',meaning:'门'}
    ]
   },
@@ -345,8 +345,8 @@
    ],
    exercises:[
     {id:'s14-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'몸',meaning:'身体',audioSource:'licensed-demo',prompt:'听完再选词义；需要时可以重听，不抢答。',options:[{label:'门',why:'门是 문（舌尖收尾）。'},{label:'身体',why:'正确！몸 是闭唇收尾的“身体”。'},{label:'心意',why:'心意是两拍的 마음。'}],correctIndex:1,trapId:'s14-m'},
-    {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“心意”。',answer:'마음',hints:['两格，只有后一格带收音。读完第二格要把嘴唇轻轻合上。','第一格开头和第二格最底下用同一个方框。第二格的元音是一道平横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
-    {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格。读之前和读完时都要闭唇，开头和收音写同一个字母。','两个方框之间是元音。想想“黄瓜”第一格的那一根短竖朝哪边。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
+    {id:'s14-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'独立拼出“心意”。',answer:'마음',hints:['两格，只有后一格带收音。读完第二格要把嘴唇轻轻合上。','第一格开头和第二格最底下用同一个方框。第二格的元音是一道平横。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'},
+    {id:'s14-r2',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'独立拼出“身体”。',answer:'몸',hints:['一格。读之前和读完时都要闭唇，开头和收音写同一个字母。','两个方框之间是元音。想想“黄瓜”第一格的那一根短竖朝哪边。'],padLetters:'ㅇㄴㅁㄱㅂㄷㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s14-m'}
    ]
   },
   {
@@ -371,7 +371,7 @@
    ],
    exercises:[
     {id:'s15-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'응',meaning:'嗯',audioSource:'tts',prompt:'听完整格，再选你听到的写法。',options:[{label:'으',why:'으 没有收音。'},{label:'응',why:'응 底部圆圈发舌后鼻音 ng。'}],correctIndex:1},
-    {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['想想“门”怎么写。“水”和它的开头、元音一样，只换底下的收音。','收尾时舌尖轻贴上牙龈，气从舌头两边走。选折了几次的那个字母。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
+    {id:'s15-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'看水杯词义，独立拼出“水”。',answer:'물',hints:['想想“门”怎么写。“水”和它的开头、元音一样，只换底下的收音。','收尾时舌尖轻贴上牙龈，气从舌头两边走。选折了几次的那个字母。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛ',trapId:'s15-rl'},
     {id:'s15-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'先说“水”，再说“大麦”。',cue:'示范只读“水”。比较这个词收尾时的舌尖动作和“大麦”两拍间的轻碰。',modelText:'물',meaning:'水'}
    ]
   },
@@ -397,7 +397,7 @@
    ],
    exercises:[
     {id:'s16-c1',tier:'recall',strand:'language_focused',kind:'choice',prompt:'老师点名问你到了没有，下面哪种回应最得体？',options:[{label:'응',why:'응 只能对亲近好友或晚辈用，对老师不礼貌。'},{label:'네（或 예）',why:'正确！对老师应使用礼貌应答 네 或 예。'}],correctIndex:1,trapId:'s16-reg'},
-    {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['这是对别人问题的单独回答，不用补上东西的名字。三格都没有收音。','中间一格用舌尖起音。末格看长横上的两根短竖，别把它们写到下面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
+    {id:'s16-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'独立拼出礼貌的“不是”（三格）。',answer:'아니요',hints:['这是对别人问题的单独回答，不用补上东西的名字。三格都没有收音。','中间一格用舌尖起音。末格看长横上的两根短竖，别把它们写到下面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ'},
     {id:'s16-fl1',tier:'recall',strand:'fluency',kind:'listen_pick_meaning',audioGate:true,audioText:'마음',meaning:'心意',audioSource:'licensed-demo',prompt:'第四单元当堂复听：听完选词义。可以重播，不计时。',options:[{label:'门',why:'门是 문。'},{label:'水',why:'水是 물。'},{label:'心意',why:'正确！마음 是心意。'}],correctIndex:2},
     {id:'s16-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'老师点到了你的名字。用这课学的日常礼貌说法应一声“是”。',cue:'两种礼貌说法都可以。先应一声，再用按钮听日常常用的一种。',checklist:['我先自己应了一声，再开示范。','我对老师用的是礼貌应答。','整格只说一拍；我没有把字形分成两拍。'],modelText:'네',meaning:'是的（礼貌）'}
    ]
@@ -422,7 +422,7 @@
    },
    vocabNew:[],
    exercises:[
-    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'有人问这是什么。请写出完整的礼貌回答：“是牛奶。”',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['先写熟词“牛奶”的两格。看第二格：标出元音后，它下方有没有另一个辅音？','回看第 2 步确认无收音，再把这一课学的两个句尾字格紧贴在名称后面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
+    {id:'s17-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'有人问这是什么。请写出完整的礼貌回答：“是牛奶。”',answer:'우유예요',orthography:'우유예요.',audioWord:'우유예요.',hints:['先写熟词“牛奶”的两格。看第二格：标出元音后，它下方有没有另一个辅音？','回看第 2 步确认无收音，再把这一课学的两个句尾字格紧贴在名称后面。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     // TRUE RULE TRANSFER: 나무 is taught in S04 and NEVER appears in S17 coreSteps/layers/hints!
     {id:'s17-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：用同样的方法，写出“是树”。',answer:'나무예요',orthography:'나무예요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖ',trapId:'s17-space'},
     {id:'s17-sp1',tier:'guided',strand:'meaning_output',kind:'speak_selfcheck',prompt:'有人指着杯子问里面是什么。礼貌地回答“是牛奶”。',cue:'说成完整的一句，别只说饮品的名字。',modelText:'우유예요.',meaning:'是牛奶。'}
@@ -446,7 +446,7 @@
    vocabNew:[{word:'왕',meaning:'国王',role:'productive'}],
    exercises:[
     {id:'s18-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_form',audioGate:true,audioText:'문이에요.',meaning:'是门。',audioSource:'tts',prompt:'先听音频，选出符合规范正字法的写法（不要按读音拆字）。',options:[{label:'문이에요.',why:'正确！原词 문 保持完整，紧贴 이에요。'},{label:'무니에요.',why:'那是连读时的听感，不是规范写法。'}],correctIndex:0,trapId:'s18-link'},
-    {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['一格里有两个圆圈：前一个占开头的位置，后一个才是听得见的收音。','中间的合体元音要同时占下方和右侧。先找有一根短竖朝上的部分。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
+    {id:'s18-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'看词义，独立拼出“国王”（一格）。',answer:'왕',hints:['一格里有两个圆圈：前一个占开头的位置，后一个才是听得见的收音。','中间的合体元音要同时占下方和右侧。先找有一根短竖朝上的部分。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ'},
     // TRUE RULE TRANSFER: 물 is taught in S15 and NEVER appears in S18 coreSteps/layers!
     {id:'s18-t1',tier:'transfer',strand:'language_focused',kind:'spell',prompt:'规则迁移：想想“水”有没有收音，独立写出“是水”。',answer:'물이에요',orthography:'물이에요.',allowHintBeforeFirst:false,padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘ',trapId:'s18-link'}
    ]
@@ -474,8 +474,8 @@
    ],
    exercises:[
     {id:'s19-l1',tier:'recall',strand:'meaning_input',kind:'listen_pick_meaning',audioGate:true,audioText:'뭐예요?',meaning:'是什么？',audioSource:'tts',prompt:'先听完一句，再判断说话人是在请你报出名字，还是请你确认他的猜测。',options:[{label:'在问“这是什么？”（要报名称）',why:'正确！听到 뭐예요? 就是在问名称。'},{label:'在猜“这是牛奶吗？”（答是或不是）',why:'猜牛奶会说 우유예요?，不会出现 뭐。'}],correctIndex:0,trapId:'s19-q'},
-    {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格由元音起音，记得空开头也要占位。第二格和“肉”的第二格相同。','第一格的两根短横向左伸；只写一根，读音就变了。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
-    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',prompt:'独立拼出“是什么”。',answer:'뭐예요',orthography:'뭐예요?',audioWord:'뭐예요?',hints:['这里问“是什么”，不用写“这个”。先写一格的“什么”，再把判断句尾接上。','开头先闭唇，元音由下方和右侧两部分合成。这格没有收音，用两格礼貌句尾。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
+    {id:'s19-r1',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'独立拼出“这里”。',answer:'여기',hints:['第一格由元音起音，记得空开头也要占位。第二格和“肉”的第二格相同。','第一格的两根短横向左伸；只写一根，读音就变了。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'},
+    {id:'s19-r2',tier:'recall',strand:'language_focused',kind:'spell',spellingCue:'meaning',prompt:'独立拼出“是什么”。',answer:'뭐예요',orthography:'뭐예요?',audioWord:'뭐예요?',hints:['这里问“是什么”，不用写“这个”。先写一格的“什么”，再把判断句尾接上。','开头先闭唇，元音由下方和右侧两部分合成。这格没有收音，用两格礼貌句尾。'],padLetters:'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ'}
    ]
   },
   {

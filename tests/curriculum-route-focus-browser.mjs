@@ -1,13 +1,11 @@
 // Run from the site root. Exercise only published data under its Pages prefix.
 // A route owns first focus; late responses and in-place retries do not.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {publishedCurriculumFiles} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const base='https://hangul-step.invalid/hangul-step/'
-const manifest=readFileSync('curriculum/manifest.json')
-const stage=JSON.parse(manifest).stages.find(m=>m.stage===1)
-const packet=readFileSync('stages/stage-1.json')
+const {html,manifest,packet,entry:stage,publication}=publishedCurriculumFiles()
 const {lessons:[first]}=JSON.parse(packet)
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
 try{
@@ -19,8 +17,8 @@ try{
   page.on('pageerror',e=>errors.push(e.message))
   await page.route('**/*',async r=>{
    const url=r.request().url()
-   if(url===base)return r.fulfill({path:'index.html',contentType:'text/html; charset=utf-8'})
-   if(url===base+'curriculum/manifest.json')return r.fulfill({body:manifest,contentType:'application/json'})
+   if(url===base)return r.fulfill({body:html,contentType:'text/html; charset=utf-8'})
+   if(url===base+publication.manifest)return r.fulfill({body:manifest,contentType:'application/json'})
    if(url===new URL(stage.url,base).href){
     if(hold)await hold
     return r.fulfill({body:packet,contentType:'application/json'})

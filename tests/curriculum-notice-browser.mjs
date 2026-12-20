@@ -3,7 +3,7 @@
 // No files produced by this fixture are eligible for publication.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {readLegacyCurriculumFixture as readFileSync} from './lib/curriculum-files.mjs'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const json=file=>JSON.parse(readFileSync(file,'utf8'))

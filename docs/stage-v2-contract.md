@@ -9,7 +9,7 @@
 
 ## 作者源、数据与浏览器
 
-- 构建期 `src/stages/stage-1.js` 导出 `lessons`，它是完全可序列化的数组。按单元显式合入，禁止扫描目录自动发布。浏览器读取相对路径 `stages/stage-1.json`，不是直接求值作者 JS。当前包外壳为 `{schema:2,stage:'stage-1',first:117,last:206,lessons:[...]}`；分卷边界必须与核准清单一致。旧的 stage-0a 与 stage-0b 的 lesson 行分别为 `{course,guide,studyMaps,wrongStepByChoice,writingFormats}`，后三项没有就是 null。
+- 构建期 `src/stages/stage-1.js` 导出 `lessons`，它是完全可序列化的数组。按单元显式合入，禁止扫描目录自动发布。浏览器从 `curriculum-assets/` 读取由当前目录指定的完整摘要版本，不直接求值作者 JS；`stages/stage-1.json` 为冻结的旧入口兼容文件。当前包外壳为 `{schema:2,stage:'stage-1',first:117,last:206,lessons:[...]}`；分卷边界必须与核准清单一致。旧的 stage-0a 与 stage-0b 的 lesson 行分别为 `{course,guide,studyMaps,wrongStepByChoice,writingFormats}`，后三项没有就是 null。
 - 当前可执行样例见 [stage-v2-sample.mjs](../tests/fixtures/stage-v2-sample.mjs)。课号从 1 起算，ID 和版次独立于页面索引，在全量前置有向图中不能重复或指向未来。每个步骤都有真实正字、中文义、讲解和示范声音元数据。图是 `[kind,caption,...三列行]`，类型包括 parts、stack、flow、matrix、tree、timeline、register；颜色不能是唯一线索。比较日语隐藏时，中文要独立成立。
 - `vocabNew[].reviewOf` 指已见词形的来源。新义可能仍需细教，不能据此把复现词都计作新增词。词典注音独立于词头，需有规则或词典依据。每单元用固定词形清单分别审核正字、读音、故意错形及词形接续；不可现从被测数据生成一份“白名单”。
 - `checks[].choices[]` 各含 `correct, text, why, backStep`。回看锚点从 1 起算，错因须说清直觉、当下检验动作和同一步号。不能按选项原下标猜正确答案；所有已答练习要保留当前现场。
@@ -24,8 +24,8 @@
 
 ## 进阶课总目
 
-`node build.mjs` 与 `node scripts/build-curriculum-manifest.mjs` 均从同一份构建器核准清单生成 `curriculum/manifest.json`，不扫描草稿。当前总目只列出阶段 1 获准试读的第 117–206 课（15 单元、90 课）。阶段 2 未注册，第 207 课不会加载。目录中的开放状态不是学习者已通过、听力已测或升阶资格。不能另放 `curriculum/level-N.json` 绕过分卷门禁。可单跑 `node tests/curriculum-release.mjs` 核对总目与分卷，以及缺课、串卷、同量换包等反例。
+`node build.mjs` 和 `node scripts/build-curriculum-manifest.mjs` 都读取同一份核准清单和发布策略，不扫描草稿。当前模式核对版本化目录和阶段包、保留冻结的 `curriculum/manifest.json` 等旧文件，不在构建时覆盖它们。当前总目只列出阶段 1 获准试读的第 117–206 课（15 单元、90 课）。阶段 2 未注册，第 207 课不会加载。目录中的开放状态不是学习者已通过、听力已测或升阶资格。不能另放 `curriculum/level-N.json` 绕过分卷门禁。可单跑 `node tests/curriculum-release.mjs` 核对总目与分卷，以及缺课、串卷、同量换包等反例。
 
-浏览器由内联的总目 SHA-256 核对总目原文，再按总目给出的相对地址、字节数与 SHA-256 加载同版分卷。课堂只从校验通过的整包生成，当前覆盖已经发布的阶段 1。第 206 课的阅读与站内写作分开试练，正式听力仍未测，口语复看第 205 课，不合并成绩、不解锁阶段 2。复习和变式保留独立题号和各自的显式知识点，未标明时沿用本课写作目标，不在首次课堂一次展示。未经支持的听辨题不会降级成看文字选答案。
+当前入口用内联的完整 SHA-256 地址和摘要核对总目原文，再按总目给出的同站地址、字节数与 SHA-256 加载同版分卷。失败时不会改读旧地址或其他版本；参见[课程包发布流程](curriculum-asset-rollout.md)。课堂只从校验通过的整包生成，当前覆盖已经发布的阶段 1。第 206 课的阅读与站内写作分开试练，正式听力仍未测，口语复看第 205 课，不合并成绩、不解锁阶段 2。复习和变式保留独立题号和各自的显式知识点，未标明时沿用本课写作目标，不在首次课堂一次展示。未经支持的听辨题不会降级成看文字选答案。
 
 `node tests/curriculum-packet-browser.mjs` 在本机内存中使用五条**合成接口样本**验证目录、按需取包、错后回看、输入订正、记录与过时响应。此测试不创建课程文件，其合成样本不代表任何一课的实际内容或验收结果。IME、复习记录及跟读的组件测试各自使用精简视图模型，不能代替整包测试。真实课程仍需通过逐单元语义及所有引擎门禁。

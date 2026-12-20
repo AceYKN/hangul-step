@@ -1,4 +1,5 @@
 import './library.mjs'
+import './curriculum-publication.mjs'
 import './teaching-spec.mjs'
 import './retrieval.mjs'
 import './curriculum-practice.mjs'
@@ -18,10 +19,13 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
-import {compileSite} from '../lib/site-build.mjs'
-const {scripts,html,packets}=compileSite()
+import {compilePublishedSite} from '../lib/curriculum-publication.mjs'
+const {scripts,html,packets,publication}=compilePublishedSite()
 assert.equal(read('index.html'),html,'Rebuild index.html')
-for(const [name,text] of Object.entries(packets))assert.equal(read('stages/'+name),text,'Rebuild '+name)
+for(const [name,text] of Object.entries(packets)){
+ const active=name==='stage-1.json'?publication.stage1:(publication.stage0?.[name.slice(0,-5)]??'stages/'+name)
+ assert.equal(read(active),text,'Rebuild or stage exact bytes for '+active)
+}
 const fullSources=['course','guide','engine','retrieval','v2-ui','spiral-pilot','spiral-ext','ref-clinics','spiral-app','curriculum-practice','curriculum-app','blind','ime','stage-zero','app'].map(x=>read('src/'+x+'.js')).join('\n')
 assert.ok(read('index.html').includes(scripts),'Rebuild index.html')
 const env={assert}
