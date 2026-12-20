@@ -8,9 +8,10 @@ import {stage0RotationModel,foundationRevision} from './lib/stage0-rotation-mode
 const run=(f,t,extra={})=>verifyStage0Rotation(f,t,{observedBefore:new Map(f.files),...extra})
 for(const existing of [Stage1.steady,Stage1.observing]){
  const {A,B,C,a,b,c,steady,warming,observing,settled}=stage0RotationModel(existing)
- assert.equal(steady.policy.version,existing.policy.transition?3:2)
+ assert.equal(steady.policy.version,existing.policy.grace?4:existing.policy.transition?3:2)
  assert.deepEqual(steady.policy.transition,existing.policy.transition)
  assert.deepEqual(observing.policy.transition,existing.policy.transition)
+ assert.deepEqual(observing.policy.grace,existing.policy.grace)
  for(const p of [...Stage1.a,...Stage1.b, ...(existing.policy.transition?Stage1.c:[])])
   assert(observing.files.get(p).equals(steady.files.get(p)),'all retained Stage 1 bytes stay identical')
  assert.equal(a[1],b[1]);assert.equal(b[1],c[1])

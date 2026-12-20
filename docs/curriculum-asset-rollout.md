@@ -148,8 +148,8 @@ provided both A and B archives and the unchanged foundation and aliases
 are verified. A C tab which already obtained the new HTML still has its
 own full-addressed pair once served. A rollback is not permission to delete C.
 
-Do not advance this stage to a fourth generation until its existing rotation
-is separately settled.
+The default is to separately settle the existing rotation before advancing.
+The bounded grace procedure below is an additive exception, not an eviction.
 Retirement must identify the exact pin, be independently reviewed after live
 observation, and remove only files unreferenced by the remaining snapshots.
 If it is not yet safe, keep all three generations. Genuinely expired cold
@@ -255,3 +255,52 @@ builds of both states and the observed predecessor HTTP responses. Use the
 expected published commit when making a normal update and independently
 verify the serving result before moving to the next step. Neither this test
 nor the verifier fetches, publishes, or retires anything by itself.
+
+### One bounded grace bundle per track
+
+If a reviewed correction is ready before the prior holdover is eligible to
+retire, add one explicit older grace bundle instead of dropping that holdover.
+This requires a separately reviewed release decision. Version 4 is used
+when one or both tracks have grace; version 3 still applies if there is a
+transition but no grace. No policy or learner-facing files change merely
+by installing support for version 4.
+
+| One track | Active | Previous | Transition | Grace | Archive change |
+| --- | --- | --- | --- | --- | --- |
+| Existing holdover | A | B | C, holdover | — | None |
+| Warm D | A | B | D, prepared | C | Add D-exclusive files only |
+| Promote D | D | A | B, holdover | C | None |
+| Roll back D | A | B | D, prepared | C | None |
+| Separately retire C after promotion | D | A | B, holdover | — | Remove only C-exclusive files |
+| Alternatively: retire D after warm or rollback | A | B | C, holdover | — | Remove only D-exclusive files |
+
+Use `grace: {sha}` at the top level for Stage 1, or `stage0.grace: {pins}`
+for Foundation. It must describe the same exact previously verified C
+snapshot; it is not a path, redirect, wildcard, alternate shell, or saved
+progress fallback. All four pins (Foundation pairs) must be distinct. A
+grace bundle may be at most 2 MiB of raw canonical JSON per track,
+including any shared file in that bundle. Shared addresses are served
+once and retained as long as any pinned snapshot needs them. Adding a fifth
+bundle or changing the other track's pins/roles in the same edge is not
+permitted. Neither warm nor promote deletes or replaces any retained file.
+HTML must be identical on warm, and only that track's selector can change
+on promote and rollback. The four frozen aliases never change.
+
+Keep a review date and the exact live observation for each track, separately
+from the policy. Treat 48 hours from exact activation and the measured cache
+envelope as an initial observation floor, **not** a deletion timer or a
+guarantee of cold-tab availability. Only a separate decision authorizes
+retirement of the specified digest/pair; test old cold tabs, refresh with
+saved progress and the opposite track before any retirement. Before warm
+and again before promote, use actual redirect-rejected same-site HTTPS
+responses for the canonical index, every retained archive and frozen
+alias, as with ordinary rotations. Rollback can tolerate only missing
+D-exclusive bytes, never a file shared with grace or the other track.
+The verified A, B and C URLs stay exactly the same throughout. Use the
+expected predecessor commit and verify the candidate actually served before
+changing the other track. No expansion beyond the confirmed 206 lessons.
+
+`node tests/retention-grace.mjs` checks the directed edges for the bounded
+grace option, including documents invalid in isolation, separate fourth
+slots, and normally disallowed mixed changes. Test fixture bytes are not
+network or human-review evidence.

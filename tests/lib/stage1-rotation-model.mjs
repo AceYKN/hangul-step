@@ -12,7 +12,7 @@ const current=JSON.parse(readFileSync('curriculum-publication.json'))
 assert.equal(current.mode,'content-addressed')
 const source=compilePublishedSite()
 const A=current.active
-function synthetic(title){
+export function stage1Revision(source,title){
  const packet=JSON.parse(source.packets['stage-1.json'])
  packet.lessons[0].title=title
  const body=JSON.stringify(packet)+'\n',hash=sha(body)
@@ -22,14 +22,16 @@ function synthetic(title){
  site.curriculumArchive=makeStage1Archive(site)
  const manifest=Object.keys(site.curriculumArchive).find(name=>name.startsWith('manifest.'))
  const pin=manifest.split('.')[1]
- const from='createCurriculumPackets("'+A+'",undefined,"content-addressed")'
+ const old=Object.keys(source.curriculumArchive).find(name=>name.startsWith('manifest.')).split('.')[1]
+ const from='createCurriculumPackets("'+old+'",undefined,"content-addressed")'
  assert.equal(source.html.split(from).length,2)
  site.html=source.html.replace(from,'createCurriculumPackets("'+pin+'",undefined,"content-addressed")')
  return {site,pin}
 }
-const {site:older,pin:B}=synthetic(marker+'旧')
-const {site:fixture,pin:C}=synthetic(marker+'新')
-const live={version:current.stage0.transition?3:2,mode:current.mode,active:A,companion:{role:'previous',sha:B},
+const {site:older,pin:B}=stage1Revision(source,marker+'旧')
+const {site:fixture,pin:C}=stage1Revision(source,marker+'新')
+const live={version:current.stage0.grace?4:current.stage0.transition?3:2,
+ mode:current.mode,active:A,companion:{role:'previous',sha:B},
  frozenAliases:current.frozenAliases,stage0:current.stage0}
 const bytesOf=archive=>Object.entries(archive).map(([path,bytes])=>[archiveDirectory+'/'+path,Buffer.from(bytes)])
 const site=source
@@ -48,7 +50,7 @@ export const a=pathsFor(A,files),b=pathsFor(B,files)
 const combined=new Map([...files,...Object.entries(fixture.curriculumArchive).map(([path,text])=>
  [archiveDirectory+'/'+path,Buffer.from(text)])])
 export const c=pathsFor(C,combined)
-const prepare={...live,version:3,transition:{role:'prepared',sha:C}}
+const prepare={...live,version:Math.max(3,live.version),transition:{role:'prepared',sha:C}}
 const promote={...prepare,active:C,companion:{role:'previous',sha:A},transition:{role:'holdover',sha:B}}
 const clean={...live,active:C,companion:{role:'previous',sha:A}}
 const upgraded=new Map([...combined,['index.html',Buffer.from(fixture.html)]])

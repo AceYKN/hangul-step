@@ -9,10 +9,9 @@ export const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const foundationPath=(stage,pin)=>archiveDirectory+'/'+stage+'.'+pin+'.json'
 const filesFor=archive=>Object.entries(archive.files).map(([name,body])=>[archiveDirectory+'/'+name,Buffer.from(body)])
 const inline=listing=>JSON.stringify(listing).replaceAll('<','\\u003c')
-export function foundationRevision(source,title,mutate=()=>{}){
- const code='stage-0a'
+export function foundationRevision(source,title,mutate=()=>{},code='stage-0a'){
  const p=JSON.parse(source.packets[code+'.json'])
- p.lessons[52].course.steps[0][1]=title
+ p.lessons[code==='stage-0a'?52:0].course.steps[0][1]=title
  mutate(p)
  const body=JSON.stringify(p)+'\n',sha256=sha(body)
  const v1Manifest={...source.v1Manifest,published:source.v1Manifest.published.map(row=>row.stage===code?
@@ -36,9 +35,9 @@ export function stage0RotationModel({site,policy,files}){
  const withABC=new Map([...withAB,...filesFor(next.foundation)])
  const holdover=new Map([...withABC,['index.html',Buffer.from(next.html)]])
  const previous=pins=>({role:'previous',pins})
- const base={...policy,version:policy.transition?3:2,stage0:{active:A,companion:previous(B)}}
- const warm={...base,version:3,stage0:{...base.stage0,transition:{role:'prepared',pins:C}}}
- const promote={...base,version:3,
+ const base={...policy,version:policy.grace?4:policy.transition?3:2,stage0:{active:A,companion:previous(B)}}
+ const warm={...base,version:Math.max(3,base.version),stage0:{...base.stage0,transition:{role:'prepared',pins:C}}}
+ const promote={...base,version:Math.max(3,base.version),
   stage0:{active:C,companion:previous(A),transition:{role:'holdover',pins:B}}}
  const settle={...base,stage0:{active:C,companion:previous(A)}}
  const keep=new Set([...a,...c])

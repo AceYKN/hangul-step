@@ -39,12 +39,16 @@ const changedThird=new Map(warming.files)
 changedThird.set(c[1],Buffer.from('different served file'))
 assert.throws(()=>run(warming,observing,{observedBefore:changedThird}),/deployed predecessor verification/)
 assert.throws(()=>verifyStage1Rotation(steady,warming),/exact HTTP predecessor evidence/)
-const ignoredStage0={...warming.policy,stage0:{active:warming.policy.stage0.active,companion:null}}
-const retiredStage0Names=[warming.policy.stage0.companion,warming.policy.stage0.transition]
+// This hypothetical change must itself be a valid publication snapshot.
+// The synthetic Stage 1 warm has a transition but no grace. Removing the
+// only grace (Foundation's) hypothetically therefore downgrades to v3.
+const ignoredStage0={...warming.policy,version:3,stage0:{active:warming.policy.stage0.active,companion:null}}
+const retiredStage0Names=[warming.policy.stage0.companion,warming.policy.stage0.transition,warming.policy.stage0.grace]
  .flatMap(s=>Object.entries(s?.pins??{}))
  .filter(([code,pin])=>warming.policy.stage0.active?.[code]!==pin)
  .map(([code,pin])=>'curriculum-assets/'+code+'.'+pin+'.json')
 if(retiredStage0Names.length){
+ assert.doesNotThrow(()=>validatePublication(ignoredStage0))
  const changedStage0=new Map([...warming.files].filter(([path])=>!retiredStage0Names.includes(path)))
  assert.throws(()=>run(steady,{...warming,policy:ignoredStage0,files:changedStage0}),/do not mix a Stage 0 pointer change/)
 }
