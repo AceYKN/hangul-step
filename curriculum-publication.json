@@ -14,20 +14,20 @@
   },
   "stage0": {
     "active": {
-      "stage-0a": "cd602cd5319d851df9912beea740c09daa204c402a9c9b3b66b7f5a0f37a91fe",
+      "stage-0a": "c4a31f5c5958272fd900727a75e73e641b3893879dec8da1fef7ebc487a1ea59",
       "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
     },
     "companion": {
       "role": "previous",
       "pins": {
-        "stage-0a": "e135ec4ee8643c181cb6e85009cdd37fdc0d74220114704568339e1b52680413",
+        "stage-0a": "cd602cd5319d851df9912beea740c09daa204c402a9c9b3b66b7f5a0f37a91fe",
         "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
       }
     },
     "transition": {
-      "role": "prepared",
+      "role": "holdover",
       "pins": {
-        "stage-0a": "c4a31f5c5958272fd900727a75e73e641b3893879dec8da1fef7ebc487a1ea59",
+        "stage-0a": "e135ec4ee8643c181cb6e85009cdd37fdc0d74220114704568339e1b52680413",
         "stage-0b": "fee03473fa344cd9dabbfe2388bf5de0e25910b3f49de7fb03aaac64903596c9"
       }
     },
