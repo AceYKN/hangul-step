@@ -2,3 +2,4 @@
 /index.html text eol=lf
 /stages/*.json text eol=lf
 /curriculum/manifest.json text eol=lf
+/curriculum-assets/*.json text eol=lf
