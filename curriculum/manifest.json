@@ -9,9 +9,9 @@
    "last": 206,
    "count": 90,
    "units": 15,
-   "url": "./stages/stage-1.json?v=bc554d8eb4782fdc",
-   "sha": "bc554d8eb4782fdc49aa4a7e226691d8d664d0c953c838873ea4d2913c48a291",
-   "bytes": 1494497
+   "url": "./stages/stage-1.json?v=e553ca42881a3d8a",
+   "sha": "e553ca42881a3d8ae7030824fd1e7cbcff3937a60f1246a30616bfa442c1f7a2",
+   "bytes": 1492695
   }
  ],
  "index": [
@@ -498,7 +498,7 @@
    "stage": 1,
    "unit": "u1-10",
    "kind": "core",
-   "title": "表达愿望：-고 싶다 与第三人称铁律 -고 싶어 하다",
+   "title": "表达愿望：-고 싶다 与描述别人表露的愿望 -고 싶어 하다",
    "pattern": "动词词干 + -고 싶어요（我陈述 / 问你）、否定 -고 싶지 않아요，以及全网最经典失分点：第三人称必须换动词 -고 싶어 해요！"
   },
   {
