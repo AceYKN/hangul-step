@@ -103,6 +103,12 @@ export function checkUnitTwo(lessons, prior) {
 
   // L126: 해요체 interrogatives in-situ + 반각 '?'
   assert(l126.steps.some(s => s.display === '어디에 가요?') && l126.steps.some(s => s.display === '언제 와요?'), 'L126: interrogative demos')
+  const lesson126Uses=l126.steps[0].diagram.slice(2)
+  assert.deepEqual(lesson126Uses.map(r=>r[0].split('：')[0]),['陈述','提问','邀请一起做','请对方做'],'L126: distinguish four uses in layer 1')
+  assert.match(l126.steps[2].body,/出发写 출발하다：출 和 발 的底下都是 ㄹ/,'L126: teach the p1 verb in layer 1')
+  for (const q of [l126.production,l126.revisit[1],l126.repairVariants[1]]) {
+    assert.match(q.prompt,/短形/,'L126 '+q.id+': explicitly require the targeted short form')
+  }
   for (const t of allTasks(l126)) {
     for (const ans of t.accepted) {
       assert(ans.endsWith('?'), 'L126 question must end in ?: ' + ans)

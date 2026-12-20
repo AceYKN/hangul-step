@@ -57,6 +57,9 @@ export function checkUnitThree(lessons) {
   assert(JSON.stringify(l127.steps[0].diagram).includes('[시자캄니다]'), 'L127: diagram reading')
   assert(readingQuestion.prompt.includes('[수어블 시자캄니다]'), 'L127: spelling from reading cue')
   assert.doesNotMatch(JSON.stringify(l127), /시작카|시작캄/u, 'L127: no doubled ㄱ before ㅋ')
+  assert.match(l127.steps[0].body,/수업을 读 \[수어블\]/,'L127: introduce both chunks in the required reading cue')
+  assert.match(readingQuestion.prompt,/这题不播声音/,'L127: mark a written cue instead of listening')
+  assert.deepEqual(l127.steps[3].diagram.slice(2).map(row=>row[0]),['会议 회의','准备 준비하다','公司职员 회사원','公交车 버스','到达 도착하다'],'L127: spell the required task words before the quiz')
 
   // L127: formal statement -(스)ㅂ니다 / 입니다 (never spelled with ㅁ-coda like 함니다 or 가습니다)
   assert(l127.steps.some(s => s.display === '수업을 시작합니다.') && l127.steps.some(s => s.display === '간호사입니다.'), 'L127: core formal statement demos')
@@ -70,6 +73,9 @@ export function checkUnitThree(lessons) {
 
   // L128: formal question -(스)ㅂ니까? & ㄹ drop (never 살습니다 / 만들습니까)
   assert(l128.steps.some(s => s.display === '서울에 삽니다.') && l128.steps.some(s => s.display === '빵집이 멉니까?'), 'L128: ㄹ-drop demos')
+  assert.match(l128.steps[1].body,/第 123 课的果汁：주스 的末格 스 没有收音/,'L128: recall the now-productive noun before D4')
+  assert.match(l128.steps[2].body,/商店写 가게，末格 게 无收音/,'L128: teach the production noun spelling before p1')
+  assert.match(l128.production.prompt,/采访里问店主.*开门营业/,'L128: target the action of opening for business rather than an open state')
   for (const t of allTasks(l128)) {
     for (const ans of t.accepted) {
       assert(!/(?:살습니다|살습니까|열습니다|열습니까|만들습니다|만들습니까|팔습니다|알습니까|달습니까|니다\?)/.test(ans), 'L128 forbidden ㄹ-drop/question form: ' + ans)
@@ -77,6 +83,24 @@ export function checkUnitThree(lessons) {
       assert(m && (m[1].charCodeAt(0) - 0xAC00) % 28 === 17, 'L128 must use dropped-ㄹ + ㅂ-coda formal ending: ' + ans)
     }
   }
+
+  // Guided examples stay in the core. These six scored reading checks
+  // must require a fresh application, not finding the exact model above.
+  for (const [lesson,keys] of [[l127,['닫습니다.','기자입니다.','수업을 합니다.']],
+    [l128,['놉니다.','수업이 깁니까?','팔아요. / 팝니다.']]]) {
+    assert.deepEqual(lesson.checks.map(c=>c.id),['c1','c2','c3'])
+    assert.deepEqual(lesson.checks.map(c=>c.choices.find(v=>v.correct).text),keys)
+    for (const c of lesson.checks) {
+      assert.equal(c.audio,null,lesson.lessonId+' '+c.id+': reading, not listening')
+      assert.equal(c.choices.findIndex(v=>v.correct),0,lesson.lessonId+' '+c.id+': retain original correct index')
+    }
+    const visible=JSON.stringify([lesson.steps,lesson.layers,lesson.vocabNew,lesson.faq,lesson.l1Trap,lesson.compareJa])
+    const squash=text=>text.normalize('NFC').replace(/[^가-힣]/gu,'')
+    for (const key of keys) assert(!squash(visible).includes(squash(key)),lesson.lessonId+': no copied answer '+key)
+  }
+  assert(readingQuestion.prompt.includes('[수어블 함니다]'), 'L127: novel reading cue preserves taught liaison and nasalization')
+  assert.match(l128.steps[3].body,/길다 长/, 'L128: give the spelling and meaning used in c2 before assessing')
+  assert(l128.steps[2].diagram.some(row=>Array.isArray(row)&&row[0]==='팔다（卖）'), 'L128: teach c3 stem without showing the solved pair')
 
   // L129: formal vs polite register switching
   assert(l129.steps.some(s => s.display === '저는 대학생입니다.') && l129.steps.some(s => s.display === '제 취미는 독서예요.'), 'L129: register contrast demos')
