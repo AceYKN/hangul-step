@@ -83,24 +83,29 @@
   transfer:{badge:'Tier 4 · 情境迁移',desc:'全新情境或未见组合，首次作答前不提供提示。',allowHintBeforeFirst:false,allowRepeatTarget:false}
  }
 
- function renderScaffoldBadge(tier){
+ function renderScaffoldBadge(tier,{allowHintBeforeFirst}={}){
   const meta=TIER_META[tier]
   if(!meta)throw Error('未知的练习层级: '+tier)
-  return '<div class="scaffold-head" data-tier="'+esc(tier)+'"><span class="chip tier-'+esc(tier)+'">'+esc(meta.badge)+'</span><small>'+esc(meta.desc)+'</small></div>'
+  const desc=tier==='recall'&&allowHintBeforeFirst===false
+   ?'先不听答案，也不看提示，自己拼一次。答错后可听示范或看提示再订正。':meta.desc
+  return '<div class="scaffold-head" data-tier="'+esc(tier)+'"><span class="chip tier-'+esc(tier)+'">'+esc(meta.badge)+'</span><small>'+esc(desc)+'</small></div>'
  }
 
- function createScaffoldController({tier,hints=[]}){
+ function createScaffoldController({tier,hints=[],allowHintBeforeFirst}){
   const meta=TIER_META[tier]
   if(!meta)throw Error('未知的练习层级: '+tier)
+  // An individual exercise may narrow its tier's default, never widen it.
+  const allowEarly=meta.allowHintBeforeFirst&&allowHintBeforeFirst!==false
   let firstAttempted=false,hintsUsed=0
   return {
    get tier(){return tier},
    get hintsUsed(){return hintsUsed},
    get firstAttempted(){return firstAttempted},
+   get canRequestHint(){return (allowEarly||firstAttempted)&&hintsUsed<hints.length},
    get independent(){return tier!=='guided'&&hintsUsed===0},
    requestHint(){
-    if(!meta.allowHintBeforeFirst&&!firstAttempted){
-     return {allowed:false,hint:null,reason:'迁移题首次作答前不提供提示，先独立试一次。'}
+    if(!allowEarly&&!firstAttempted){
+     return {allowed:false,hint:null,reason:tier==='transfer'?'迁移题首次作答前不提供提示，先独立试一次。':'这题首次作答前不提供提示，先独立试一次。'}
     }
     if(hintsUsed>=hints.length){
      return {allowed:false,hint:null,reason:'本课提示已全部展示。'}

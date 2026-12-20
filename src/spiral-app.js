@@ -383,7 +383,7 @@
     ?'<div class="scaffold-head" data-tier="spaced"><span class="chip tier-spaced">延时辨认</span><small>选对表示能认出来，不代表已经能独立说写。</small></div>'
     :ex.scenes&&ex.kind==='speak_selfcheck'&&ex.tier==='guided'
     ?'<div class="scaffold-head" data-tier="guided"><span class="chip tier-guided">看图开口</span><small>先自己说，再听示范。这里只做自查，不计独立成绩。</small></div>'
-    :HangulV2UI.renderScaffoldBadge(ex.tier)
+    :HangulV2UI.renderScaffoldBadge(ex.tier,{allowHintBeforeFirst:ex.allowHintBeforeFirst})
    function showExercise(html,move=false){
     if(review&&!review.active())return
     display(html,move)
@@ -637,7 +637,10 @@
     'ㅐ':'ㅏ 加一竖 ㅐ（ae）。','ㅟ':'ㅜ + ㅣ 合体 ㅟ。','ㅞ':'ㅜ + ㅔ 合体 ㅞ。','ㅚ':'ㅗ + ㅣ 合体 ㅚ。',
     'ㅒ':'ㅑ 加一竖 ㅒ。','ㅙ':'ㅗ + ㅐ 合体 ㅙ。','ㅢ':'ㅡ + ㅣ 合体 ㅢ。'
    }
-   const scaf=HangulV2UI.createScaffoldController({tier:ex.tier,hints:ex.hints||[]})
+   const scaf=HangulV2UI.createScaffoldController({tier:ex.tier,hints:ex.hints||[],allowHintBeforeFirst:ex.allowHintBeforeFirst})
+   // Ordinary recall may use audio as its cue. A closed written recall uses
+   // a meaning cue; playing the full answer would change the task to dictation.
+   const closedRecall=ex.tier==='recall'&&ex.allowHintBeforeFirst===false
    const padChars=[...(ex.padLetters||'ㅇㄴㅁㄱㅂㄷㄹㅏㅓㅣㅗㅜㅡㅠㅛㅔㅖㅘㅝㅑㅕ')]
    const units=writingUnits(written)
    const blocks=units.map(ch=>{
@@ -669,7 +672,8 @@
    let usingIme=nativeFirst,imeDraft=''
    let cursor=0,hintHtml='',solvedEx=false,lastError='',repeat=0,helped=false
    // The fallback board supplies the coda slots and the word boundaries.
-   // Seeing it (or requesting a hint) is help even after a swap or reload.
+   // Seeing it, requesting a hint, or choosing a closed-recall model is
+   // help even after a swap or reload.
    // Keep a day, never the text or an artificial attempt. Separate markers
    // cannot overwrite another tab's newer lesson record.
    const aidKey=ex.tier!=='guided'
@@ -790,8 +794,8 @@
     const modelBox=ex.tier==='guided'&&ex.modelWord
      ?'<div class="board"><div class="big">'+ko(ex.modelWord)+'</div><div class="listen">'+audio(ex.modelWord)+audio(ex.modelWord,true)+'</div></div>'
      :''
-    const recallAudio=ex.tier==='recall'&&!solvedEx
-     ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+' 听一遍</button><button type="button" class="slow" data-sp-listen="slow">慢速</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
+    const recallAudio=ex.tier==='recall'&&!solvedEx&&(!closedRecall||scaf.firstAttempted)
+     ?'<div class="listen"><button type="button" class="sound-pill" data-sp-listen="normal">'+icon('sound')+(closedRecall?' 听答案（跟练）':' 听一遍')+'</button><button type="button" class="slow" data-sp-listen="slow">慢速</button><small>'+(speechClips.has(ex.audioWord||written)?'真人录音':'预制合成音')+'</small></div>'
      :''
     const switchBtn=nativeFirst&&!solvedEx?'<button type="button" class="text" id="sp-swap">'+(usingIme?'没装韩语输入法？用屏幕键盘':'切回韩语输入法')+'</button>':''
     const checks=[ex.checkSpacing!==false?'空格':'',ex.checkPunctuation!==false?'半角标点':''].filter(Boolean)
@@ -801,7 +805,7 @@
      '<small id="ime-help">'+(aidKey&&helped?'今天看过这题的提示，按跟练记录。':'')+formatTip+'拼好再点检查，回车不提交。切换键盘各自保留草稿。</small><div role="status" aria-atomic="true" id="ime-status"></div>'
     const cueText=solvedEx?'拼出了 '+written:usingIme?''
      :full?'点格子修改，或检查拼写。':'第 '+(activeSlot.bi+1)+' 格 · 选'+activeSlot.label+'（共 '+blocks.length+' 格）'
-    const canHint=!solvedEx&&(ex.tier!=='transfer'||scaf.firstAttempted)&&scaf.hintsUsed<(ex.hints||[]).length
+    const canHint=!solvedEx&&scaf.canRequestHint
     // Even collapsed drawers may contain the answer. First error: position
     // and a contrast only. A second miss at that position earns a clue.
     const drawers=solvedEx?HangulV2UI.renderDisclosureDrawers(lesson.layers,{japanese}):''
@@ -835,7 +839,13 @@
      exerciseFocus(preferred,input,keyboardStart)
     }
     main.querySelectorAll('[data-sp-listen]').forEach(b=>{
-     b.onclick=()=>speak(ex.audioWord||written,b.dataset.spListen==='slow',b)
+     b.onclick=()=>{
+      if(closedRecall){
+       if(!scaf.firstAttempted||solvedEx||!b.isConnected)return
+       rememberAid()
+      }
+      speak(ex.audioWord||written,b.dataset.spListen==='slow',b)
+     }
     })
     if(solvedEx){
      $('#sp-prev').onclick=event=>{pos--;renderStep(fromKeyboard(event))}

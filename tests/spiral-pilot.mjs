@@ -254,12 +254,22 @@ assert.equal(s17.exercises.find(e=>e.id==='s17-t1').allowHintBeforeFirst,false)
  assert.ok(readFileSync('src/guide.js','utf8').includes(t.orthography))
  assert.match(a.coreSteps[0].body,/空一格写 주세요/u)
  assert.match(a.layers.traps[0].counterExample,/물이에요.*说明.*물 주세요.*请求/u)
+ assert.match(a.layers.traps[0].body,/告诉别人是什么.*차예요\./u)
  assert.match(b.coreSteps[0].body,/홍차.*没.*收音/u)
  assert.match(c.layers.deepDive[0].body,/\[ㅂ\].*\[ㅃ\].*都符合标准/u)
  assert.doesNotMatch(c.layers.deepDive[0].body,/自动紧音化/u)
  assert.match(d.coreSteps[0].body,/아이스 커피 주세요.*녹차예요.*第②步原样/u)
  assert.doesNotMatch(d.coreSteps[0].body,/녹차 주세요/u)
  assert.ok(d.exercises.filter(e=>e.audioGate).every(e=>e.tier==='recall'&&!/立刻|流利度/.test(e.prompt)))
+ // Gate the choices on audio, and do not give away the answer category in the instruction.
+ const menuPrompt=c.exercises.find(e=>e.id==='s35-l1').prompt
+ assert.match(menuPrompt,/菜单上的一项/u)
+ assert.doesNotMatch(menuPrompt,/食物|菜名|饮品|紫菜包饭|김밥/u)
+ for(const id of ['s36-fl1','s36-fl2']){
+  const item=d.exercises.find(e=>e.id===id)
+  assert.equal(item.audioSource,'tts')
+  assert.doesNotMatch(item.prompt,/招呼|道歉|介绍|点单|绿茶|冰咖啡|服务员/u,id)
+ }
  const repair=d.exercises.find(e=>e.id==='s36-sp1')
  assert.equal(repair.tier,'guided')
  assert.match(repair.prompt,/绿茶.*不是.*原样点一次冰咖啡.*道谢/u)

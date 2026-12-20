@@ -153,7 +153,9 @@ try{
       q('#sp-swap')?.click()
       if(ex.tier!=='guided'){
        check(!q('article [data-word],article details'),'premature answer in DOM')
-       check(!!q('[data-sp-listen]')===(ex.tier==='recall'),'listening mode')
+       const allowsSpokenCue=ex.tier==='recall'&&ex.allowHintBeforeFirst!==false
+       check(!!q('[data-sp-listen]')===allowsSpokenCue,'listening cue only on its intended task')
+       if(ex.allowHintBeforeFirst===false)check(!q('#sp-hint'),'closed first answer has no text hint')
       }
       const keys=[...document.querySelectorAll('[data-sp-key]')].map(b=>b.dataset.spKey)
       const taught=HangulSpiralPilot.SPIRAL_LESSONS.slice(0,idx+1).map(l=>l.add).join('')

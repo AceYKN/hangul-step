@@ -22,6 +22,8 @@ function noCopy(t){
 }
 const focused=spells.filter(t=>t.tier==='recall')
 assert(focused.length>=45)
+assert.deepEqual(Array.from(focused.filter(q=>q.allowHintBeforeFirst===false),q=>q.id).sort(),
+ ['s28-t1','s33-t1','s37-t1','s41-t1'],'the four published closed written recalls')
 for(const n of [16,17,23,31,33,37,38,39,41,43]){
  assert(focused.some(q=>q.id==='s'+n+'-r1'))
 }
@@ -30,10 +32,20 @@ for(const q of focused){
  assert.notEqual(q.hints[0],q.hints[1])
  noCopy(q)
  const cold=createScaffoldController(q)
+ if(q.allowHintBeforeFirst===false){
+  assert.equal(cold.canRequestHint,false,q.id+': no hints before the cold attempt')
+  assert.equal(cold.requestHint().allowed,false)
+  assert.equal(cold.hintsUsed,0)
+ }
  assert.equal(cold.recordFirstAttempt().independent,true)
  for(const tier of ['recall','spaced']){
   const supported=createScaffoldController({...q,tier})
+  if(q.allowHintBeforeFirst===false){
+   assert.equal(supported.requestHint().allowed,false,q.id+': a spaced replay still begins without a hint')
+   assert(supported.recordFirstAttempt().independent,q.id+': blocked hints do not mark an attempt assisted')
+  }
   for(const h of q.hints){
+   assert(supported.canRequestHint)
    assert.equal(supported.requestHint().hint,h)
    assert.equal(supported.independent,false)
   }
