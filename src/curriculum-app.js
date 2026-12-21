@@ -348,9 +348,8 @@
  }
 
  function recordExercise(store,lesson,ex,st,correct){
-  if(isWorkedRecognition117(lesson,ex)){
-   // Let the learner try the example, without appending a score or changing
-   // the dates/exposure of an edition-1 c3 target already stored locally.
+  if(isWorkedRecognition(lesson,ex)){
+   // Keep feedback in the classroom, without changing a new or stored row.
    st.independent=false
    return
   }
@@ -406,11 +405,10 @@
  }
 
  function saveRetrieval(store,lesson,retrieval){
-  // Advanced backups verify this historical summary against every stored
-  // row. A held #117 row stays there; live dates are computed separately.
-  const due=lesson.no===117||isNegationHoldRange(lesson.no)
-   ?Object.values(retrieval.targets).filter(t=>t?.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
-   :earliestCurriculumDue(lesson.no,retrieval)
+  // A worked recognition row still belongs to the stored archive/date
+  // summary. Compute the live queue separately; do not rewrite old rows.
+  const due=curriculumArchiveSummaryTargets(lesson.no,retrieval).map(([,t])=>t).filter(t=>t?.dueDate)
+   .sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
   store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
   saveStore(store)
   return storageSnapshot.has(store)
@@ -911,7 +909,7 @@
    done:false,
    missed:false,
    hintsUsed:0,
-   independent:Boolean(writtenSkill(ex))&&!isWorkedRecognition117(lesson,ex),
+   independent:Boolean(writtenSkill(ex))&&!isWorkedRecognition(lesson,ex),
    feedbackHtml:'',
    value:ex.kind==='writing_workshop'?(store.writingDrafts[lesson.lessonId]||''):'',
    speakCtrl:ex.kind==='speak_selfcheck'&&root.HangulV2UI?root.HangulV2UI.createSpeakSelfCheck({
@@ -1104,7 +1102,7 @@
    const st=exState[idx]
    const scene=reverseScene117(lesson,ex)
    const classroomRecall=ex.kind==='compose'&&ex.presentationTier==='recall'
-   const badge=isWorkedRecognition117(lesson,ex)
+   const badge=isWorkedRecognition(lesson,ex)
     ?'<div class="scaffold-head" data-cur-worked-recognition="c3"><span class="chip">跟着示范辨认</span><small>可以对照第 4 步；本题只练习，不计独立成绩，也不新增复习安排。</small></div>'
     :classroomRecall
     ?'<div class="scaffold-head" data-tier="recall"><span class="chip tier-recall">Tier 2 · 当堂句式回忆</span><small>用本课学过的句式写一遍，不算新情境迁移。</small></div>'

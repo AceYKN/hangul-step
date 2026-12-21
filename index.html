@@ -7853,16 +7853,26 @@ function question(i,q){
 // #173 originally saved four different writing goals under p1:write:1.
 // Keep those records intact for audit/backup, but never schedule or credit them.
 const CLINIC_MIXED_WRITE_KEY='l1-future-wish-clinic:p1:write:1'
-// #117 c3 repeats the fully visible step-4 example. Keep edition-1 records
-// as historical data, but never treat a new selection as independent.
+// #117 c3 repeats a visible model. #173 c3 labels its own error.
+// Both edition-1 rows remain historical; neither is a scored task now.
 const WORKED_READ_117_KEY='l1-sov-word-order:c3:read:1'
-function isWorkedRecognition117(lesson,ex){
- return lesson.no===117&&lesson.lessonId==='l1-sov-word-order'&&lesson.edition===1&&ex.id==='c3'
+const WORKED_READ_173_KEY='l1-future-wish-clinic:c3:read:1'
+function isWorkedRecognition(lesson,ex){
+ return lesson.edition===1&&ex.id==='c3'&&(
+  (lesson.no===117&&lesson.lessonId==='l1-sov-word-order')||
+  (lesson.no===173&&lesson.lessonId==='l1-future-wish-clinic'&&lesson.stage===1&&lesson.kind==='core'&&
+   ex.kind==='choice'&&ex.skill==='read'&&ex.targetId==='c3'))
+}
+function curriculumArchiveSummaryTargets(no,state){
+ // Keep the existing mixed-writing summary policy; do not confuse the
+ // newer worked recognition hold with that differently keyed migration.
+ const n=Number(no)
+ return Object.entries(state?.targets??{}).filter(([key])=>n!==173||key!==CLINIC_MIXED_WRITE_KEY)
 }
 function curriculumActionableTargets(no,state){
  const n=Number(no)
- return Object.entries(state?.targets??{}).filter(([key])=>
-  (n!==173||key!==CLINIC_MIXED_WRITE_KEY)&&(n!==117||key!==WORKED_READ_117_KEY))
+ return curriculumArchiveSummaryTargets(n,state).filter(([key])=>
+  (n!==117||key!==WORKED_READ_117_KEY)&&(n!==173||key!==WORKED_READ_173_KEY))
 }
 
 // Practice intents for a single, already verified lesson. Pass a classroom projection from createCurriculumPackets,
@@ -7997,7 +8007,7 @@ function createCurriculumPractice(R,lesson,normalizeIme){
   // Extra goals remain optional even after a perfect D0. Reserve unused
   // same-target items unless a productive word has no other writing task.
   const done=[...tasks.values()].filter(q=>q.role==='base'||
-  (q.role==='choice'&&!isWorkedRecognition117(lesson,q.ex))).every(q=>
+  (q.role==='choice'&&!isWorkedRecognition(lesson,q.ex))).every(q=>
    state.targets[q.key]?.history.some(h=>h.taskId===q.id&&['correct','practice_ok','assisted_ok'].includes(h.result)))
   if(done)for(const {id,key,role,ex} of tasks.values()){
    if(role!=='variant'||(ex.use!=='independent-challenge'&&!ex.needsExposure))continue
@@ -8697,9 +8707,8 @@ const scopedNegationReview=(R,lesson,practice)=>isNegationHoldRange(lesson.no)
  }
 
  function recordExercise(store,lesson,ex,st,correct){
-  if(isWorkedRecognition117(lesson,ex)){
-   // Let the learner try the example, without appending a score or changing
-   // the dates/exposure of an edition-1 c3 target already stored locally.
+  if(isWorkedRecognition(lesson,ex)){
+   // Keep feedback in the classroom, without changing a new or stored row.
    st.independent=false
    return
   }
@@ -8755,11 +8764,10 @@ const scopedNegationReview=(R,lesson,practice)=>isNegationHoldRange(lesson.no)
  }
 
  function saveRetrieval(store,lesson,retrieval){
-  // Advanced backups verify this historical summary against every stored
-  // row. A held #117 row stays there; live dates are computed separately.
-  const due=lesson.no===117||isNegationHoldRange(lesson.no)
-   ?Object.values(retrieval.targets).filter(t=>t?.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
-   :earliestCurriculumDue(lesson.no,retrieval)
+  // A worked recognition row still belongs to the stored archive/date
+  // summary. Compute the live queue separately; do not rewrite old rows.
+  const due=curriculumArchiveSummaryTargets(lesson.no,retrieval).map(([,t])=>t).filter(t=>t?.dueDate)
+   .sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0]
   store.srs[lesson.no]={...store.srs[lesson.no],title:lesson.title,dueDate:due?.dueDate??null,round:due?.round??0,retrieval}
   saveStore(store)
   return storageSnapshot.has(store)
@@ -9260,7 +9268,7 @@ const scopedNegationReview=(R,lesson,practice)=>isNegationHoldRange(lesson.no)
    done:false,
    missed:false,
    hintsUsed:0,
-   independent:Boolean(writtenSkill(ex))&&!isWorkedRecognition117(lesson,ex),
+   independent:Boolean(writtenSkill(ex))&&!isWorkedRecognition(lesson,ex),
    feedbackHtml:'',
    value:ex.kind==='writing_workshop'?(store.writingDrafts[lesson.lessonId]||''):'',
    speakCtrl:ex.kind==='speak_selfcheck'&&root.HangulV2UI?root.HangulV2UI.createSpeakSelfCheck({
@@ -9453,7 +9461,7 @@ const scopedNegationReview=(R,lesson,practice)=>isNegationHoldRange(lesson.no)
    const st=exState[idx]
    const scene=reverseScene117(lesson,ex)
    const classroomRecall=ex.kind==='compose'&&ex.presentationTier==='recall'
-   const badge=isWorkedRecognition117(lesson,ex)
+   const badge=isWorkedRecognition(lesson,ex)
     ?'<div class="scaffold-head" data-cur-worked-recognition="c3"><span class="chip">跟着示范辨认</span><small>可以对照第 4 步；本题只练习，不计独立成绩，也不新增复习安排。</small></div>'
     :classroomRecall
     ?'<div class="scaffold-head" data-tier="recall"><span class="chip tier-recall">Tier 2 · 当堂句式回忆</span><small>用本课学过的句式写一遍，不算新情境迁移。</small></div>'
