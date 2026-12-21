@@ -1,11 +1,15 @@
 // #173 originally saved four different writing goals under p1:write:1.
 // Keep those records intact for audit/backup, but never schedule or credit them.
 const CLINIC_MIXED_WRITE_KEY='l1-future-wish-clinic:p1:write:1'
-// #117 c3 repeats a visible model. #173 c3 labels its own error.
-// Both edition-1 rows remain historical; neither is a scored task now.
+// Edition-1 worked recognition rows remain historical. #117 and #136
+// repeat visible models; #173 c3 identifies its own error.
 const WORKED_READ_117_KEY='l1-sov-word-order:c3:read:1'
 const WORKED_READ_173_KEY='l1-future-wish-clinic:c3:read:1'
+const WORKED_READ_136_KEYS=new Set(['l1-topic-contrast-object:c1:read:1','l1-topic-contrast-object:c2:read:1'])
 function isWorkedRecognition(lesson,ex){
+ if(lesson.edition===1&&lesson.no===136&&lesson.lessonId==='l1-topic-contrast-object'&&lesson.stage===1&&
+  lesson.kind==='core'&&ex.kind==='choice'&&ex.skill==='read'&&ex.targetId===ex.id&&
+  (ex.id==='c1'||ex.id==='c2'))return true
  return lesson.edition===1&&ex.id==='c3'&&(
   (lesson.no===117&&lesson.lessonId==='l1-sov-word-order')||
   (lesson.no===173&&lesson.lessonId==='l1-future-wish-clinic'&&lesson.stage===1&&lesson.kind==='core'&&
@@ -20,7 +24,8 @@ function curriculumArchiveSummaryTargets(no,state){
 function curriculumActionableTargets(no,state){
  const n=Number(no)
  return curriculumArchiveSummaryTargets(n,state).filter(([key])=>
-  (n!==117||key!==WORKED_READ_117_KEY)&&(n!==173||key!==WORKED_READ_173_KEY))
+  (n!==117||key!==WORKED_READ_117_KEY)&&(n!==173||key!==WORKED_READ_173_KEY)&&
+  (n!==136||!WORKED_READ_136_KEYS.has(key)))
 }
 
 // Practice intents for a single, already verified lesson. Pass a classroom projection from createCurriculumPackets,

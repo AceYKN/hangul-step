@@ -330,7 +330,7 @@
    }
    const due=no===117
     ? earliestCurriculumDue(no,rec?.retrieval)
-    : no===173&&rec?.retrieval?earliestCurriculumDue(no,rec.retrieval):rec
+    : (no===136||no===173)&&rec?.retrieval?earliestCurriculumDue(no,rec.retrieval):rec
    if(due?.dueDate&&due.dueDate<=today){
     out.push({no,dueDate:due.dueDate,round:due.round||0,title:rec.title||('第 '+noStr+' 课')})
    }
@@ -547,6 +547,44 @@
   </section>`,false)
  }
 
+
+ // The stage list is rebuilt after Back/Forward. Keep the opened row only
+ // for its history entry and this document, not in a learner record.
+ const stageBackKey="hangulStageUnitBack"
+ const stageBack=new Map()
+ let stageBackSerial=0,stageBackPrefix=""
+ function bindStageReturn(container,n){
+  const here="#stage/"+n
+  if(!container||root.location?.hash!==here)return
+  let record
+  try{record=stageBack.get(root.history.state?.[stageBackKey])}catch{}
+  if(record?.stage===here){
+   const link=Array.from(container.querySelectorAll("details.cur-unit a.row"))
+    .find(el=>el.getAttribute("href")===record.href)
+   if(link){
+    link.closest("details.cur-unit").open=true
+    // Never reclaim focus from navigation/retry controls used during load.
+    if(record.keyboard&&document.activeElement===main)link.focus()
+   }
+  }
+  container.addEventListener("click",event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   const link=event.target.closest?.("details.cur-unit a.row")
+   if(!link||!container.contains(link)||link.hasAttribute("download")||link.target&&link.target!=="_self")return
+   const href=link.getAttribute("href")
+   if(!/^#lesson\/[1-9][0-9]*$/.test(href)||root.location?.hash!==here)return
+   try{
+    const old=root.history.state
+    if(old!==null&&(typeof old!=="object"||Array.isArray(old)))return
+    stageBackPrefix||=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)
+    const token=stageBackPrefix+":"+(++stageBackSerial)
+    root.history.replaceState({...old,[stageBackKey]:token},"")
+    stageBack.set(token,{stage:here,href,keyboard:event.detail===0})
+    if(stageBack.size>12)stageBack.delete(stageBack.keys().next().value)
+   }catch{}
+  })
+ }
+
  async function stagePage(stageNo,active=()=>true){
   const n=Number(stageNo)
   const meta=STAGE_META.find(s=>s.stage===n)
@@ -600,6 +638,7 @@
     ${manifestCache?.stages.some(m=>m.stage===n+1)?`<a class="primary" href="#stage/${n+1}">下一阶段（阶段 ${n+1}）→</a>`:'<a class="primary" href="#curriculum">查看全程总览 →</a>'}
    </div>
   </section>`,false)
+  bindStageReturn(main.querySelector(".cur-stage-page"),n)
  }
 
  // ---------------------------------------------------------------------------
@@ -1114,8 +1153,9 @@
    const st=exState[idx]
    const scene=reverseScene117(lesson,ex)
    const classroomRecall=ex.kind==='compose'&&ex.presentationTier==='recall'
+   const workedStep=lesson.no===136?(ex.id==='c1'?1:3):4
    const badge=isWorkedRecognition(lesson,ex)
-    ?'<div class="scaffold-head" data-cur-worked-recognition="c3"><span class="chip">跟着示范辨认</span><small>可以对照第 4 步；本题只练习，不计独立成绩，也不新增复习安排。</small></div>'
+    ?'<div class="scaffold-head" data-cur-worked-recognition="'+ex.id+'"><span class="chip">跟着示范辨认</span><small>可以对照第 '+workedStep+' 步；本题只练习，不计独立成绩，也不新增复习安排。</small></div>'
     :classroomRecall
     ?'<div class="scaffold-head" data-tier="recall"><span class="chip tier-recall">Tier 2 · 当堂句式回忆</span><small>用本课学过的句式写一遍，不算新情境迁移。</small></div>'
     :root.HangulV2UI?root.HangulV2UI.renderScaffoldBadge(ex.tier||'recall'):''
@@ -1205,7 +1245,7 @@
     try{nextDue=review?.retrieval?practice.nextEligibleDate(review.retrieval,today()):null}catch{}
    }else nextDue=no===117
     ?earliestCurriculumDue(no,review?.retrieval)?.dueDate
-    :no===173&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
+    :(no===136||no===173)&&review?.retrieval?earliestCurriculumDue(no,review.retrieval)?.dueDate:review?.dueDate
    const reviewMessage=!persisted?'本页练习没有保存，重新打开后不会保留本次进度。'
     :nextDue?'下次复习：'+esc(nextDue)+'。各项分开安排，订正不会覆盖首次结果。'
     :isNegationHoldRange(no)&&review?.retrieval?'旧练习与所存复习日期已保留。目前没有可继续评分的到期练习。'
