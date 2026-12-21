@@ -695,9 +695,14 @@
   const scene=lesson.audioPractice
   const normalFirst=lesson.no===200
   const retell=lesson.extensivePractice
-  const cards=scene.items.map((item,i)=>{
-   const revision=clipPath(JSON.stringify(item)).split('/').at(-1)
-   const key='hangul-step.dialogue.v1:'+lesson.lessonId+':'+lesson.edition+':'+item.id+':'+revision
+  const cards=scene.items.map((record,i)=>{
+   const revision=clipPath(JSON.stringify(record)).split('/').at(-1)
+   const key='hangul-step.dialogue.v1:'+lesson.lessonId+':'+lesson.edition+':'+record.id+':'+revision
+   // Use a local display view; the authored packet still defines the saved revision.
+   const item=lesson.no===190&&lesson.stage===1&&lesson.lessonId==='l1-scene-shopping'&&lesson.edition===1&&
+    i===0&&record.id==='shop-1'&&revision==='d449b80d.mp3'&&scene.source==='tts'&&scene.evidence===false&&
+    record.prompt==='听完对话，根据店员最后确认的颜色、尺码和价格，选商品牌。只看选项还不能决定。'?
+    {...record,prompt:'听完对话，先判断顾客最后决定买哪一款，再核对店员报给这一款的尺码和价格。选三项都对的商品标签。'}:record
    const study=retell?.checks.find(panel=>panel.clipId===item.id)
    let choice=null,skipped=false,readOnly=false,usedSlow=false,retellPhase=0,box,gate,error=false,token=0
    try{
@@ -749,9 +754,16 @@
       transcript()+'<div class="line actions">'+say+again+'</div>'
     }else if(choice!==null){
      const right=choice===item.correctIndex
+     // Update only the after-choice copy for this exact edition and item.
+     // Editing the item itself would change its existing dialogue save key.
+     const originalFeedback=item.choices[choice].feedback
+     const feedback=lesson.no===196&&lesson.stage===1&&lesson.lessonId==='l1-clinic-numbers-time'&&lesson.edition===1&&
+      i===1&&item.id==='numbers-time-2'&&revision==='31591fd0.mp3'&&choice===1&&!right&&
+      originalFeedback==='生日对了；乙最后加了四十分钟。'?
+      '生日对了。三点只是先提议的时间；最后定的是下午三点四十分见。“四十分”是钟点的一部分，不是待了多久。':originalFeedback
      box.innerHTML='<h3>'+esc(item.prompt)+'</h3><div class="'+(right?'good':'bad')+
       '" tabindex="-1" data-dialogue-result><strong>'+(right?'选对了：':'先核对答案：')+
-      esc(item.choices[item.correctIndex].label)+'</strong><p>'+markKo(item.choices[choice].feedback)+'</p>'+
+      esc(item.choices[item.correctIndex].label)+'</strong><p>'+markKo(feedback)+'</p>'+
       (normalFirst&&usedSlow?'<p class="tip">本次用了慢速跟练，不作常速自测记录。</p>':'')+
       transcript()+'</div>'+renderBackStep(item.choices[choice].backStep??item.backStep)+'<div class="line actions">'+say+again+'</div>'
     }else if(skipped){
